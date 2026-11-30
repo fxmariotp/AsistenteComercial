@@ -516,6 +516,21 @@ $naturgyProvValid = ($indexContent.IndexOf('<option value="A coruña">A Coruña<
 Report-Test -Category "Textos Legales" -TestName "Mapeo actualizado de Provincias Venta a Provincias PDV en Naturgy" -Profile "Guion Naturgy" -Expected "Provincias reasignadas según tabla oficial (ej. Madrid/Bcn/Álava -> Sevilla, Guadalajara -> Toledo, etc.)" -Obtained "Selector #naturgy-prov completamente actualizado con los 52 destinos PDV" -Condition $naturgyProvValid
 
 # ----------------------------------------------------------------------------
+# 16. RESPONSIVE DASHBOARD EN PORTATILES (SIN SCROLL / MISMA CARILLA)
+# ----------------------------------------------------------------------------
+Write-Host "`n=== 16. RESPONSIVE DASHBOARD EN PORTATILES ===" -ForegroundColor White
+
+$laptopDashboardRulesValid = ($indexContent.IndexOf(".app:has(#panel-dashboard.active) .topbar") -ge 0 -and
+                              $indexContent.IndexOf(".app:has(#panel-dashboard.active) .content") -ge 0 -and
+                              $indexContent.IndexOf(".app:has(#panel-dashboard.active) .db-tools-vertical-stack") -ge 0 -and
+                              $indexContent.IndexOf("grid-template-columns: 1fr 1fr !important;") -ge 0 -and
+                              $indexContent.IndexOf(".app:has(#panel-dashboard.active) .db-tool-card") -ge 0 -and
+                              $indexContent.IndexOf(".app:has(#panel-dashboard.active) .db-tool-action") -ge 0 -and
+                              $indexContent.IndexOf("@media (max-height: 520px)") -ge 0)
+
+Report-Test -Category "Responsive Layout" -TestName "Panel de inicio redimensionado para portatiles en una carilla sin scroll" -Profile "Portatiles (>=1025px)" -Expected "Topbar compacta (48px), herramientas en 2 columnas, tarjetas de herramientas en fila y padding contenido" -Obtained "Reglas scoped implementadas en media query min-width: 1025px con fallback max-height: 520px" -Condition $laptopDashboardRulesValid
+
+# ----------------------------------------------------------------------------
 # Resumen Final
 # ----------------------------------------------------------------------------
 Write-Host "`n==================================================================" -ForegroundColor Cyan
