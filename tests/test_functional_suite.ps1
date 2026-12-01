@@ -528,6 +528,26 @@ $dashboardScrollValid = ($indexContent.IndexOf(".app:has(#panel-dashboard.active
 Report-Test -Category "Responsive Layout" -TestName "Panel de inicio mantiene dimensiones estandar con scroll vertical habilitado" -Profile "General (>=1025px y portatiles)" -Expected "Dimensiones comodas originales preservadas y overflow-y: auto en .content para permitir desplazamiento" -Obtained "Dimensiones estandar restauradas con overflow-y: auto implementado" -Condition $dashboardScrollValid
 
 # ----------------------------------------------------------------------------
+# 17. ACTUALIZACIÓN DE TARIFA IBERDROLA PLAN ESPECIAL
+# ----------------------------------------------------------------------------
+Write-Host "`n=== 17. ACTUALIZACIÓN DE TARIFA IBERDROLA PLAN ESPECIAL ===" -ForegroundColor White
+
+$iberdrolaNewPriceValid = ($indexContent.IndexOf("tp1:0.108, tp2:0.108") -ge 0 -and
+                           $indexContent.IndexOf("te_sin:0.153, te_con:0.144") -ge 0 -and
+                           $indexContent.IndexOf("{n:'Plan Especial', te:0.181125, tp1:0.108, tp2:0.108, te_sin:0.153, te_con:0.144, desc_sin:0.15, desc_con:0.20") -ge 0 -and
+                           $indexContent.IndexOf("r.tp1 = 0.108;") -ge 0 -and
+                           $indexContent.IndexOf("r.tp2 = 0.108;") -ge 0 -and
+                           $indexContent.IndexOf("r.te_sin = 0.153;") -ge 0 -and
+                           $indexContent.IndexOf("r.te_con = 0.144;") -ge 0 -and
+                           $indexContent.IndexOf('base: "0,181125 €/kWh"') -ge 0 -and
+                           $indexContent.IndexOf('sin_mantenimiento: "0,153 €/kWh (15% de descuento)"') -ge 0 -and
+                           $indexContent.IndexOf('con_mantenimiento: "0,144 €/kWh (20% de descuento con Pack Iberdrola)"') -ge 0 -and
+                           $indexContent.IndexOf("0.1068") -lt 0 -and
+                           $indexContent.IndexOf("0.168625") -lt 0)
+
+Report-Test -Category "Comparator Integrity" -TestName "Iberdrola Plan Especial actualizado (TP 0.108, Base 0.181125, Sin SVA 0.153, Con SVA 0.144)" -Profile "Tarifas Iberdrola" -Expected "BASE, calcComp y base de conocimiento del bot actualizados sin precios antiguos" -Obtained "Precios de potencia y energía de Iberdrola sincronizados en toda la aplicación" -Condition $iberdrolaNewPriceValid
+
+# ----------------------------------------------------------------------------
 # Resumen Final
 # ----------------------------------------------------------------------------
 Write-Host "`n==================================================================" -ForegroundColor Cyan
