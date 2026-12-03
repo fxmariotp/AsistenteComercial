@@ -602,57 +602,61 @@ $condSelectorAndFilterValid = ($indexContent.IndexOf('id="cond-client-selector"'
                                $indexContent.IndexOf('id="cond-card-cif"') -ge 0 -and
                                $indexContent.IndexOf('id="btn-cond-change-type"') -ge 0 -and
                                $indexContent.IndexOf("function selectCondClientType(type)") -ge 0 -and
-                               $indexContent.IndexOf("function getTariffAllowedModalities(cia, tariffName)") -ge 0 -and
-                               $indexContent.IndexOf("function isTariffAllowedForModality(cia, tariffName, modality)") -ge 0 -and
-                               $indexContent.IndexOf("return isTariffAllowedForModality(id, t.n, activeModality);") -ge 0 -and
-                               $indexContent.IndexOf("const activeTarifasGas = (r.tarifas_gas || []).filter(t => isTariffAllowedForModality(id, t.n, activeModality));") -ge 0 -and
+                               $indexContent.IndexOf("function getTariffAllowedModalities(cia, tariffName, supplyType = 'luz')") -ge 0 -and
+                               $indexContent.IndexOf("function isTariffAllowedForModality(cia, tariffName, modality, supplyType = 'luz')") -ge 0 -and
+                               $indexContent.IndexOf("return isTariffAllowedForModality(id, t.n, activeModality, 'luz');") -ge 0 -and
+                               $indexContent.IndexOf("const activeTarifasGas = (r.tarifas_gas || []).filter(t => isTariffAllowedForModality(id, t.n, activeModality, 'gas'));") -ge 0 -and
+                               $indexContent.IndexOf("btnGas.style.display = condClientType === 'cif' ? 'none' : '';") -ge 0 -and
                                $indexContent.IndexOf('id="panel-telemarketing"') -ge 0)
 
-Report-Test -Category "Modalidad Cliente" -TestName "Condiciones de precios (Luz y Gas) filtradas con clasificador compartido sin alterar Telemarketing" -Profile "UI / UX Condiciones" -Expected "Selector inicial en #panel-condiciones, clasificador compartido para luz y gas, y #panel-telemarketing intacto" -Obtained "Precios de luz y gas filtrados mediante isTariffAllowedForModality con retorno al selector" -Condition $condSelectorAndFilterValid
+Report-Test -Category "Modalidad Cliente" -TestName "Condiciones de precios (Luz por modalidad, Gas solo Residencial) sin alterar Telemarketing" -Profile "UI / UX Condiciones" -Expected "Selector inicial en #panel-condiciones, pestana Gas oculta en CIFs/Pymes y #panel-telemarketing intacto" -Obtained "Precios filtrados con isTariffAllowedForModality (Gas restringido a Residencial) y retorno al selector" -Condition $condSelectorAndFilterValid
 
-# Verificación exhaustiva del reparto exacto de tarifas (Luz y Gas) según regla:
-# 1) Iberdrola -> Residencial y CIFs/Pymes; 2) CIF/PYME/PYMES (case-insensitive) -> solo CIFs/Pymes; 3) Resto -> solo Residencial
-function Test-SharedClassifier($cia, $name) {
+# Verificación exhaustiva del reparto exacto de tarifas según regla:
+# 0) Gas -> exclusivamente Residencial (en CIFs/Pymes solo existe Luz)
+# 1) Luz Iberdrola -> Residencial y CIFs/Pymes; 2) Luz CIF/PYME/PYMES -> solo CIFs/Pymes; 3) Resto Luz -> solo Residencial
+function Test-SharedClassifier($cia, $name, $supplyType) {
+    if ($supplyType -eq 'gas') { return @('residencial') }
     if ($cia -eq 'iberdrola') { return @('residencial', 'cif') }
     if ($name -match '(?i)(cif|pymes?)') { return @('cif') }
     return @('residencial')
 }
 
 $catalogChecks = @(
-    @{ cia = 'iberdrola'; name = 'Plan Especial'; exp = @('residencial', 'cif') },
-    @{ cia = 'iberdrola'; name = 'Iberdrola Gas RL1'; exp = @('residencial', 'cif') },
-    @{ cia = 'iberdrola'; name = 'Iberdrola Gas RL2'; exp = @('residencial', 'cif') },
-    @{ cia = 'iberdrola'; name = 'Iberdrola Gas RL3'; exp = @('residencial', 'cif') },
-    @{ cia = 'naturgy';   name = 'Por Uso Luz'; exp = @('residencial') },
-    @{ cia = 'naturgy';   name = 'Fijo Luz 24h (CIF)'; exp = @('cif') },
-    @{ cia = 'naturgy';   name = 'Gas Por Uso RL1'; exp = @('residencial') },
-    @{ cia = 'repsol';    name = 'Tarifa Tranquilísima'; exp = @('residencial') },
-    @{ cia = 'repsol';    name = 'Tarifa Solar (Batería Virtual)'; exp = @('residencial') },
-    @{ cia = 'repsol';    name = 'Tarifa Indexada'; exp = @('residencial') },
-    @{ cia = 'repsol';    name = 'Tarifa Sin Horarios PYME (CIF)'; exp = @('cif') },
-    @{ cia = 'repsol';    name = 'Gas Ahorro RL1'; exp = @('residencial') },
-    @{ cia = 'endesa';    name = 'Luz 24H'; exp = @('residencial') },
-    @{ cia = 'endesa';    name = 'Luz 24h Mini (Segundos Domicilios)'; exp = @('residencial') },
-    @{ cia = 'endesa';    name = 'Solar Plus'; exp = @('residencial') },
-    @{ cia = 'endesa';    name = 'Gas Endesa RL1'; exp = @('residencial') },
-    @{ cia = 'gana';      name = 'Plan 24 Horas'; exp = @('residencial') },
-    @{ cia = 'gana';      name = 'Precio de Mercado'; exp = @('residencial') },
-    @{ cia = 'gana';      name = 'Gana Gas RL1'; exp = @('residencial') }
+    @{ cia = 'iberdrola'; name = 'Plan Especial'; supply = 'luz'; exp = @('residencial', 'cif') },
+    @{ cia = 'iberdrola'; name = 'Iberdrola Gas RL1'; supply = 'gas'; exp = @('residencial') },
+    @{ cia = 'iberdrola'; name = 'Iberdrola Gas RL2'; supply = 'gas'; exp = @('residencial') },
+    @{ cia = 'iberdrola'; name = 'Iberdrola Gas RL3'; supply = 'gas'; exp = @('residencial') },
+    @{ cia = 'naturgy';   name = 'Por Uso Luz'; supply = 'luz'; exp = @('residencial') },
+    @{ cia = 'naturgy';   name = 'Fijo Luz 24h (CIF)'; supply = 'luz'; exp = @('cif') },
+    @{ cia = 'naturgy';   name = 'Gas Por Uso RL1'; supply = 'gas'; exp = @('residencial') },
+    @{ cia = 'repsol';    name = 'Tarifa Tranquilísima'; supply = 'luz'; exp = @('residencial') },
+    @{ cia = 'repsol';    name = 'Tarifa Solar (Batería Virtual)'; supply = 'luz'; exp = @('residencial') },
+    @{ cia = 'repsol';    name = 'Tarifa Indexada'; supply = 'luz'; exp = @('residencial') },
+    @{ cia = 'repsol';    name = 'Tarifa Sin Horarios PYME (CIF)'; supply = 'luz'; exp = @('cif') },
+    @{ cia = 'repsol';    name = 'Gas Ahorro RL1'; supply = 'gas'; exp = @('residencial') },
+    @{ cia = 'endesa';    name = 'Luz 24H'; supply = 'luz'; exp = @('residencial') },
+    @{ cia = 'endesa';    name = 'Luz 24h Mini (Segundos Domicilios)'; supply = 'luz'; exp = @('residencial') },
+    @{ cia = 'endesa';    name = 'Solar Plus'; supply = 'luz'; exp = @('residencial') },
+    @{ cia = 'endesa';    name = 'Gas Endesa RL1'; supply = 'gas'; exp = @('residencial') },
+    @{ cia = 'gana';      name = 'Plan 24 Horas'; supply = 'luz'; exp = @('residencial') },
+    @{ cia = 'gana';      name = 'Precio de Mercado'; supply = 'luz'; exp = @('residencial') },
+    @{ cia = 'gana';      name = 'Gana Gas RL1'; supply = 'gas'; exp = @('residencial') }
 )
 $matrixOk = $true
 foreach ($chk in $catalogChecks) {
-    $got = Test-SharedClassifier $chk.cia $chk.name
+    $got = Test-SharedClassifier $chk.cia $chk.name $chk.supply
     if (($got -join ',') -ne ($chk.exp -join ',')) { $matrixOk = $false }
 }
 
 $compSharedFilterAndDraftGuardValid = ($matrixOk -and
                                        $indexContent.IndexOf("function resolveOfferCatalogTariffName(") -ge 0 -and
-                                       $indexContent.IndexOf(".filter(off => isTariffAllowedForModality(off.id, off.baseTariffName, compClientType))") -ge 0 -and
+                                       $indexContent.IndexOf(".filter(off => isTariffAllowedForModality(off.id, off.baseTariffName, compClientType, compMode))") -ge 0 -and
+                                       $indexContent.IndexOf("modeGasBtn.style.display = compClientType === 'cif' ? 'none' : '';") -ge 0 -and
                                        $indexContent.IndexOf("function showCompInvalidTariffBanner(") -ge 0 -and
-                                       $indexContent.IndexOf("if (!targetRes || !isTariffAllowedForModality(targetRes.cia, targetRes.baseTariffName || targetRes.tariffName, targetRes.clientType || compClientType))") -ge 0 -and
+                                       $indexContent.IndexOf("if (!targetRes || !isTariffAllowedForModality(targetRes.cia, targetRes.baseTariffName || targetRes.tariffName, targetRes.clientType || compClientType, compMode))") -ge 0 -and
                                        $indexContent.IndexOf("results.find(r => r.key === key) || results[0]") -lt 0)
 
-Report-Test -Category "Modalidad Cliente" -TestName "Reparto exacto (Iberdrola ambos, CIF/PYME solo CIF, resto solo Residencial) y validacion de borradores/PDF" -Profile "Clasificacion Compartida" -Expected "Comparativas y Condiciones sincronizadas en luz y gas; borradores invalidos avisan sin borrar factura; PDF bloquea tarifa invalida" -Obtained "Clasificador unico activo en luz/gas, validacion de borradores sin borrado y proteccion estricta de PDF" -Condition $compSharedFilterAndDraftGuardValid
+Report-Test -Category "Modalidad Cliente" -TestName "Reparto exacto (Gas solo Residencial; Luz Iberdrola ambos, CIF/PYME solo CIF, resto solo Residencial)" -Profile "Clasificacion Compartida" -Expected "Gas restringido a Residencial en UI y motor; Luz sincronizada en Comparativas y Condiciones; borradores/PDF protegidos" -Obtained "Clasificador unico activo (Gas solo Residencial, Luz por modalidad) y proteccion de borradores/PDF verificada" -Condition $compSharedFilterAndDraftGuardValid
 
 $navAndSearchModalitiesValid = ($indexContent.IndexOf("if(id==='comparativa') showCompClientSelector(false);") -ge 0 -and
                                 $indexContent.IndexOf("if(id==='condiciones') showCondClientSelector();") -ge 0 -and

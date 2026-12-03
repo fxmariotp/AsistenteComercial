@@ -6016,9 +6016,10 @@ input:not(.db-tool-input-sm):focus, select:not(.db-tool-input-sm):focus, textare
                 <span class="modality-pill cif">CIF / Empresas</span>
               </div>
               <h3 class="client-type-card-title" style="margin-top:16px;">CIFs/Pymes</h3>
-              <p class="client-type-card-desc">Tarifas específicas CIF/PYME y todo el catálogo de Iberdrola (luz y gas) aplicable a empresas, autónomos y negocios con CIF.</p>
+              <p class="client-type-card-desc">Tarifas de luz específicas CIF/PYME y luz de Iberdrola para empresas, autónomos y negocios con CIF. El gas se gestiona únicamente en Residencial.</p>
               <div class="client-type-card-highlights" style="margin-top:14px;">
-                <span class="client-type-chip">Iberdrola (Luz y Gas)</span>
+                <span class="client-type-chip">Solo Luz</span>
+                <span class="client-type-chip">Iberdrola Plan Especial</span>
                 <span class="client-type-chip">Naturgy Fijo Luz 24h (CIF)</span>
                 <span class="client-type-chip">Repsol Sin Horarios PYME (CIF)</span>
               </div>
@@ -6133,12 +6134,12 @@ input:not(.db-tool-input-sm):focus, select:not(.db-tool-input-sm):focus, textare
                 <span id="comp-draft-badge-cif" class="client-type-draft-badge">✓ Datos guardados</span>
               </div>
               <h3 class="client-type-card-title" style="margin-top:16px;">CIFs/Pymes</h3>
-              <p class="client-type-card-desc">Comparativa para empresas, autónomos y negocios con CIF: tarifas CIF/PYME (Naturgy, Repsol) y todo el catálogo de Iberdrola (luz y gas).</p>
+              <p class="client-type-card-desc">Comparativa de luz para empresas, autónomos y negocios con CIF: tarifas CIF/PYME (Naturgy, Repsol) e Iberdrola. El gas se compara únicamente en Residencial.</p>
               <div class="client-type-card-highlights" style="margin-top:14px;">
-                <span class="client-type-chip">Iberdrola (Luz y Gas)</span>
+                <span class="client-type-chip">Solo Luz</span>
+                <span class="client-type-chip">Iberdrola Plan Especial</span>
                 <span class="client-type-chip">Naturgy CIF</span>
                 <span class="client-type-chip">Repsol PYME (CIF)</span>
-                <span class="client-type-chip">Propuesta PDF</span>
               </div>
             </div>
             <div class="client-type-card-cta">
@@ -8775,11 +8776,15 @@ const BASE = {
 const RATES = BASE;
 
 // ── CLASIFICACIÓN COMPARTIDA DE TARIFAS (RESIDENCIAL VS CIFs/PYMES) ──
-// Regla única aplicada a Comparativas y Precios de Condiciones (Luz y Gas):
-// 1. Excepción general con prioridad: todas las tarifas de Iberdrola en ambas modalidades.
-// 2. Tarifas cuyo nombre contenga CIF, PYME o PYMES (case-insensitive): únicamente en CIFs/Pymes.
-// 3. Resto de tarifas: únicamente en Residencial.
-function getTariffAllowedModalities(cia, tariffName) {
+// Regla única aplicada a Comparativas y Precios de Condiciones:
+// 0. Gas: únicamente disponible en Residencial (solo se diferencia en Luz).
+// 1. Excepción general con prioridad en Luz: Iberdrola disponible en ambas modalidades.
+// 2. Tarifas de Luz cuyo nombre contenga CIF, PYME o PYMES (case-insensitive): únicamente en CIFs/Pymes.
+// 3. Resto de tarifas de Luz: únicamente en Residencial.
+function getTariffAllowedModalities(cia, tariffName, supplyType = 'luz') {
+  if (String(supplyType || 'luz').toLowerCase() === 'gas') {
+    return ['residencial'];
+  }
   if (String(cia || '').toLowerCase() === 'iberdrola') {
     return ['residencial', 'cif'];
   }
@@ -8790,9 +8795,9 @@ function getTariffAllowedModalities(cia, tariffName) {
   return ['residencial'];
 }
 
-function isTariffAllowedForModality(cia, tariffName, modality) {
+function isTariffAllowedForModality(cia, tariffName, modality, supplyType = 'luz') {
   const targetMod = modality === 'cif' ? 'cif' : 'residencial';
-  return getTariffAllowedModalities(cia, tariffName).includes(targetMod);
+  return getTariffAllowedModalities(cia, tariffName, supplyType).includes(targetMod);
 }
 
 // Precios editables para comparativa (por sesion)
@@ -11718,14 +11723,23 @@ function selectCondClientType(type) {
   }
   if (sub) {
     sub.textContent = condClientType === 'cif'
-      ? 'Compañías, tarifas de luz y gas y servicios vigentes para CIFs/Pymes'
+      ? 'Tarifas de luz vigentes para CIFs/Pymes (el gas está disponible únicamente en Residencial)'
       : 'Compañías, tarifas de luz y gas y servicios vigentes para clientes residenciales';
   }
   if (document.getElementById('panel-condiciones')?.classList.contains('active')) {
     document.getElementById('ptitle').textContent = `Condiciones — ${label}`;
     document.getElementById('psub').textContent = condClientType === 'cif'
-      ? 'Tarifas y precios vigentes 2026 para CIFs/Pymes'
-      : 'Tarifas y precios vigentes 2026 para Residencial';
+      ? 'Tarifas de luz vigentes 2026 para CIFs/Pymes'
+      : 'Tarifas de luz y gas vigentes 2026 para Residencial';
+  }
+
+  // El gas solo existe en Residencial: ocultar pestaña de Gas en CIFs/Pymes y forzar Luz
+  const btnGas = document.getElementById('cond-btn-gas');
+  if (btnGas) {
+    btnGas.style.display = condClientType === 'cif' ? 'none' : '';
+  }
+  if (condClientType === 'cif') {
+    currentTarifasTab = 'luz';
   }
 
   renderCondiciones();
@@ -11737,6 +11751,9 @@ function openCondicionesModalidad(type) {
 }
 
 function setTarifasTab(tab) {
+  if (tab === 'gas' && condClientType === 'cif') {
+    tab = 'luz';
+  }
   currentTarifasTab = tab;
   
   const btnLuz = document.getElementById('cond-btn-luz');
@@ -11802,7 +11819,7 @@ function renderCondiciones(){
           return false; // Ocultar Plan Ahora solo si ha finalizado
         }
       }
-      return isTariffAllowedForModality(id, t.n, activeModality);
+      return isTariffAllowedForModality(id, t.n, activeModality, 'luz');
     });
     if (activeTarifasLuz.length === 0) return;
 
@@ -12018,7 +12035,7 @@ function renderCondiciones(){
 
   cias.forEach(id=>{
     const r=RATES[id];
-    const activeTarifasGas = (r.tarifas_gas || []).filter(t => isTariffAllowedForModality(id, t.n, activeModality));
+    const activeTarifasGas = (r.tarifas_gas || []).filter(t => isTariffAllowedForModality(id, t.n, activeModality, 'gas'));
     if (activeTarifasGas.length === 0) return;
 
     let retrocomision = '';
@@ -12833,14 +12850,20 @@ function selectCompClientType(type) {
   }
   if (sub) {
     sub.textContent = compClientType === 'cif'
-      ? 'Cálculo con tarifas, servicios y reglas vigentes para CIFs/Pymes'
+      ? 'Comparativa de Luz para CIFs/Pymes (el gas está disponible únicamente en Residencial)'
       : 'Cálculo con tarifas, servicios y reglas vigentes para clientes residenciales';
   }
   if (document.getElementById('panel-comparativa')?.classList.contains('active')) {
     document.getElementById('ptitle').textContent = `Comparativa — ${label}`;
     document.getElementById('psub').textContent = compClientType === 'cif'
-      ? 'Simulador de factura de luz y gas para CIFs/Pymes'
+      ? 'Simulador de factura de luz para CIFs/Pymes'
       : 'Simulador de factura de luz y gas para Residencial';
+  }
+
+  // El gas solo existe en Residencial: ocultar botón Gas en CIFs/Pymes
+  const modeGasBtn = document.getElementById('mode-gas');
+  if (modeGasBtn) {
+    modeGasBtn.style.display = compClientType === 'cif' ? 'none' : '';
   }
 
   loadComparisonInputs(compClientType);
@@ -12908,6 +12931,9 @@ function hideCompInvalidTariffBanner() {
 }
 
 function setCompMode(mode) {
+  if (mode === 'gas' && isCompCif()) {
+    mode = 'luz';
+  }
   compMode = mode;
   document.querySelectorAll('.comp-toggle-btn').forEach(btn => btn.classList.remove('active'));
   document.getElementById('mode-' + mode).classList.add('active');
@@ -13003,13 +13029,13 @@ function calcComp(){
     ];
   }
 
-  // Aplicar la clasificación compartida (Residencial vs CIFs/Pymes) a luz y gas
+  // Aplicar la clasificación compartida (Residencial vs CIFs/Pymes) — Gas solo en Residencial
   offers = offers
     .map(off => ({
       ...off,
       baseTariffName: resolveOfferCatalogTariffName(off.id, off.type, compMode, isCif, excedente, band)
     }))
-    .filter(off => isTariffAllowedForModality(off.id, off.baseTariffName, compClientType));
+    .filter(off => isTariffAllowedForModality(off.id, off.baseTariffName, compClientType, compMode));
 
   const totalKwhPre = kwh1 + kwh2 + kwh3;
   const consumoMensualKwh = dias > 0 ? (totalKwhPre / dias) * 30 : totalKwhPre;
@@ -13341,7 +13367,7 @@ function loadComparisonInputs(targetType) {
     if (document.getElementById('f-sva')) document.getElementById('f-sva').checked = inputs.sva !== undefined ? !!inputs.sva : true;
     if (document.getElementById('f-asesor-nombre')) document.getElementById('f-asesor-nombre').value = inputs.asesorNombre || '';
     
-    compMode = inputs.mode || 'luz';
+    compMode = (mod === 'cif') ? 'luz' : (inputs.mode || 'luz');
     document.querySelectorAll('.comp-toggle-btn').forEach(btn => btn.classList.remove('active'));
     document.getElementById('mode-' + compMode).classList.add('active');
     
@@ -13357,9 +13383,10 @@ function loadComparisonInputs(targetType) {
     const savedKey = inputs.selectedTariffKey || inputs.tariffKey || null;
     const savedName = inputs.selectedTariffName || inputs.tariffName || null;
     const savedCia = inputs.selectedCia || (savedKey ? String(savedKey).split('_')[0] : null);
+    const savedSupplyType = (inputs.mode === 'gas' || (savedName && /gas/i.test(savedName))) ? 'gas' : 'luz';
     if (savedCia || savedName || savedKey) {
       const tariffLabelForCheck = savedName || savedKey || '';
-      const isValidForMod = isTariffAllowedForModality(savedCia, tariffLabelForCheck, mod);
+      const isValidForMod = isTariffAllowedForModality(savedCia, tariffLabelForCheck, mod, savedSupplyType);
       if (!isValidForMod) {
         invalidSavedTariffLabel = savedName || savedKey;
         inputs.selectedTariffKey = null;
@@ -13827,7 +13854,7 @@ function printCompanyOffer(key) {
   }
   
   const targetRes = results.find(r => r.key === key);
-  if (!targetRes || !isTariffAllowedForModality(targetRes.cia, targetRes.baseTariffName || targetRes.tariffName, targetRes.clientType || compClientType)) {
+  if (!targetRes || !isTariffAllowedForModality(targetRes.cia, targetRes.baseTariffName || targetRes.tariffName, targetRes.clientType || compClientType, compMode)) {
     showCompInvalidTariffBanner(key, compClientType);
     alert(`La tarifa seleccionada no corresponde a la modalidad ${getClientTypeLabel(compClientType)}. Tus datos de la factura se mantienen intactos; selecciona una tarifa válida de la lista.`);
     return;
