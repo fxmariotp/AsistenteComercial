@@ -634,6 +634,284 @@ hr {
   margin: 24px 0;
 }
 
+/* ── SELECTOR DE TIPO DE CLIENTE (RESIDENCIAL / CIFs/PYMES) ── */
+.client-type-selector-wrap {
+  max-width: 960px;
+  margin: 14px auto 28px;
+  animation: fadeIn 0.25s ease;
+}
+.client-type-selector-intro {
+  text-align: center;
+  margin-bottom: 26px;
+}
+.client-type-selector-intro h2 {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--text);
+  margin: 0 0 8px 0;
+  letter-spacing: -0.02em;
+}
+.client-type-selector-intro p {
+  font-size: 14.5px;
+  color: var(--t2);
+  margin: 0;
+  line-height: 1.5;
+}
+.client-type-notice {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: rgba(13, 92, 158, 0.08);
+  border: 1.5px solid rgba(13, 92, 158, 0.22);
+  color: var(--blue);
+  border-radius: 10px;
+  padding: 10px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  margin: 0 auto 20px;
+  max-width: 720px;
+  text-align: center;
+}
+.client-type-notice.visible {
+  display: flex;
+}
+.client-type-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+.client-type-card {
+  position: relative;
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: 18px;
+  padding: 32px 28px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  text-align: left;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 6px 24px rgba(32, 40, 84, 0.04);
+  font-family: inherit;
+  width: 100%;
+}
+.client-type-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 34px rgba(32, 40, 84, 0.1);
+}
+.client-type-card.residencial:hover {
+  border-color: #059669;
+}
+.client-type-card.cif:hover {
+  border-color: #d97706;
+}
+.client-type-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+}
+.client-type-icon {
+  width: 58px;
+  height: 58px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.client-type-card.residencial .client-type-icon {
+  background: rgba(5, 150, 105, 0.12);
+  color: #059669;
+  border: 1.5px solid rgba(5, 150, 105, 0.22);
+}
+.client-type-card.cif .client-type-icon {
+  background: rgba(217, 119, 6, 0.12);
+  color: #d97706;
+  border: 1.5px solid rgba(217, 119, 6, 0.25);
+}
+.client-type-draft-badge {
+  display: none;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  background: rgba(13, 92, 158, 0.1);
+  color: var(--blue);
+  border: 1px solid rgba(13, 92, 158, 0.25);
+  white-space: nowrap;
+}
+.client-type-draft-badge.visible {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.client-type-card-title {
+  font-size: 23px;
+  font-weight: 800;
+  color: var(--text);
+  margin: 0 0 6px 0;
+  letter-spacing: -0.02em;
+}
+.client-type-card-desc {
+  font-size: 14px;
+  color: var(--t2);
+  line-height: 1.55;
+  margin: 0;
+}
+.client-type-card-highlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 2px;
+}
+.client-type-chip {
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 7px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  color: var(--t2);
+}
+.client-type-card-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 14px;
+  border-top: 1.5px solid var(--border);
+  font-size: 14px;
+  font-weight: 800;
+}
+.client-type-card.residencial .client-type-card-cta {
+  color: #059669;
+}
+.client-type-card.cif .client-type-card-cta {
+  color: #b45309;
+}
+
+.modality-header-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding: 14px 20px;
+  margin-bottom: 20px;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  box-shadow: 0 4px 16px rgba(32, 40, 84, 0.04);
+}
+.modality-header-bar.residencial {
+  border-left: 5px solid #059669;
+  background: linear-gradient(135deg, #ffffff 0%, #f0fdf4 100%);
+}
+.modality-header-bar.cif {
+  border-left: 5px solid #d97706;
+  background: linear-gradient(135deg, #ffffff 0%, #fffbeb 100%);
+}
+.modality-header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.modality-header-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.modality-header-bar.residencial .modality-header-icon {
+  background: rgba(5, 150, 105, 0.12);
+  color: #059669;
+}
+.modality-header-bar.cif .modality-header-icon {
+  background: rgba(217, 119, 6, 0.14);
+  color: #d97706;
+}
+.modality-header-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.2;
+}
+.modality-header-sub {
+  font-size: 12.5px;
+  color: var(--t2);
+  margin-top: 2px;
+}
+.modality-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 4px 11px;
+  border-radius: 9999px;
+  letter-spacing: 0.01em;
+}
+.modality-pill.residencial {
+  background: rgba(5, 150, 105, 0.12);
+  color: #047857;
+  border: 1px solid rgba(5, 150, 105, 0.25);
+}
+.modality-pill.cif {
+  background: rgba(217, 119, 6, 0.14);
+  color: #b45309;
+  border: 1px solid rgba(217, 119, 6, 0.3);
+}
+.btn-change-client-type {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border-hover);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: inherit;
+}
+.btn-change-client-type:hover {
+  border-color: var(--blue);
+  color: var(--blue);
+  background: var(--blue-bg);
+}
+@media (max-width: 768px) {
+  .client-type-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .client-type-card {
+    padding: 22px 20px;
+  }
+  .client-type-card-title {
+    font-size: 20px;
+  }
+  .modality-header-bar {
+    padding: 12px 14px;
+  }
+  .modality-header-title {
+    font-size: 16px;
+  }
+  .btn-change-client-type {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
 /* ── CONDICIONES ── */
 .cond-tabs-header {
   display: flex;
@@ -5699,34 +5977,110 @@ input:not(.db-tool-input-sm):focus, select:not(.db-tool-input-sm):focus, textare
 
     <!-- ══════ CONDICIONES ══════ -->
     <div class="panel" id="panel-condiciones">
-      <div class="cond-tabs-header">
-        <div class="cond-segmented-toggle">
-          <button type="button" class="cond-tab-toggle-btn active" id="cond-btn-luz" onclick="setTarifasTab('luz')">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
-            </svg>
-            <span>Tarifas de Luz</span>
+      <div id="cond-client-selector" class="client-type-selector-wrap">
+        <div class="client-type-selector-intro">
+          <h2>Precios y Tarifas de Comercializadoras</h2>
+          <p>Selecciona el tipo de cliente para consultar las compañías, tarifas de luz y gas y servicios aplicables.</p>
+        </div>
+        <div class="client-type-grid">
+          <button type="button" class="client-type-card residencial" id="cond-card-residencial" onclick="selectCondClientType('residencial')">
+            <div>
+              <div class="client-type-card-top">
+                <div class="client-type-icon">
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+                </div>
+                <span class="modality-pill residencial">DNI / NIE</span>
+              </div>
+              <h3 class="client-type-card-title" style="margin-top:16px;">Residencial</h3>
+              <p class="client-type-card-desc">Tarifas de luz, gas, autoconsumo solar, segundos domicilios y servicios de mantenimiento para particulares y hogares.</p>
+              <div class="client-type-card-highlights" style="margin-top:14px;">
+                <span class="client-type-chip">Iberdrola</span>
+                <span class="client-type-chip">Repsol Tranquilísima / Indexada / Solar</span>
+                <span class="client-type-chip">Naturgy Por Uso</span>
+                <span class="client-type-chip">Endesa 24H / Mini / Solar</span>
+                <span class="client-type-chip">Gana Energía</span>
+              </div>
+            </div>
+            <div class="client-type-card-cta">
+              <span>Ver precios Residencial</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </div>
           </button>
-          <button type="button" class="cond-tab-toggle-btn" id="cond-btn-gas" onclick="setTarifasTab('gas')">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 2c-4 4-5 7.5-5 10a5 5 0 0 0 10 0c0-2.5-1-6-5-10z"></path>
-            </svg>
-            <span>Tarifas de Gas</span>
+
+          <button type="button" class="client-type-card cif" id="cond-card-cif" onclick="selectCondClientType('cif')">
+            <div>
+              <div class="client-type-card-top">
+                <div class="client-type-icon">
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+                </div>
+                <span class="modality-pill cif">CIF / Empresas</span>
+              </div>
+              <h3 class="client-type-card-title" style="margin-top:16px;">CIFs/Pymes</h3>
+              <p class="client-type-card-desc">Tarifas específicas para empresas, autónomos y negocios con CIF, junto con las tarifas generales compatibles y servicios Pyme.</p>
+              <div class="client-type-card-highlights" style="margin-top:14px;">
+                <span class="client-type-chip">Naturgy Fijo Luz 24h (CIF)</span>
+                <span class="client-type-chip">Repsol Sin Horarios PYME (CIF)</span>
+                <span class="client-type-chip">Iberdrola / Endesa / Gana</span>
+                <span class="client-type-chip">Gas RL1 · RL2 · RL3</span>
+              </div>
+            </div>
+            <div class="client-type-card-cta">
+              <span>Ver precios CIFs/Pymes</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <div id="cond-workspace" style="display:none;">
+        <div id="cond-modality-bar" class="modality-header-bar residencial">
+          <div class="modality-header-left">
+            <div id="cond-modality-icon" class="modality-header-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+            </div>
+            <div>
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <h2 id="cond-modality-title" class="modality-header-title">Condiciones y Precios — Residencial</h2>
+                <span id="cond-modality-badge" class="modality-pill residencial">Residencial</span>
+              </div>
+              <div id="cond-modality-sub" class="modality-header-sub">Tarifas de luz, gas y servicios vigentes para clientes residenciales</div>
+            </div>
+          </div>
+          <button type="button" class="btn-change-client-type" id="btn-cond-change-type" onclick="showCondClientSelector()">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            Cambiar tipo de cliente
           </button>
         </div>
 
-        <div id="cond-legend-luz" class="legend cond-legend" style="margin:0;">
-          <div class="legend-item"><div class="legend-dot" style="background:var(--green-bg);border:1.5px solid var(--green2)"></div>Sin mantenimiento</div>
-          <div class="legend-item"><div class="legend-dot" style="background:var(--blue-bg);border:1.5px solid var(--blue2)"></div>Con mantenimiento (+descuento extra)</div>
-          <div class="legend-item"><div class="legend-dot" style="background:var(--orange-bg);border:1.5px solid var(--orange2)"></div>Discriminación horaria</div>
+        <div class="cond-tabs-header">
+          <div class="cond-segmented-toggle">
+            <button type="button" class="cond-tab-toggle-btn active" id="cond-btn-luz" onclick="setTarifasTab('luz')">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+              </svg>
+              <span>Tarifas de Luz</span>
+            </button>
+            <button type="button" class="cond-tab-toggle-btn" id="cond-btn-gas" onclick="setTarifasTab('gas')">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2c-4 4-5 7.5-5 10a5 5 0 0 0 10 0c0-2.5-1-6-5-10z"></path>
+              </svg>
+              <span>Tarifas de Gas</span>
+            </button>
+          </div>
+
+          <div id="cond-legend-luz" class="legend cond-legend" style="margin:0;">
+            <div class="legend-item"><div class="legend-dot" style="background:var(--green-bg);border:1.5px solid var(--green2)"></div>Sin mantenimiento</div>
+            <div class="legend-item"><div class="legend-dot" style="background:var(--blue-bg);border:1.5px solid var(--blue2)"></div>Con mantenimiento (+descuento extra)</div>
+            <div class="legend-item"><div class="legend-dot" style="background:var(--orange-bg);border:1.5px solid var(--orange2)"></div>Discriminación horaria</div>
+          </div>
+          <div id="cond-legend-gas" class="legend cond-legend" style="margin:0;display:none;">
+            <div class="legend-item"><div class="legend-dot" style="background:var(--orange-bg);border:1.5px solid var(--orange)"></div>Término Variable (€/kWh)</div>
+            <div class="legend-item"><div class="legend-dot" style="background:var(--surface);border:1.5px solid var(--t3)"></div>Término Fijo (€/día y mes)</div>
+            <div class="legend-item"><div class="legend-dot" style="background:var(--blue-bg);border:1.5px solid var(--blue)"></div>Mantenimiento Gas</div>
+          </div>
         </div>
-        <div id="cond-legend-gas" class="legend cond-legend" style="margin:0;display:none;">
-          <div class="legend-item"><div class="legend-dot" style="background:var(--orange-bg);border:1.5px solid var(--orange)"></div>Término Variable (€/kWh)</div>
-          <div class="legend-item"><div class="legend-dot" style="background:var(--surface);border:1.5px solid var(--t3)"></div>Término Fijo (€/día y mes)</div>
-          <div class="legend-item"><div class="legend-dot" style="background:var(--blue-bg);border:1.5px solid var(--blue)"></div>Mantenimiento Gas</div>
-        </div>
+        <div id="cond-render"></div>
       </div>
-      <div id="cond-render"></div>
     </div>
 
     <!-- ══════ PROCEDIMIENTOS ══════ -->
@@ -5741,78 +6095,150 @@ input:not(.db-tool-input-sm):focus, select:not(.db-tool-input-sm):focus, textare
 
     <!-- ══════ COMPARATIVA ══════ -->
     <div class="panel" id="panel-comparativa">
-      <div class="comp-layout">
-        <div class="comp-form">
-          <div class="comp-form-title">Datos de la factura</div>
-          <div class="comp-toggle-container">
-            <button type="button" class="comp-toggle-btn active" id="mode-luz" onclick="setCompMode('luz')">Luz</button>
-            <button type="button" class="comp-toggle-btn" id="mode-gas" onclick="setCompMode('gas')">Gas</button>
-          </div>
-          <div class="comp-form-grid">
-            <div class="fgrp" style="grid-column: span 2;">
-              <label>Nombre del cliente</label>
-              <input type="text" id="f-cliente-nombre" placeholder="Ej. Juan Perez" autocomplete="off" oninput="calcComp()">
-            </div>
-
-            <div class="fsec">Periodo</div>
-            <div class="fgrp"><label>Dias facturados</label><input type="number" id="f-dias" placeholder="30" autocomplete="off" value="" min="1" max="90" oninput="calcComp()"></div>
-            <div class="fgrp"><label>IVA</label><select id="f-iva" onchange="calcComp()" oninput="calcComp()"><option value="0.03">3%</option><option value="0.10">10%</option><option value="0.21" selected>21%</option></select></div>
-            
-            <div class="fsec luz-grp">Potencia contratada</div>
-            <div class="fgrp luz-grp"><label>P1 (kW)</label><input type="number" id="f-pot1" placeholder="4.6" autocomplete="off" value="" step="0.001" oninput="calcComp()"></div>
-            <div class="fgrp luz-grp"><label>P2 (kW)</label><input type="number" id="f-pot2" placeholder="4.6" autocomplete="off" value="" step="0.001" oninput="calcComp()"></div>
-            
-            <div class="fsec luz-grp">Consumo energia</div>
-            <div class="fgrp luz-grp"><label>Luz P1 (kWh)</label><input type="number" id="f-kwh1" placeholder="414" autocomplete="off" value="" oninput="calcComp()"></div>
-            <div class="fgrp luz-grp"><label>Luz P2 (kWh) <span style="font-weight:400;color:var(--t3)">opcional</span></label><input type="number" id="f-kwh2" placeholder="0" autocomplete="off" value="" oninput="calcComp()"></div>
-            <div class="fgrp luz-grp"><label>Luz P3 (kWh) <span style="font-weight:400;color:var(--t3)">opcional</span></label><input type="number" id="f-kwh3" placeholder="0" autocomplete="off" value="" oninput="calcComp()"></div>
-            
-            <div class="fgrp luz-grp"><label>Excedentes (kWh) <span style="font-weight:400;color:var(--t3)">opcional</span></label><input type="number" id="f-excedente" placeholder="0" autocomplete="off" value="" min="0" oninput="calcComp()"></div>
-            <div class="fgrp luz-grp"><label>Batería Virtual <span style="font-weight:400;color:var(--t3)">opcional</span></label><input type="number" id="f-bateria-virtual" placeholder="0.00" autocomplete="off" value="" min="0" step="0.01" oninput="calcComp()"></div>
-            <div class="fgrp luz-grp"><label>Alquiler de equipos (€)</label><input type="number" id="f-alquiler" placeholder="0.85" autocomplete="off" value="0.85" step="0.01" oninput="calcComp()"></div>
-            
-            <div class="fgrp gas-grp hidden-grp"><label>Gas (kWh)</label><input type="number" id="f-gas" placeholder="0" autocomplete="off" value="" oninput="calcComp()"></div>
-            <div class="fgrp gas-grp hidden-grp">
-              <label>Segmento de Gas</label>
-              <select id="f-gas-segmento" onchange="calcComp()">
-                <option value="auto">Automático (Según consumo)</option>
-                <option value="rl1">RL.1 (Consumo bajo)</option>
-                <option value="rl2">RL.2 (Consumo medio)</option>
-                <option value="rl3">RL.3 (Consumo alto)</option>
-              </select>
-            </div>
-            
-            <div class="fsec">Facturacion actual</div>
-            <div class="fgrp"><label>Factura actual cliente (€ con IVA)</label><input type="number" id="f-actual" placeholder="138.41" autocomplete="off" value="" step="0.01" oninput="calcComp()"></div>
-            <div class="fgrp fgrp-checkbox">
-              <input type="checkbox" id="f-sva" onchange="calcComp()" checked style="width:20px;height:20px;cursor:pointer">
-              <label for="f-sva" style="margin-bottom:0;cursor:pointer;font-weight:600">Activar SVA (Mantenimientos)</label>
-            </div>
-            <div class="fgrp fgrp-checkbox">
-              <input type="checkbox" id="f-cif" onchange="calcComp()" style="width:20px;height:20px;cursor:pointer">
-              <label for="f-cif" style="margin-bottom:0;cursor:pointer;font-weight:600">¿Es un CIF?</label>
-            </div>
-            <div class="fgrp" style="grid-column: span 2; margin-top: 4px;">
-              <label>Nombre del asesor <span style="font-weight:400;color:var(--t3)">opcional</span></label>
-              <input type="text" id="f-asesor-nombre" placeholder="Si se deja en blanco se usara tu nombre" autocomplete="off" oninput="calcComp()" style="width: 100%;">
-            </div>
-            
-            <div class="fgrp" style="grid-column: span 2; margin-top: 10px; display: flex; justify-content: flex-end;">
-              <button type="button" class="btn btn-clear" onclick="clearComparisonInputs(); calcComp();">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="margin-right: 6px; display: inline-block; vertical-align: middle;"><path d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                Limpiar datos
-              </button>
-            </div>
-          </div>
-
+      <div id="comp-client-selector" class="client-type-selector-wrap">
+        <div class="client-type-selector-intro">
+          <h2>Comparativa de Luz y Gas</h2>
+          <p>Elige el tipo de cliente para abrir el comparador con las tarifas, servicios y reglas correspondientes.</p>
         </div>
-        <div>
-          <div class="empty-state" id="comp-empty">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="18" y="3" width="4" height="18"></rect><rect x="10" y="8" width="4" height="13"></rect><rect x="2" y="13" width="4" height="8"></rect></svg>
-            <p>Introduce los datos de la factura para ver la comparativa</p>
+        <div id="comp-selector-notice" class="client-type-notice"></div>
+        <div class="client-type-grid">
+          <button type="button" class="client-type-card residencial" id="comp-card-residencial" onclick="selectCompClientType('residencial')">
+            <div>
+              <div class="client-type-card-top">
+                <div class="client-type-icon">
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+                </div>
+                <span id="comp-draft-badge-residencial" class="client-type-draft-badge">✓ Datos guardados</span>
+              </div>
+              <h3 class="client-type-card-title" style="margin-top:16px;">Residencial</h3>
+              <p class="client-type-card-desc">Comparativa para clientes particulares (DNI/NIE): viviendas habituales, autoconsumo con placas y segundos domicilios.</p>
+              <div class="client-type-card-highlights" style="margin-top:14px;">
+                <span class="client-type-chip">Luz y Gas</span>
+                <span class="client-type-chip">Tarifas Particulares</span>
+                <span class="client-type-chip">SVA Residencial</span>
+                <span class="client-type-chip">Propuesta PDF</span>
+              </div>
+            </div>
+            <div class="client-type-card-cta">
+              <span>Abrir comparador Residencial</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </div>
+          </button>
+
+          <button type="button" class="client-type-card cif" id="comp-card-cif" onclick="selectCompClientType('cif')">
+            <div>
+              <div class="client-type-card-top">
+                <div class="client-type-icon">
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+                </div>
+                <span id="comp-draft-badge-cif" class="client-type-draft-badge">✓ Datos guardados</span>
+              </div>
+              <h3 class="client-type-card-title" style="margin-top:16px;">CIFs/Pymes</h3>
+              <p class="client-type-card-desc">Comparativa para empresas, autónomos y negocios con CIF: tarifas CIF/PYME, servicios profesionales y propuestas PDF.</p>
+              <div class="client-type-card-highlights" style="margin-top:14px;">
+                <span class="client-type-chip">Luz y Gas</span>
+                <span class="client-type-chip">Tarifas CIF / PYME</span>
+                <span class="client-type-chip">Asistente 24h Pyme</span>
+                <span class="client-type-chip">Propuesta PDF</span>
+              </div>
+            </div>
+            <div class="client-type-card-cta">
+              <span>Abrir comparador CIFs/Pymes</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <div id="comp-workspace" style="display:none;">
+        <div id="comp-modality-bar" class="modality-header-bar residencial">
+          <div class="modality-header-left">
+            <div id="comp-modality-icon" class="modality-header-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+            </div>
+            <div>
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <h2 id="comp-modality-title" class="modality-header-title">Comparativa — Residencial</h2>
+                <span id="comp-modality-badge" class="modality-pill residencial">Residencial</span>
+              </div>
+              <div id="comp-modality-sub" class="modality-header-sub">Cálculo con tarifas, servicios y reglas vigentes para clientes residenciales</div>
+            </div>
           </div>
-          <div id="comp-cards"></div>
-          <div id="comp-summary"></div>
+          <button type="button" class="btn-change-client-type" id="btn-comp-change-type" onclick="showCompClientSelector(true)">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            Cambiar tipo de cliente
+          </button>
+        </div>
+
+        <div class="comp-layout">
+          <div class="comp-form">
+            <div class="comp-form-title">Datos de la factura</div>
+            <div class="comp-toggle-container">
+              <button type="button" class="comp-toggle-btn active" id="mode-luz" onclick="setCompMode('luz')">Luz</button>
+              <button type="button" class="comp-toggle-btn" id="mode-gas" onclick="setCompMode('gas')">Gas</button>
+            </div>
+            <div class="comp-form-grid">
+              <div class="fgrp" style="grid-column: span 2;">
+                <label>Nombre del cliente</label>
+                <input type="text" id="f-cliente-nombre" placeholder="Ej. Juan Perez" autocomplete="off" oninput="calcComp()">
+              </div>
+
+              <div class="fsec">Periodo</div>
+              <div class="fgrp"><label>Dias facturados</label><input type="number" id="f-dias" placeholder="30" autocomplete="off" value="" min="1" max="90" oninput="calcComp()"></div>
+              <div class="fgrp"><label>IVA</label><select id="f-iva" onchange="calcComp()" oninput="calcComp()"><option value="0.03">3%</option><option value="0.10">10%</option><option value="0.21" selected>21%</option></select></div>
+              
+              <div class="fsec luz-grp">Potencia contratada</div>
+              <div class="fgrp luz-grp"><label>P1 (kW)</label><input type="number" id="f-pot1" placeholder="4.6" autocomplete="off" value="" step="0.001" oninput="calcComp()"></div>
+              <div class="fgrp luz-grp"><label>P2 (kW)</label><input type="number" id="f-pot2" placeholder="4.6" autocomplete="off" value="" step="0.001" oninput="calcComp()"></div>
+              
+              <div class="fsec luz-grp">Consumo energia</div>
+              <div class="fgrp luz-grp"><label>Luz P1 (kWh)</label><input type="number" id="f-kwh1" placeholder="414" autocomplete="off" value="" oninput="calcComp()"></div>
+              <div class="fgrp luz-grp"><label>Luz P2 (kWh) <span style="font-weight:400;color:var(--t3)">opcional</span></label><input type="number" id="f-kwh2" placeholder="0" autocomplete="off" value="" oninput="calcComp()"></div>
+              <div class="fgrp luz-grp"><label>Luz P3 (kWh) <span style="font-weight:400;color:var(--t3)">opcional</span></label><input type="number" id="f-kwh3" placeholder="0" autocomplete="off" value="" oninput="calcComp()"></div>
+              
+              <div class="fgrp luz-grp"><label>Excedentes (kWh) <span style="font-weight:400;color:var(--t3)">opcional</span></label><input type="number" id="f-excedente" placeholder="0" autocomplete="off" value="" min="0" oninput="calcComp()"></div>
+              <div class="fgrp luz-grp"><label>Batería Virtual <span style="font-weight:400;color:var(--t3)">opcional</span></label><input type="number" id="f-bateria-virtual" placeholder="0.00" autocomplete="off" value="" min="0" step="0.01" oninput="calcComp()"></div>
+              <div class="fgrp luz-grp"><label>Alquiler de equipos (€)</label><input type="number" id="f-alquiler" placeholder="0.85" autocomplete="off" value="0.85" step="0.01" oninput="calcComp()"></div>
+              
+              <div class="fgrp gas-grp hidden-grp"><label>Gas (kWh)</label><input type="number" id="f-gas" placeholder="0" autocomplete="off" value="" oninput="calcComp()"></div>
+              <div class="fgrp gas-grp hidden-grp">
+                <label>Segmento de Gas</label>
+                <select id="f-gas-segmento" onchange="calcComp()">
+                  <option value="auto">Automático (Según consumo)</option>
+                  <option value="rl1">RL.1 (Consumo bajo)</option>
+                  <option value="rl2">RL.2 (Consumo medio)</option>
+                  <option value="rl3">RL.3 (Consumo alto)</option>
+                </select>
+              </div>
+              
+              <div class="fsec">Facturacion actual</div>
+              <div class="fgrp"><label>Factura actual cliente (€ con IVA)</label><input type="number" id="f-actual" placeholder="138.41" autocomplete="off" value="" step="0.01" oninput="calcComp()"></div>
+              <div class="fgrp fgrp-checkbox">
+                <input type="checkbox" id="f-sva" onchange="calcComp()" checked style="width:20px;height:20px;cursor:pointer">
+                <label for="f-sva" style="margin-bottom:0;cursor:pointer;font-weight:600">Activar SVA (Mantenimientos)</label>
+              </div>
+              <div class="fgrp" style="grid-column: span 2; margin-top: 4px;">
+                <label>Nombre del asesor <span style="font-weight:400;color:var(--t3)">opcional</span></label>
+                <input type="text" id="f-asesor-nombre" placeholder="Si se deja en blanco se usara tu nombre" autocomplete="off" oninput="calcComp()" style="width: 100%;">
+              </div>
+              
+              <div class="fgrp" style="grid-column: span 2; margin-top: 10px; display: flex; justify-content: flex-end;">
+                <button type="button" class="btn btn-clear" onclick="clearCurrentCompModality();">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="margin-right: 6px; display: inline-block; vertical-align: middle;"><path d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  Limpiar datos
+                </button>
+              </div>
+            </div>
+
+          </div>
+          <div>
+            <div class="empty-state" id="comp-empty">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="18" y="3" width="4" height="18"></rect><rect x="10" y="8" width="4" height="13"></rect><rect x="2" y="13" width="4" height="8"></rect></svg>
+              <p>Introduce los datos de la factura para ver la comparativa</p>
+            </div>
+            <div id="comp-cards"></div>
+            <div id="comp-summary"></div>
+          </div>
         </div>
       </div>
     </div>
@@ -8250,7 +8676,7 @@ const BASE = {
     desc_sin:0.15, desc_con:0.20,
     desc_gas_sin:0.10, desc_gas_con:0.15,
     tarifas_luz:[
-      {n:'Plan Especial', te:0.181125, tp1:0.108, tp2:0.108, te_sin:0.153, te_con:0.144, desc_sin:0.15, desc_con:0.20, nota:'Precio único 24h sin permanencia'}
+      {n:'Plan Especial', te:0.181125, tp1:0.108, tp2:0.108, te_sin:0.153, te_con:0.144, desc_sin:0.15, desc_con:0.20, nota:'Precio único 24h sin permanencia', clientTypes:['residencial','cif']}
     ],
     tarifas_gas:[
       {n:'Iberdrola Gas RL1', tv:0.140587, tf:0.218333, tv_base:0.140587, tf_base:0.218333, tv_sin:0.126528, tf_sin:0.218333, tv_con:0.119499, tf_con:0.218333, desc_sin:0.10, desc_con:0.15},
@@ -8269,8 +8695,8 @@ const BASE = {
     gas_rl3:{tf:0.678697, tv:0.095462},
     imp_electrico:0.0511,
     tarifas_luz:[
-      {n:'Por Uso Luz', te:0.148, tp1:0.123, tp2:0.0615, nota:'Precio unico 24h sin permanencia'},
-      {n:'Fijo Luz 24h (CIF)', te:0.209, tp1:0.122, tp2:0.043, nota:'Tarifa especial para CIF'}
+      {n:'Por Uso Luz', te:0.148, tp1:0.123, tp2:0.0615, nota:'Precio unico 24h sin permanencia', clientTypes:['residencial']},
+      {n:'Fijo Luz 24h (CIF)', te:0.209, tp1:0.122, tp2:0.043, nota:'Tarifa especial para CIF', clientTypes:['cif']}
     ],
     tarifas_gas:[
       {n:'Gas Por Uso RL1', tv:0.101000, tf:0.175233},
@@ -8290,9 +8716,9 @@ const BASE = {
     imp_electrico:0.0511,
     desc_sin:0.10, desc_con:0.13,
     tarifas_luz:[
-      {n:'Luz 24H', te:0.188878, tp1:0.098, tp2:0.098, te_sin:0.1700, te_con:0.1643, desc_sin:0.10, desc_con:0.13, nota:'Precio único 24h sin permanencia'},
-      {n:'Luz 24h Mini (Segundos Domicilios)', te:0.28, tp1:0.093, tp2:0.027, te_sin:0.168, te_con:0.159, desc_sin:0.40, desc_con:0.43, max_kwh_mes:120, nota:'Segundos domicilios · Consumo inferior a 120 kWh/mes (dto. 30% + 10% sin SVA / 30% + 10% + 3% con SVA)'},
-      {n:'Solar Plus', te:0.164, tp1:0.091, tp2:0.091, te_sin:0.145, te_con:0.145, desc_sin:0.1158, desc_con:0.1158, nota:'Tarifa Solar con excedentes (+2€/mes Batería Virtual)', extra_bateria_virtual:2.00, nota_extra:'"Fuera de Andalucía y Extremadura el precio final es 0.153 €/kWh"'}
+      {n:'Luz 24H', te:0.188878, tp1:0.098, tp2:0.098, te_sin:0.1700, te_con:0.1643, desc_sin:0.10, desc_con:0.13, nota:'Precio único 24h sin permanencia', clientTypes:['residencial','cif']},
+      {n:'Luz 24h Mini (Segundos Domicilios)', te:0.28, tp1:0.093, tp2:0.027, te_sin:0.168, te_con:0.159, desc_sin:0.40, desc_con:0.43, max_kwh_mes:120, nota:'Segundos domicilios · Consumo inferior a 120 kWh/mes (dto. 30% + 10% sin SVA / 30% + 10% + 3% con SVA)', clientTypes:['residencial','cif']},
+      {n:'Solar Plus', te:0.164, tp1:0.091, tp2:0.091, te_sin:0.145, te_con:0.145, desc_sin:0.1158, desc_con:0.1158, nota:'Tarifa Solar con excedentes (+2€/mes Batería Virtual)', extra_bateria_virtual:2.00, nota_extra:'"Fuera de Andalucía y Extremadura el precio final es 0.153 €/kWh"', clientTypes:['residencial','cif']}
     ],
     tarifas_gas:[
       {n:'Gas Endesa RL1', tv:0.096, tf:0.25},
@@ -8311,8 +8737,8 @@ const BASE = {
     gas_rl3:{tf:0.6440, tv:0.0848},
     imp_electrico:0.0511,
     tarifas_luz:[
-      {n:'Plan 24 Horas', te:0.149, tp1:0.0990, tp2:0.0990, nota:'Precio unico 24h sin permanencia'},
-      {n:'Precio de Mercado', dh:true, periodos:[{p:'P1 (Punta)', te:0.184}, {p:'P2 (Llano)', te:0.196}, {p:'P3 (Valle)', te:0.274}], tp1:0.0760, tp2:0.0020, nota:'Coste de gestion (+5.00 €/mes)'}
+      {n:'Plan 24 Horas', te:0.149, tp1:0.0990, tp2:0.0990, nota:'Precio unico 24h sin permanencia', clientTypes:['residencial','cif']},
+      {n:'Precio de Mercado', dh:true, periodos:[{p:'P1 (Punta)', te:0.184}, {p:'P2 (Llano)', te:0.196}, {p:'P3 (Valle)', te:0.274}], tp1:0.0760, tp2:0.0020, nota:'Coste de gestion (+5.00 €/mes)', clientTypes:['residencial','cif']}
     ],
     tarifas_gas:[
       {n:'Gana Gas RL1', tv:0.0903, tf:0.127667},
@@ -8331,10 +8757,10 @@ const BASE = {
     gas_rl3:{tf:0.763333, tv:0.089900},
     imp_electrico:0.0511,
     tarifas_luz:[
-      {n:'Tarifa Tranquilísima', te:0.1399, tp1:0.091507, tp2:0.091507, solo_mantenimiento:false, nota:'Precio único 24h sin permanencia · 5 años precio fijo · Disponible con o sin servicio (Tu Asistente 24h) · Saldo Waylet'},
-      {n:'Tarifa Solar (Batería Virtual)', te:0.1699, tp1:0.099726, tp2:0.099726, cuota_bateria_virtual:1.99, sva_luz:6.99, solo_mantenimiento:true, nota:'Tarifa para autoconsumo con placas (+1,99€/mes Batería Virtual) · Excedente 0,06 €/kWh · Solo con servicio · 60€ Waylet · Asistente 24h Plus 2 meses gratis (6,99€/mes)'},
-      {n:'Tarifa Indexada', dh:true, periodos:[{p:'P1 (Punta)', te:0.209000}, {p:'P2 (Llano)', te:0.221000}, {p:'P3 (Valle)', te:0.299000}], tp1:0.075903, tp2:0.001987, sva_luz:5.78, solo_mantenimiento:false, nota:'Tarifa variable indexada · CREP 0,025 €/kWh · Disponible con o sin servicio (Tu Asistente 24h) · 40€ / 60€ Regalo Saldo Waylet'},
-      {n:'Tarifa Sin Horarios PYME (CIF)', te:0.1499, tp1:0.099726, tp2:0.099726, sva_luz:9.99, solo_mantenimiento:true, nota:'Tarifa 24h Autónomos y Pymes (CIF) · Solo con servicio (Asistente 24h Pyme 9,99€/mes) · 60€ Saldo Waylet'}
+      {n:'Tarifa Tranquilísima', te:0.1399, tp1:0.091507, tp2:0.091507, solo_mantenimiento:false, nota:'Precio único 24h sin permanencia · 5 años precio fijo · Disponible con o sin servicio (Tu Asistente 24h) · Saldo Waylet', clientTypes:['residencial']},
+      {n:'Tarifa Solar (Batería Virtual)', te:0.1699, tp1:0.099726, tp2:0.099726, cuota_bateria_virtual:1.99, sva_luz:6.99, solo_mantenimiento:true, nota:'Tarifa para autoconsumo con placas (+1,99€/mes Batería Virtual) · Excedente 0,06 €/kWh · Solo con servicio · 60€ Waylet · Asistente 24h Plus 2 meses gratis (6,99€/mes)', clientTypes:['residencial','cif']},
+      {n:'Tarifa Indexada', dh:true, periodos:[{p:'P1 (Punta)', te:0.209000}, {p:'P2 (Llano)', te:0.221000}, {p:'P3 (Valle)', te:0.299000}], tp1:0.075903, tp2:0.001987, sva_luz:5.78, solo_mantenimiento:false, nota:'Tarifa variable indexada · CREP 0,025 €/kWh · Disponible con o sin servicio (Tu Asistente 24h) · 40€ / 60€ Regalo Saldo Waylet', clientTypes:['residencial','cif']},
+      {n:'Tarifa Sin Horarios PYME (CIF)', te:0.1499, tp1:0.099726, tp2:0.099726, sva_luz:9.99, solo_mantenimiento:true, nota:'Tarifa 24h Autónomos y Pymes (CIF) · Solo con servicio (Asistente 24h Pyme 9,99€/mes) · 60€ Saldo Waylet', clientTypes:['cif']}
     ],
     tarifas_gas:[
       {n:'Gas Ahorro RL1', tv:0.0899, tf:0.230000, nota:'Peaje RL.1 hasta 5.000 kWh/año · Fijo 6,90 €/mes · Con y sin servicio (Tu Asistente Gas 9,08 €/mes)'},
@@ -11103,9 +11529,8 @@ function showPanel(id, btn){
 
   const activePanel = document.querySelector('.panel.active');
   if (activePanel && activePanel.id === 'panel-comparativa' && id !== 'comparativa') {
-    if (typeof clearComparisonInputs === 'function') {
-      clearComparisonInputs();
-      localStorage.removeItem('comp_inputs_' + currentAgentDni);
+    if (typeof saveComparisonInputs === 'function' && compClientType) {
+      saveComparisonInputs(compClientType);
     }
   }
   
@@ -11134,8 +11559,8 @@ function showPanel(id, btn){
     iconEl.style.color=p.color;
     iconEl.innerHTML=p.icon;
   }
-  if(id==='comparativa') calcComp();
-  if(id==='condiciones') renderCondiciones();
+  if(id==='comparativa') showCompClientSelector(false);
+  if(id==='condiciones') showCondClientSelector();
   if(id==='archivos') renderAdmin();
   if(id==='calendario') {
     renderCalendar();
@@ -11217,6 +11642,78 @@ function switchCia(id){
 
 // ── CONDICIONES Y TARIFAS ──
 let currentTarifasTab = 'luz';
+let condClientType = null; // null (selector) | 'residencial' | 'cif'
+
+function getClientTypeLabel(type) {
+  return type === 'cif' ? 'CIFs/Pymes' : 'Residencial';
+}
+
+function getClientTypeIconSvg(type, size = 20) {
+  if (type === 'cif') {
+    return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>`;
+  }
+  return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>`;
+}
+
+function showCondClientSelector() {
+  condClientType = null;
+  const selector = document.getElementById('cond-client-selector');
+  const workspace = document.getElementById('cond-workspace');
+  if (selector) selector.style.display = 'block';
+  if (workspace) workspace.style.display = 'none';
+  if (document.getElementById('panel-condiciones')?.classList.contains('active')) {
+    const p = PANELS.condiciones;
+    if (p) {
+      document.getElementById('ptitle').textContent = p.title;
+      document.getElementById('psub').textContent = p.sub;
+    }
+  }
+}
+
+function selectCondClientType(type) {
+  condClientType = (type === 'cif') ? 'cif' : 'residencial';
+  const label = getClientTypeLabel(condClientType);
+  const selector = document.getElementById('cond-client-selector');
+  const workspace = document.getElementById('cond-workspace');
+  if (selector) selector.style.display = 'none';
+  if (workspace) workspace.style.display = 'block';
+
+  const bar = document.getElementById('cond-modality-bar');
+  const icon = document.getElementById('cond-modality-icon');
+  const title = document.getElementById('cond-modality-title');
+  const badge = document.getElementById('cond-modality-badge');
+  const sub = document.getElementById('cond-modality-sub');
+
+  if (bar) {
+    bar.classList.remove('residencial', 'cif');
+    bar.classList.add(condClientType);
+  }
+  if (icon) icon.innerHTML = getClientTypeIconSvg(condClientType, 20);
+  if (title) title.textContent = `Condiciones y Precios — ${label}`;
+  if (badge) {
+    badge.classList.remove('residencial', 'cif');
+    badge.classList.add(condClientType);
+    badge.textContent = label;
+  }
+  if (sub) {
+    sub.textContent = condClientType === 'cif'
+      ? 'Compañías, tarifas de luz y gas y servicios vigentes para CIFs/Pymes'
+      : 'Compañías, tarifas de luz y gas y servicios vigentes para clientes residenciales';
+  }
+  if (document.getElementById('panel-condiciones')?.classList.contains('active')) {
+    document.getElementById('ptitle').textContent = `Condiciones — ${label}`;
+    document.getElementById('psub').textContent = condClientType === 'cif'
+      ? 'Tarifas y precios vigentes 2026 para CIFs/Pymes'
+      : 'Tarifas y precios vigentes 2026 para Residencial';
+  }
+
+  renderCondiciones();
+}
+
+function openCondicionesModalidad(type) {
+  showPanel('condiciones', document.getElementById('btn-nav-condiciones'));
+  selectCondClientType(type);
+}
 
 function setTarifasTab(tab) {
   currentTarifasTab = tab;
@@ -11246,6 +11743,12 @@ function setTarifasTab(tab) {
 }
 
 function renderCondiciones(){
+  if (!condClientType) {
+    showCondClientSelector();
+    return;
+  }
+  const activeModality = condClientType === 'cif' ? 'cif' : 'residencial';
+  const modalityLabel = getClientTypeLabel(activeModality);
   const cias=['iberdrola','repsol','naturgy','endesa','gana'];
   const serviceFilesLuz = {
     'iberdrola': 'ServiciosCompanias/SERVICIOS MANTENIMIENTO IBERDROLA/PACK IBERDROLA HOGAR.pdf',
@@ -11266,12 +11769,23 @@ function renderCondiciones(){
   let htmlLuz = `<div id="cond-tab-luz" class="cond-tab-content" style="display:${currentTarifasTab === 'luz' ? 'block' : 'none'};">
     <h2 class="cond-sec-title" style="margin-top:4px;">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom:-2px"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
-      Tarifas de Luz
+      Tarifas de Luz — ${modalityLabel}
     </h2>
     <div class="cond-grid">`;
   
   cias.forEach(id=>{
     const r=RATES[id];
+    const activeTarifasLuz = r.tarifas_luz.filter(t => {
+      if (id === 'iberdrola') {
+        if (!isPlanAhoraActive() && t.n === 'Plan Ahora') {
+          return false; // Ocultar Plan Ahora solo si ha finalizado
+        }
+      }
+      const allowedTypes = Array.isArray(t.clientTypes) ? t.clientTypes : ['residencial', 'cif'];
+      return allowedTypes.includes(activeModality);
+    });
+    if (activeTarifasLuz.length === 0) return;
+
     let retrocomision = '';
     if (id === 'iberdrola') {
       retrocomision = '0-2 meses 100% / 2-4 meses 50%';
@@ -11308,14 +11822,6 @@ function renderCondiciones(){
     <table class="tariff-table" style="width:100%;margin-bottom:0;"><thead><tr>
       <th style="width:42%;">Tarifa</th><th style="width:18%;">Precio Base</th><th style="width:20%;">Sin mantenimiento</th><th style="width:20%;">Con mantenimiento</th>
     </tr></thead><tbody>`;
-    const activeTarifasLuz = r.tarifas_luz.filter(t => {
-      if (id === 'iberdrola') {
-        if (!isPlanAhoraActive() && t.n === 'Plan Ahora') {
-          return false; // Ocultar Plan Ahora solo si ha finalizado
-        }
-      }
-      return true;
-    });
     activeTarifasLuz.forEach(t=>{
       if(t.dh===true && t.periodos){
         // Tarifa con discriminacion horaria
@@ -11414,36 +11920,36 @@ function renderCondiciones(){
         return `<span style="${marginStyle}">• <strong>${t.n}:</strong> TP1 ${p1} · TP2 ${p2} €/kW·día</span>`;
       });
       potHtml = potLines.join('<br>');
-    } else if (r.tarifas_luz.length > 1 && id === 'naturgy') {
-      const pCif1 = (r.tarifas_luz[1].tp1.toString().split('.')[1]?.length > 3) ? r.tarifas_luz[1].tp1.toString() : r.tarifas_luz[1].tp1.toFixed(3);
-      const pCif2 = (r.tarifas_luz[1].tp2.toString().split('.')[1]?.length > 3) ? r.tarifas_luz[1].tp2.toString() : r.tarifas_luz[1].tp2.toFixed(3);
-      potHtml = `<span>Potencia DNI: TP1 ${r.tarifas_luz[0].tp1.toFixed(3)} · TP2 ${r.tarifas_luz[0].tp2.toFixed(3)} €/kW·dia</span>
-                 <br><span style="margin-top:2px;display:inline-block">Potencia CIF: TP1 ${pCif1} · TP2 ${pCif2} €/kW·dia</span>`;
-    } else if (r.tarifas_luz.length > 1 && id === 'gana') {
-      potHtml = `<span>Potencia Plan 24 Horas: TP1 ${r.tarifas_luz[0].tp1.toFixed(3)} · TP2 ${r.tarifas_luz[0].tp2.toFixed(3)} €/kW·dia</span>
-                 <br><span style="margin-top:2px;display:inline-block">Potencia Mercado: TP1 ${r.tarifas_luz[1].tp1.toFixed(3)} · TP2 ${r.tarifas_luz[1].tp2.toFixed(3)} €/kW·dia</span>`;
-    } else if (r.tarifas_luz.length > 1 && id === 'endesa') {
-      const potLinesEndesa = activeTarifasLuz.map((t, idx) => {
-        const p1 = (t.tp1.toString().split('.')[1]?.length > 3) ? t.tp1.toString() : t.tp1.toFixed(3);
-        const p2 = (t.tp2.toString().split('.')[1]?.length > 3) ? t.tp2.toString() : t.tp2.toFixed(3);
+    } else if (id === 'repsol') {
+      const potLinesRepsol = activeTarifasLuz.map((t, idx) => {
+        const marginStyle = idx > 0 ? 'margin-top:2px;display:inline-block;' : '';
+        if (t.n === 'Tarifa Tranquilísima') {
+          return `<span style="${marginStyle}">Potencia Tranquilísima: TP1 0,0915 · TP2 0,0915 €/kW·día (33,40 €/kW·año)</span>`;
+        }
+        const p1 = (t.tp1.toString().split('.')[1]?.length > 3) ? t.tp1.toString().replace('.', ',') : t.tp1.toFixed(3).replace('.', ',');
+        const p2 = (t.tp2.toString().split('.')[1]?.length > 3) ? t.tp2.toString().replace('.', ',') : t.tp2.toFixed(3).replace('.', ',');
+        return `<span style="${marginStyle}">Potencia ${t.n}: TP1 ${p1} · TP2 ${p2} €/kW·día</span>`;
+      });
+      potHtml = potLinesRepsol.join('<br>');
+    } else {
+      const potLinesStd = activeTarifasLuz.map((t, idx) => {
+        const v1 = (t.tp1 !== undefined ? t.tp1 : r.tp1);
+        const v2 = (t.tp2 !== undefined ? t.tp2 : r.tp2);
+        const p1 = (v1.toString().split('.')[1]?.length > 3) ? v1.toString() : v1.toFixed(3);
+        const p2 = (v2.toString().split('.')[1]?.length > 3) ? v2.toString() : v2.toFixed(3);
         const marginStyle = idx > 0 ? 'margin-top:2px;display:inline-block;' : '';
         return `<span style="${marginStyle}">Potencia ${t.n}: TP1 ${p1} · TP2 ${p2} €/kW·día</span>`;
       });
-      potHtml = potLinesEndesa.join('<br>');
-    } else if (r.tarifas_luz.length > 1 && id === 'repsol') {
-      potHtml = `<span>Potencia Tranquilísima: TP1 0,0915 · TP2 0,0915 €/kW·día (33,40 €/kW·año)</span>
-                 <br><span style="margin-top:2px;display:inline-block">Potencia Solar: TP1 0,099726 · TP2 0,099726 €/kW·día</span>
-                 <br><span style="margin-top:2px;display:inline-block">Potencia Indexada: TP1 0,075903 · TP2 0,001987 €/kW·día</span>
-                 <br><span style="margin-top:2px;display:inline-block">Potencia Sin Horarios PYME (CIF): TP1 0,099726 · TP2 0,099726 €/kW·día</span>`;
-    } else {
-      potHtml = `<span>Potencia: TP1 ${r.tarifas_luz[0].tp1.toFixed(3)} · TP2 ${r.tarifas_luz[0].tp2.toFixed(3)} €/kW·dia</span>`;
+      potHtml = potLinesStd.join('<br>');
     }
 
     let svaHtml = '';
     if (id === 'gana') {
       svaHtml = `<span>Mantenimiento: <strong>4.13 €/mes</strong></span>`;
     } else if (id === 'repsol') {
-      svaHtml = `<span>Mantenimiento Luz: <strong>5,78 €/mes</strong> (Particular) · <strong>9,99 €/mes</strong> (CIF / Pyme)</span>`;
+      svaHtml = activeModality === 'cif'
+        ? `<span>Mantenimiento Luz: <strong>9,99 €/mes</strong> (Asistente 24h Pyme) · Solar: <strong>6,99 €/mes</strong></span>`
+        : `<span>Mantenimiento Luz: <strong>5,78 €/mes</strong> (Tu Asistente 24h Plus) · Solar: <strong>6,99 €/mes</strong></span>`;
     } else if (r.sva_luz > 0) {
       svaHtml = `<span>Mantenimiento: <strong>${r.sva_luz.toFixed(2)} €/mes</strong></span>`;
     } else {
@@ -11460,10 +11966,10 @@ function renderCondiciones(){
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
           Ficha Indexada (P1 0,209 · P2 0,221 · P3 0,299)
         </button>
-        <button onclick="openServiceDocumentModal('img-companias/repsol-cif-ficha.png', 'Tarifa Luz Sin Horarios PYME (CIF) — Repsol')" style="display:inline-flex;align-items:center;gap:5px;color:#c2410c;background:rgba(234,88,12,0.08);border-radius:6px;border:1px solid rgba(234,88,12,0.25);cursor:pointer;font-weight:700;font-size:12px;padding:5px 11px;transition:all 0.15s;" onmouseover="this.style.background='rgba(234,88,12,0.15)'" onmouseout="this.style.background='rgba(234,88,12,0.08)'">
+        ${activeModality === 'cif' ? `<button onclick="openServiceDocumentModal('img-companias/repsol-cif-ficha.png', 'Tarifa Luz Sin Horarios PYME (CIF) — Repsol')" style="display:inline-flex;align-items:center;gap:5px;color:#c2410c;background:rgba(234,88,12,0.08);border-radius:6px;border:1px solid rgba(234,88,12,0.25);cursor:pointer;font-weight:700;font-size:12px;padding:5px 11px;transition:all 0.15s;" onmouseover="this.style.background='rgba(234,88,12,0.15)'" onmouseout="this.style.background='rgba(234,88,12,0.08)'">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
           Ficha Sin Horarios PYME (0,1499 €/kWh)
-        </button>
+        </button>` : ''}
         <button onclick="openServiceDocumentModal('img-companias/repsol-waylet-descuentos.png', 'Descuentos en Carburante Waylet — Repsol')" style="display:inline-flex;align-items:center;gap:5px;color:#c2410c;background:rgba(234,88,12,0.08);border-radius:6px;border:1px solid rgba(234,88,12,0.25);cursor:pointer;font-weight:700;font-size:12px;padding:5px 11px;transition:all 0.15s;" onmouseover="this.style.background='rgba(234,88,12,0.15)'" onmouseout="this.style.background='rgba(234,88,12,0.08)'">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
           Descuentos Waylet (10-40 cts./l)
@@ -11483,7 +11989,7 @@ function renderCondiciones(){
   let htmlGas = `<div id="cond-tab-gas" class="cond-tab-content" style="display:${currentTarifasTab === 'gas' ? 'block' : 'none'};">
     <h2 class="cond-sec-title" style="margin-top:4px;">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--orange)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom:-2px"><path d="M12 2c-4 4-5 7.5-5 10a5 5 0 0 0 10 0c0-2.5-1-6-5-10z"></path></svg>
-      Tarifas de Gas
+      Tarifas de Gas — ${modalityLabel}
     </h2>
     <div class="cond-grid">`;
 
@@ -12180,6 +12686,155 @@ function gv(id){return parseFloat(document.getElementById(id).value)||0;}
 
 
 let compMode = 'luz';
+let compClientType = null; // null (selector) | 'residencial' | 'cif'
+const compDraftStore = { residencial: null, cif: null };
+
+function isCompCif() {
+  return compClientType === 'cif';
+}
+
+function getCompStorageKey(type) {
+  const dni = currentAgentDni || 'anon';
+  const mod = type === 'cif' ? 'cif' : 'residencial';
+  return `comp_inputs_${dni}_${mod}`;
+}
+
+function hasDraftData(inputs) {
+  if (!inputs) return false;
+  return Boolean(
+    (inputs.clienteNombre && String(inputs.clienteNombre).trim()) ||
+    (inputs.pot1 && String(inputs.pot1).trim()) ||
+    (inputs.pot2 && String(inputs.pot2).trim()) ||
+    (inputs.kwh1 && String(inputs.kwh1).trim()) ||
+    (inputs.kwh2 && String(inputs.kwh2).trim()) ||
+    (inputs.kwh3 && String(inputs.kwh3).trim()) ||
+    (inputs.excedente && String(inputs.excedente).trim()) ||
+    (inputs.bateriaVirtual && String(inputs.bateriaVirtual).trim()) ||
+    (inputs.gas && String(inputs.gas).trim()) ||
+    (inputs.actual && String(inputs.actual).trim())
+  );
+}
+
+function getSavedCompDraft(type) {
+  const mod = type === 'cif' ? 'cif' : 'residencial';
+  if (compDraftStore[mod]) return compDraftStore[mod];
+  try {
+    const raw = localStorage.getItem(getCompStorageKey(mod));
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      compDraftStore[mod] = parsed;
+      return parsed;
+    }
+  } catch (_) {}
+  return null;
+}
+
+function updateCompSelectorBadges() {
+  const resBadge = document.getElementById('comp-draft-badge-residencial');
+  const cifBadge = document.getElementById('comp-draft-badge-cif');
+  const hasRes = hasDraftData(getSavedCompDraft('residencial'));
+  const hasCif = hasDraftData(getSavedCompDraft('cif'));
+  if (resBadge) resBadge.classList.toggle('visible', hasRes);
+  if (cifBadge) cifBadge.classList.toggle('visible', hasCif);
+}
+
+function showCompClientSelector(fromButton = false) {
+  let prevType = compClientType;
+  let prevHadData = false;
+  if (prevType) {
+    saveComparisonInputs(prevType);
+    prevHadData = hasDraftData(getSavedCompDraft(prevType));
+  }
+  compClientType = null;
+  const selector = document.getElementById('comp-client-selector');
+  const workspace = document.getElementById('comp-workspace');
+  const notice = document.getElementById('comp-selector-notice');
+  if (selector) selector.style.display = 'block';
+  if (workspace) workspace.style.display = 'none';
+  updateCompSelectorBadges();
+
+  if (notice) {
+    if (fromButton && prevType && prevHadData) {
+      const prevLabel = getClientTypeLabel(prevType);
+      notice.textContent = `Tus datos introducidos en ${prevLabel} se han conservado de forma independiente y no se mezclarán con la otra modalidad.`;
+      notice.classList.add('visible');
+    } else {
+      notice.textContent = '';
+      notice.classList.remove('visible');
+    }
+  }
+
+  if (document.getElementById('panel-comparativa')?.classList.contains('active')) {
+    const p = PANELS.comparativa;
+    if (p) {
+      document.getElementById('ptitle').textContent = p.title;
+      document.getElementById('psub').textContent = p.sub;
+    }
+  }
+}
+
+function selectCompClientType(type) {
+  const nextType = (type === 'cif') ? 'cif' : 'residencial';
+  if (compClientType && compClientType !== nextType) {
+    saveComparisonInputs(compClientType);
+  }
+  compClientType = nextType;
+  const label = getClientTypeLabel(compClientType);
+
+  const selector = document.getElementById('comp-client-selector');
+  const workspace = document.getElementById('comp-workspace');
+  const notice = document.getElementById('comp-selector-notice');
+  if (selector) selector.style.display = 'none';
+  if (workspace) workspace.style.display = 'block';
+  if (notice) notice.classList.remove('visible');
+
+  const bar = document.getElementById('comp-modality-bar');
+  const icon = document.getElementById('comp-modality-icon');
+  const title = document.getElementById('comp-modality-title');
+  const badge = document.getElementById('comp-modality-badge');
+  const sub = document.getElementById('comp-modality-sub');
+
+  if (bar) {
+    bar.classList.remove('residencial', 'cif');
+    bar.classList.add(compClientType);
+  }
+  if (icon) icon.innerHTML = getClientTypeIconSvg(compClientType, 20);
+  if (title) title.textContent = `Comparativa — ${label}`;
+  if (badge) {
+    badge.classList.remove('residencial', 'cif');
+    badge.classList.add(compClientType);
+    badge.textContent = label;
+  }
+  if (sub) {
+    sub.textContent = compClientType === 'cif'
+      ? 'Cálculo con tarifas, servicios y reglas vigentes para CIFs/Pymes'
+      : 'Cálculo con tarifas, servicios y reglas vigentes para clientes residenciales';
+  }
+  if (document.getElementById('panel-comparativa')?.classList.contains('active')) {
+    document.getElementById('ptitle').textContent = `Comparativa — ${label}`;
+    document.getElementById('psub').textContent = compClientType === 'cif'
+      ? 'Simulador de factura de luz y gas para CIFs/Pymes'
+      : 'Simulador de factura de luz y gas para Residencial';
+  }
+
+  loadComparisonInputs(compClientType);
+}
+
+function openComparativaModalidad(type) {
+  showPanel('comparativa', document.getElementById('btn-nav-comparativa'));
+  selectCompClientType(type);
+}
+
+function clearCurrentCompModality() {
+  const mod = compClientType || 'residencial';
+  clearComparisonInputs();
+  compDraftStore[mod] = null;
+  try {
+    localStorage.removeItem(getCompStorageKey(mod));
+  } catch (_) {}
+  updateCompSelectorBadges();
+  calcComp();
+}
 
 function setCompMode(mode) {
   compMode = mode;
@@ -12197,9 +12852,11 @@ function setCompMode(mode) {
 }
 
 function calcComp(){
+  if (!compClientType) return;
   const dias=gv('f-dias')||30;
   const useSva=document.getElementById('f-sva').checked;
-  const isCif=document.getElementById('f-cif') ? document.getElementById('f-cif').checked : false;
+  const isCif = isCompCif();
+  const clientTypeLabel = getClientTypeLabel(compClientType);
   const ivaSelectEl = document.getElementById('f-iva');
   const iva = (ivaSelectEl && !isNaN(parseFloat(ivaSelectEl.value))) ? parseFloat(ivaSelectEl.value) : 0.21;
   const actual = gv('f-actual');
@@ -12225,12 +12882,16 @@ function calcComp(){
     document.getElementById('comp-empty').style.display='block';
     document.getElementById('comp-cards').innerHTML='';
     document.getElementById('comp-summary').innerHTML='';
+    window.lastCompResults = [];
+    saveComparisonInputs(compClientType);
     return;
   }
   if (compMode === 'gas' && !gas) {
     document.getElementById('comp-empty').style.display='block';
     document.getElementById('comp-cards').innerHTML='';
     document.getElementById('comp-summary').innerHTML='';
+    window.lastCompResults = [];
+    saveComparisonInputs(compClientType);
     return;
   }
   document.getElementById('comp-empty').style.display='none';
@@ -12516,7 +13177,7 @@ function calcComp(){
 
     const ahorro = actual > 0 ? actual - total : null;
     return {
-      key, cia, type: off.type, isLocked, isRepsolLuzLocked, isPlanAhoraLocked, isEndesaMiniLocked, consumoMensualKwh, r, tariffName, luzPot, luzP1, luzP2, luzP3, totalKwh, gasVar, gasFij, baseElec, impElec, alq, svaLuzAmt, svaGasAmt,
+      key, cia, type: off.type, clientType: compClientType, clientTypeLabel, isCif, isLocked, isRepsolLuzLocked, isPlanAhoraLocked, isEndesaMiniLocked, consumoMensualKwh, r, tariffName, luzPot, luzP1, luzP2, luzP3, totalKwh, gasVar, gasFij, baseElec, impElec, alq, svaLuzAmt, svaGasAmt,
       excPrice, excAmt, excOffset, subtotalNoExc, subtotal, ivaAmt, total, ahorro,
       dias, iva, kwh1, kwh2, kwh3, gas, pot1, pot2, actual, band, excedente, useSva,
       costeGestion, cuotaBateriaVirtualEndesa, cuotaBateriaVirtualRepsol, bateriaVirtual, appliedBateriaVirtual
@@ -12548,14 +13209,15 @@ function calcComp(){
     scrollContainer.scrollTop = scrollTop;
   }
   
-  // Save comparison inputs to localStorage
-  saveComparisonInputs();
+  // Save comparison inputs for active modality
+  saveComparisonInputs(compClientType);
 }
 
 let isRestoringInputs = false;
 
-function saveComparisonInputs() {
-  if (!currentAgentDni || isRestoringInputs) return;
+function saveComparisonInputs(targetType) {
+  const mod = targetType || compClientType;
+  if (!mod || isRestoringInputs) return;
   const inputs = {
     clienteNombre: document.getElementById('f-cliente-nombre') ? document.getElementById('f-cliente-nombre').value : '',
     dias: document.getElementById('f-dias') ? document.getElementById('f-dias').value : '',
@@ -12571,24 +13233,37 @@ function saveComparisonInputs() {
     gas: document.getElementById('f-gas') ? document.getElementById('f-gas').value : '',
     gasSegmento: document.getElementById('f-gas-segmento') ? document.getElementById('f-gas-segmento').value : 'auto',
     actual: document.getElementById('f-actual') ? document.getElementById('f-actual').value : '',
-    sva: document.getElementById('f-sva') ? document.getElementById('f-sva').checked : false,
-    cif: document.getElementById('f-cif') ? document.getElementById('f-cif').checked : false,
+    sva: document.getElementById('f-sva') ? document.getElementById('f-sva').checked : true,
     asesorNombre: document.getElementById('f-asesor-nombre') ? document.getElementById('f-asesor-nombre').value : '',
-    mode: compMode
+    mode: compMode,
+    clientType: mod
   };
-  localStorage.setItem('comp_inputs_' + currentAgentDni, JSON.stringify(inputs));
+  compDraftStore[mod] = inputs;
+  try {
+    if (hasDraftData(inputs)) {
+      localStorage.setItem(getCompStorageKey(mod), JSON.stringify(inputs));
+    } else {
+      localStorage.removeItem(getCompStorageKey(mod));
+    }
+  } catch (_) {}
 }
 
-function loadComparisonInputs() {
-  if (!currentAgentDni) return;
-  const raw = localStorage.getItem('comp_inputs_' + currentAgentDni);
-  if (!raw) {
-    clearComparisonInputs();
+function loadComparisonInputs(targetType) {
+  const mod = targetType || compClientType;
+  if (!mod) return;
+  const inputs = getSavedCompDraft(mod);
+  if (!inputs) {
+    isRestoringInputs = true;
+    try {
+      clearComparisonInputs();
+    } finally {
+      isRestoringInputs = false;
+    }
+    calcComp();
     return;
   }
   try {
     isRestoringInputs = true;
-    const inputs = JSON.parse(raw);
     if (document.getElementById('f-cliente-nombre')) document.getElementById('f-cliente-nombre').value = inputs.clienteNombre || '';
     if (document.getElementById('f-dias')) document.getElementById('f-dias').value = inputs.dias || '';
     if (document.getElementById('f-iva')) document.getElementById('f-iva').value = inputs.iva || '0.21';
@@ -12603,8 +13278,7 @@ function loadComparisonInputs() {
     if (document.getElementById('f-gas')) document.getElementById('f-gas').value = inputs.gas || '';
     if (document.getElementById('f-gas-segmento')) document.getElementById('f-gas-segmento').value = inputs.gasSegmento || 'auto';
     if (document.getElementById('f-actual')) document.getElementById('f-actual').value = inputs.actual || '';
-    if (document.getElementById('f-sva')) document.getElementById('f-sva').checked = !!inputs.sva;
-    if (document.getElementById('f-cif')) document.getElementById('f-cif').checked = !!inputs.cif;
+    if (document.getElementById('f-sva')) document.getElementById('f-sva').checked = inputs.sva !== undefined ? !!inputs.sva : true;
     if (document.getElementById('f-asesor-nombre')) document.getElementById('f-asesor-nombre').value = inputs.asesorNombre || '';
     
     compMode = inputs.mode || 'luz';
@@ -12618,13 +13292,12 @@ function loadComparisonInputs() {
       document.querySelectorAll('.luz-grp').forEach(el => el.classList.add('hidden-grp'));
       document.querySelectorAll('.gas-grp').forEach(el => el.classList.remove('hidden-grp'));
     }
-    
-    calcComp();
   } catch (e) {
     console.error("Error parsing comparison inputs", e);
   } finally {
     isRestoringInputs = false;
   }
+  calcComp();
 }
 
 function clearComparisonInputs() {
@@ -12643,13 +13316,22 @@ function clearComparisonInputs() {
   if (document.getElementById('f-gas-segmento')) document.getElementById('f-gas-segmento').value = 'auto';
   if (document.getElementById('f-actual')) document.getElementById('f-actual').value = '';
   if (document.getElementById('f-sva')) document.getElementById('f-sva').checked = true;
-  if (document.getElementById('f-cif')) document.getElementById('f-cif').checked = false;
   if (document.getElementById('f-asesor-nombre')) document.getElementById('f-asesor-nombre').value = '';
   compMode = 'luz';
   document.querySelectorAll('.comp-toggle-btn').forEach(btn => btn.classList.remove('active'));
   document.getElementById('mode-luz').classList.add('active');
   document.querySelectorAll('.luz-grp').forEach(el => el.classList.remove('hidden-grp'));
   document.querySelectorAll('.gas-grp').forEach(el => el.classList.add('hidden-grp'));
+}
+
+function clearAllCompDrafts() {
+  compDraftStore.residencial = null;
+  compDraftStore.cif = null;
+  try {
+    localStorage.removeItem(getCompStorageKey('residencial'));
+    localStorage.removeItem(getCompStorageKey('cif'));
+    if (currentAgentDni) localStorage.removeItem('comp_inputs_' + currentAgentDni);
+  } catch (_) {}
 }
 
 function unlockPlanAhoraSva() {
@@ -12662,7 +13344,11 @@ function unlockPlanAhoraSva() {
 
 function renderInvCards(results, useSva){
   const isLuz = compMode === 'luz';
-  const isCif = document.getElementById('f-cif') ? document.getElementById('f-cif').checked : false;
+  const isCif = isCompCif();
+  const activeClientLabel = getClientTypeLabel(compClientType);
+  const clientBadgeStyle = isCif
+    ? 'font-size:11px;color:#b45309;font-weight:800;background:rgba(217,119,6,0.12);padding:2px 8px;border-radius:4px;border:1px solid rgba(217,119,6,0.28);'
+    : 'font-size:11px;color:#047857;font-weight:800;background:rgba(5,150,105,0.1);padding:2px 8px;border-radius:4px;border:1px solid rgba(5,150,105,0.22);';
   const firstNonLockedIdx = results.findIndex(res => !res.isLocked);
   document.getElementById('comp-cards').innerHTML=results.map((res,idx)=>{
     const{cia,r,total,ahorro,actual,tariffName,isLocked,excedente}=res;
@@ -12931,6 +13617,7 @@ function renderInvCards(results, useSva){
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
               ${tariffName || r.name}
             </span>
+            <span style="${clientBadgeStyle}">${res.clientTypeLabel || activeClientLabel}</span>
             ${best?'<span class="best-badge" style="background:#059669;color:#fff;font-weight:800;padding:2px 8px;border-radius:4px;font-size:11px;display:inline-flex;align-items:center;gap:4px;">🏆 Mayor Ahorro</span>':''}
             ${cardExtraBadges}
           </div>
@@ -12988,9 +13675,14 @@ function renderInvCards(results, useSva){
 
 function renderSummary(results, actual){
   const isLuz = compMode === 'luz';
+  const summaryClientType = results[0]?.clientType || compClientType || 'residencial';
+  const summaryClientLabel = getClientTypeLabel(summaryClientType);
   const firstNonLockedIdx = results.findIndex(res => !res.isLocked);
   document.getElementById('comp-summary').innerHTML=`<div class="sum-card">
-    <div class="sum-card-title">Resumen comparativo</div>
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:8px;">
+      <div class="sum-card-title" style="margin-bottom:0;">Resumen comparativo — ${summaryClientLabel}</div>
+      <span class="modality-pill ${summaryClientType === 'cif' ? 'cif' : 'residencial'}">${summaryClientLabel}</span>
+    </div>
     ${actual>0?`<div style="font-size:14px;color:var(--t2);margin-bottom:14px">Factura actual: <strong>${f2(actual)} €/mes</strong></div>`:''}
     <div class="table-responsive">
     <table class="sum-table"><thead><tr>
@@ -13319,23 +14011,39 @@ function printCompanyOffer(key) {
     `;
   }
 
+  const isCifPrint = targetRes.isCif !== undefined ? !!targetRes.isCif : isCompCif();
+  const clientTypePrintLabel = targetRes.clientTypeLabel || getClientTypeLabel(isCifPrint ? 'cif' : 'residencial');
+  const clientBadgeBg = isCifPrint ? '#fef3c7' : '#dcfce7';
+  const clientBadgeColor = isCifPrint ? '#b45309' : '#047857';
+  const clientBadgeBorder = isCifPrint ? '#f59e0b' : '#10b981';
+
     let html = `
-    <div class="print-header" style="margin-bottom: 10px; padding-bottom: 6px; display: flex; align-items: center; justify-content: flex-start; gap: 14px; border-bottom: 2px solid var(--blue);">
-      <div class="print-logo-area">
-        <img src="logo-renosur-black.png" alt="Renosur Grupo" style="height: 48px; width: auto; object-fit: contain; display: block;" />
+    <div class="print-header" style="margin-bottom: 10px; padding-bottom: 6px; display: flex; align-items: center; justify-content: space-between; gap: 14px; border-bottom: 2px solid var(--blue);">
+      <div style="display: flex; align-items: center; gap: 14px;">
+        <div class="print-logo-area">
+          <img src="logo-renosur-black.png" alt="Renosur Grupo" style="height: 48px; width: auto; object-fit: contain; display: block;" />
+        </div>
+        <div class="print-title-area" style="text-align: left;">
+          <div style="font-size: 20px; font-weight: 900; color: var(--text); margin-bottom: 0;">¿Cómo realizamos su estudio?</div>
+          <div style="font-size: 11px; font-weight: 700; color: #475569;">Comparativa de ${compMode === 'luz' ? 'Luz' : 'Gas'} · Modalidad ${clientTypePrintLabel}</div>
+        </div>
       </div>
-      <div class="print-title-area" style="text-align: left;">
-        <div style="font-size: 20px; font-weight: 900; color: var(--text); margin-bottom: 0;">¿Cómo realizamos su estudio?</div>
+      <div style="padding: 4px 11px; border-radius: 9999px; font-size: 11px; font-weight: 800; background: ${clientBadgeBg}; color: ${clientBadgeColor}; border: 1.5px solid ${clientBadgeBorder}; white-space: nowrap; -webkit-print-color-adjust: exact; print-color-adjust: exact;">
+        ${clientTypePrintLabel}
       </div>
     </div>
     
     <div class="print-section-title" style="font-size: 11px; font-weight: 800; color: var(--text); border-bottom: 2px solid var(--blue); padding-bottom: 3px; margin-bottom: 6px; text-transform: uppercase;">
       1. Analizamos las características del suministro
     </div>
-    <div class="print-grid" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 8px; border: 1.5px solid var(--border); border-radius: 8px; padding: 7px 10px; background: #fff;">
+    <div class="print-grid" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 8px; border: 1.5px solid var(--border); border-radius: 8px; padding: 7px 10px; background: #fff;">
       <div style="display: flex; flex-direction: column; gap: 3px;">
         <span style="font-size: 9px; font-weight: 700; color: #64748b; text-transform: uppercase;">Nombre del cliente</span>
         <span style="font-size: 11.5px; font-weight: 700; color: var(--text); border-top: 1px solid #f1f5f9; padding-top: 2px; margin-top: 1px;">${clientNameVal || '—'}</span>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 3px;">
+        <span style="font-size: 9px; font-weight: 700; color: #64748b; text-transform: uppercase;">Tipo de cliente</span>
+        <span style="font-size: 11.5px; font-weight: 800; color: ${clientBadgeColor}; border-top: 1px solid #f1f5f9; padding-top: 2px; margin-top: 1px;">${clientTypePrintLabel}</span>
       </div>
       <div style="display: flex; flex-direction: column; gap: 3px;">
         <span style="font-size: 9px; font-weight: 700; color: #64748b; text-transform: uppercase;">Tarifa aplicada</span>
@@ -13449,7 +14157,6 @@ function printCompanyOffer(key) {
       </div>
     `;
   } else if (cia === 'repsol' && compMode === 'luz' && type === 'repsol_indexada') {
-    const isCifPrint = document.getElementById('f-cif') ? document.getElementById('f-cif').checked : false;
     const svaPrintText = useSva
       ? `<strong>⚡ Con Asistente 24h:</strong> Incluye servicio de mantenimiento (${isCifPrint ? 'Asistente 24h Pyme 9,99€/mes' : 'Tu Asistente 24h Plus 5,78€/mes'}). <strong>🎁 Saldo Waylet:</strong> <strong>60 € de regalo</strong> en saldo Waylet.`
       : `<strong>ℹ️ Sin asistente obligatorio:</strong> Tarifa sin mantenimiento obligatorio (posibilidad de contratar con Asistente 24h). <strong>🎁 Saldo Waylet:</strong> <strong>40 € de regalo</strong> en saldo Waylet al finalizar la contratación.`;
@@ -13466,7 +14173,6 @@ function printCompanyOffer(key) {
       </div>
     `;
   } else if (cia === 'repsol' && compMode === 'luz' && !(cuotaBateriaVirtualRepsol > 0)) {
-    const isCifPrint = document.getElementById('f-cif') ? document.getElementById('f-cif').checked : false;
     if (isCifPrint) {
       html += `
         <div style="border: 1.5px solid #fb923c; background: #fff7ed; border-radius: 6px; padding: 5px 10px; margin-bottom: 6px; font-size: 10px; color: #9a3412; page-break-inside: avoid; display: flex; align-items: center; justify-content: space-between; gap: 10px; -webkit-print-color-adjust: exact; print-color-adjust: exact;">
@@ -13522,7 +14228,7 @@ function printCompanyOffer(key) {
         <img src="${getCompanyLogoUrl(cia)}" onerror="handleLogoError(this, '${cia}')" alt="${r.name}" style="height: 38px; max-width: 150px; object-fit: contain; display: block;" />
       </div>
       <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 2px;">
-        <span style="font-size: 9px; font-weight: 700; color: #64748b; text-transform: uppercase;">Tarifa aplicada</span>
+        <span style="font-size: 9px; font-weight: 700; color: #64748b; text-transform: uppercase;">Tarifa aplicada · ${clientTypePrintLabel}</span>
         <span style="font-size: 13px; font-weight: 800; color: ${printColor}; background: #f8fafc; padding: 3px 8px; border-radius: 5px; border: 1.5px solid #e2e8f0;">${targetRes.tariffName || r.name}</span>
       </div>
     </div>
@@ -14041,6 +14747,11 @@ async function logout() {
   if (typeof clearComparisonInputs === 'function') {
     clearComparisonInputs();
   }
+  if (typeof clearAllCompDrafts === 'function') {
+    clearAllCompDrafts();
+  }
+  compClientType = null;
+  condClientType = null;
   if (typeof supabaseClient !== 'undefined' && supabaseClient) {
     try {
       await supabaseClient.auth.signOut();
@@ -15374,6 +16085,8 @@ async function onLoginSuccess() {
   if (typeof clearComparisonInputs === 'function') {
     clearComparisonInputs();
   }
+  compClientType = null;
+  condClientType = null;
   
   // 6. Iniciar alertas de agenda
   initAgendaNotifications();
@@ -17473,7 +18186,14 @@ const SEARCH_INDEX = [
   { title: "Promociones Supermercados (Iberdrola)", keywords: ["promociones", "tarjetas", "regalo", "supermercado", "cif", "30€", "50€", "ccpp"], action: () => showPanel('promociones', document.getElementById('btn-nav-promociones')) },
 
   // Comparador
-  { title: "Comparador de Luz y Gas", keywords: ["comparador", "luz", "gas", "potencia", "kwh", "excedentes", "bateria virtual", "ahorro", "propuesta", "pdf"], action: () => showPanel('comparativa', document.getElementById('btn-nav-comparativa')) },
+  { title: "Comparador de Luz y Gas (Selector Residencial / CIFs/Pymes)", keywords: ["comparador", "comparativa", "luz", "gas", "potencia", "kwh", "excedentes", "bateria virtual", "ahorro", "propuesta", "pdf"], action: () => showPanel('comparativa', document.getElementById('btn-nav-comparativa')) },
+  { title: "Comparador de Luz y Gas — Residencial", keywords: ["comparador residencial", "comparativa residencial", "particulares", "dni", "vivienda"], action: () => openComparativaModalidad('residencial') },
+  { title: "Comparador de Luz y Gas — CIFs/Pymes", keywords: ["comparador cif", "comparador pymes", "comparativa cif", "comparativa pymes", "empresas", "autonomos"], action: () => openComparativaModalidad('cif') },
+
+  // Condiciones y Precios de Comercializadoras
+  { title: "Condiciones y Precios de Tarifas (Selector Residencial / CIFs/Pymes)", keywords: ["precios", "tarifas", "condiciones luz", "condiciones gas", "comercializadoras", "luz 24h", "mini", "tranquilisima", "indexada", "solar"], action: () => showPanel('condiciones', document.getElementById('btn-nav-condiciones')) },
+  { title: "Precios y Tarifas — Residencial", keywords: ["precios residencial", "tarifas residencial", "condiciones residencial", "por uso", "tranquilisima", "mini"], action: () => openCondicionesModalidad('residencial') },
+  { title: "Precios y Tarifas — CIFs/Pymes", keywords: ["precios cif", "precios pymes", "tarifas cif", "tarifas pymes", "condiciones cif", "sin horarios pyme", "fijo luz 24h"], action: () => openCondicionesModalidad('cif') },
 
   // Calendario
   { title: "Calendario Laboral (Cierres e Inicio de Mes)", keywords: ["calendario", "cierre de mes", "cierre de mez", "comiendo de mes", "comienzo de mes", "cierre", "apertura", "festivos", "dias laborables"], action: () => showPanel('calendario', document.getElementById('btn-nav-calendario')) },

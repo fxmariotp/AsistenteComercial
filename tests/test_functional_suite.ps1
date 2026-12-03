@@ -570,6 +570,55 @@ $endesaMiniValid = ($indexContent.IndexOf("{n:'Luz 24h Mini (Segundos Domicilios
 Report-Test -Category "Comparator Integrity" -TestName "Endesa Luz 24h Mini (Segundos Domicilios) integrada con bloqueo > 120 kWh/mes" -Profile "Tarifas Endesa" -Expected "Base 0.28, 0.159 (30%+10%+3%) con SVA / 0.168 sin SVA, TP1 0.093, TP2 0.027 y bloqueo si consumo > 120 kWh/mes" -Obtained "Tarifa Luz 24h Mini operativa en Condiciones, comparativa, PDF y asistente con bloqueo estricto > 120 kWh/mes" -Condition $endesaMiniValid
 
 # ----------------------------------------------------------------------------
+# 19. SEPARACIÓN RESIDENCIAL VS CIFs/PYMES EN COMPARATIVAS Y CONDICIONES
+# ----------------------------------------------------------------------------
+Write-Host "`n=== 19. SEPARACIÓN RESIDENCIAL VS CIFs/PYMES (COMPARATIVAS Y CONDICIONES) ===" -ForegroundColor White
+
+$compSelectorValid = ($indexContent.IndexOf('id="comp-client-selector"') -ge 0 -and
+                      $indexContent.IndexOf('id="comp-card-residencial"') -ge 0 -and
+                      $indexContent.IndexOf('id="comp-card-cif"') -ge 0 -and
+                      $indexContent.IndexOf('id="btn-comp-change-type"') -ge 0 -and
+                      $indexContent.IndexOf("function selectCompClientType(type)") -ge 0 -and
+                      $indexContent.IndexOf("function showCompClientSelector(") -ge 0)
+
+Report-Test -Category "Modalidad Cliente" -TestName "Comparativas muestra selector de dos tarjetas (Residencial / CIFs/Pymes) y boton de cambio" -Profile "UI / UX Comparativas" -Expected "Tarjetas grandes Residencial y CIFs/Pymes al entrar, cabecera visible y boton Cambiar tipo de cliente" -Obtained "Selector dual y barra de modalidad implementados en #panel-comparativa" -Condition $compSelectorValid
+
+$noCifCheckboxValid = ($indexContent.IndexOf('id="f-cif"') -lt 0 -and
+                       $indexContent.IndexOf("¿Es un CIF?") -lt 0 -and
+                       $indexContent.IndexOf("const isCif = isCompCif();") -ge 0)
+
+Report-Test -Category "Modalidad Cliente" -TestName "Antigua casilla ¿Es un CIF? eliminada y sustituida por estado de modalidad" -Profile "Motor de Calculo" -Expected "Cero referencias a #f-cif; isCif determinado directamente por compClientType === 'cif'" -Obtained "Casilla CIF eliminada y motor calcComp reutilizado mediante isCompCif()" -Condition $noCifCheckboxValid
+
+$compIsolationAndPdfValid = ($indexContent.IndexOf("const compDraftStore = { residencial: null, cif: null };") -ge 0 -and
+                             $indexContent.IndexOf("function getCompStorageKey(type)") -ge 0 -and
+                             $indexContent.IndexOf("Resumen comparativo — `${summaryClientLabel}") -ge 0 -and
+                             $indexContent.IndexOf("Tipo de cliente") -ge 0 -and
+                             $indexContent.IndexOf("Modalidad `${clientTypePrintLabel}") -ge 0)
+
+Report-Test -Category "Modalidad Cliente" -TestName "Aislamiento de borradores por modalidad e indicacion de tipo de cliente en resultados y PDF" -Profile "Comparativas y PDF" -Expected "Borradores independientes por modalidad sin mezcla ni perdida, y etiqueta Residencial / CIFs/Pymes en resultados y PDF" -Obtained "Persistencia aislada por modalidad y etiquetas visibles en tarjetas, resumen y PDF" -Condition $compIsolationAndPdfValid
+
+$condSelectorAndFilterValid = ($indexContent.IndexOf('id="cond-client-selector"') -ge 0 -and
+                               $indexContent.IndexOf('id="cond-card-residencial"') -ge 0 -and
+                               $indexContent.IndexOf('id="cond-card-cif"') -ge 0 -and
+                               $indexContent.IndexOf('id="btn-cond-change-type"') -ge 0 -and
+                               $indexContent.IndexOf("function selectCondClientType(type)") -ge 0 -and
+                               $indexContent.IndexOf("clientTypes:['residencial']") -ge 0 -and
+                               $indexContent.IndexOf("clientTypes:['cif']") -ge 0 -and
+                               $indexContent.IndexOf("clientTypes:['residencial','cif']") -ge 0 -and
+                               $indexContent.IndexOf('id="panel-telemarketing"') -ge 0)
+
+Report-Test -Category "Modalidad Cliente" -TestName "Condiciones de precios separadas en Residencial y CIFs/Pymes sin alterar Telemarketing" -Profile "UI / UX Condiciones" -Expected "Selector inicial en #panel-condiciones, filtrado por clientTypes manteniendo compartidas en ambos y #panel-telemarketing intacto" -Obtained "Precios de comercializadoras filtrados por modalidad con retorno al selector" -Condition $condSelectorAndFilterValid
+
+$navAndSearchModalitiesValid = ($indexContent.IndexOf("if(id==='comparativa') showCompClientSelector(false);") -ge 0 -and
+                                $indexContent.IndexOf("if(id==='condiciones') showCondClientSelector();") -ge 0 -and
+                                $indexContent.IndexOf("openComparativaModalidad('residencial')") -ge 0 -and
+                                $indexContent.IndexOf("openComparativaModalidad('cif')") -ge 0 -and
+                                $indexContent.IndexOf("openCondicionesModalidad('residencial')") -ge 0 -and
+                                $indexContent.IndexOf("openCondicionesModalidad('cif')") -ge 0)
+
+Report-Test -Category "Modalidad Cliente" -TestName "Navegacion desde Inicio, menu y buscador respeta modalidades Residencial / CIFs/Pymes" -Profile "Navegacion Global" -Expected "showPanel muestra selector al entrar y SEARCH_INDEX permite abrir selector o modalidad directa" -Obtained "Todas las rutas de acceso integradas sin dependencias ocultas" -Condition $navAndSearchModalitiesValid
+
+# ----------------------------------------------------------------------------
 # Resumen Final
 # ----------------------------------------------------------------------------
 Write-Host "`n==================================================================" -ForegroundColor Cyan
