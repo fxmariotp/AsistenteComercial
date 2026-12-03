@@ -548,6 +548,28 @@ $iberdrolaNewPriceValid = ($indexContent.IndexOf("tp1:0.108, tp2:0.108") -ge 0 -
 Report-Test -Category "Comparator Integrity" -TestName "Iberdrola Plan Especial actualizado (TP 0.108, Base 0.181125, Sin SVA 0.153, Con SVA 0.144)" -Profile "Tarifas Iberdrola" -Expected "BASE, calcComp y base de conocimiento del bot actualizados sin precios antiguos" -Obtained "Precios de potencia y energía de Iberdrola sincronizados en toda la aplicación" -Condition $iberdrolaNewPriceValid
 
 # ----------------------------------------------------------------------------
+# 18. ENDESA LUZ 24H ACTUALIZADO Y NUEVA TARIFA LUZ 24H MINI (SEGUNDOS DOMICILIOS)
+# ----------------------------------------------------------------------------
+Write-Host "`n=== 18. ENDESA LUZ 24H Y LUZ 24H MINI (SEGUNDOS DOMICILIOS) ===" -ForegroundColor White
+
+$endesaLuz24hValid = ($indexContent.IndexOf("tp1:0.098, tp2:0.098") -ge 0 -and
+                      $indexContent.IndexOf("te_sin:0.1700, te_con:0.1643") -ge 0 -and
+                      $indexContent.IndexOf("desc_sin:0.10, desc_con:0.13") -ge 0 -and
+                      $indexContent.IndexOf("{n:'Luz 24H', te:0.188878, tp1:0.098, tp2:0.098, te_sin:0.1700, te_con:0.1643, desc_sin:0.10, desc_con:0.13") -ge 0 -and
+                      $indexContent.IndexOf("0.185544") -lt 0 -and
+                      $indexContent.IndexOf("promo_black_friday") -lt 0)
+
+Report-Test -Category "Comparator Integrity" -TestName "Endesa Luz 24H actualizado (Base 0.188878, Dto 10%/13%, TP 0.098/0.098)" -Profile "Tarifas Endesa" -Expected "BASE, Condiciones, comparativa y bot actualizados a 0.188878 con 10%/13% y potencia 0.098" -Obtained "Tarifa Endesa Luz 24H actualizada y promo Black Friday retirada" -Condition $endesaLuz24hValid
+
+$endesaMiniValid = ($indexContent.IndexOf("{n:'Luz 24h Mini (Segundos Domicilios)', te:0.28, tp1:0.093, tp2:0.027, te_sin:0.168, te_con:0.159, desc_sin:0.40, desc_con:0.43, max_kwh_mes:120") -ge 0 -and
+                    $indexContent.IndexOf("{ id: 'endesa', type: 'endesa_mini' }") -ge 0 -and
+                    $indexContent.IndexOf("const isEndesaMiniLocked = (compMode === 'luz' && off.type === 'endesa_mini' && consumoMensualKwh > 120);") -ge 0 -and
+                    $indexContent.IndexOf("if (targetRes.isEndesaMiniLocked)") -ge 0 -and
+                    $indexContent.IndexOf("luz_24h_mini:") -ge 0)
+
+Report-Test -Category "Comparator Integrity" -TestName "Endesa Luz 24h Mini (Segundos Domicilios) integrada con bloqueo > 120 kWh/mes" -Profile "Tarifas Endesa" -Expected "Base 0.28, 0.159 (30%+10%+3%) con SVA / 0.168 sin SVA, TP1 0.093, TP2 0.027 y bloqueo si consumo > 120 kWh/mes" -Obtained "Tarifa Luz 24h Mini operativa en Condiciones, comparativa, PDF y asistente con bloqueo estricto > 120 kWh/mes" -Condition $endesaMiniValid
+
+# ----------------------------------------------------------------------------
 # Resumen Final
 # ----------------------------------------------------------------------------
 Write-Host "`n==================================================================" -ForegroundColor Cyan

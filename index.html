@@ -8205,11 +8205,13 @@ function escapeHtml(str) {
     Servielectric Complet: 8,48€/mes · Servigas Complet: 8,48€/mes
     Impuesto electrico: 5,11%
 
-  ENDESA: Tarifa Luz 24H (Promo Black Friday: +10% dto extra + 100€ Para Ti en 5 facturas)
-    - Luz 24H (Pc≤15kW): Base TE=0,185544 TP1=TP2=0,091 €/kW·dia
-    Descuento sin mantenimiento: 20% TE (0,1484 €/kWh) [10% base + 10% Black Friday]
-    Descuento con mantenimiento (Protección Luz 360): 23% TE (0,1429 €/kWh) [10% base + 3% mant + 10% Black Friday]
-    Bono "Para Ti": 100€ de bonificación divididos en 5 facturas (-20€/factura)
+  ENDESA: Tarifas Luz 24H, Luz 24h Mini (Segundos Domicilios) y Solar Plus
+    - Luz 24H (Pc≤15kW): Base TE=0,188878 TP1=TP2=0,098 €/kW·dia
+      Descuento sin mantenimiento: 10% TE (0,1700 €/kWh)
+      Descuento con mantenimiento (Protección Luz 360): 13% TE (0,1643 €/kWh)
+    - Luz 24h Mini (Segundos Domicilios): Base TE=0,28 TP1=0,093 TP2=0,027 €/kW·dia
+      Solo aplicable si consumo ≤ 120 kWh/mes (no aplicable si > 120 kWh/mes)
+      Sin mantenimiento: 40% TE (30% + 10%) = 0,168 €/kWh | Con mantenimiento: 43% TE (30% + 10% + 3%) = 0,159 €/kWh
     Gas RL.1: TV=0,096 TF=0,250 €/dia (7,5€/mes) · RL.2: TV=0,095 TF=0,4867 (14,6€/mes) · RL.3: TV=0,094 TF=1,0233 (30,7€/mes)
     Impuesto electrico: 5,11%
 
@@ -8277,17 +8279,18 @@ const BASE = {
   },
   endesa:{
     name:'Endesa', color:'#00A8E0',
-    tp1:0.091, tp2:0.091,
-    te_sin:0.1484, te_con:0.1429,
+    tp1:0.098, tp2:0.098,
+    te_sin:0.1700, te_con:0.1643,
     precio_excedente:0.06,
     sva_luz:4.77, sva_gas:9.09,
     gas_rl1:{tf:0.25, tv:0.096},
     gas_rl2:{tf:0.486667, tv:0.095},
     gas_rl3:{tf:1.023333, tv:0.094},
     imp_electrico:0.0511,
-    desc_sin:0.20, desc_con:0.23,
+    desc_sin:0.10, desc_con:0.13,
     tarifas_luz:[
-      {n:'Luz 24H', te:0.185544, tp1:0.091, tp2:0.091, te_sin:0.1484, te_con:0.1429, desc_sin:0.20, desc_con:0.23, promo_black_friday:true, bono_para_ti:'100€ en 5 facturas (-20€/factura)', nota:'Precio único 24h sin permanencia · Promo Black Friday: +10% dto extra + 100€ en Para Ti (-20€ en 5 facturas)'},
+      {n:'Luz 24H', te:0.188878, tp1:0.098, tp2:0.098, te_sin:0.1700, te_con:0.1643, desc_sin:0.10, desc_con:0.13, nota:'Precio único 24h sin permanencia'},
+      {n:'Luz 24h Mini (Segundos Domicilios)', te:0.28, tp1:0.093, tp2:0.027, te_sin:0.168, te_con:0.159, desc_sin:0.40, desc_con:0.43, max_kwh_mes:120, nota:'Segundos domicilios · Consumo inferior a 120 kWh/mes (dto. 30% + 10% sin SVA / 30% + 10% + 3% con SVA)'},
       {n:'Solar Plus', te:0.164, tp1:0.091, tp2:0.091, te_sin:0.145, te_con:0.145, desc_sin:0.1158, desc_con:0.1158, nota:'Tarifa Solar con excedentes (+2€/mes Batería Virtual)', extra_bateria_virtual:2.00, nota_extra:'"Fuera de Andalucía y Extremadura el precio final es 0.153 €/kWh"'}
     ],
     tarifas_gas:[
@@ -11346,15 +11349,15 @@ function renderCondiciones(){
                 </span>
               </div>
             </div>`;
-        } else if (t.promo_black_friday) {
+        } else if (t.max_kwh_mes) {
           temporalBannerHtml = `
             <div style="margin-top:6px;display:flex;flex-direction:column;gap:5px;">
               <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-                <span style="font-size:10.5px;font-weight:800;color:#7c3aed;background:rgba(124,58,237,0.08);padding:2px 7px;border-radius:4px;border:1px solid rgba(124,58,237,0.2);display:inline-flex;align-items:center;gap:3px;">
-                  🛍️ Promo Black Friday: +10% dto extra
+                <span style="font-size:10.5px;font-weight:800;color:#0284c7;background:rgba(2,132,199,0.08);padding:2px 7px;border-radius:4px;border:1px solid rgba(2,132,199,0.2);display:inline-flex;align-items:center;gap:3px;">
+                  🏠 Segundos domicilios
                 </span>
-                <span style="font-size:10.5px;font-weight:700;color:#059669;background:rgba(5,150,105,0.08);padding:2px 7px;border-radius:4px;border:1px solid rgba(5,150,105,0.2);display:inline-flex;align-items:center;gap:3px;">
-                  🎁 100€ en Para Ti (-20€ en 5 facturas)
+                <span style="font-size:10.5px;font-weight:700;color:#dc2626;background:rgba(220,38,38,0.08);padding:2px 7px;border-radius:4px;border:1px solid rgba(220,38,38,0.2);display:inline-flex;align-items:center;gap:3px;">
+                  ⚠️ Máx. ${t.max_kwh_mes} kWh/mes (no aplicable si supera ${t.max_kwh_mes} kWh/mes)
                 </span>
               </div>
             </div>`;
@@ -11366,8 +11369,8 @@ function renderCondiciones(){
           dtoText = `Dto: ❌ / ${(dCon*100).toFixed(0)}% (Solo con mantenimiento)`;
         } else if (t.n === 'Solar Plus') {
           dtoText = `Dto: 12% / 12% (+2€/mes Batería Virtual)`;
-        } else if (t.promo_black_friday) {
-          dtoText = `Dto: ${(dSin*100).toFixed(0)}% / ${teCon?(dCon*100).toFixed(0)+'%':'—'} (incluye +10% Black Friday) · Bono 100€ Para Ti (-20€ en 5 facturas)`;
+        } else if (t.max_kwh_mes) {
+          dtoText = `Dto: 40% (30% + 10%) / 43% (30% + 10% + 3%) · Solo consumo ≤ ${t.max_kwh_mes} kWh/mes`;
         }
         let sinMantHtml = '';
         if (id === 'repsol') {
@@ -11419,8 +11422,13 @@ function renderCondiciones(){
       potHtml = `<span>Potencia Plan 24 Horas: TP1 ${r.tarifas_luz[0].tp1.toFixed(3)} · TP2 ${r.tarifas_luz[0].tp2.toFixed(3)} €/kW·dia</span>
                  <br><span style="margin-top:2px;display:inline-block">Potencia Mercado: TP1 ${r.tarifas_luz[1].tp1.toFixed(3)} · TP2 ${r.tarifas_luz[1].tp2.toFixed(3)} €/kW·dia</span>`;
     } else if (r.tarifas_luz.length > 1 && id === 'endesa') {
-      potHtml = `<span>Potencia Luz 24H: TP1 ${r.tarifas_luz[0].tp1.toFixed(3)} · TP2 ${r.tarifas_luz[0].tp2.toFixed(3)} €/kW·dia</span>
-                 <br><span style="margin-top:2px;display:inline-block">Potencia Solar Plus: TP1 ${r.tarifas_luz[1].tp1.toFixed(3)} · TP2 ${r.tarifas_luz[1].tp2.toFixed(3)} €/kW·dia</span>`;
+      const potLinesEndesa = activeTarifasLuz.map((t, idx) => {
+        const p1 = (t.tp1.toString().split('.')[1]?.length > 3) ? t.tp1.toString() : t.tp1.toFixed(3);
+        const p2 = (t.tp2.toString().split('.')[1]?.length > 3) ? t.tp2.toString() : t.tp2.toFixed(3);
+        const marginStyle = idx > 0 ? 'margin-top:2px;display:inline-block;' : '';
+        return `<span style="${marginStyle}">Potencia ${t.n}: TP1 ${p1} · TP2 ${p2} €/kW·día</span>`;
+      });
+      potHtml = potLinesEndesa.join('<br>');
     } else if (r.tarifas_luz.length > 1 && id === 'repsol') {
       potHtml = `<span>Potencia Tranquilísima: TP1 0,0915 · TP2 0,0915 €/kW·día (33,40 €/kW·año)</span>
                  <br><span style="margin-top:2px;display:inline-block">Potencia Solar: TP1 0,099726 · TP2 0,099726 €/kW·día</span>
@@ -12246,6 +12254,7 @@ function calcComp(){
       { id: 'iberdrola', type: 'especial' },
       { id: 'naturgy', type: 'standard' },
       { id: 'endesa', type: 'standard' },
+      { id: 'endesa', type: 'endesa_mini' },
       { id: 'gana', type: 'gana_24h' },
       { id: 'gana', type: 'gana_mercado' },
       { id: 'repsol', type: 'standard' },
@@ -12261,12 +12270,16 @@ function calcComp(){
     ];
   }
 
+  const totalKwhPre = kwh1 + kwh2 + kwh3;
+  const consumoMensualKwh = dias > 0 ? (totalKwhPre / dias) * 30 : totalKwhPre;
+
   const results=offers.map(off=>{
     const cia = off.id;
     const key = cia + '_' + off.type;
     const isPlanAhoraLocked = (compMode === 'luz' && off.type === 'ahora' && !useSva);
     const isRepsolLuzLocked = (compMode === 'luz' && cia === 'repsol' && !useSva && off.type !== 'repsol_indexada') && (isCif || (excedente > 0));
-    const isLocked = isPlanAhoraLocked || isRepsolLuzLocked;
+    const isEndesaMiniLocked = (compMode === 'luz' && off.type === 'endesa_mini' && consumoMensualKwh > 120);
+    const isLocked = isPlanAhoraLocked || isRepsolLuzLocked || isEndesaMiniLocked;
     let r={...RATES[cia]};
     if (isCif) {
       r.name = r.name + ' (Precio CIF)';
@@ -12292,7 +12305,18 @@ function calcComp(){
         {n:'Fijo Luz 24h (CIF)', te:0.209, tp1:0.122, tp2:0.043, nota:'Tarifa especial para CIF'}
       ];
     }
-    if (cia === 'endesa' && excedente > 0) {
+    if (cia === 'endesa' && off.type === 'endesa_mini' && compMode === 'luz') {
+      r.name = isCif ? 'Endesa Luz 24h Mini (Precio CIF)' : 'Endesa Luz 24h Mini (Segundos Domicilios)';
+      r.tp1 = 0.093;
+      r.tp2 = 0.027;
+      r.te_sin = 0.168;
+      r.te_con = 0.159;
+      r.desc_sin = 0.40;
+      r.desc_con = 0.43;
+      r.tarifas_luz = [
+        {n:'Luz 24h Mini (Segundos Domicilios)', te:0.28, tp1:0.093, tp2:0.027, te_sin:0.168, te_con:0.159, desc_sin:0.40, desc_con:0.43, max_kwh_mes:120, nota:'Segundos domicilios · Consumo inferior a 120 kWh/mes (dto. 30% + 10% sin SVA / 30% + 10% + 3% con SVA)'}
+      ];
+    } else if (cia === 'endesa' && off.type === 'standard' && excedente > 0) {
       r.name = isCif ? 'Endesa Solar Plus (Precio CIF)' : 'Endesa Solar Plus';
       r.tp1 = 0.091;
       r.tp2 = 0.091;
@@ -12376,7 +12400,7 @@ function calcComp(){
     }
     
     let cuotaBateriaVirtualEndesa = 0;
-    if (cia === 'endesa' && excedente > 0) {
+    if (cia === 'endesa' && off.type === 'standard' && excedente > 0) {
       cuotaBateriaVirtualEndesa = 2.00 * (dias / 30);
     }
     let cuotaBateriaVirtualRepsol = 0;
@@ -12466,7 +12490,11 @@ function calcComp(){
       } else if (cia === 'naturgy') {
         tariffName = isCif ? 'Fijo Luz 24h (CIF)' : 'Por Uso Luz';
       } else if (cia === 'endesa') {
-        tariffName = (excedente > 0 ? 'Solar Plus' : 'Luz 24H') + (isCif ? ' (CIF)' : '');
+        if (off.type === 'endesa_mini') {
+          tariffName = 'Luz 24h Mini (Segundos Domicilios)' + (isCif ? ' (CIF)' : '');
+        } else {
+          tariffName = (excedente > 0 ? 'Solar Plus' : 'Luz 24H') + (isCif ? ' (CIF)' : '');
+        }
       } else if (cia === 'gana') {
         tariffName = (off.type === 'gana_mercado' ? 'Precio de Mercado' : 'Plan 24 Horas') + (isCif ? ' (CIF)' : '');
       } else if (cia === 'repsol') {
@@ -12487,7 +12515,7 @@ function calcComp(){
 
     const ahorro = actual > 0 ? actual - total : null;
     return {
-      key, cia, type: off.type, isLocked, isRepsolLuzLocked, isPlanAhoraLocked, r, tariffName, luzPot, luzP1, luzP2, luzP3, totalKwh, gasVar, gasFij, baseElec, impElec, alq, svaLuzAmt, svaGasAmt,
+      key, cia, type: off.type, isLocked, isRepsolLuzLocked, isPlanAhoraLocked, isEndesaMiniLocked, consumoMensualKwh, r, tariffName, luzPot, luzP1, luzP2, luzP3, totalKwh, gasVar, gasFij, baseElec, impElec, alq, svaLuzAmt, svaGasAmt,
       excPrice, excAmt, excOffset, subtotalNoExc, subtotal, ivaAmt, total, ahorro,
       dias, iva, kwh1, kwh2, kwh3, gas, pot1, pot2, actual, band, excedente, useSva,
       costeGestion, cuotaBateriaVirtualEndesa, cuotaBateriaVirtualRepsol, bateriaVirtual, appliedBateriaVirtual
@@ -12693,10 +12721,14 @@ function renderInvCards(results, useSva){
     } else if (cia === 'repsol' && compMode === 'luz' && !isRepsolIndexada) {
       cardExtraBadges += '<span style="font-size:11px;color:#ea580c;font-weight:700;background:rgba(234,88,12,0.08);padding:2px 7px;border-radius:4px;border:1px solid rgba(234,88,12,0.2);">⚡ Solo con servicio</span>';
     }
-    const isEndesa24h = (cia === 'endesa' && compMode === 'luz' && !(res.cuotaBateriaVirtualEndesa > 0));
-    if (isEndesa24h) {
-      cardExtraBadges += '<span style="font-size:11px;color:#7c3aed;font-weight:800;background:rgba(124,58,237,0.1);padding:2px 7px;border-radius:4px;border:1px solid rgba(124,58,237,0.25);">🛍️ Black Friday (+10% dto)</span>';
-      cardExtraBadges += '<span style="font-size:11px;color:#059669;font-weight:800;background:rgba(5,150,105,0.1);padding:2px 7px;border-radius:4px;border:1px solid rgba(5,150,105,0.25);">🎁 100€ Para Ti (-20€ en 5 facturas)</span>';
+    const isEndesaMini = (cia === 'endesa' && compMode === 'luz' && res.type === 'endesa_mini');
+    if (isEndesaMini) {
+      if (res.isEndesaMiniLocked) {
+        cardExtraBadges += '<span style="font-size:11px;color:#b91c1c;font-weight:800;background:rgba(220,38,38,0.12);padding:2px 8px;border-radius:4px;border:1px solid rgba(220,38,38,0.25);display:inline-flex;align-items:center;gap:4px;">🔒 No aplicable (&gt; 120 kWh/mes)</span>';
+      } else {
+        cardExtraBadges += '<span style="font-size:11px;color:#0284c7;font-weight:800;background:rgba(2,132,199,0.1);padding:2px 7px;border-radius:4px;border:1px solid rgba(2,132,199,0.25);">🏠 Segundos domicilios (≤ 120 kWh/mes)</span>';
+        cardExtraBadges += `<span style="font-size:11px;color:#059669;font-weight:800;background:rgba(5,150,105,0.1);padding:2px 7px;border-radius:4px;border:1px solid rgba(5,150,105,0.25);">${useSva ? '43% dto. (30%+10%+3%) · 0,159 €/kWh' : '40% dto. (30%+10%) · 0,168 €/kWh'}</span>`;
+      }
     }
     if (isPlanAhora) {
       if (isLocked) {
@@ -12758,21 +12790,37 @@ function renderInvCards(results, useSva){
             Activar SVA y Desbloquear Repsol
           </button>
         </div>`;
+    } else if (res.isEndesaMiniLocked) {
+      const mensualTxt = (res.consumoMensualKwh || 0).toFixed(1).replace('.', ',');
+      lockedBannerHtml = `
+        <div style="background:linear-gradient(135deg, #fef2f2, #fff1f2);border:1.5px solid #fecaca;border-radius:8px;padding:12px 16px;margin:14px 0;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;box-shadow:0 2px 4px rgba(0,0,0,0.02);">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <span style="font-size:24px;">🚫</span>
+            <div>
+              <div style="font-size:13px;color:#991b1b;font-weight:800;display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <span>Tarifa Endesa Luz 24h Mini No Aplicable: Consumo superior a 120 kWh/mes</span>
+              </div>
+              <div style="font-size:11.5px;color:#b91c1c;margin-top:3px;">
+                El consumo mensual estimado es de <strong>${mensualTxt} kWh/mes</strong>, superando el límite máximo de <strong>120 kWh/mes</strong> establecido para <strong>segundos domicilios</strong>. No se puede aplicar esta tarifa ni generar propuesta PDF.
+              </div>
+            </div>
+          </div>
+        </div>`;
     }
 
     let promoEndesaBannerHtml = '';
-    if (isEndesa24h) {
-      const displayTe = (useSva ? r.te_con : r.te_sin).toFixed(4);
+    if (isEndesaMini && !res.isEndesaMiniLocked) {
+      const mensualTxt = (res.consumoMensualKwh || 0).toFixed(1).replace('.', ',');
       promoEndesaBannerHtml = `
-        <div style="background:linear-gradient(135deg, #faf5ff, #f3e8ff);border:1.5px solid #d8b4fe;border-radius:8px;padding:10px 14px;margin:12px 0;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+        <div style="background:linear-gradient(135deg, #f0f9ff, #e0f2fe);border:1.5px solid #7dd3fc;border-radius:8px;padding:10px 14px;margin:12px 0;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
           <div style="display:flex;align-items:center;gap:8px;">
-            <span style="font-size:22px;">🛍️</span>
+            <span style="font-size:20px;">🏠</span>
             <div>
-              <div style="font-size:12.5px;color:#6b21a8;font-weight:800;">
-                ¡Promo Black Friday Endesa Activa!
+              <div style="font-size:12.5px;color:#0369a1;font-weight:800;">
+                Endesa Luz 24h Mini (Segundos Domicilios) Aplicable · Consumo: ${mensualTxt} kWh/mes (≤ 120 kWh/mes)
               </div>
-              <div style="font-size:11.5px;color:#7e22ce;margin-top:2px;">
-                Incluye un <strong>10% de dto. extra</strong> en energía ya aplicado (<strong style="color:#6b21a8;">${displayTe} €/kWh</strong>) + <strong style="color:#166534;">100 € de bonificación en el programa Para Ti</strong> (divididos en 5 facturas a <strong>-20 €/factura</strong>).
+              <div style="font-size:11.5px;color:#0284c7;margin-top:2px;">
+                Precio base 0,28 €/kWh → <strong style="color:#0369a1;">${useSva ? '0,159 €/kWh (43% dto.: 30% + 10% + 3%)' : '0,168 €/kWh (40% dto.: 30% + 10%)'}</strong> · Potencia P1: <strong>0,093</strong> | P2: <strong>0,027 €/kW·día</strong>.
               </div>
             </div>
           </div>
@@ -12853,13 +12901,16 @@ function renderInvCards(results, useSva){
 
     let actionBtnHtml = '';
     if (isLocked) {
-      const lockAlertMsg = res.isRepsolLuzLocked 
-        ? 'La tarifa de luz de Repsol está bloqueada porque solo se puede tramitar con servicio de mantenimiento (SVA).\\n\\nEl gas sí se puede tramitar con y sin servicio, pero la luz exige servicio obligatorio.\\n\\nActiva la casilla de SVA para desbloquearla y generar el PDF.'
-        : 'El Plan Ahora de Iberdrola está bloqueado porque no se puede contratar sin Mantenimiento (SVA).\\n\\nActiva la casilla de SVA para desbloquearlo y poder generar el PDF.';
+      const lockAlertMsg = res.isEndesaMiniLocked
+        ? 'La tarifa Endesa Luz 24h Mini (segundos domicilios) no se puede aplicar porque el consumo mensual estimado supera los 120 kWh/mes.\\n\\nSolo es aplicable para suministros con consumo inferior o igual a 120 kWh/mes.'
+        : (res.isRepsolLuzLocked 
+          ? 'La tarifa de luz de Repsol está bloqueada porque solo se puede tramitar con servicio de mantenimiento (SVA).\\n\\nEl gas sí se puede tramitar con y sin servicio, pero la luz exige servicio obligatorio.\\n\\nActiva la casilla de SVA para desbloquearla y generar el PDF.'
+          : 'El Plan Ahora de Iberdrola está bloqueado porque no se puede contratar sin Mantenimiento (SVA).\\n\\nActiva la casilla de SVA para desbloquearlo y poder generar el PDF.');
+      const lockBtnLabel = res.isEndesaMiniLocked ? 'No aplicable (> 120 kWh/mes)' : 'Bloqueado (Requiere SVA)';
       actionBtnHtml = `
         <button class="btn btn-pdf" style="background:#f1f5f9;color:#94a3b8;border-color:#cbd5e1;cursor:not-allowed;" onclick="alert('${lockAlertMsg}');">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right:8px;display:inline-block;vertical-align:middle"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
-          Bloqueado (Requiere SVA)
+          ${lockBtnLabel}
         </button>`;
     } else {
       actionBtnHtml = `
@@ -12901,7 +12952,7 @@ function renderInvCards(results, useSva){
         <!-- Total Box -->
         <div class="saving-box">
           <span class="saving-lbl">Total mensual</span>
-          <span class="saving-val">${isLocked ? '<span style="font-size:16px;color:#dc2626;font-weight:800;">🔒 Requiere SVA</span>' : f2(total) + ' €'}</span>
+          <span class="saving-val">${isLocked ? `<span style="font-size:15px;color:#dc2626;font-weight:800;">${res.isEndesaMiniLocked ? '🔒 &gt; 120 kWh/mes' : '🔒 Requiere SVA'}</span>` : f2(total) + ' €'}</span>
         </div>
         
         <!-- Monthly Savings Box -->
@@ -12952,6 +13003,7 @@ function renderSummary(results, actual){
       const logoHtml = `<span class="cdot" style="background:${r.r.color};display:inline-block;margin-right:8px;vertical-align:2px"></span>`;
       const isPlanAhora = (r.cia === 'iberdrola' && r.type === 'ahora');
       if (r.isLocked) {
+        const lockedBadgeTxt = r.isEndesaMiniLocked ? '🔒 &gt; 120 kWh/mes' : '🔒 Requiere SVA';
         return `<tr class="sum-row-locked" style="background:#fffbeb;opacity:0.95;">
           <td>
             <div style="display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;">
@@ -12959,11 +13011,11 @@ function renderSummary(results, actual){
               <span><strong>${RATES[r.cia]?.name || r.r.name.split(' ')[0]}</strong> <span style="font-size:11.5px;color:#b45309;font-weight:700;background:rgba(245,158,11,0.12);padding:2px 6px;border-radius:4px;border:1px solid rgba(245,158,11,0.25);">${r.tariffName || r.r.name}</span></span>
               ${isPlanAhora ? '<span style="font-size:10.5px;color:#b45309;font-weight:800;background:rgba(245,158,11,0.15);padding:1px 6px;border-radius:4px;border:1px solid rgba(245,158,11,0.3);">⚡ Plan Ahora</span>' : ''}
               ${isPlanAhora ? '<span style="font-size:10.5px;color:#dc2626;font-weight:700;background:rgba(220,38,38,0.08);padding:1px 5px;border-radius:4px;border:1px solid rgba(220,38,38,0.18);">🚫 Sin tarjetas</span>' : ''}
-              <span style="font-size:10.5px;color:#dc2626;font-weight:800;background:rgba(220,38,38,0.08);padding:1px 6px;border-radius:4px;border:1px solid rgba(220,38,38,0.2);">🔒 Requiere SVA</span>
+              <span style="font-size:10.5px;color:#dc2626;font-weight:800;background:rgba(220,38,38,0.08);padding:1px 6px;border-radius:4px;border:1px solid rgba(220,38,38,0.2);">${lockedBadgeTxt}</span>
             </div>
           </td>
           ${isLuz ? `<td style="text-align:right;color:var(--t2)">${r.excPrice.toFixed(3)} €</td>` : ''}
-          <td style="text-align:right;font-weight:700;color:#dc2626;">🔒 Requiere SVA</td>
+          <td style="text-align:right;font-weight:700;color:#dc2626;">${lockedBadgeTxt}</td>
           <td style="text-align:right;font-weight:700;color:#94a3b8;">—</td>
           <td style="text-align:right;font-weight:700;color:#94a3b8;">—</td>
         </tr>`;
@@ -12979,7 +13031,7 @@ function renderSummary(results, actual){
             ${r.cuotaBateriaVirtualEndesa > 0 ? '<span style="font-size:10.5px;color:#2563eb;font-weight:700;background:rgba(37,99,235,0.08);padding:1px 5px;border-radius:4px;">(+2€/mes BV)</span>' : ''}
             ${r.cuotaBateriaVirtualRepsol > 0 ? '<span style="font-size:10.5px;color:#ea580c;font-weight:700;background:rgba(234,88,12,0.08);padding:1px 5px;border-radius:4px;">(+1,99€/mes BV)</span>' : ''}
             ${(r.cia === 'repsol' && isLuz) ? '<span style="font-size:10.5px;color:#ea580c;font-weight:700;background:rgba(234,88,12,0.08);padding:1px 5px;border-radius:4px;">(Solo con servicio)</span>' : ''}
-            ${(r.cia === 'endesa' && isLuz && !(r.cuotaBateriaVirtualEndesa > 0)) ? '<span style="font-size:10.5px;color:#7c3aed;font-weight:800;background:rgba(124,58,237,0.1);padding:1px 5px;border-radius:4px;border:1px solid rgba(124,58,237,0.25);">🛍️ Black Friday + 100€ Para Ti</span>' : ''}
+            ${(r.cia === 'endesa' && isLuz && r.type === 'endesa_mini') ? '<span style="font-size:10.5px;color:#0284c7;font-weight:800;background:rgba(2,132,199,0.1);padding:1px 5px;border-radius:4px;border:1px solid rgba(2,132,199,0.25);">🏠 ≤ 120 kWh/mes</span>' : ''}
           </div>
           ${isBest?'<span class="badge-best" style="margin-left:6px;background:#059669;color:#fff;font-weight:800;padding:2px 6px;border-radius:4px;font-size:10.5px;">🏆 Mayor Ahorro</span>':''}
         </td>
@@ -13008,7 +13060,9 @@ function printCompanyOffer(key) {
   }
 
   if (targetRes.isLocked) {
-    if (targetRes.isRepsolLuzLocked) {
+    if (targetRes.isEndesaMiniLocked) {
+      alert("La tarifa Endesa Luz 24h Mini (segundos domicilios) no se puede aplicar porque el consumo mensual estimado supera los 120 kWh/mes.\n\nSolo es válida para suministros con consumo inferior o igual a 120 kWh/mes.");
+    } else if (targetRes.isRepsolLuzLocked) {
       alert("La tarifa de luz de Repsol está bloqueada porque solo se puede tramitar con servicio de mantenimiento (SVA).\n\nEl gas sí se puede tramitar con y sin servicio, pero la luz exige servicio obligatorio.\n\nActiva la casilla 'Activar SVA (Mantenimientos)' para desbloquearla y poder generar el PDF.");
     } else {
       alert("El Plan Ahora de Iberdrola está bloqueado porque solo se puede contratar con Mantenimiento (SVA).\n\nActiva la casilla 'Activar SVA (Mantenimientos)' para desbloquearlo y poder generar el PDF.");
@@ -13367,15 +13421,15 @@ function printCompanyOffer(key) {
     `;
   }
 
-  if (cia === 'endesa' && compMode === 'luz' && !(cuotaBateriaVirtualEndesa > 0)) {
+  if (cia === 'endesa' && compMode === 'luz' && type === 'endesa_mini') {
     html += `
-      <div style="border: 1.5px solid #c084fc; background: #faf5ff; border-radius: 6px; padding: 5px 10px; margin-bottom: 6px; font-size: 10px; color: #581c87; page-break-inside: avoid; display: flex; align-items: center; justify-content: space-between; gap: 10px; -webkit-print-color-adjust: exact; print-color-adjust: exact;">
+      <div style="border: 1.5px solid #38bdf8; background: #f0f9ff; border-radius: 6px; padding: 5px 10px; margin-bottom: 6px; font-size: 10px; color: #0369a1; page-break-inside: avoid; display: flex; align-items: center; justify-content: space-between; gap: 10px; -webkit-print-color-adjust: exact; print-color-adjust: exact;">
         <div>
-          <strong>🛍️ Promoción Black Friday Endesa:</strong> 10% de dto. extra en término de energía ya incluido en el cálculo.<br>
-          <strong>🎁 Bonificación "Para Ti":</strong> <strong>100 € de abono directo</strong> divididos en las 5 primeras facturas (<strong>-20 €/factura</strong>).
+          <strong>🏠 Tarifa Endesa Luz 24h Mini (Segundos Domicilios):</strong> Aplicable exclusivamente para consumos ≤ 120 kWh/mes.<br>
+          <strong>⚡ Condiciones aplicadas:</strong> Base 0,28 €/kWh → <strong>${useSva ? '0,159 €/kWh (dto. 30% + 10% + 3%)' : '0,168 €/kWh (dto. 30% + 10%)'}</strong> · Potencia P1: 0,093 | P2: 0,027 €/kW·día.
         </div>
-        <div style="text-align: right; font-weight: 800; font-size: 11.5px; color: #15803d; white-space: nowrap;">
-          -20 € en 5 facturas
+        <div style="text-align: right; font-weight: 800; font-size: 11px; color: #0284c7; white-space: nowrap;">
+          ≤ 120 kWh/mes
         </div>
       </div>
     `;
@@ -18925,14 +18979,27 @@ function getRenosurChatResponse(query) {
     endesa: {
       luz: {
         luz_24h: {
-          name: "Endesa Luz 24H (Promo Black Friday)",
-          base: "0,185544 €/kWh",
-          sin_mantenimiento: "0,1484 €/kWh (20% de descuento total: 10% base + 10% Black Friday)",
-          con_mantenimiento: "0,1429 €/kWh (23% de descuento total: 13% base + 10% Black Friday con Protección Luz 360)",
-          descuento_sin_mantenimiento: "20% (10% base + 10% Black Friday)",
-          descuento_con_mantenimiento: "23% (13% base + 10% Black Friday)",
-          promo_black_friday: "10% de descuento extra en energía + 100€ de bonificación en el programa Para Ti divididos en 5 facturas (-20€/factura).",
-          potencia: "TP1: 0,091 €/kW-día | TP2: 0,091 €/kW-día",
+          name: "Endesa Luz 24H",
+          base: "0,188878 €/kWh",
+          sin_mantenimiento: "0,1700 €/kWh (10% de descuento)",
+          con_mantenimiento: "0,1643 €/kWh (13% de descuento con Protección Luz 360)",
+          descuento_sin_mantenimiento: "10%",
+          descuento_con_mantenimiento: "13%",
+          potencia: "TP1: 0,098 €/kW-día | TP2: 0,098 €/kW-día",
+          excedentes: "0,06 €/kWh",
+          mantenimiento: "4,77 €/mes (Protección Luz 360)",
+          permanencia: "No tiene permanencia.",
+          retrocomision: "12 meses"
+        },
+        luz_24h_mini: {
+          name: "Endesa Luz 24h Mini (Segundos Domicilios)",
+          base: "0,28 €/kWh",
+          sin_mantenimiento: "0,168 €/kWh (40% de descuento: 30% + 10%)",
+          con_mantenimiento: "0,159 €/kWh (43% de descuento: 30% + 10% + 3% con Protección Luz 360)",
+          descuento_sin_mantenimiento: "40% (30% + 10%)",
+          descuento_con_mantenimiento: "43% (30% + 10% + 3%)",
+          limite_consumo: "Solo aplicable para consumos inferiores o iguales a 120 kWh/mes. Si supera 120 kWh/mes no se puede aplicar.",
+          potencia: "TP1: 0,093 €/kW-día | TP2: 0,027 €/kW-día",
           excedentes: "0,06 €/kWh",
           mantenimiento: "4,77 €/mes (Protección Luz 360)",
           permanencia: "No tiene permanencia.",
@@ -19147,17 +19214,29 @@ function getRenosurChatResponse(query) {
       "• <strong>Retrocomisión:</strong> 0-2 meses: 100% | 2-4 meses: 50%";
   }
 
-  // 7. Endesa Luz 24H (Promo Black Friday)
-  if (q.includes('luz 24h') || q.includes('luz 24 h') || (q.includes('endesa') && q.includes('24h')) || (q.includes('endesa') && (q.includes('black friday') || q.includes('para ti') || q.includes('promo')))) {
-    return "<strong>Endesa — Luz 24H (Promo Black Friday Activa):</strong><br><br>" +
-      "🛍️ <strong>Promoción Black Friday:</strong><br>" +
-      "• <strong>10% de descuento EXTRA</strong> en el término de energía (acumulable al descuento habitual).<br>" +
-      "• <strong>100 € de bonificación en el programa \"Para Ti\"</strong>, aplicados en <strong>5 facturas a -20 €/factura</strong>.<br><br>" +
+  // 7a. Endesa Luz 24h Mini (Segundos Domicilios)
+  if (q.includes('luz 24h mini') || q.includes('24h mini') || q.includes('tarifa mini') || q.includes('segundos domicilios') || q.includes('segundo domicilio') || q.includes('segunda residencia') || (q.includes('endesa') && q.includes('mini'))) {
+    return "<strong>Endesa — Luz 24h Mini (Segundos Domicilios):</strong><br><br>" +
+      "🏠 <strong>Condición de aplicación:</strong> Tarifa pensada para <strong>segundos domicilios</strong>. <strong>Solo aplicable para consumos inferiores o iguales a 120 kWh/mes</strong> (si supera los 120 kWh/mes no se puede aplicar).<br><br>" +
       "• <strong>Término de Energía:</strong><br>" +
-      "  - Precio Base: 0,185544 €/kWh<br>" +
-      "  - Sin Mantenimiento (20% dto. total: 10% base + 10% Black Friday): <strong>0,1484 €/kWh</strong><br>" +
-      "  - Con Mantenimiento (23% dto. total: 13% base + 10% Black Friday): <strong>0,1429 €/kWh</strong><br><br>" +
-      "• <strong>Término de Potencia:</strong> TP1: <strong>0,091 €/kW·día</strong> | TP2: <strong>0,091 €/kW·día</strong><br>" +
+      "  - Precio Base: 0,28 €/kWh<br>" +
+      "  - Sin Mantenimiento (40% dto.: 30% + 10%): <strong>0,168 €/kWh</strong><br>" +
+      "  - Con Mantenimiento (43% dto.: 30% + 10% + 3%): <strong>0,159 €/kWh</strong><br><br>" +
+      "• <strong>Término de Potencia:</strong> TP1: <strong>0,093 €/kW·día</strong> | TP2: <strong>0,027 €/kW·día</strong><br>" +
+      "• <strong>Compensación Excedentes:</strong> 0,06 €/kWh<br>" +
+      "• <strong>Mantenimiento Luz (Protección Luz 360):</strong> 4,77 €/mes<br>" +
+      "• <strong>Permanencia:</strong> Sin permanencia<br>" +
+      "• <strong>Retrocomisión:</strong> 12 meses";
+  }
+
+  // 7. Endesa Luz 24H
+  if (q.includes('luz 24h') || q.includes('luz 24 h') || (q.includes('endesa') && q.includes('24h'))) {
+    return "<strong>Endesa — Luz 24H:</strong><br><br>" +
+      "• <strong>Término de Energía:</strong><br>" +
+      "  - Precio Base: 0,188878 €/kWh<br>" +
+      "  - Sin Mantenimiento (10% dto.): <strong>0,1700 €/kWh</strong><br>" +
+      "  - Con Mantenimiento (13% dto.): <strong>0,1643 €/kWh</strong><br><br>" +
+      "• <strong>Término de Potencia:</strong> TP1: <strong>0,098 €/kW·día</strong> | TP2: <strong>0,098 €/kW·día</strong><br>" +
       "• <strong>Compensación Excedentes:</strong> 0,06 €/kWh<br>" +
       "• <strong>Mantenimiento Luz (Protección Luz 360):</strong> 4,77 €/mes<br>" +
       "• <strong>Permanencia:</strong> Sin permanencia<br>" +
@@ -19352,7 +19431,8 @@ function getRenosurChatResponse(query) {
              `• <strong>Naturgy Por Uso Luz:</strong> 0,1230 €/kWh<br>` +
              `• <strong>Repsol Tarifa Tranquilísima:</strong> 0,1399 €/kWh (precio fijo 5 años)<br>` +
              `• <strong>Gana Energía Plan 24 Horas:</strong> 0,1390 €/kWh<br>` +
-             `• <strong>Endesa Luz 24H (Black Friday):</strong> 0,1484 €/kWh (0,1429 €/kWh con mant.) + 100€ en Para Ti (-20€ en 5 facturas)<br>` +
+             `• <strong>Endesa Luz 24H:</strong> 0,1700 €/kWh (0,1643 €/kWh con mant.)<br>` +
+             `• <strong>Endesa Luz 24h Mini (Segundos Domicilios, ≤ 120 kWh/mes):</strong> 0,168 €/kWh (0,159 €/kWh con mant.)<br>` +
              `• <strong>Endesa Solar Plus:</strong> 0,145 €/kWh (+2€/mes BV)<br>` +
              `• <strong>Repsol Tarifa Sin Horarios PYME (CIF):</strong> 0,1499 €/kWh (+60€ Waylet)<br>` +
              `• <strong>Repsol Solar:</strong> 0,1699 €/kWh (excedentes a 0,06 €/kWh, BV 1,99€/mes, 60€ saldo Waylet)<br><br>` +
@@ -19363,7 +19443,7 @@ function getRenosurChatResponse(query) {
     let company = null;
     if (q.includes('iberdrola') || q.includes('especial') || q.includes('impulsa') || q.includes('ahora')) company = 'iberdrola';
     else if (q.includes('naturgy') || q.includes('por uso')) company = 'naturgy';
-    else if (q.includes('endesa') || q.includes('black friday') || q.includes('para ti') || (q.includes('solar') && !q.includes('repsol'))) company = 'endesa';
+    else if (q.includes('endesa') || q.includes('mini') || q.includes('segundo domicilio') || q.includes('segundos domicilios') || (q.includes('solar') && !q.includes('repsol'))) company = 'endesa';
     else if (q.includes('gana')) company = 'gana';
     else if (q.includes('repsol') || q.includes('tranquilisima') || q.includes('tranquilísima') || q.includes('waylet')) company = 'repsol';
 
@@ -19388,7 +19468,7 @@ function getRenosurChatResponse(query) {
     }
 
     const isGas = q.includes('gas') || q.includes('rl1') || q.includes('rl2') || q.includes('rl3') || q.includes('rl.1') || q.includes('rl.2') || q.includes('rl.3');
-    const isLuz = q.includes('luz') || q.includes('electricidad') || q.includes('kwh') || q.includes('kw') || q.includes('potencia') || q.includes('excedent') || q.includes('ahora') || q.includes('impulsa') || q.includes('especial') || q.includes('por uso') || q.includes('solar') || q.includes('mercado') || q.includes('24h') || q.includes('24 horas') || q.includes('tranquilisima') || q.includes('tranquilísima');
+    const isLuz = q.includes('luz') || q.includes('electricidad') || q.includes('kwh') || q.includes('kw') || q.includes('potencia') || q.includes('excedent') || q.includes('ahora') || q.includes('impulsa') || q.includes('especial') || q.includes('por uso') || q.includes('solar') || q.includes('mercado') || q.includes('24h') || q.includes('24 horas') || q.includes('mini') || q.includes('tranquilisima') || q.includes('tranquilísima');
 
     // ── PASO 1: Si no especifica ni luz ni gas -> Preguntar si Luz o Gas
     if (!isLuz && !isGas) {
@@ -19417,7 +19497,8 @@ function getRenosurChatResponse(query) {
       if (company === 'endesa') {
         return `<strong>Tarifas de Luz de Endesa disponibles:</strong><br>Selecciona cuál de las tarifas deseas consultar:<br><br>` +
           `<div style="display: flex; flex-direction: column; gap: 8px; margin-top: 4px;">` +
-          `  <button onclick="sendQuickChatQuery('Endesa Luz 24H')" style="background: var(--blue-bg); border: 1px solid rgba(53,127,191,0.2); color: var(--blue); padding: 9px 14px; border-radius: var(--rs); font-size: 13.5px; font-weight: 700; text-align: left; cursor: pointer; transition: all 0.15s;" onmouseover="this.style.background='var(--blue)'; this.style.color='white'" onmouseout="this.style.background='var(--blue-bg)'; this.style.color='var(--blue)'">⚡ Luz 24H (Black Friday: +10% dto + 100€ Para Ti) — Desde 0,1429 €/kWh</button>` +
+          `  <button onclick="sendQuickChatQuery('Endesa Luz 24H')" style="background: var(--blue-bg); border: 1px solid rgba(53,127,191,0.2); color: var(--blue); padding: 9px 14px; border-radius: var(--rs); font-size: 13.5px; font-weight: 700; text-align: left; cursor: pointer; transition: all 0.15s;" onmouseover="this.style.background='var(--blue)'; this.style.color='white'" onmouseout="this.style.background='var(--blue-bg)'; this.style.color='var(--blue)'">⚡ Luz 24H — Desde 0,1643 €/kWh (10% / 13% dto.)</button>` +
+          `  <button onclick="sendQuickChatQuery('Endesa Luz 24h Mini')" style="background: var(--blue-bg); border: 1px solid rgba(53,127,191,0.2); color: var(--blue); padding: 9px 14px; border-radius: var(--rs); font-size: 13.5px; font-weight: 700; text-align: left; cursor: pointer; transition: all 0.15s;" onmouseover="this.style.background='var(--blue)'; this.style.color='white'" onmouseout="this.style.background='var(--blue-bg)'; this.style.color='var(--blue)'">🏠 Luz 24h Mini (Segundos Domicilios, ≤ 120 kWh/mes) — Desde 0,159 €/kWh</button>` +
           `  <button onclick="sendQuickChatQuery('Endesa Solar Plus')" style="background: var(--blue-bg); border: 1px solid rgba(53,127,191,0.2); color: var(--blue); padding: 9px 14px; border-radius: var(--rs); font-size: 13.5px; font-weight: 700; text-align: left; cursor: pointer; transition: all 0.15s;" onmouseover="this.style.background='var(--blue)'; this.style.color='white'" onmouseout="this.style.background='var(--blue-bg)'; this.style.color='var(--blue)'">⚡ Solar Plus (Con placas / Excedentes) — Desde 0,145 €/kWh (+2€/mes BV)</button>` +
           `</div>`;
       }
