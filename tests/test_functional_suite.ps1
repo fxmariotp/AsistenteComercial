@@ -375,10 +375,9 @@ Report-Test -Category "Comparator Integrity" -TestName "Tarifas bloqueadas se or
 $ganaMercadoPricesUpdated = ($indexContent.IndexOf("te:0.184") -ge 0 -and
                              $indexContent.IndexOf("te:0.196") -ge 0 -and
                              $indexContent.IndexOf("te:0.274") -ge 0 -and
-                             $indexContent.IndexOf("kwh1 * 0.184") -ge 0 -and
-                             $indexContent.IndexOf("kwh2 * 0.196") -ge 0 -and
-                             $indexContent.IndexOf("kwh3 * 0.274") -ge 0 -and
-                             $indexContent.IndexOf("pot1 * 0.076 + pot2 * 0.002") -ge 0)
+                             $indexContent.IndexOf("tp1:0.0760, tp2:0.0020") -ge 0 -and
+                             $indexContent.IndexOf("off.type === 'gana_mercado'") -ge 0 -and
+                             $indexContent.IndexOf("[0.184, 0.196, 0.274]") -ge 0)
 Report-Test -Category "Comparator Integrity" -TestName "Gana Energia Precio de Mercado actualizado (P1 0.184, P2 0.196, P3 0.274, Potencia 0.076/0.002)" -Profile "Tarifas Gana Energia" -Expected "Tarifas_luz, calcComp y desglose con nuevos precios de energia y potencia" -Obtained "Actualizacion completa en motor de calculo y base de tarifas" -Condition $ganaMercadoPricesUpdated
 
 $repsolIndexadaConfigured = ($indexContent.IndexOf("n:'Tarifa Indexada'") -ge 0 -and
@@ -387,9 +386,7 @@ $repsolIndexadaConfigured = ($indexContent.IndexOf("n:'Tarifa Indexada'") -ge 0 
                              $indexContent.IndexOf("te:0.299") -ge 0 -and
                              $indexContent.IndexOf("0.075903") -ge 0 -and
                              $indexContent.IndexOf("0.001987") -ge 0 -and
-                             $indexContent.IndexOf("kwh1 * 0.209") -ge 0 -and
-                             $indexContent.IndexOf("kwh2 * 0.221") -ge 0 -and
-                             $indexContent.IndexOf("kwh3 * 0.299") -ge 0 -and
+                             $indexContent.IndexOf("[0.209, 0.221, 0.299]") -ge 0 -and
                              $indexContent.IndexOf("repsol_indexada") -ge 0)
 Report-Test -Category "Comparator Integrity" -TestName "Repsol Tarifa Indexada implementada (P1 0.209, P2 0.221, P3 0.299, Potencia 0.075903/0.001987)" -Profile "Tarifas Repsol" -Expected "Tarifas_luz, calcComp y desglose con precios de energia indexada y potencia sin bloqueo obligatorio SVA" -Obtained "Implementacion integra de Repsol Tarifa Indexada" -Condition $repsolIndexadaConfigured
 
@@ -528,46 +525,47 @@ $dashboardScrollValid = ($indexContent.IndexOf(".app:has(#panel-dashboard.active
 Report-Test -Category "Responsive Layout" -TestName "Panel de inicio mantiene dimensiones estandar con scroll vertical habilitado" -Profile "General (>=1025px y portatiles)" -Expected "Dimensiones comodas originales preservadas y overflow-y: auto en .content para permitir desplazamiento" -Obtained "Dimensiones estandar restauradas con overflow-y: auto implementado" -Condition $dashboardScrollValid
 
 # ----------------------------------------------------------------------------
-# 17. ACTUALIZACIÓN DE TARIFA IBERDROLA PLAN ESPECIAL
+# 17. ACTUALIZACIÓN DE TARIFAS IBERDROLA (OFERTAS DICIEMBRE 2026)
 # ----------------------------------------------------------------------------
-Write-Host "`n=== 17. ACTUALIZACIÓN DE TARIFA IBERDROLA PLAN ESPECIAL ===" -ForegroundColor White
+Write-Host "`n=== 17. ACTUALIZACIÓN DE TARIFAS IBERDROLA (OFERTAS DICIEMBRE 2026) ===" -ForegroundColor White
 
-$iberdrolaNewPriceValid = ($indexContent.IndexOf("tp1:0.108, tp2:0.108") -ge 0 -and
-                           $indexContent.IndexOf("te_sin:0.153, te_con:0.144") -ge 0 -and
-                           $indexContent.IndexOf("{n:'Plan Especial', te:0.181125, tp1:0.108, tp2:0.108, te_sin:0.153, te_con:0.144, desc_sin:0.15, desc_con:0.20") -ge 0 -and
-                           $indexContent.IndexOf("r.tp1 = 0.108;") -ge 0 -and
-                           $indexContent.IndexOf("r.tp2 = 0.108;") -ge 0 -and
-                           $indexContent.IndexOf("r.te_sin = 0.153;") -ge 0 -and
-                           $indexContent.IndexOf("r.te_con = 0.144;") -ge 0 -and
-                           $indexContent.IndexOf('base: "0,181125 €/kWh"') -ge 0 -and
-                           $indexContent.IndexOf('sin_mantenimiento: "0,153 €/kWh (15% de descuento)"') -ge 0 -and
-                           $indexContent.IndexOf('con_mantenimiento: "0,144 €/kWh (20% de descuento con Pack Iberdrola)"') -ge 0 -and
+$iberdrolaNewPriceValid = ($indexContent.IndexOf("tp1_anual:39.49, tp2_anual:39.49") -ge 0 -and
+                           $indexContent.IndexOf("te_sin:0.181125 * 0.85, te_con:0.181125 * 0.80") -ge 0 -and
+                           $indexContent.IndexOf("n:'Plan Especial', codigo:'2.0TD_2 Plan Especial plus 15%TE 1p'") -ge 0 -and
+                           $indexContent.IndexOf("n:'Plan Especial 2.1TD (10-15 kW)'") -ge 0 -and
+                           $indexContent.IndexOf("n:'Impulsa 24h'") -ge 0 -and
+                           $indexContent.IndexOf("n:'Plan Estable'") -ge 0 -and
+                           $indexContent.IndexOf("n:'Plan Hogar Especial'") -ge 0 -and
+                           $indexContent.IndexOf("dto_aplica_tf:true") -ge 0 -and
                            $indexContent.IndexOf("0.1068") -lt 0 -and
                            $indexContent.IndexOf("0.168625") -lt 0)
 
-Report-Test -Category "Comparator Integrity" -TestName "Iberdrola Plan Especial actualizado (TP 0.108, Base 0.181125, Sin SVA 0.153, Con SVA 0.144)" -Profile "Tarifas Iberdrola" -Expected "BASE, calcComp y base de conocimiento del bot actualizados sin precios antiguos" -Obtained "Precios de potencia y energía de Iberdrola sincronizados en toda la aplicación" -Condition $iberdrolaNewPriceValid
+Report-Test -Category "Comparator Integrity" -TestName "Iberdrola Diciembre 2026 sincronizado (Plan Especial 2.0TD/2.1TD 39,49 €/kW·año, Impulsa 24h, Estable, Hogar Especial y Gas TF/TV 10%/15%)" -Profile "Tarifas Iberdrola" -Expected "BASE, calcComp, Condiciones, PDF y bot sincronizados desde fuente única sin valores antiguos" -Obtained "Precios exactos 01/12/2026 de Iberdrola Luz y Gas integrados" -Condition $iberdrolaNewPriceValid
 
 # ----------------------------------------------------------------------------
-# 18. ENDESA LUZ 24H ACTUALIZADO Y NUEVA TARIFA LUZ 24H MINI (SEGUNDOS DOMICILIOS)
+# 18. ENDESA COD. 021226 (LUZ 24H, LUZ 3 PERIODOS, LUZ 24H MINI Y GAS RL1-RL3)
 # ----------------------------------------------------------------------------
-Write-Host "`n=== 18. ENDESA LUZ 24H Y LUZ 24H MINI (SEGUNDOS DOMICILIOS) ===" -ForegroundColor White
+Write-Host "`n=== 18. ENDESA COD. 021226 (LUZ 24H, 3 PERIODOS, MINI Y GAS RL1-RL3) ===" -ForegroundColor White
 
-$endesaLuz24hValid = ($indexContent.IndexOf("tp1:0.098, tp2:0.098") -ge 0 -and
-                      $indexContent.IndexOf("te_sin:0.1700, te_con:0.1643") -ge 0 -and
+$endesaLuz24hValid = ($indexContent.IndexOf("tp1_mes:3.050, tp2_mes:3.050") -ge 0 -and
+                      $indexContent.IndexOf("te_sin:0.188878 * 0.90, te_con:0.188878 * 0.87") -ge 0 -and
                       $indexContent.IndexOf("desc_sin:0.10, desc_con:0.13") -ge 0 -and
-                      $indexContent.IndexOf("{n:'Luz 24H', te:0.188878, tp1:0.098, tp2:0.098, te_sin:0.1700, te_con:0.1643, desc_sin:0.10, desc_con:0.13") -ge 0 -and
+                      $indexContent.IndexOf("n:'Tarifa Luz 3 Periodos'") -ge 0 -and
+                      $indexContent.IndexOf("{ id: 'endesa', type: 'endesa_3p' }") -ge 0 -and
                       $indexContent.IndexOf("0.185544") -lt 0 -and
                       $indexContent.IndexOf("promo_black_friday") -lt 0)
 
-Report-Test -Category "Comparator Integrity" -TestName "Endesa Luz 24H actualizado (Base 0.188878, Dto 10%/13%, TP 0.098/0.098)" -Profile "Tarifas Endesa" -Expected "BASE, Condiciones, comparativa y bot actualizados a 0.188878 con 10%/13% y potencia 0.098" -Obtained "Tarifa Endesa Luz 24H actualizada y promo Black Friday retirada" -Condition $endesaLuz24hValid
+Report-Test -Category "Comparator Integrity" -TestName "Endesa Cód. 021226 actualizado (Luz 24H 3,050 €/kW·mes + 10%/13%, Luz 3 Periodos 2,849 €/kW·mes + 0%/3%)" -Profile "Tarifas Endesa" -Expected "BASE, Condiciones, comparativa, PDF y bot actualizados con precisión oficial 021226" -Obtained "Tarifas Luz 24H y Luz 3 Periodos sincronizadas y promo Black Friday retirada" -Condition $endesaLuz24hValid
 
-$endesaMiniValid = ($indexContent.IndexOf("{n:'Luz 24h Mini (Segundos Domicilios)', te:0.28, tp1:0.093, tp2:0.027, te_sin:0.168, te_con:0.159, desc_sin:0.40, desc_con:0.43, max_kwh_mes:120") -ge 0 -and
+$endesaMiniValid = ($indexContent.IndexOf("n:'Luz 24h Mini (Segundos Domicilios)', codigo:'021226 · Tarifa Luz 24h Mini'") -ge 0 -and
+                    $indexContent.IndexOf("tp1_mes:2.849, tp2_mes:0.849") -ge 0 -and
+                    $indexContent.IndexOf("te_sin:0.280000 * 0.60, te_con:0.280000 * 0.57") -ge 0 -and
                     $indexContent.IndexOf("{ id: 'endesa', type: 'endesa_mini' }") -ge 0 -and
                     $indexContent.IndexOf("const isEndesaMiniLocked = (compMode === 'luz' && off.type === 'endesa_mini' && consumoMensualKwh > 120);") -ge 0 -and
                     $indexContent.IndexOf("if (targetRes.isEndesaMiniLocked)") -ge 0 -and
                     $indexContent.IndexOf("luz_24h_mini:") -ge 0)
 
-Report-Test -Category "Comparator Integrity" -TestName "Endesa Luz 24h Mini (Segundos Domicilios) integrada con bloqueo > 120 kWh/mes" -Profile "Tarifas Endesa" -Expected "Base 0.28, 0.159 (30%+10%+3%) con SVA / 0.168 sin SVA, TP1 0.093, TP2 0.027 y bloqueo si consumo > 120 kWh/mes" -Obtained "Tarifa Luz 24h Mini operativa en Condiciones, comparativa, PDF y asistente con bloqueo estricto > 120 kWh/mes" -Condition $endesaMiniValid
+Report-Test -Category "Comparator Integrity" -TestName "Endesa Luz 24h Mini (Segundos Domicilios) actualizada (2,849 / 0,849 €/kW·mes, 0,1680/0,1596 €/kWh) con bloqueo > 120 kWh/mes" -Profile "Tarifas Endesa" -Expected "Base 0,28, 0,1596 (43%) con SVA / 0,1680 (40%) sin SVA, TP1 2,849 y TP2 0,849 €/kW·mes y bloqueo > 120 kWh/mes" -Obtained "Tarifa Luz 24h Mini operativa en Condiciones, comparativa, PDF y asistente con bloqueo estricto" -Condition $endesaMiniValid
 
 # ----------------------------------------------------------------------------
 # 19. SEPARACIÓN RESIDENCIAL VS CIFs/PYMES EN COMPARATIVAS Y CONDICIONES
@@ -623,10 +621,15 @@ function Test-SharedClassifier($cia, $name, $supplyType) {
 
 $catalogChecks = @(
     @{ cia = 'iberdrola'; name = 'Plan Especial'; supply = 'luz'; exp = @('residencial', 'cif') },
+    @{ cia = 'iberdrola'; name = 'Plan Especial 2.1TD (10-15 kW)'; supply = 'luz'; exp = @('residencial', 'cif') },
+    @{ cia = 'iberdrola'; name = 'Impulsa 24h'; supply = 'luz'; exp = @('residencial', 'cif') },
+    @{ cia = 'iberdrola'; name = 'Plan Estable'; supply = 'luz'; exp = @('residencial', 'cif') },
     @{ cia = 'iberdrola'; name = 'Iberdrola Gas RL1'; supply = 'gas'; exp = @('residencial') },
     @{ cia = 'iberdrola'; name = 'Iberdrola Gas RL2'; supply = 'gas'; exp = @('residencial') },
     @{ cia = 'iberdrola'; name = 'Iberdrola Gas RL3'; supply = 'gas'; exp = @('residencial') },
     @{ cia = 'naturgy';   name = 'Por Uso Luz'; supply = 'luz'; exp = @('residencial') },
+    @{ cia = 'naturgy';   name = 'Tarifa Noche Luz ECO'; supply = 'luz'; exp = @('residencial') },
+    @{ cia = 'naturgy';   name = 'Tarifa Dinámica Luz'; supply = 'luz'; exp = @('residencial') },
     @{ cia = 'naturgy';   name = 'Fijo Luz 24h (CIF)'; supply = 'luz'; exp = @('cif') },
     @{ cia = 'naturgy';   name = 'Gas Por Uso RL1'; supply = 'gas'; exp = @('residencial') },
     @{ cia = 'repsol';    name = 'Tarifa Tranquilísima'; supply = 'luz'; exp = @('residencial') },
@@ -635,6 +638,7 @@ $catalogChecks = @(
     @{ cia = 'repsol';    name = 'Tarifa Sin Horarios PYME (CIF)'; supply = 'luz'; exp = @('cif') },
     @{ cia = 'repsol';    name = 'Gas Ahorro RL1'; supply = 'gas'; exp = @('residencial') },
     @{ cia = 'endesa';    name = 'Luz 24H'; supply = 'luz'; exp = @('residencial') },
+    @{ cia = 'endesa';    name = 'Tarifa Luz 3 Periodos'; supply = 'luz'; exp = @('residencial') },
     @{ cia = 'endesa';    name = 'Luz 24h Mini (Segundos Domicilios)'; supply = 'luz'; exp = @('residencial') },
     @{ cia = 'endesa';    name = 'Solar Plus'; supply = 'luz'; exp = @('residencial') },
     @{ cia = 'endesa';    name = 'Gas Endesa RL1'; supply = 'gas'; exp = @('residencial') },
@@ -666,6 +670,52 @@ $navAndSearchModalitiesValid = ($indexContent.IndexOf("if(id==='comparativa') sh
                                 $indexContent.IndexOf("openCondicionesModalidad('cif')") -ge 0)
 
 Report-Test -Category "Modalidad Cliente" -TestName "Navegacion desde Inicio, menu y buscador respeta modalidades Residencial / CIFs/Pymes" -Profile "Navegacion Global" -Expected "showPanel muestra selector al entrar y SEARCH_INDEX permite abrir selector o modalidad directa" -Obtained "Todas las rutas de acceso integradas sin dependencias ocultas" -Condition $navAndSearchModalitiesValid
+
+# ----------------------------------------------------------------------------
+# 20. ACTUALIZACIÓN INTEGRAL CARPETA PRECIOS (DICIEMBRE 2026)
+# ----------------------------------------------------------------------------
+Write-Host "`n=== 20. ACTUALIZACIÓN INTEGRAL CARPETA PRECIOS (DICIEMBRE 2026) ===" -ForegroundColor White
+
+$unitsAndSharedSourceValid = ($indexContent.IndexOf("const annualToDaily = (v) => v / DAYS_PER_YEAR;") -ge 0 -and
+                              $indexContent.IndexOf("const monthlyToDaily = (v) => (v * MONTHS_PER_YEAR) / DAYS_PER_YEAR;") -ge 0 -and
+                              $indexContent.IndexOf("function getCatalogTariff(cia, tariffName, supplyType = 'luz')") -ge 0 -and
+                              $indexContent.IndexOf("const ahorroAnual = ahorro !== null ? ahorro * (DAYS_PER_YEAR / dias) : null;") -ge 0 -and
+                              $indexContent.IndexOf("appliedPeriodRates") -ge 0)
+
+Report-Test -Category "PRECIOS Diciembre 2026" -TestName "Fuente compartida BASE, conversiones exactas 365/12 y anualizacion por dias facturados" -Profile "Motor de Calculo" -Expected "annualToDaily, monthlyToDaily, getCatalogTariff y ahorroAnual (365/dias) activos en calcComp y PDF" -Obtained "Conversiones calendario exactas y fuente única sincronizada" -Condition $unitsAndSharedSourceValid
+
+$naturgyUpdateValid = ($indexContent.IndexOf("tp1_mes:3.742151, tp2_mes:1.872524") -ge 0 -and
+                       $indexContent.IndexOf("n:'Tarifa Noche Luz ECO', codigo:'E0004'") -ge 0 -and
+                       $indexContent.IndexOf("{ id: 'naturgy', type: 'naturgy_noche' }") -ge 0 -and
+                       $indexContent.IndexOf("n:'Tarifa Dinámica Luz', codigo:'E0014'") -ge 0 -and
+                       $indexContent.IndexOf("indexada_sin_fijo:true") -ge 0 -and
+                       $indexContent.IndexOf("gas_rl1:{tf:0.174959, tv:0.101000}") -ge 0 -and
+                       $indexContent.IndexOf("gas_rl2:{tf:0.313569, tv:0.098902}") -ge 0 -and
+                       $indexContent.IndexOf("gas_rl3:{tf:0.677710, tv:0.095462}") -ge 0 -and
+                       $indexContent.IndexOf("0.175233") -lt 0 -and
+                       $indexContent.IndexOf("Naturgy Por Uso Luz:</strong> 0,1230 €/kWh") -lt 0)
+
+Report-Test -Category "PRECIOS Diciembre 2026" -TestName "Naturgy Residencial actualizado (E0001, Noche Luz ECO E0004, Dinamica E0014 informativa, Gas G0001)" -Profile "Tarifas Naturgy" -Expected "TP1/TP2 exactos en €/kW·mes, E0004 en 3 periodos, E0014 solo informativa sin precio fijo inventado y Gas G0001 exacto en €/día" -Obtained "Catálogo, comparativa, Condiciones, PDF y bot de Naturgy actualizados" -Condition $naturgyUpdateValid
+
+$endesaGasValid = ($indexContent.IndexOf("tv_base:0.116500") -ge 0 -and
+                   $indexContent.IndexOf("tv_base:0.116056") -ge 0 -and
+                   $indexContent.IndexOf("tv_base:0.115500") -ge 0 -and
+                   $indexContent.IndexOf("tv_con:0.115500 * 0.90") -ge 0 -and
+                   $indexContent.IndexOf("desc_sin:0.10, desc_con:0.10, dto_aplica_tf:false") -ge 0)
+
+Report-Test -Category "PRECIOS Diciembre 2026" -TestName "Endesa Gas RL.1-RL.3 actualizado con descuentos 10%/13% y excepcion Salvo RL.3" -Profile "Tarifas Endesa Gas" -Expected "RL1/RL2 con 10%/13% en TV (TF sin dto.) y RL3 sin +3% de servicio (10% en ambos)" -Obtained "Tarifas Gas Endesa 021226 sincronizadas respetando excepcion RL.3" -Condition $endesaGasValid
+
+$baseStartIdx = $indexContent.IndexOf("const BASE = {")
+$baseEndIdx = $indexContent.IndexOf("const RATES = BASE;")
+$baseBlockText = if ($baseStartIdx -ge 0 -and $baseEndIdx -gt $baseStartIdx) { $indexContent.Substring($baseStartIdx, $baseEndIdx - $baseStartIdx) } else { "" }
+$ccppAndDocsValid = ($baseBlockText.Length -gt 0 -and
+                     $baseBlockText.IndexOf("Comunidades de Propietarios") -lt 0 -and
+                     $baseBlockText.IndexOf("Comunidad Impulsa") -lt 0 -and
+                     $baseBlockText.IndexOf("Comunidad Optima") -lt 0 -and
+                     $baseBlockText.IndexOf("Tempo Open") -lt 0 -and
+                     (Test-Path "$PWD/PRECIOS/PROCEDIMIENTO_ACTUALIZACION_PRECIOS.md"))
+
+Report-Test -Category "PRECIOS Diciembre 2026" -TestName "Ofertas exclusivas CCPP excluidas de Residencial/CIFs y procedimiento de trazabilidad documentado" -Profile "Gobernanza PRECIOS" -Expected "Sin ofertas CCPP mezcladas en el catálogo y guía PRECIOS/PROCEDIMIENTO_ACTUALIZACION_PRECIOS.md creada" -Obtained "CCPP dejado pendiente documentado y procedimiento reutilizable guardado" -Condition $ccppAndDocsValid
 
 # ----------------------------------------------------------------------------
 # Resumen Final

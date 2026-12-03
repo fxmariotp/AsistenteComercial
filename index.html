@@ -8613,51 +8613,61 @@ function escapeHtml(str) {
 // DATOS BASE (PVP 2026, de los PDFs)
 // ══════════════════════════════════
 /*
-  IBERDROLA: Tarifas 2.0TD (≤10kW BT)
-    - Plan Exclusivo 15%TE/TP 1p: TE=0,2246 TP1=43,99 TP2=22,99 €/kW·año
-    - Plan Hogar Especial:         TE=0,1989 TP1=31,00 TP2=16,99
-    - Plan Estable:                TE=0,1686 TP1=39,99 TP2=21,99
-    - Plan Supertranquilidad:      TE=0,1624 TP1=33,99 TP2=33,99
-    - Plan Especial:               TE=0,181125 TP1=0,108 TP2=0,108 €/kW·dia (39,42 €/kW·año)
-    Descuento sin mantenimiento: 15% TE (0,153 €/kWh)
-    Descuento con mantenimiento (Pack): 20% TE (0,144 €/kWh)
-    Gas RL1: Base TV=0,140587 · TF=6,55€/mes (0,2183€/día) sin dto. · Sin mant (10% en TV): TV=0,1265 · Con mant (15% en TV): TV=0,1195
-    Gas RL2: Base TV=0,139244 · TF=11,18€/mes (0,3727€/día) sin dto. · Sin mant (10% en TV): TV=0,1253 · Con mant (15% en TV): TV=0,1184
-    Gas RL3: Base TV=0,139244 · TF=21,53€/mes (0,7177€/día) sin dto. · Sin mant (10% en TV): TV=0,1253 · Con mant (15% en TV): TV=0,1184
-    Impuesto electrico: 5,11%
+  FUENTE COMPARTIDA DE TARIFAS (Ámbito Península · Sin impuestos)
+  Equivalencia calendario oficial: 1 año = 365 días · 1 mes medio = 365/12 días (30,4167 días).
+  - Tarifas anuales (€/kW·año): diario = anual / 365.
+  - Tarifas mensuales (€/kW·mes o €/mes): diario = mensual × 12 / 365.
 
-  NATURGY: PVP 2026 Peninsula
-    - Por Uso Luz (2.0TD): TP1=0,1230 TP2=0,0615 €/kW·dia, TE P1=0,148 €/kWh (precio UNICO 24h, sin discriminacion)
-    - Fijo Luz 24h (CIF): TP1=0,122 TP2=0,043 €/kW·dia, TE P1=0,209 €/kWh
-    Gas Por Uso Gas: RL1 TV=0,101000 TF=0,175233€/dia (5,26€/mes) · RL2 TV=0,098902 TF=0,314118€/dia (9,42€/mes) · RL3 TV=0,095462 TF=0,678697€/dia (20,36€/mes)
-    Servielectric Complet: 8,48€/mes · Servigas Complet: 8,48€/mes
-    Impuesto electrico: 5,11%
+  IBERDROLA (Fuente: PRECIOS/01122026 Ofertas Diciembre.pdf, p. 1 · Vigencia 01/12/2026 · Península):
+    - Plan Especial (2.0TD ≤10 kW): TP1=TP2=39,49 €/kW·año (0,108192 €/kW·día) · TE Base=0,181125 €/kWh · Dto 15% sin PyS (0,153956) / 20% con PyS (0,144900) · Exc 0,05 €/kWh
+    - Plan Especial 2.1TD (10-15 kW): TP1=TP2=39,49 €/kW·año (0,108192 €/kW·día) · TE Base=0,201125 €/kWh · Dto 15% sin PyS (0,170956) / 20% con PyS (0,160900) · Exc 0,05 €/kWh
+    - Plan Estable (2.0TD / 2.1TD ≤15 kW): TP1=TP2=39,49 €/kW·año · TE Base=0,213200 · Dto 15% (0,181220) / 25% con PyS (0,159900) · Exc 0,05
+    - Plan Supertranquilidad (2.0TD / 2.1TD ≤15 kW): TP1=TP2=39,49 €/kW·año · TE Base=0,219867 · Dto 15% (0,186887) / 25% con PyS (0,164900) · Exc 0,05
+    - Plan Hogar Especial (2.0TD ≤10 kW / 2.1TD 10-15 kW): TP1=31,00 / TP2=19,99 €/kW·año · TE Base=0,252824 (2.0TD) / 0,257824 (2.1TD) · Dto 15% / 20% con PyS · Exc 0,05
+    - Impulsa 24h (2.0TD / 2.1TD ≤15 kW): TP1=TP2=41,49 €/kW·año (0,113671 €/kW·día) · TE Base=0,214143 · Dto 20% (0,171314) / 30% con PyS (0,149900) · Exc 0,05
+    - Plan Exclusivo 15%TE/TP (2.1TD 10-15 kW): TP1=43,99 / TP2=31,99 €/kW·año · TE Base=0,246941 · Dto 15% / 20% con PyS sobre TE y TP · Exc 0,05
+    - Gas Exclusivo 10%TF/TV (15% si PMG):
+      · RL.1: TF=6,55 €/mes (0,215342 €/día) · TV=0,140587 €/kWh · Sin PMG (-10% TF/TV): TF 5,895 €/mes, TV 0,126528 · Con PMG (-15% TF/TV): TF 5,5675 €/mes, TV 0,119499
+      · RL.2: TF=11,18 €/mes (0,367562 €/día) · TV=0,139244 €/kWh · Sin PMG (-10% TF/TV): TF 10,062 €/mes, TV 0,125320 · Con PMG (-15% TF/TV): TF 9,503 €/mes, TV 0,118357
+      · RL.3: TF=21,53 €/mes (0,707836 €/día) · TV=0,139244 €/kWh · Sin PMG (-10% TF/TV): TF 19,377 €/mes, TV 0,125320 · Con PMG (-15% TF/TV): TF 18,3005 €/mes, TV 0,118357
 
-  ENDESA: Tarifas Luz 24H, Luz 24h Mini (Segundos Domicilios) y Solar Plus
-    - Luz 24H (Pc≤15kW): Base TE=0,188878 TP1=TP2=0,098 €/kW·dia
-      Descuento sin mantenimiento: 10% TE (0,1700 €/kWh)
-      Descuento con mantenimiento (Protección Luz 360): 13% TE (0,1643 €/kWh)
-    - Luz 24h Mini (Segundos Domicilios): Base TE=0,28 TP1=0,093 TP2=0,027 €/kW·dia
-      Solo aplicable si consumo ≤ 120 kWh/mes (no aplicable si > 120 kWh/mes)
-      Sin mantenimiento: 40% TE (30% + 10%) = 0,168 €/kWh | Con mantenimiento: 43% TE (30% + 10% + 3%) = 0,159 €/kWh
-    Gas RL.1: TV=0,096 TF=0,250 €/dia (7,5€/mes) · RL.2: TV=0,095 TF=0,4867 (14,6€/mes) · RL.3: TV=0,094 TF=1,0233 (30,7€/mes)
-    Impuesto electrico: 5,11%
+  NATURGY (Fuente: PRECIOS/97e5ba99-96a2-4df2-b00b-e5a0eaecfd2d.jfif · Mercado Residencial Tarifas Generales · Península):
+    - Por Uso Luz (E0001, 2.0TD): TP1=3,742151 €/kW·mes (0,123030 €/kW·día), TP2=1,872524 €/kW·mes (0,061562 €/kW·día), TE=0,148000 €/kWh (precio único 24h)
+    - Tarifa Noche Luz ECO (E0004, 2.0TD 3 periodos): TP1=3,742151 €/kW·mes (0,123030), TP2=1,872524 €/kW·mes (0,061562), TE P1=0,218000 / P2=0,145000 / P3=0,110000 €/kWh
+    - Tarifa Dinámica Luz (E0014, 2.0TD Indexada — informativa en Condiciones): TP1=3,223410 €/kW·mes (0,105975), TP2=0,975161 €/kW·mes (0,032060), TE=Indexada
+    - Fijo Luz 24h (CIF): TP1=0,122 TP2=0,043 €/kW·día, TE=0,209 €/kWh (conservada vigente para CIFs/Pymes)
+    - Gas Por Uso (G0001): RL1 TV=0,101000 TF=0,174959 €/día · RL2 TV=0,098902 TF=0,313569 €/día · RL3 TV=0,095462 TF=0,677710 €/día
+    - Servielectric Complet: 8,48 €/mes · Servigas Complet: 8,48 €/mes
 
-  REPSOL: PVP 2026 Peninsula
-    - Tarifa Tranquilísima (2.0TD <10kW): TE=0,1399 €/kWh · TP1=TP2=33,40 €/kW·año (0,0915 €/kW·día)
-      Tu Asistente 24h Plus: 5,78 €/mes (100% dto los 2 primeros meses) · Saldo Waylet: 0 / 20 / 20 €
-      Precio kWh fijo durante 5 años · Sin permanencia
-    - Tarifa Solar (Autoconsumo con placas y Batería Virtual): TE=0,1699 €/kWh · TP1=TP2=0,099726 €/kW·día
-      Cuota Batería Virtual: 1,99 €/mes · Excedentes: 0,06 €/kWh
-      Asistente 24h Plus: 6,99 €/mes (2 meses gratis) · 60 € regalo saldo Waylet
-    - Tarifa Sin Horarios PYME (CIF): TE=0,1499 €/kWh · TP1=TP2=0,099726 €/kW·día
-      Asistente 24h Pyme: 9,99 €/mes · 60 € regalo saldo Waylet
-    - Tarifa Indexada (2.0TD variable): P1=0,209000 €/kWh · P2=0,221000 €/kWh · P3=0,299000 €/kWh · CREP=0,025000 €/kWh
-      TP1=0,075903 €/kW·día · TP2=0,001987 €/kW·día · Con o sin servicio (Tu Asistente 24h) · 40 € / 60 € regalo saldo Waylet
-    - Gas Ahorro: RL1 TV=0,0899 TF=6,90 €/mes (0,2300 €/día) · RL2 TV=0,0899 TF=13,90 €/mes · RL3 TV=0,0899 TF=22,90 €/mes
-      Tu Asistente Gas: 9,08 €/mes · Sin permanencia
-    Impuesto electrico: 5,11%
+  ENDESA (Fuente: PRECIOS/20261202_Multioferta_CCPP_ES (1).pdf · Código 021226 · Vigencia 03/12/2026 – 03/01/2027 · Península):
+    - Luz 24H (Pc≤15 kW): TP1=TP2=3,050 €/kW·mes (0,100274 €/kW·día) · Base TE=0,188878 €/kWh (compromiso precio 24m)
+      · Dto. 1er año: 10% sin mant. (0,169990 €/kWh) / 13% con mant. Protección Luz 360 (0,164324 €/kWh) · Promo Navidad 100% TE (22 dic–6 ene)
+    - Tarifa Luz 3 Periodos (Pc≤15 kW): TP1=TP2=2,849 €/kW·mes (0,093666 €/kW·día) · Base P1=0,295823 / P2=0,203597 / P3=0,161729 €/kWh (compromiso 12m)
+      · Dto. 1er año: 0% sin mant. / 3% con mant. (P1=0,286948 / P2=0,197489 / P3=0,156877 €/kWh)
+    - Luz 24h Mini (Segundos Domicilios, Pc≤15 kW): TP1=2,849 €/kW·mes (0,093666), TP2=0,849 €/kW·mes (0,027912) · Base TE=0,280000 €/kWh (compromiso 24m)
+      · Bloqueo operativo > 120 kWh/mes (PDF: 30% s/1.500 kWh/año) · Sin mant. 40% (0,168000) / Con mant. 43% (0,159600 €/kWh)
+    - Solar Plus (conservada vigente): Base TE=0,164 · Final=0,145 €/kWh · TP1=TP2=0,091 €/kW·día · +2€/mes Batería Virtual
+    - Gas Endesa (Península, dto. 1er año s/TV, TF sin dto.):
+      · RL.1: TF=7,50 €/mes (0,246575 €/día) · TV Base=0,116500 · Sin mant. (-10%): 0,104850 · Con mant. (-13%): 0,101355 €/kWh
+      · RL.2: TF=14,60 €/mes (0,480000 €/día) · TV Base=0,116056 · Sin mant. (-10%): 0,104450 · Con mant. (-13%): 0,100969 €/kWh
+      · RL.3: TF=30,70 €/mes (1,009315 €/día) · TV Base=0,115500 · Sin mant. (-10%): 0,103950 · Con mant. (-10%, Salvo RL.3 sin dto. servicio): 0,103950 €/kWh
+
+  REPSOL y GANA ENERGÍA: conservadas vigentes sin cambios.
 */
+
+const DAYS_PER_YEAR = 365;
+const MONTHS_PER_YEAR = 12;
+const AVG_DAYS_PER_MONTH = DAYS_PER_YEAR / MONTHS_PER_YEAR; // 30.416666666666668 días/mes
+const annualToDaily = (v) => v / DAYS_PER_YEAR;
+const monthlyToDaily = (v) => (v * MONTHS_PER_YEAR) / DAYS_PER_YEAR;
+const fmtPriceDec = (v, minDec = 4, maxDec = 6) => {
+  if (v === null || v === undefined || isNaN(v)) return '—';
+  const fixed = Number(v).toFixed(maxDec);
+  const [intPart, decPart] = fixed.split('.');
+  let trimmed = decPart.replace(/0+$/, '');
+  if (trimmed.length < minDec) trimmed = decPart.slice(0, minDec);
+  return intPart + '.' + trimmed;
+};
 
 function isPlanAhoraActive() {
   return Date.now() <= new Date('2026-10-31T23:59:59+02:00').getTime();
@@ -8666,65 +8676,288 @@ function isPlanAhoraActive() {
 const BASE = {
   iberdrola:{
     name:'Iberdrola', color:'#008B3C',
-    tp1:0.108, tp2:0.108,
-    te_sin:0.153, te_con:0.144,
+    vigencia:'01/12/2026', fuente:'PRECIOS/01122026 Ofertas Diciembre.pdf (p. 1)',
+    tp1:annualToDaily(39.49), tp2:annualToDaily(39.49),
+    tp1_anual:39.49, tp2_anual:39.49,
+    te_sin:0.181125 * 0.85, te_con:0.181125 * 0.80,
     precio_excedente:0.05,
     sva_luz:4.48, sva_gas:9.95,
-    gas_rl1:{tf:0.218333, tv:0.126528, tf_base:0.218333, tv_base:0.140587, tf_sin:0.218333, tv_sin:0.126528, tf_con:0.218333, tv_con:0.119499, desc_sin:0.10, desc_con:0.15},
-    gas_rl2:{tf:0.372667, tv:0.125320, tf_base:0.372667, tv_base:0.139244, tf_sin:0.372667, tv_sin:0.125320, tf_con:0.372667, tv_con:0.118357, desc_sin:0.10, desc_con:0.15},
-    gas_rl3:{tf:0.717667, tv:0.125320, tf_base:0.717667, tv_base:0.139244, tf_sin:0.717667, tv_sin:0.125320, tf_con:0.717667, tv_con:0.118357, desc_sin:0.10, desc_con:0.15},
+    gas_rl1:{
+      tf_mes:6.55, tf:monthlyToDaily(6.55), tv:0.140587 * 0.90,
+      tf_base:monthlyToDaily(6.55), tv_base:0.140587,
+      tf_sin:monthlyToDaily(6.55) * 0.90, tv_sin:0.140587 * 0.90,
+      tf_con:monthlyToDaily(6.55) * 0.85, tv_con:0.140587 * 0.85,
+      tf_mes_sin:6.55 * 0.90, tf_mes_con:6.55 * 0.85,
+      desc_sin:0.10, desc_con:0.15, dto_aplica_tf:true
+    },
+    gas_rl2:{
+      tf_mes:11.18, tf:monthlyToDaily(11.18), tv:0.139244 * 0.90,
+      tf_base:monthlyToDaily(11.18), tv_base:0.139244,
+      tf_sin:monthlyToDaily(11.18) * 0.90, tv_sin:0.139244 * 0.90,
+      tf_con:monthlyToDaily(11.18) * 0.85, tv_con:0.139244 * 0.85,
+      tf_mes_sin:11.18 * 0.90, tf_mes_con:11.18 * 0.85,
+      desc_sin:0.10, desc_con:0.15, dto_aplica_tf:true
+    },
+    gas_rl3:{
+      tf_mes:21.53, tf:monthlyToDaily(21.53), tv:0.139244 * 0.90,
+      tf_base:monthlyToDaily(21.53), tv_base:0.139244,
+      tf_sin:monthlyToDaily(21.53) * 0.90, tv_sin:0.139244 * 0.90,
+      tf_con:monthlyToDaily(21.53) * 0.85, tv_con:0.139244 * 0.85,
+      tf_mes_sin:21.53 * 0.90, tf_mes_con:21.53 * 0.85,
+      desc_sin:0.10, desc_con:0.15, dto_aplica_tf:true
+    },
     imp_electrico:0.0511,
     desc_sin:0.15, desc_con:0.20,
     desc_gas_sin:0.10, desc_gas_con:0.15,
     tarifas_luz:[
-      {n:'Plan Especial', te:0.181125, tp1:0.108, tp2:0.108, te_sin:0.153, te_con:0.144, desc_sin:0.15, desc_con:0.20, nota:'Precio único 24h sin permanencia'}
+      {
+        n:'Plan Especial', codigo:'2.0TD_2 Plan Especial plus 15%TE 1p', peaje:'2.0TD (≤10 kW)',
+        te:0.181125, tp1_anual:39.49, tp2_anual:39.49,
+        tp1:annualToDaily(39.49), tp2:annualToDaily(39.49),
+        te_sin:0.181125 * 0.85, te_con:0.181125 * 0.80,
+        desc_sin:0.15, desc_con:0.20,
+        vigencia:'01/12/2026', fuente:'01122026 Ofertas Diciembre.pdf (p. 1)',
+        nota:'Precio único 24h sin permanencia · 2.0TD (≤10 kW) · Dto. 15% s/TE (+5% PyS → 20%)'
+      },
+      {
+        n:'Plan Especial 2.1TD (10-15 kW)', codigo:'2.1TD_3 Plan Especial plus 15%TE 1p', peaje:'2.1TD (10-15 kW)',
+        te:0.201125, tp1_anual:39.49, tp2_anual:39.49,
+        tp1:annualToDaily(39.49), tp2:annualToDaily(39.49),
+        te_sin:0.201125 * 0.85, te_con:0.201125 * 0.80,
+        desc_sin:0.15, desc_con:0.20,
+        vigencia:'01/12/2026', fuente:'01122026 Ofertas Diciembre.pdf (p. 1)',
+        nota:'Precio único 24h sin permanencia · 2.1TD (10-15 kW) · Dto. 15% s/TE (+5% PyS → 20%)'
+      },
+      {
+        n:'Impulsa 24h', codigo:'2.0TD_2 / 2.1TD_3 Impulsa 24h', peaje:'2.0TD / 2.1TD (≤15 kW)',
+        te:0.214143, tp1_anual:41.49, tp2_anual:41.49,
+        tp1:annualToDaily(41.49), tp2:annualToDaily(41.49),
+        te_sin:0.214143 * 0.80, te_con:0.214143 * 0.70,
+        desc_sin:0.20, desc_con:0.30,
+        vigencia:'01/12/2026', fuente:'01122026 Ofertas Diciembre.pdf (p. 1)',
+        nota:'Precio único 24h sin permanencia · 2.0TD y 2.1TD (≤15 kW) · Dto. 20% s/TE (+10% PyS → 30%)'
+      },
+      {
+        n:'Plan Estable', codigo:'2.0TD_2 / 2.1TD_3 Plan Estable', peaje:'2.0TD / 2.1TD (≤15 kW)',
+        te:0.213200, tp1_anual:39.49, tp2_anual:39.49,
+        tp1:annualToDaily(39.49), tp2:annualToDaily(39.49),
+        te_sin:0.213200 * 0.85, te_con:0.213200 * 0.75,
+        desc_sin:0.15, desc_con:0.25,
+        vigencia:'01/12/2026', fuente:'01122026 Ofertas Diciembre.pdf (p. 1)',
+        nota:'Precio único 24h sin permanencia · 2.0TD y 2.1TD (≤15 kW) · Dto. 15% s/TE (+10% PyS → 25%)'
+      },
+      {
+        n:'Plan Supertranquilidad', codigo:'2.0TD_2 / 2.1TD_3 Plan Supertranquilidad', peaje:'2.0TD / 2.1TD (≤15 kW)',
+        te:0.219867, tp1_anual:39.49, tp2_anual:39.49,
+        tp1:annualToDaily(39.49), tp2:annualToDaily(39.49),
+        te_sin:0.219867 * 0.85, te_con:0.219867 * 0.75,
+        desc_sin:0.15, desc_con:0.25,
+        vigencia:'01/12/2026', fuente:'01122026 Ofertas Diciembre.pdf (p. 1)',
+        nota:'Precio único 24h sin permanencia · 2.0TD y 2.1TD (≤15 kW) · Dto. 15% s/TE (+10% PyS → 25%)'
+      },
+      {
+        n:'Plan Hogar Especial', codigo:'2.0TD_2 / 2.1TD_3 Plan Hogar Especial', peaje:'2.0TD (≤10 kW) / 2.1TD (10-15 kW)',
+        te:0.252824, te_21td:0.257824, tp1_anual:31.00, tp2_anual:19.99,
+        tp1:annualToDaily(31.00), tp2:annualToDaily(19.99),
+        te_sin:0.252824 * 0.85, te_con:0.252824 * 0.80,
+        te_sin_21td:0.257824 * 0.85, te_con_21td:0.257824 * 0.80,
+        desc_sin:0.15, desc_con:0.20,
+        vigencia:'01/12/2026', fuente:'01122026 Ofertas Diciembre.pdf (p. 1)',
+        nota:'Potencia reducida · 2.0TD TE 0,252824 (2.1TD: 0,257824) · Dto. 15% s/TE (+5% PyS → 20%)'
+      },
+      {
+        n:'Plan Exclusivo 15%TE/TP (2.1TD 10-15 kW)', codigo:'2.1TD_3 Plan Exclusivo 15%TE/TP 1p', peaje:'2.1TD (10-15 kW)',
+        te:0.246941, tp1_anual:43.99, tp2_anual:31.99,
+        tp1:annualToDaily(43.99), tp2:annualToDaily(31.99),
+        te_sin:0.246941 * 0.85, te_con:0.246941 * 0.80,
+        desc_sin:0.15, desc_con:0.20, dto_aplica_tp:true,
+        vigencia:'01/12/2026', fuente:'01122026 Ofertas Diciembre.pdf (p. 1)',
+        nota:'Solo 2.1TD (10-15 kW) · Dto. 15% (+5% PyS → 20%) aplicable tanto sobre TE como sobre TP'
+      }
     ],
     tarifas_gas:[
-      {n:'Iberdrola Gas RL1', tv:0.140587, tf:0.218333, tv_base:0.140587, tf_base:0.218333, tv_sin:0.126528, tf_sin:0.218333, tv_con:0.119499, tf_con:0.218333, desc_sin:0.10, desc_con:0.15},
-      {n:'Iberdrola Gas RL2', tv:0.139244, tf:0.372667, tv_base:0.139244, tf_base:0.372667, tv_sin:0.125320, tf_sin:0.372667, tv_con:0.118357, tf_con:0.372667, desc_sin:0.10, desc_con:0.15},
-      {n:'Iberdrola Gas RL3', tv:0.139244, tf:0.717667, tv_base:0.139244, tf_base:0.717667, tv_sin:0.125320, tf_sin:0.717667, tv_con:0.118357, tf_con:0.717667, desc_sin:0.10, desc_con:0.15}
+      {
+        n:'Iberdrola Gas RL1', codigo:'RL.1 Exclusivo 10%TF/TV',
+        tv:0.140587, tf:monthlyToDaily(6.55), tf_mes:6.55,
+        tv_base:0.140587, tf_base:monthlyToDaily(6.55),
+        tv_sin:0.140587 * 0.90, tf_sin:monthlyToDaily(6.55) * 0.90, tf_mes_sin:6.55 * 0.90,
+        tv_con:0.140587 * 0.85, tf_con:monthlyToDaily(6.55) * 0.85, tf_mes_con:6.55 * 0.85,
+        desc_sin:0.10, desc_con:0.15, dto_aplica_tf:true,
+        nota:'Dto. 10% en TF y TV (15% en TF y TV si contrata PMG · 9,95 €/mes)'
+      },
+      {
+        n:'Iberdrola Gas RL2', codigo:'RL.2 Exclusivo 10%TF/TV',
+        tv:0.139244, tf:monthlyToDaily(11.18), tf_mes:11.18,
+        tv_base:0.139244, tf_base:monthlyToDaily(11.18),
+        tv_sin:0.139244 * 0.90, tf_sin:monthlyToDaily(11.18) * 0.90, tf_mes_sin:11.18 * 0.90,
+        tv_con:0.139244 * 0.85, tf_con:monthlyToDaily(11.18) * 0.85, tf_mes_con:11.18 * 0.85,
+        desc_sin:0.10, desc_con:0.15, dto_aplica_tf:true,
+        nota:'Dto. 10% en TF y TV (15% en TF y TV si contrata PMG · 9,95 €/mes)'
+      },
+      {
+        n:'Iberdrola Gas RL3', codigo:'RL.3 Exclusivo 10%TF/TV',
+        tv:0.139244, tf:monthlyToDaily(21.53), tf_mes:21.53,
+        tv_base:0.139244, tf_base:monthlyToDaily(21.53),
+        tv_sin:0.139244 * 0.90, tf_sin:monthlyToDaily(21.53) * 0.90, tf_mes_sin:21.53 * 0.90,
+        tv_con:0.139244 * 0.85, tf_con:monthlyToDaily(21.53) * 0.85, tf_mes_con:21.53 * 0.85,
+        desc_sin:0.10, desc_con:0.15, dto_aplica_tf:true,
+        nota:'Dto. 10% en TF y TV (15% en TF y TV si contrata PMG · 9,95 €/mes)'
+      }
     ]
   },
   naturgy:{
     name:'Naturgy', color:'#E85D3A',
-    tp1:0.123, tp2:0.0615,
+    vigencia:'Tarifas Generales Península', fuente:'PRECIOS/97e5ba99-96a2-4df2-b00b-e5a0eaecfd2d.jfif',
+    tp1:monthlyToDaily(3.742151), tp2:monthlyToDaily(1.872524),
+    tp1_mes:3.742151, tp2_mes:1.872524,
     te_sin:0.148, te_con:0.148,
     precio_excedente:0.06,
     sva_luz:8.48, sva_gas:8.48,
-    gas_rl1:{tf:0.175233, tv:0.101000},
-    gas_rl2:{tf:0.314118, tv:0.098902},
-    gas_rl3:{tf:0.678697, tv:0.095462},
+    gas_rl1:{tf:0.174959, tv:0.101000},
+    gas_rl2:{tf:0.313569, tv:0.098902},
+    gas_rl3:{tf:0.677710, tv:0.095462},
     imp_electrico:0.0511,
     tarifas_luz:[
-      {n:'Por Uso Luz', te:0.148, tp1:0.123, tp2:0.0615, nota:'Precio unico 24h sin permanencia'},
-      {n:'Fijo Luz 24h (CIF)', te:0.209, tp1:0.122, tp2:0.043, nota:'Tarifa especial para CIF'}
+      {
+        n:'Por Uso Luz', codigo:'E0001', peaje:'2.0TD',
+        te:0.148000, tp1_mes:3.742151, tp2_mes:1.872524,
+        tp1:monthlyToDaily(3.742151), tp2:monthlyToDaily(1.872524),
+        te_sin:0.148000, te_con:0.148000,
+        nota:'Código E0001 · Precio único 24h sin permanencia (Mercado Residencial Península)'
+      },
+      {
+        n:'Tarifa Noche Luz ECO', codigo:'E0004', peaje:'2.0TD',
+        dh:true, indexada:false,
+        periodos:[
+          {p:'P1 (Punta)', te:0.218000},
+          {p:'P2 (Llano)', te:0.145000},
+          {p:'P3 (Valle)', te:0.110000}
+        ],
+        tp1_mes:3.742151, tp2_mes:1.872524,
+        tp1:monthlyToDaily(3.742151), tp2:monthlyToDaily(1.872524),
+        desc_sin:0, desc_con:0,
+        nota:'Código E0004 · Precio fijo 3 periodos sin permanencia (Mercado Residencial Península)'
+      },
+      {
+        n:'Tarifa Dinámica Luz', codigo:'E0014', peaje:'2.0TD',
+        indexada_sin_fijo:true,
+        tp1_mes:3.223410, tp2_mes:0.975161,
+        tp1:monthlyToDaily(3.223410), tp2:monthlyToDaily(0.975161),
+        nota:'Código E0014 · Tarifa indexada a mercado (solo informativa en Condiciones; no calculable como precio fijo en comparativa)'
+      },
+      {
+        n:'Fijo Luz 24h (CIF)', te:0.209, tp1:0.122, tp2:0.043,
+        te_sin:0.209, te_con:0.209,
+        nota:'Tarifa especial para CIF (conservada vigente)'
+      }
     ],
     tarifas_gas:[
-      {n:'Gas Por Uso RL1', tv:0.101000, tf:0.175233},
-      {n:'Gas Por Uso RL2', tv:0.098902, tf:0.314118},
-      {n:'Gas Por Uso RL3', tv:0.095462, tf:0.678697}
+      {n:'Gas Por Uso RL1', codigo:'G0001', tv:0.101000, tf:0.174959, nota:'Código G0001 · ≤ 5 MWh/año · Precio original en €/día'},
+      {n:'Gas Por Uso RL2', codigo:'G0001', tv:0.098902, tf:0.313569, nota:'Código G0001 · ≤ 15 MWh/año · Precio original en €/día'},
+      {n:'Gas Por Uso RL3', codigo:'G0001', tv:0.095462, tf:0.677710, nota:'Código G0001 · ≤ 50 MWh/año · Precio original en €/día'}
     ]
   },
   endesa:{
     name:'Endesa', color:'#00A8E0',
-    tp1:0.098, tp2:0.098,
-    te_sin:0.1700, te_con:0.1643,
+    vigencia:'03/12/2026 – 03/01/2027', fuente:'PRECIOS/20261202_Multioferta_CCPP_ES (1).pdf (Cód. 021226, pp. 1-2)',
+    tp1:monthlyToDaily(3.050), tp2:monthlyToDaily(3.050),
+    tp1_mes:3.050, tp2_mes:3.050,
+    te_sin:0.188878 * 0.90, te_con:0.188878 * 0.87,
     precio_excedente:0.06,
     sva_luz:4.77, sva_gas:9.09,
-    gas_rl1:{tf:0.25, tv:0.096},
-    gas_rl2:{tf:0.486667, tv:0.095},
-    gas_rl3:{tf:1.023333, tv:0.094},
+    gas_rl1:{
+      tf_mes:7.50, tf:monthlyToDaily(7.50), tv:0.116500 * 0.90,
+      tf_base:monthlyToDaily(7.50), tv_base:0.116500,
+      tf_sin:monthlyToDaily(7.50), tv_sin:0.116500 * 0.90,
+      tf_con:monthlyToDaily(7.50), tv_con:0.116500 * 0.87,
+      desc_sin:0.10, desc_con:0.13, dto_aplica_tf:false
+    },
+    gas_rl2:{
+      tf_mes:14.60, tf:monthlyToDaily(14.60), tv:0.116056 * 0.90,
+      tf_base:monthlyToDaily(14.60), tv_base:0.116056,
+      tf_sin:monthlyToDaily(14.60), tv_sin:0.116056 * 0.90,
+      tf_con:monthlyToDaily(14.60), tv_con:0.116056 * 0.87,
+      desc_sin:0.10, desc_con:0.13, dto_aplica_tf:false
+    },
+    gas_rl3:{
+      tf_mes:30.70, tf:monthlyToDaily(30.70), tv:0.115500 * 0.90,
+      tf_base:monthlyToDaily(30.70), tv_base:0.115500,
+      tf_sin:monthlyToDaily(30.70), tv_sin:0.115500 * 0.90,
+      tf_con:monthlyToDaily(30.70), tv_con:0.115500 * 0.90,
+      desc_sin:0.10, desc_con:0.10, dto_aplica_tf:false
+    },
     imp_electrico:0.0511,
     desc_sin:0.10, desc_con:0.13,
     tarifas_luz:[
-      {n:'Luz 24H', te:0.188878, tp1:0.098, tp2:0.098, te_sin:0.1700, te_con:0.1643, desc_sin:0.10, desc_con:0.13, nota:'Precio único 24h sin permanencia'},
-      {n:'Luz 24h Mini (Segundos Domicilios)', te:0.28, tp1:0.093, tp2:0.027, te_sin:0.168, te_con:0.159, desc_sin:0.40, desc_con:0.43, max_kwh_mes:120, nota:'Segundos domicilios · Consumo inferior a 120 kWh/mes (dto. 30% + 10% sin SVA / 30% + 10% + 3% con SVA)'},
-      {n:'Solar Plus', te:0.164, tp1:0.091, tp2:0.091, te_sin:0.145, te_con:0.145, desc_sin:0.1158, desc_con:0.1158, nota:'Tarifa Solar con excedentes (+2€/mes Batería Virtual)', extra_bateria_virtual:2.00, nota_extra:'"Fuera de Andalucía y Extremadura el precio final es 0.153 €/kWh"'}
+      {
+        n:'Luz 24H', codigo:'021226 · Tarifa Luz 24h', peaje:'Pc ≤ 15 kW',
+        te:0.188878, tp1_mes:3.050, tp2_mes:3.050,
+        tp1:monthlyToDaily(3.050), tp2:monthlyToDaily(3.050),
+        te_sin:0.188878 * 0.90, te_con:0.188878 * 0.87,
+        desc_sin:0.10, desc_con:0.13,
+        vigencia:'03/12/2026 – 03/01/2027',
+        nota:'Precio único 24h sin permanencia · Compromiso precio 24 meses · Dto. 10%/13% válido 1 año (posteriormente base 0,188878 €/kWh)',
+        nota_extra:'🎄 Promo Navidad (021226): 100% dto. en TE durante 16 días (22 dic – 6 ene), no acumulable en esos días.'
+      },
+      {
+        n:'Tarifa Luz 3 Periodos', codigo:'021226 · Tarifa Luz 3 Periodos', peaje:'Pc ≤ 15 kW',
+        dh:true, indexada:false,
+        periodos:[
+          {p:'P1 (Punta)', te:0.295823},
+          {p:'P2 (Llano)', te:0.203597},
+          {p:'P3 (Valle)', te:0.161729}
+        ],
+        tp1_mes:2.849, tp2_mes:2.849,
+        tp1:monthlyToDaily(2.849), tp2:monthlyToDaily(2.849),
+        desc_sin:0, desc_con:0.03,
+        vigencia:'03/12/2026 – 03/01/2027',
+        nota:'Precio fijo 3 periodos sin permanencia · Compromiso precio 12 meses · Dto. 3% s/TE 1er año con mantenimiento (tras 1er año precio base)'
+      },
+      {
+        n:'Luz 24h Mini (Segundos Domicilios)', codigo:'021226 · Tarifa Luz 24h Mini', peaje:'Pc ≤ 15 kW',
+        te:0.280000, tp1_mes:2.849, tp2_mes:0.849,
+        tp1:monthlyToDaily(2.849), tp2:monthlyToDaily(0.849),
+        te_sin:0.280000 * 0.60, te_con:0.280000 * 0.57,
+        desc_sin:0.40, desc_con:0.43, max_kwh_mes:120,
+        vigencia:'03/12/2026 – 03/01/2027',
+        nota:'Segundos domicilios · Bloqueo operativo ≤ 120 kWh/mes (PDF: 30% s/1.500 kWh/año + 10% Base 1 año + 3% Servicio 1 año) · Compromiso 24m'
+      },
+      {
+        n:'Solar Plus', te:0.164, tp1:0.091, tp2:0.091,
+        te_sin:0.145, te_con:0.145, desc_sin:0.1158, desc_con:0.1158,
+        nota:'Tarifa Solar con excedentes (+2€/mes Batería Virtual · conservada vigente)',
+        extra_bateria_virtual:2.00,
+        nota_extra:'"Fuera de Andalucía y Extremadura el precio final es 0.153 €/kWh"'
+      }
     ],
     tarifas_gas:[
-      {n:'Gas Endesa RL1', tv:0.096, tf:0.25},
-      {n:'Gas Endesa RL2', tv:0.095, tf:0.486667},
-      {n:'Gas Endesa RL3', tv:0.094, tf:1.023333}
+      {
+        n:'Gas Endesa RL1', codigo:'021226 · Tarifa Gas RL.1',
+        tv:0.116500, tf:monthlyToDaily(7.50), tf_mes:7.50,
+        tv_base:0.116500, tf_base:monthlyToDaily(7.50),
+        tv_sin:0.116500 * 0.90, tf_sin:monthlyToDaily(7.50),
+        tv_con:0.116500 * 0.87, tf_con:monthlyToDaily(7.50),
+        desc_sin:0.10, desc_con:0.13, dto_aplica_tf:false,
+        nota:'Dto. 1er año s/TV: 10% Bienvenida / 13% con mant. (+3% Servicio) · TF sin dto. · Posteriormente base 0,116500 €/kWh · Dual Gas Península: +10% (+20% si ya tiene luz)'
+      },
+      {
+        n:'Gas Endesa RL2', codigo:'021226 · Tarifa Gas RL.2',
+        tv:0.116056, tf:monthlyToDaily(14.60), tf_mes:14.60,
+        tv_base:0.116056, tf_base:monthlyToDaily(14.60),
+        tv_sin:0.116056 * 0.90, tf_sin:monthlyToDaily(14.60),
+        tv_con:0.116056 * 0.87, tf_con:monthlyToDaily(14.60),
+        desc_sin:0.10, desc_con:0.13, dto_aplica_tf:false,
+        nota:'Dto. 1er año s/TV: 10% Bienvenida / 13% con mant. (+3% Servicio) · TF sin dto. · Posteriormente base 0,116056 €/kWh · Dual Gas Península: +10% (+20% si ya tiene luz)'
+      },
+      {
+        n:'Gas Endesa RL3', codigo:'021226 · Tarifa Gas RL.3',
+        tv:0.115500, tf:monthlyToDaily(30.70), tf_mes:30.70,
+        tv_base:0.115500, tf_base:monthlyToDaily(30.70),
+        tv_sin:0.115500 * 0.90, tf_sin:monthlyToDaily(30.70),
+        tv_con:0.115500 * 0.90, tf_con:monthlyToDaily(30.70),
+        desc_sin:0.10, desc_con:0.10, dto_aplica_tf:false,
+        nota:'Dto. 1er año s/TV: 10% Bienvenida (Salvo RL.3: NO aplica +3% Servicio) · TF sin dto. · Posteriormente base 0,115500 €/kWh · Dual Gas Península: +10%'
+      }
     ]
   },
   gana:{
@@ -8739,7 +8972,7 @@ const BASE = {
     imp_electrico:0.0511,
     tarifas_luz:[
       {n:'Plan 24 Horas', te:0.149, tp1:0.0990, tp2:0.0990, nota:'Precio unico 24h sin permanencia'},
-      {n:'Precio de Mercado', dh:true, periodos:[{p:'P1 (Punta)', te:0.184}, {p:'P2 (Llano)', te:0.196}, {p:'P3 (Valle)', te:0.274}], tp1:0.0760, tp2:0.0020, nota:'Coste de gestion (+5.00 €/mes)'}
+      {n:'Precio de Mercado', dh:true, indexada:true, periodos:[{p:'P1 (Punta)', te:0.184}, {p:'P2 (Llano)', te:0.196}, {p:'P3 (Valle)', te:0.274}], tp1:0.0760, tp2:0.0020, nota:'Coste de gestion (+5.00 €/mes)'}
     ],
     tarifas_gas:[
       {n:'Gana Gas RL1', tv:0.0903, tf:0.127667},
@@ -8760,16 +8993,23 @@ const BASE = {
     tarifas_luz:[
       {n:'Tarifa Tranquilísima', te:0.1399, tp1:0.091507, tp2:0.091507, solo_mantenimiento:false, nota:'Precio único 24h sin permanencia · 5 años precio fijo · Disponible con o sin servicio (Tu Asistente 24h) · Saldo Waylet'},
       {n:'Tarifa Solar (Batería Virtual)', te:0.1699, tp1:0.099726, tp2:0.099726, cuota_bateria_virtual:1.99, sva_luz:6.99, solo_mantenimiento:true, nota:'Tarifa para autoconsumo con placas (+1,99€/mes Batería Virtual) · Excedente 0,06 €/kWh · Solo con servicio · 60€ Waylet · Asistente 24h Plus 2 meses gratis (6,99€/mes)'},
-      {n:'Tarifa Indexada', dh:true, periodos:[{p:'P1 (Punta)', te:0.209000}, {p:'P2 (Llano)', te:0.221000}, {p:'P3 (Valle)', te:0.299000}], tp1:0.075903, tp2:0.001987, sva_luz:5.78, solo_mantenimiento:false, nota:'Tarifa variable indexada · CREP 0,025 €/kWh · Disponible con o sin servicio (Tu Asistente 24h) · 40€ / 60€ Regalo Saldo Waylet'},
+      {n:'Tarifa Indexada', dh:true, indexada:true, periodos:[{p:'P1 (Punta)', te:0.209000}, {p:'P2 (Llano)', te:0.221000}, {p:'P3 (Valle)', te:0.299000}], tp1:0.075903, tp2:0.001987, sva_luz:5.78, solo_mantenimiento:false, nota:'Tarifa variable indexada · CREP 0,025 €/kWh · Disponible con o sin servicio (Tu Asistente 24h) · 40€ / 60€ Regalo Saldo Waylet'},
       {n:'Tarifa Sin Horarios PYME (CIF)', te:0.1499, tp1:0.099726, tp2:0.099726, sva_luz:9.99, solo_mantenimiento:true, nota:'Tarifa 24h Autónomos y Pymes (CIF) · Solo con servicio (Asistente 24h Pyme 9,99€/mes) · 60€ Saldo Waylet'}
     ],
     tarifas_gas:[
-      {n:'Gas Ahorro RL1', tv:0.0899, tf:0.230000, nota:'Peaje RL.1 hasta 5.000 kWh/año · Fijo 6,90 €/mes · Con y sin servicio (Tu Asistente Gas 9,08 €/mes)'},
-      {n:'Gas Ahorro RL2', tv:0.0899, tf:0.463333, nota:'Peaje RL.2 de 5.000 a 15.000 kWh/año · Fijo 13,90 €/mes · Con y sin servicio'},
-      {n:'Gas Ahorro RL3', tv:0.0899, tf:0.763333, nota:'Peaje RL.3 más de 15.000 kWh/año · Fijo 22,90 €/mes · Con y sin servicio'}
+      {n:'Gas Ahorro RL1', tv:0.0899, tf:0.230000, tf_mes:6.90, nota:'Peaje RL.1 hasta 5.000 kWh/año · Fijo 6,90 €/mes · Con y sin servicio (Tu Asistente Gas 9,08 €/mes)'},
+      {n:'Gas Ahorro RL2', tv:0.0899, tf:0.463333, tf_mes:13.90, nota:'Peaje RL.2 de 5.000 a 15.000 kWh/año · Fijo 13,90 €/mes · Con y sin servicio'},
+      {n:'Gas Ahorro RL3', tv:0.0899, tf:0.763333, tf_mes:22.90, nota:'Peaje RL.3 más de 15.000 kWh/año · Fijo 22,90 €/mes · Con y sin servicio'}
     ]
   }
 };
+
+function getCatalogTariff(cia, tariffName, supplyType = 'luz') {
+  const company = RATES[cia];
+  if (!company) return null;
+  const list = supplyType === 'gas' ? (company.tarifas_gas || []) : (company.tarifas_luz || []);
+  return list.find(t => t.n === tariffName) || null;
+}
 
 // Map of company logos (disabled)
 
@@ -11860,12 +12100,34 @@ function renderCondiciones(){
       <th style="width:42%;">Tarifa</th><th style="width:18%;">Precio Base</th><th style="width:20%;">Sin mantenimiento</th><th style="width:20%;">Con mantenimiento</th>
     </tr></thead><tbody>`;
     activeTarifasLuz.forEach(t=>{
-      if(t.dh===true && t.periodos){
-        // Tarifa con discriminacion horaria
-        htmlLuz += `<tr><td><strong>${t.n}</strong><br><span class="badge-dh">Discriminacion Horaria</span> <span class="badge-dh" style="background:rgba(16,185,129,0.08);color:#10b981;border-color:rgba(16,185,129,0.2);">Precio variable indexado</span>${t.nota?`<br><span style="font-size:13px;color:var(--t3)">${t.nota}</span>`:''}</td>
-          <td class="price-base"><div style="font-size:13px;color:var(--t3);margin-bottom:4px">Varia:</div>${t.periodos.map(p=>`<div>${p.p}: <strong>${p.te.toFixed(3)}</strong></div>`).join('')}</td>
-          <td><span style="color:var(--t3)">igual</span></td><td><span style="color:var(--t3)">igual</span></td></tr>`;
-      } else if(t.te!==null){
+      if (t.indexada_sin_fijo === true) {
+        htmlLuz += `<tr><td><strong>${t.n}</strong>${t.codigo?` <span style="font-size:11px;color:var(--t3);font-weight:600;">(${t.codigo})</span>`:''}<br><span class="badge-dh" style="background:rgba(16,185,129,0.08);color:#047857;border-color:rgba(16,185,129,0.25);">Indexada a mercado</span>${t.nota?`<br><span style="font-size:12.5px;color:var(--t3)">${t.nota}</span>`:''}</td>
+          <td class="price-base"><strong>Indexada</strong><br><span style="font-size:11px;color:var(--t3);">Precio mercado</span></td>
+          <td><span style="color:var(--t3)">Indexada</span></td>
+          <td><span style="color:var(--t3)">Indexada</span></td></tr>`;
+      } else if(t.dh===true && t.periodos){
+        // Tarifa con discriminacion horaria (fija 3 periodos o variable indexada)
+        const isIdx = t.indexada === true;
+        const dSin = t.desc_sin || 0;
+        const dCon = t.desc_con || 0;
+        const badgeHtml = isIdx
+          ? `<span class="badge-dh">Discriminacion Horaria</span> <span class="badge-dh" style="background:rgba(16,185,129,0.08);color:#10b981;border-color:rgba(16,185,129,0.2);">Precio variable indexado</span>`
+          : `<span class="badge-dh">Discriminacion Horaria</span> <span class="badge-dh" style="background:rgba(37,99,235,0.08);color:#2563eb;border-color:rgba(37,99,235,0.2);">Precio fijo 3 periodos</span>`;
+        const baseLines = t.periodos.map(p=>`<div>${p.p}: <strong>${fmtPriceDec(p.te, 3, 6)}</strong></div>`).join('');
+        const sinLines = dSin > 0
+          ? t.periodos.map(p=>`<div>${p.p.split(' ')[0]}: <span class="price-sin">${fmtPriceDec(p.te * (1 - dSin), 4, 6)}</span></div>`).join('')
+          : `<span style="color:var(--t3)">igual</span>`;
+        const conLines = dCon > 0
+          ? t.periodos.map(p=>`<div>${p.p.split(' ')[0]}: <span class="price-con">${fmtPriceDec(p.te * (1 - dCon), 4, 6)}</span></div>`).join('')
+          : `<span style="color:var(--t3)">igual</span>`;
+        const dtoDhLine = (!isIdx && (dSin > 0 || dCon > 0))
+          ? `<br><span style="font-size:12px;color:var(--t3)">Dto. s/TE (1er año): ${(dSin*100).toFixed(0)}% / ${(dCon*100).toFixed(0)}%</span>`
+          : '';
+        htmlLuz += `<tr><td><strong>${t.n}</strong>${t.codigo?` <span style="font-size:11px;color:var(--t3);font-weight:600;">(${t.codigo})</span>`:''}<br>${badgeHtml}${t.nota?`<br><span style="font-size:12.5px;color:var(--green);font-weight:600">✓ ${t.nota}</span>`:''}${dtoDhLine}</td>
+          <td class="price-base">${baseLines}</td>
+          <td>${sinLines}</td>
+          <td>${conLines}</td></tr>`;
+      } else if(t.te!==null && t.te!==undefined){
         const dSin = t.desc_sin !== undefined ? t.desc_sin : (r.desc_sin || 0);
         const dCon = t.desc_con !== undefined ? t.desc_con : (r.desc_con || 0);
         const teSin = t.te_sin !== undefined ? t.te_sin : (dSin>0 ? t.te*(1-dSin) : t.te);
@@ -11901,12 +12163,12 @@ function renderCondiciones(){
                   🏠 Segundos domicilios
                 </span>
                 <span style="font-size:10.5px;font-weight:700;color:#dc2626;background:rgba(220,38,38,0.08);padding:2px 7px;border-radius:4px;border:1px solid rgba(220,38,38,0.2);display:inline-flex;align-items:center;gap:3px;">
-                  ⚠️ Máx. ${t.max_kwh_mes} kWh/mes (no aplicable si supera ${t.max_kwh_mes} kWh/mes)
+                  ⚠️ Máx. ${t.max_kwh_mes} kWh/mes (PDF: 30% s/1.500 kWh/año)
                 </span>
               </div>
             </div>`;
         }
-        let dtoText = `Dto: ${(dSin*100).toFixed(0)}% / ${teCon?(dCon*100).toFixed(0)+'%':'—'}`;
+        let dtoText = `Dto: ${(dSin*100).toFixed(0)}% / ${teCon?(dCon*100).toFixed(0)+'%':'—'}${t.dto_aplica_tp ? ' (aplica sobre TE y TP)' : ''}`;
         if (id === 'repsol') {
           dtoText = `Dto: 0% / 0% (Precios iguales sin y con mantenimiento)`;
         } else if (t.solo_mantenimiento) {
@@ -11915,6 +12177,8 @@ function renderCondiciones(){
           dtoText = `Dto: 12% / 12% (+2€/mes Batería Virtual)`;
         } else if (t.max_kwh_mes) {
           dtoText = `Dto: 40% (30% + 10%) / 43% (30% + 10% + 3%) · Solo consumo ≤ ${t.max_kwh_mes} kWh/mes`;
+        } else if (id === 'endesa' && t.n === 'Luz 24H') {
+          dtoText = `Dto. 1er año: 10% sin mant. / 13% con mant. (tras 1er año: precio base 0,188878 €/kWh)`;
         }
         let sinMantHtml = '';
         if (id === 'repsol') {
@@ -11922,13 +12186,12 @@ function renderCondiciones(){
         } else if (t.solo_mantenimiento) {
           sinMantHtml = '<span style="color:#dc2626;font-size:15px;font-weight:900;display:inline-block;" title="Prohibido tramitar sin servicio">❌</span>';
         } else if (teSin !== t.te) {
-          const teSinDisp = (teSin.toString().split('.')[1]?.length > 3) ? teSin.toString() : teSin.toFixed(3);
-          sinMantHtml = `<span class="price-sin">${teSinDisp}</span>`;
+          sinMantHtml = `<span class="price-sin">${fmtPriceDec(teSin, 4, 6)}</span>`;
         } else {
           sinMantHtml = '<span style="color:var(--t3)">igual</span>';
         }
-        const teBaseDisp = (t.te.toString().split('.')[1]?.length > 3) ? t.te.toString() : t.te.toFixed(3);
-        const teConDisp = teCon ? ((teCon.toString().split('.')[1]?.length > 3) ? teCon.toString() : teCon.toFixed(3)) : '';
+        const teBaseDisp = fmtPriceDec(t.te, 3, 6);
+        const teConDisp = teCon ? fmtPriceDec(teCon, 4, 6) : '';
         let conMantHtml = '';
         if (id === 'repsol') {
           conMantHtml = '<span style="color:var(--t3)">igual</span>';
@@ -11939,7 +12202,7 @@ function renderCondiciones(){
         } else {
           conMantHtml = '<span style="color:var(--t3)">igual</span>';
         }
-        htmlLuz += `<tr><td><strong>${t.n}</strong>${t.nota?`<br><span style="font-size:13px;color:var(--green);font-weight:600">✓ ${t.nota}</span>`:''}${extraNoteHtml}${temporalBannerHtml}<br><span style="font-size:12px;color:var(--t3)">${dtoText}</span></td>
+        htmlLuz += `<tr><td><strong>${t.n}</strong>${t.peaje?` <span style="font-size:11px;color:var(--t3);font-weight:600;">[${t.peaje}]</span>`:''}${t.nota?`<br><span style="font-size:12.5px;color:var(--green);font-weight:600">✓ ${t.nota}</span>`:''}${extraNoteHtml}${temporalBannerHtml}<br><span style="font-size:12px;color:var(--t3)">${dtoText}</span></td>
           <td class="price-base">${teBaseDisp}</td>
           <td>${sinMantHtml}</td>
           <td>${conMantHtml}</td>
@@ -11947,24 +12210,14 @@ function renderCondiciones(){
       }
     });
     let potHtml = '';
-    if (id === 'iberdrola') {
-      const potLines = activeTarifasLuz.map((t, idx) => {
-        const v1 = (t.tp1 !== undefined ? t.tp1 : r.tp1);
-        const v2 = (t.tp2 !== undefined ? t.tp2 : r.tp2);
-        const p1 = (v1.toString().split('.')[1]?.length > 3) ? v1.toString() : v1.toFixed(3);
-        const p2 = (v2.toString().split('.')[1]?.length > 3) ? v2.toString() : v2.toFixed(3);
-        const marginStyle = idx > 0 ? 'margin-top:2px;display:inline-block;' : '';
-        return `<span style="${marginStyle}">• <strong>${t.n}:</strong> TP1 ${p1} · TP2 ${p2} €/kW·día</span>`;
-      });
-      potHtml = potLines.join('<br>');
-    } else if (id === 'repsol') {
+    if (id === 'repsol') {
       const potLinesRepsol = activeTarifasLuz.map((t, idx) => {
         const marginStyle = idx > 0 ? 'margin-top:2px;display:inline-block;' : '';
         if (t.n === 'Tarifa Tranquilísima') {
           return `<span style="${marginStyle}">Potencia Tranquilísima: TP1 0,0915 · TP2 0,0915 €/kW·día (33,40 €/kW·año)</span>`;
         }
-        const p1 = (t.tp1.toString().split('.')[1]?.length > 3) ? t.tp1.toString().replace('.', ',') : t.tp1.toFixed(3).replace('.', ',');
-        const p2 = (t.tp2.toString().split('.')[1]?.length > 3) ? t.tp2.toString().replace('.', ',') : t.tp2.toFixed(3).replace('.', ',');
+        const p1 = fmtPriceDec(t.tp1, 3, 6).replace('.', ',');
+        const p2 = fmtPriceDec(t.tp2, 3, 6).replace('.', ',');
         return `<span style="${marginStyle}">Potencia ${t.n}: TP1 ${p1} · TP2 ${p2} €/kW·día</span>`;
       });
       potHtml = potLinesRepsol.join('<br>');
@@ -11972,10 +12225,17 @@ function renderCondiciones(){
       const potLinesStd = activeTarifasLuz.map((t, idx) => {
         const v1 = (t.tp1 !== undefined ? t.tp1 : r.tp1);
         const v2 = (t.tp2 !== undefined ? t.tp2 : r.tp2);
-        const p1 = (v1.toString().split('.')[1]?.length > 3) ? v1.toString() : v1.toFixed(3);
-        const p2 = (v2.toString().split('.')[1]?.length > 3) ? v2.toString() : v2.toFixed(3);
+        const p1 = fmtPriceDec(v1, 4, 6);
+        const p2 = fmtPriceDec(v2, 4, 6);
+        let origUnit = '';
+        if (t.tp1_anual !== undefined && t.tp2_anual !== undefined) {
+          origUnit = ` <span style="color:var(--t3);">(${t.tp1_anual.toFixed(2)} / ${t.tp2_anual.toFixed(2)} €/kW·año ÷ 365)</span>`;
+        } else if (t.tp1_mes !== undefined && t.tp2_mes !== undefined) {
+          origUnit = ` <span style="color:var(--t3);">(${fmtPriceDec(t.tp1_mes, 3, 6)} / ${fmtPriceDec(t.tp2_mes, 3, 6)} €/kW·mes × 12/365)</span>`;
+        }
+        const dtoTpTag = t.dto_aplica_tp ? ` <span style="color:var(--green);font-weight:700;">[Dto. 15%/20% s/TP]</span>` : '';
         const marginStyle = idx > 0 ? 'margin-top:2px;display:inline-block;' : '';
-        return `<span style="${marginStyle}">Potencia ${t.n}: TP1 ${p1} · TP2 ${p2} €/kW·día</span>`;
+        return `<span style="${marginStyle}">• <strong>${t.n}:</strong> TP1 ${p1} · TP2 ${p2} €/kW·día${origUnit}${dtoTpTag}</span>`;
       });
       potHtml = potLinesStd.join('<br>');
     }
@@ -12068,29 +12328,50 @@ function renderCondiciones(){
     </tr></thead><tbody>`;
     activeTarifasGas.forEach(t=>{
       if (t.tv_sin !== undefined && t.tv_con !== undefined) {
-        const tvBaseDisp = t.tv_base || t.tv;
-        const tvSinDisp = (t.tv_sin.toString().split('.')[1]?.length > 4) ? t.tv_sin.toString() : t.tv_sin.toFixed(4);
-        const tvConDisp = (t.tv_con.toString().split('.')[1]?.length > 4) ? t.tv_con.toString() : t.tv_con.toFixed(4);
-        const tfFmt = (t.tf.toString().split('.')[1]?.length > 3) ? t.tf.toFixed(6).replace(/0+$/, '') : t.tf.toFixed(3);
-        const tfMesFmt = (t.tf * 30).toFixed(2);
-        
+        const tvBaseDisp = fmtPriceDec(t.tv_base || t.tv, 4, 6);
+        const tvSinDisp = fmtPriceDec(t.tv_sin, 4, 6);
+        const tvConDisp = fmtPriceDec(t.tv_con, 4, 6);
+        const dSinPct = Math.round((t.desc_sin || 0) * 100);
+        const dConPct = Math.round((t.desc_con || 0) * 100);
+        const hasTfDto = t.dto_aplica_tf === true && t.tf_sin !== undefined && t.tf_con !== undefined;
+        let tfDayCell = '';
+        let tfMesCell = '';
+        if (hasTfDto) {
+          const tfBaseMes = t.tf_mes !== undefined ? t.tf_mes : (t.tf_base || t.tf) * AVG_DAYS_PER_MONTH;
+          const mesSin = t.tf_mes_sin !== undefined ? t.tf_mes_sin : t.tf_sin * AVG_DAYS_PER_MONTH;
+          const mesCon = t.tf_mes_con !== undefined ? t.tf_mes_con : t.tf_con * AVG_DAYS_PER_MONTH;
+          tfDayCell = `<div style="font-size:12.5px;">${fmtPriceDec(t.tf_sin, 4, 6)} <span style="font-size:10.5px;color:var(--t3);">(sin)</span></div>
+            <div style="font-size:12.5px;margin-top:2px;">${fmtPriceDec(t.tf_con, 4, 6)} <span style="font-size:10.5px;color:var(--green);font-weight:700;">(con)</span></div>`;
+          tfMesCell = `<div style="font-size:12.5px;">${mesSin.toFixed(2)} € <span style="font-size:10.5px;color:var(--t3);">(sin)</span></div>
+            <div style="font-size:12.5px;margin-top:2px;font-weight:700;color:var(--green);">${mesCon.toFixed(2)} € <span style="font-size:10.5px;">(con)</span></div>
+            <div style="font-size:10.5px;color:var(--t3);">Base: ${tfBaseMes.toFixed(2)} €/mes</div>`;
+        } else {
+          const tfMesVal = t.tf_mes !== undefined ? t.tf_mes : t.tf * AVG_DAYS_PER_MONTH;
+          tfDayCell = `${fmtPriceDec(t.tf, 4, 6)}`;
+          tfMesCell = `${tfMesVal.toFixed(2)} €${t.tf_mes !== undefined ? '<br><span style="font-size:10.5px;color:var(--t3);">(original €/mes)</span>' : ''}`;
+        }
+        const dtoScopeLabel = hasTfDto
+          ? `Base TV: ${tvBaseDisp} €/kWh · Dto. TF y TV: ${dSinPct}% sin mant. / ${dConPct}% con mant.`
+          : `Base TV: ${tvBaseDisp} €/kWh · Dto. TV: ${dSinPct}% sin mant. / ${dConPct}% con mant.`;
         htmlGas += `<tr>
           <td>
-            <strong>${t.n}</strong><br>
-            <span style="font-size:11.5px;color:var(--t3);">Base TV: ${tvBaseDisp} €/kWh · Dto. TV: 10% sin mant. / 15% con mant.</span><br>
-            <span style="font-size:11px;color:var(--t3);font-style:italic;">*Término fijo y servicio sin descuento</span>
+            <strong>${t.n}</strong>${t.codigo?` <span style="font-size:11px;color:var(--t3);font-weight:600;">(${t.codigo})</span>`:''}<br>
+            <span style="font-size:11.5px;color:var(--t3);">${dtoScopeLabel}</span>
+            ${t.nota ? `<br><span style="font-size:11px;color:var(--t3);font-style:italic;">${t.nota}</span>` : ''}
           </td>
           <td>
             <div style="font-size:13px;"><span class="price-sin">${tvSinDisp}</span> <span style="font-size:10.5px;color:var(--t3);">(sin)</span></div>
             <div style="font-size:13px;margin-top:2px;"><span class="price-con">${tvConDisp}</span> <span style="font-size:10.5px;color:var(--green);font-weight:700;">(con)</span></div>
           </td>
-          <td>${tfFmt}</td>
-          <td>${tfMesFmt} €</td>
+          <td>${tfDayCell}</td>
+          <td>${tfMesCell}</td>
         </tr>`;
       } else {
-        const tvFmt = (t.tv.toString().split('.')[1]?.length > 4) ? t.tv.toString() : ((t.tv % 0.001 === 0) ? t.tv.toFixed(3) : t.tv.toFixed(4));
-        const tfFmt = (t.tf.toString().split('.')[1]?.length > 3) ? t.tf.toFixed(6).replace(/0+$/, '') : t.tf.toFixed(3);
-        htmlGas += `<tr><td><strong>${t.n}</strong></td><td><span class="price-sin">${tvFmt}</span></td><td>${tfFmt}</td><td>${(t.tf*30).toFixed(2)} €</td></tr>`;
+        const tvFmt = fmtPriceDec(t.tv, 4, 6);
+        const tfFmt = fmtPriceDec(t.tf, 4, 6);
+        const tfMesVal = t.tf_mes !== undefined ? t.tf_mes : (t.tf * AVG_DAYS_PER_MONTH);
+        const mesSuffix = t.tf_mes !== undefined ? '<br><span style="font-size:10.5px;color:var(--t3);">(original €/mes)</span>' : '<br><span style="font-size:10.5px;color:var(--t3);">(med. 365/12)</span>';
+        htmlGas += `<tr><td><strong>${t.n}</strong>${t.codigo?` <span style="font-size:11px;color:var(--t3);font-weight:600;">(${t.codigo})</span>`:''}${t.nota?`<br><span style="font-size:11.5px;color:var(--t3);">${t.nota}</span>`:''}</td><td><span class="price-sin">${tvFmt}</span></td><td>${tfFmt}</td><td>${tfMesVal.toFixed(2)} €${mesSuffix}</td></tr>`;
       }
     });
     let svaGasHtml = '';
@@ -12886,12 +13167,24 @@ function clearCurrentCompModality() {
   calcComp();
 }
 
-function resolveOfferCatalogTariffName(cia, offType, mode, isCif, excedente, band) {
+function resolveOfferCatalogTariffName(cia, offType, mode, isCif, excedente, band, pot1 = 0) {
+  const is21TD = pot1 > 10 && pot1 <= 15;
   if (mode === 'luz') {
-    if (cia === 'iberdrola') return 'Plan Especial';
-    if (cia === 'naturgy') return isCif ? 'Fijo Luz 24h (CIF)' : 'Por Uso Luz';
+    if (cia === 'iberdrola') {
+      if (offType === 'impulsa_24h') return 'Impulsa 24h';
+      if (offType === 'estable') return 'Plan Estable';
+      if (offType === 'supertranquilidad') return 'Plan Supertranquilidad';
+      if (offType === 'hogar_especial') return 'Plan Hogar Especial';
+      if (offType === 'exclusivo_21td') return 'Plan Exclusivo 15%TE/TP (2.1TD 10-15 kW)';
+      return is21TD ? 'Plan Especial 2.1TD (10-15 kW)' : 'Plan Especial';
+    }
+    if (cia === 'naturgy') {
+      if (offType === 'naturgy_noche') return 'Tarifa Noche Luz ECO';
+      return isCif ? 'Fijo Luz 24h (CIF)' : 'Por Uso Luz';
+    }
     if (cia === 'endesa') {
       if (offType === 'endesa_mini') return 'Luz 24h Mini (Segundos Domicilios)';
+      if (offType === 'endesa_3p') return 'Tarifa Luz 3 Periodos';
       return excedente > 0 ? 'Solar Plus' : 'Luz 24H';
     }
     if (cia === 'gana') {
@@ -13008,11 +13301,19 @@ function calcComp(){
   }
 
     let offers = [];
+  const is21TD = pot1 > 10 && pot1 <= 15;
   if (compMode === 'luz') {
     offers = [
       { id: 'iberdrola', type: 'especial' },
+      { id: 'iberdrola', type: 'impulsa_24h' },
+      { id: 'iberdrola', type: 'estable' },
+      { id: 'iberdrola', type: 'supertranquilidad' },
+      { id: 'iberdrola', type: 'hogar_especial' },
+      ...(is21TD ? [{ id: 'iberdrola', type: 'exclusivo_21td' }] : []),
       { id: 'naturgy', type: 'standard' },
+      { id: 'naturgy', type: 'naturgy_noche' },
       { id: 'endesa', type: 'standard' },
+      { id: 'endesa', type: 'endesa_3p' },
       { id: 'endesa', type: 'endesa_mini' },
       { id: 'gana', type: 'gana_24h' },
       { id: 'gana', type: 'gana_mercado' },
@@ -13033,145 +13334,115 @@ function calcComp(){
   offers = offers
     .map(off => ({
       ...off,
-      baseTariffName: resolveOfferCatalogTariffName(off.id, off.type, compMode, isCif, excedente, band)
+      baseTariffName: resolveOfferCatalogTariffName(off.id, off.type, compMode, isCif, excedente, band, pot1)
     }))
     .filter(off => isTariffAllowedForModality(off.id, off.baseTariffName, compClientType, compMode));
 
   const totalKwhPre = kwh1 + kwh2 + kwh3;
-  const consumoMensualKwh = dias > 0 ? (totalKwhPre / dias) * 30 : totalKwhPre;
+  // Equivalencia calendario oficial (365/12 = 30,4167 días/mes) para estimación mensual sobre cualquier periodo
+  const consumoMensualKwh = dias > 0 ? (totalKwhPre * (DAYS_PER_YEAR / dias)) / MONTHS_PER_YEAR : totalKwhPre;
 
   const results=offers.map(off=>{
     const cia = off.id;
     const key = cia + '_' + off.type;
     const baseTariffName = off.baseTariffName;
+    const catTariff = getCatalogTariff(cia, baseTariffName, compMode);
     const isPlanAhoraLocked = (compMode === 'luz' && off.type === 'ahora' && !useSva);
     const isRepsolLuzLocked = (compMode === 'luz' && cia === 'repsol' && !useSva && off.type !== 'repsol_indexada') && (isCif || (excedente > 0));
     const isEndesaMiniLocked = (compMode === 'luz' && off.type === 'endesa_mini' && consumoMensualKwh > 120);
     const isLocked = isPlanAhoraLocked || isRepsolLuzLocked || isEndesaMiniLocked;
     let r={...RATES[cia]};
-    if (cia === 'iberdrola' && compMode === 'luz') {
-      r.name = 'Iberdrola Plan Especial';
-      r.tp1 = 0.108;
-      r.tp2 = 0.108;
-      r.te_sin = 0.153;
-      r.te_con = 0.144;
-      r.desc_sin = 0.15;
-      r.desc_con = 0.20;
-      r.tarifas_luz = [
-        {n:'Plan Especial', te:0.181125, tp1:0.108, tp2:0.108, te_sin:0.153, te_con:0.144, desc_sin:0.15, desc_con:0.20, nota:'Precio único 24h sin permanencia'}
-      ];
+
+    // Sincronizar los parámetros del resultado directamente desde el catálogo compartido BASE
+    if (compMode === 'luz' && catTariff) {
+      r.name = `${RATES[cia].name} ${catTariff.n}`;
+      r.tp1 = catTariff.tp1 !== undefined ? catTariff.tp1 : r.tp1;
+      r.tp2 = catTariff.tp2 !== undefined ? catTariff.tp2 : r.tp2;
+      if (catTariff.sva_luz !== undefined) r.sva_luz = catTariff.sva_luz;
+      if (catTariff.desc_sin !== undefined) r.desc_sin = catTariff.desc_sin;
+      if (catTariff.desc_con !== undefined) r.desc_con = catTariff.desc_con;
+      if (cia === 'iberdrola' && off.type === 'hogar_especial' && is21TD && catTariff.te_sin_21td !== undefined) {
+        r.te_sin = catTariff.te_sin_21td;
+        r.te_con = catTariff.te_con_21td;
+      } else {
+        if (catTariff.te_sin !== undefined) r.te_sin = catTariff.te_sin;
+        else if (catTariff.te !== undefined) r.te_sin = catTariff.te;
+        if (catTariff.te_con !== undefined) r.te_con = catTariff.te_con;
+        else if (catTariff.te !== undefined) r.te_con = catTariff.te;
+      }
+      if (catTariff.extra_bateria_virtual) r.coste_bateria_virtual_activa = catTariff.extra_bateria_virtual;
+      if (catTariff.cuota_bateria_virtual) r.coste_bateria_virtual_activa = catTariff.cuota_bateria_virtual;
+      r.tarifas_luz = [catTariff];
     }
-    if (cia === 'naturgy' && isCif && compMode === 'luz') {
-      r.name = 'Naturgy Fijo Luz 24h (CIF)';
-      r.tp1 = 0.122;
-      r.tp2 = 0.043;
-      r.te_sin = 0.209;
-      r.te_con = 0.209;
-      r.tarifas_luz = [
-        {n:'Fijo Luz 24h (CIF)', te:0.209, tp1:0.122, tp2:0.043, nota:'Tarifa especial para CIF'}
-      ];
-    }
-    if (cia === 'endesa' && off.type === 'endesa_mini' && compMode === 'luz') {
-      r.name = 'Endesa Luz 24h Mini (Segundos Domicilios)';
-      r.tp1 = 0.093;
-      r.tp2 = 0.027;
-      r.te_sin = 0.168;
-      r.te_con = 0.159;
-      r.desc_sin = 0.40;
-      r.desc_con = 0.43;
-      r.tarifas_luz = [
-        {n:'Luz 24h Mini (Segundos Domicilios)', te:0.28, tp1:0.093, tp2:0.027, te_sin:0.168, te_con:0.159, desc_sin:0.40, desc_con:0.43, max_kwh_mes:120, nota:'Segundos domicilios · Consumo inferior a 120 kWh/mes (dto. 30% + 10% sin SVA / 30% + 10% + 3% con SVA)'}
-      ];
-    } else if (cia === 'endesa' && off.type === 'standard' && excedente > 0 && compMode === 'luz') {
-      r.name = 'Endesa Solar Plus';
-      r.tp1 = 0.091;
-      r.tp2 = 0.091;
-      r.te_sin = 0.145;
-      r.te_con = 0.145;
-      r.precio_excedente = 0.06;
-      r.desc_sin = 0.1158;
-      r.desc_con = 0.1158;
-      r.coste_bateria_virtual_activa = 2.00;
-      r.tarifas_luz = [
-        {n:'Solar Plus', te:0.164, tp1:0.091, tp2:0.091, te_sin:0.145, te_con:0.145, desc_sin:0.1158, desc_con:0.1158, nota:'Tarifa Solar Plus con excedentes (+2€/mes Batería Virtual)', extra_bateria_virtual:2.00, nota_extra:'"Fuera de Andalucía y Extremadura el precio final es 0.153 €/kWh"'}
-      ];
-    }
-    if (cia === 'repsol' && isCif && compMode === 'luz') {
-      r.name = 'Repsol Tarifa Sin Horarios PYME (CIF)';
-      r.tp1 = 0.099726;
-      r.tp2 = 0.099726;
-      r.te_sin = 0.1499;
-      r.te_con = 0.1499;
-      r.sva_luz = 9.99;
-      r.tarifas_luz = [
-        {n:'Tarifa Sin Horarios PYME (CIF)', te:0.1499, tp1:0.099726, tp2:0.099726, sva_luz:9.99, solo_mantenimiento:true, nota:'Tarifa especial 24h para CIF / Pymes · Solo con servicio (Asistente 24h Pyme 9,99€/mes) · 60€ Regalo Saldo Waylet'}
-      ];
-    } else if (cia === 'repsol' && !isCif && excedente > 0 && off.type === 'standard' && compMode === 'luz') {
-      r.name = 'Repsol Solar';
-      r.tp1 = 0.099726;
-      r.tp2 = 0.099726;
-      r.te_sin = 0.1699;
-      r.te_con = 0.1699;
-      r.precio_excedente = 0.06;
-      r.sva_luz = 6.99;
-      r.coste_bateria_virtual_activa = 1.99;
-      r.tarifas_luz = [
-        {n:'Tarifa Solar (Batería Virtual)', te:0.1699, tp1:0.099726, tp2:0.099726, cuota_bateria_virtual:1.99, sva_luz:6.99, solo_mantenimiento:true, nota:'Tarifa para autoconsumo con placas (+1,99€/mes Batería Virtual) · Excedente 0,06 €/kWh · Solo con servicio · 60€ Waylet · Asistente 24h Plus 2 meses gratis (6,99€/mes)'}
-      ];
-    }
-    
+
     // Potencia y energia
     let luzPot = 0;
     let luzP1 = 0;
     let luzP2 = 0;
     let luzP3 = 0;
+    let appliedTp1 = r.tp1;
+    let appliedTp2 = r.tp2;
+    let appliedPeriodRates = null;
     let costeGestion = 0;
     
     const currentTe = useSva ? r.te_con : r.te_sin;
-    
+
+    // Si el descuento también aplica al término de potencia (ej. Iberdrola Plan Exclusivo 15%TE/TP 2.1TD)
+    if (compMode === 'luz' && catTariff && catTariff.dto_aplica_tp) {
+      const dtoTp = useSva ? (catTariff.desc_con || 0) : (catTariff.desc_sin || 0);
+      appliedTp1 = r.tp1 * (1 - dtoTp);
+      appliedTp2 = r.tp2 * (1 - dtoTp);
+    }
+
     if (cia === 'gana' && off.type === 'gana_mercado') {
-      // Cambiar el nombre de la compañia para reflejar la tarifa en uso
       r.name = isCif ? 'Gana Energia Precio de Mercado (Precio CIF)' : 'Gana Energia Precio de Mercado';
-      // Usar tarifa indexada "Precio de Mercado" para Gana Energia
-      luzPot = (pot1 * 0.076 + pot2 * 0.002) * dias;
-      luzP1 = kwh1 * 0.184;
-      luzP2 = kwh2 * 0.196;
-      luzP3 = kwh3 * 0.274;
-      costeGestion = (5.00 / 30) * dias;
+      appliedTp1 = catTariff ? catTariff.tp1 : 0.076;
+      appliedTp2 = catTariff ? catTariff.tp2 : 0.002;
+      const pRates = catTariff && catTariff.periodos ? catTariff.periodos.map(p => p.te) : [0.184, 0.196, 0.274];
+      appliedPeriodRates = pRates;
+      luzPot = (pot1 * appliedTp1 + pot2 * appliedTp2) * dias;
+      luzP1 = kwh1 * pRates[0];
+      luzP2 = kwh2 * pRates[1];
+      luzP3 = kwh3 * pRates[2];
+      costeGestion = monthlyToDaily(5.00) * dias;
     } else if (cia === 'repsol' && off.type === 'repsol_indexada') {
       r.name = isCif ? 'Repsol Tarifa Indexada (Precio CIF)' : 'Repsol Tarifa Indexada';
-      r.tp1 = 0.075903;
-      r.tp2 = 0.001987;
-      luzPot = (pot1 * 0.075903 + pot2 * 0.001987) * dias;
-      luzP1 = kwh1 * 0.209;
-      luzP2 = kwh2 * 0.221;
-      luzP3 = kwh3 * 0.299;
+      appliedTp1 = catTariff ? catTariff.tp1 : 0.075903;
+      appliedTp2 = catTariff ? catTariff.tp2 : 0.001987;
+      const pRates = catTariff && catTariff.periodos ? catTariff.periodos.map(p => p.te) : [0.209, 0.221, 0.299];
+      appliedPeriodRates = pRates;
+      luzPot = (pot1 * appliedTp1 + pot2 * appliedTp2) * dias;
+      luzP1 = kwh1 * pRates[0];
+      luzP2 = kwh2 * pRates[1];
+      luzP3 = kwh3 * pRates[2];
       costeGestion = 0;
-    } else if (cia === 'gana' && off.type === 'gana_24h') {
-      // Usar tarifa plana estandar "Plan Online 24h" para Gana Energia
-      r.name = isCif ? 'Gana Energia 24h (Precio CIF)' : 'Gana Energia 24h';
-      luzPot = (pot1 * r.tp1 + pot2 * r.tp2) * dias;
-      luzP1 = kwh1 * currentTe;
-      luzP2 = kwh2 * currentTe;
-      luzP3 = kwh3 * currentTe;
+    } else if (compMode === 'luz' && catTariff && catTariff.dh === true && catTariff.periodos) {
+      // Tarifas fijas con discriminación horaria de 3 periodos (Endesa Tarifa Luz 3 Periodos, Naturgy Tarifa Noche Luz ECO)
+      const dtoDh = useSva ? (catTariff.desc_con || 0) : (catTariff.desc_sin || 0);
+      const pRates = catTariff.periodos.map(p => p.te * (1 - dtoDh));
+      appliedPeriodRates = pRates;
+      luzPot = (pot1 * appliedTp1 + pot2 * appliedTp2) * dias;
+      luzP1 = kwh1 * pRates[0];
+      luzP2 = kwh2 * pRates[1];
+      luzP3 = kwh3 * pRates[2];
     } else {
-      // Tarifa plana / estandar de la compañia
-      luzPot = (pot1 * r.tp1 + pot2 * r.tp2) * dias;
+      // Tarifa plana 24h / estándar de la compañía
+      luzPot = (pot1 * appliedTp1 + pot2 * appliedTp2) * dias;
       luzP1 = kwh1 * currentTe;
       luzP2 = kwh2 * currentTe;
       luzP3 = kwh3 * currentTe;
-      if (cia === 'gana') {
+      if (cia === 'gana' && off.type === 'gana_24h') {
         r.name = isCif ? 'Gana Energia 24h (Precio CIF)' : 'Gana Energia 24h';
       }
     }
     
     let cuotaBateriaVirtualEndesa = 0;
     if (cia === 'endesa' && off.type === 'standard' && excedente > 0) {
-      cuotaBateriaVirtualEndesa = 2.00 * (dias / 30);
+      cuotaBateriaVirtualEndesa = monthlyToDaily(2.00) * dias;
     }
     let cuotaBateriaVirtualRepsol = 0;
     if (cia === 'repsol' && !isCif && off.type === 'standard' && excedente > 0) {
-      cuotaBateriaVirtualRepsol = 1.99 * (dias / 30);
+      cuotaBateriaVirtualRepsol = monthlyToDaily(1.99) * dias;
     }
     
     const totalKwh = kwh1 + kwh2 + kwh3;
@@ -13187,18 +13458,18 @@ function calcComp(){
       gasFij = curTf * dias;
     }
 
-    // SVA
+    // SVA (prorrateado con equivalencia calendario 12 meses / 365 días)
     let svaLuzAmt = 0, svaGasAmt = 0;
     if(useSva){
       if (compMode === 'luz') {
         if (cia === 'gana') {
-          svaLuzAmt = (4.13 / 30) * dias;
+          svaLuzAmt = monthlyToDaily(4.13) * dias;
         } else {
-          svaLuzAmt = (r.sva_luz / 30) * dias;
+          svaLuzAmt = monthlyToDaily(r.sva_luz) * dias;
         }
       } else if (compMode === 'gas') {
         if (gas > 0) {
-          svaGasAmt = (r.sva_gas / 30) * dias;
+          svaGasAmt = monthlyToDaily(r.sva_gas) * dias;
         }
       }
     }
@@ -13234,7 +13505,7 @@ function calcComp(){
     } else {
       const energyCost = luzP1 + luzP2 + luzP3;
       excOffset = Math.min(excAmt, energyCost);
-      const baseElecComp = luzPot + (energyCost - excOffset);
+      const baseElecComp = luzPot + (energyCost - excOffset) + costeGestion + cuotaBateriaVirtualEndesa + cuotaBateriaVirtualRepsol;
       const impElecComp = baseElecComp * r.imp_electrico;
       
       subtotal = baseElecComp + (gas > 0 ? gasVar + gasFij : 0) + impElecComp + alq + svaLuzAmt + svaGasAmt;
@@ -13252,9 +13523,10 @@ function calcComp(){
     const tariffName = baseTariffName;
 
     const ahorro = actual > 0 ? actual - total : null;
+    const ahorroAnual = ahorro !== null ? ahorro * (DAYS_PER_YEAR / dias) : null;
     return {
-      key, cia, type: off.type, baseTariffName, clientType: compClientType, clientTypeLabel, isCif, isLocked, isRepsolLuzLocked, isPlanAhoraLocked, isEndesaMiniLocked, consumoMensualKwh, r, tariffName, luzPot, luzP1, luzP2, luzP3, totalKwh, gasVar, gasFij, baseElec, impElec, alq, svaLuzAmt, svaGasAmt,
-      excPrice, excAmt, excOffset, subtotalNoExc, subtotal, ivaAmt, total, ahorro,
+      key, cia, type: off.type, baseTariffName, catTariff, clientType: compClientType, clientTypeLabel, isCif, isLocked, isRepsolLuzLocked, isPlanAhoraLocked, isEndesaMiniLocked, consumoMensualKwh, r, tariffName, appliedTp1, appliedTp2, appliedPeriodRates, luzPot, luzP1, luzP2, luzP3, totalKwh, gasVar, gasFij, baseElec, impElec, alq, svaLuzAmt, svaGasAmt,
+      excPrice, excAmt, excOffset, subtotalNoExc, subtotal, ivaAmt, total, ahorro, ahorroAnual,
       dias, iva, kwh1, kwh2, kwh3, gas, pot1, pot2, actual, band, excedente, useSva,
       costeGestion, cuotaBateriaVirtualEndesa, cuotaBateriaVirtualRepsol, bateriaVirtual, appliedBateriaVirtual
     };
@@ -13521,8 +13793,16 @@ function renderInvCards(results, useSva){
         cardExtraBadges += '<span style="font-size:11px;color:#b91c1c;font-weight:800;background:rgba(220,38,38,0.12);padding:2px 8px;border-radius:4px;border:1px solid rgba(220,38,38,0.25);display:inline-flex;align-items:center;gap:4px;">🔒 No aplicable (&gt; 120 kWh/mes)</span>';
       } else {
         cardExtraBadges += '<span style="font-size:11px;color:#0284c7;font-weight:800;background:rgba(2,132,199,0.1);padding:2px 7px;border-radius:4px;border:1px solid rgba(2,132,199,0.25);">🏠 Segundos domicilios (≤ 120 kWh/mes)</span>';
-        cardExtraBadges += `<span style="font-size:11px;color:#059669;font-weight:800;background:rgba(5,150,105,0.1);padding:2px 7px;border-radius:4px;border:1px solid rgba(5,150,105,0.25);">${useSva ? '43% dto. (30%+10%+3%) · 0,159 €/kWh' : '40% dto. (30%+10%) · 0,168 €/kWh'}</span>`;
+        cardExtraBadges += `<span style="font-size:11px;color:#059669;font-weight:800;background:rgba(5,150,105,0.1);padding:2px 7px;border-radius:4px;border:1px solid rgba(5,150,105,0.25);">${useSva ? '43% dto. (30%+10%+3%) · 0,1596 €/kWh' : '40% dto. (30%+10%) · 0,1680 €/kWh'}</span>`;
       }
+    }
+    const isEndesa3P = (cia === 'endesa' && compMode === 'luz' && res.type === 'endesa_3p');
+    if (isEndesa3P) {
+      cardExtraBadges += `<span style="font-size:11px;color:#2563eb;font-weight:700;background:rgba(37,99,235,0.08);padding:2px 7px;border-radius:4px;border:1px solid rgba(37,99,235,0.2);">⏱️ 3 Periodos fija${useSva ? ' (-3% s/TE 1er año)' : ''}</span>`;
+    }
+    const isNaturgyNoche = (cia === 'naturgy' && compMode === 'luz' && res.type === 'naturgy_noche');
+    if (isNaturgyNoche) {
+      cardExtraBadges += '<span style="font-size:11px;color:#ea580c;font-weight:700;background:rgba(234,88,12,0.08);padding:2px 7px;border-radius:4px;border:1px solid rgba(234,88,12,0.2);">🌙 3 Periodos fija (E0004)</span>';
     }
     if (isPlanAhora) {
       if (isLocked) {
@@ -13614,7 +13894,7 @@ function renderInvCards(results, useSva){
                 Endesa Luz 24h Mini (Segundos Domicilios) Aplicable · Consumo: ${mensualTxt} kWh/mes (≤ 120 kWh/mes)
               </div>
               <div style="font-size:11.5px;color:#0284c7;margin-top:2px;">
-                Precio base 0,28 €/kWh → <strong style="color:#0369a1;">${useSva ? '0,159 €/kWh (43% dto.: 30% + 10% + 3%)' : '0,168 €/kWh (40% dto.: 30% + 10%)'}</strong> · Potencia P1: <strong>0,093</strong> | P2: <strong>0,027 €/kW·día</strong>.
+                Precio base 0,2800 €/kWh → <strong style="color:#0369a1;">${useSva ? '0,1596 €/kWh (43% dto.: 30% + 10% + 3%)' : '0,1680 €/kWh (40% dto.: 30% + 10%)'}</strong> · Potencia P1: <strong>2,849 €/kW·mes</strong> (0,093666 €/día) | P2: <strong>0,849 €/kW·mes</strong> (0,027912 €/día).
               </div>
             </div>
           </div>
@@ -13746,20 +14026,20 @@ function renderInvCards(results, useSva){
       <div class="inv-savings-grid"${isLocked?' style="opacity:0.6;filter:grayscale(0.3);"':''}>
         <!-- Total Box -->
         <div class="saving-box">
-          <span class="saving-lbl">Total mensual</span>
+          <span class="saving-lbl">${res.dias >= 28 && res.dias <= 31 ? 'Total mensual' : `Total (${res.dias} días)`}</span>
           <span class="saving-val">${isLocked ? `<span style="font-size:15px;color:#dc2626;font-weight:800;">${res.isEndesaMiniLocked ? '🔒 &gt; 120 kWh/mes' : '🔒 Requiere SVA'}</span>` : f2(total) + ' €'}</span>
         </div>
         
         <!-- Monthly Savings Box -->
         <div class="saving-box ${!isLocked && ahorro!==null?(aPos?'pos':'neg'):''}">
-          <span class="saving-lbl">${ahorro!==null ? (aPos?'Ahorro mensual':'Diferencia mensual') : 'Ahorro mensual'}</span>
+          <span class="saving-lbl">${ahorro!==null ? (aPos?(res.dias >= 28 && res.dias <= 31 ? 'Ahorro mensual' : `Ahorro (${res.dias} días)`):(res.dias >= 28 && res.dias <= 31 ? 'Diferencia mensual' : `Diferencia (${res.dias} días)`)) : 'Ahorro periodo'}</span>
           <span class="saving-val">${isLocked ? '—' : (ahorro!==null ? (aPos?'−':'+')+f2(Math.abs(ahorro))+' €' : '—')}</span>
         </div>
         
         <!-- Annual Savings Box -->
         <div class="saving-box ${!isLocked && ahorro!==null?(aPos?'pos':'neg'):''}">
-          <span class="saving-lbl">${ahorro!==null ? (aPos?'Ahorro anual':'Diferencia anual') : 'Ahorro anual'}</span>
-          <span class="saving-val">${isLocked ? '—' : (ahorro!==null ? (aPos?'−':'+')+f2(Math.abs(ahorro*12))+' €' : '—')}</span>
+          <span class="saving-lbl">${ahorro!==null ? (aPos?'Ahorro anual (365d)':'Diferencia anual (365d)') : 'Ahorro anual'}</span>
+          <span class="saving-val">${isLocked ? '—' : (res.ahorroAnual!==null && res.ahorroAnual!==undefined ? (aPos?'−':'+')+f2(Math.abs(res.ahorroAnual))+' €' : '—')}</span>
         </div>
 
         <!-- Percentage Box -->
@@ -13838,7 +14118,7 @@ function renderSummary(results, actual){
         ${isLuz ? `<td style="text-align:right;color:var(--t2)">${r.excPrice.toFixed(3)} €</td>` : ''}
         <td style="text-align:right;font-weight:700">${f2(r.total)} €</td>
         <td style="text-align:right;font-weight:700;color:${ah!==null?(pos?'var(--green)':'var(--red)'):'inherit'}">${ah!==null?(pos?'−':'+')+f2(Math.abs(ah))+' €':'—'}</td>
-        <td style="text-align:right;font-weight:700;color:${ah!==null?(pos?'var(--green)':'var(--red)'):'inherit'}">${ah!==null?(pos?'−':'+')+f2(Math.abs(ah*12))+' €':'—'}</td>
+        <td style="text-align:right;font-weight:700;color:${ah!==null?(pos?'var(--green)':'var(--red)'):'inherit'}">${r.ahorroAnual!==null && r.ahorroAnual!==undefined?(pos?'−':'+')+f2(Math.abs(r.ahorroAnual))+' €':'—'}</td>
       </tr>`;
     }).join('')}
     </tbody></table></div></div>`;
@@ -13879,8 +14159,8 @@ function printCompanyOffer(key) {
   }
 
   const {
-    cia, type, r, luzPot, luzP1, luzP2, luzP3, totalKwh, gasVar, gasFij, baseElec, impElec, alq, svaLuzAmt, svaGasAmt,
-    excPrice, excAmt, excOffset, subtotalNoExc, subtotal, ivaAmt, total, ahorro,
+    cia, type, r, appliedTp1, appliedTp2, appliedPeriodRates, luzPot, luzP1, luzP2, luzP3, totalKwh, gasVar, gasFij, baseElec, impElec, alq, svaLuzAmt, svaGasAmt,
+    excPrice, excAmt, excOffset, subtotalNoExc, subtotal, ivaAmt, total, ahorro, ahorroAnual,
     dias, iva, kwh1, kwh2, kwh3, gas, pot1, pot2, actual, band, excedente, useSva,
     costeGestion, cuotaBateriaVirtualEndesa, cuotaBateriaVirtualRepsol, appliedBateriaVirtual
   } = targetRes;
@@ -13926,45 +14206,24 @@ function printCompanyOffer(key) {
   // Build rows for Point 2: Propuesta de ahorro
   const rows = [];
   if (compMode === 'luz') {
-    if (type === 'gana_mercado') {
-      // Indexada Gana Energia
+    if (appliedPeriodRates && appliedPeriodRates.length === 3) {
+      // Tarifas con 3 periodos (Endesa 3 Periodos, Naturgy Noche Luz ECO, Gana Mercado, Repsol Indexada)
       rows.push({
         concept: 'Consumo P1 (Punta)',
-        calc: `${kwh1.toFixed(2)} kWh × 0.184 €/kWh`,
+        calc: `${kwh1.toFixed(2)} kWh × ${fmtPriceDec(appliedPeriodRates[0], 4, 6)} €/kWh`,
         val: `${f2(luzP1)} €`
       });
       if (kwh2 > 0) {
         rows.push({
           concept: 'Consumo P2 (Llano)',
-          calc: `${kwh2.toFixed(2)} kWh × 0.196 €/kWh`,
+          calc: `${kwh2.toFixed(2)} kWh × ${fmtPriceDec(appliedPeriodRates[1], 4, 6)} €/kWh`,
           val: `${f2(luzP2)} €`
         });
       }
       if (kwh3 > 0) {
         rows.push({
           concept: 'Consumo P3 (Valle)',
-          calc: `${kwh3.toFixed(2)} kWh × 0.274 €/kWh`,
-          val: `${f2(luzP3)} €`
-        });
-      }
-    } else if (type === 'repsol_indexada') {
-      // Indexada Repsol
-      rows.push({
-        concept: 'Consumo P1 (Punta)',
-        calc: `${kwh1.toFixed(2)} kWh × 0.209 €/kWh`,
-        val: `${f2(luzP1)} €`
-      });
-      if (kwh2 > 0) {
-        rows.push({
-          concept: 'Consumo P2 (Llano)',
-          calc: `${kwh2.toFixed(2)} kWh × 0.221 €/kWh`,
-          val: `${f2(luzP2)} €`
-        });
-      }
-      if (kwh3 > 0) {
-        rows.push({
-          concept: 'Consumo P3 (Valle)',
-          calc: `${kwh3.toFixed(2)} kWh × 0.299 €/kWh`,
+          calc: `${kwh3.toFixed(2)} kWh × ${fmtPriceDec(appliedPeriodRates[2], 4, 6)} €/kWh`,
           val: `${f2(luzP3)} €`
         });
       }
@@ -13972,23 +14231,23 @@ function printCompanyOffer(key) {
       // Estandar de la compañia (tarifa plana 24h)
       const totalCons = kwh1 + kwh2 + kwh3;
       const totalVal = luzP1 + luzP2 + luzP3;
-      const teDisplay = (te != null && te.toString().split('.')[1]?.length > 3) ? te.toFixed(4) : te.toFixed(3);
+      const teDisplay = fmtPriceDec(te, 4, 6);
       rows.push({
         concept: 'Consumo Energia Activa',
         calc: `${totalCons.toFixed(2)} kWh × ${teDisplay} €/kWh`,
         val: `${f2(totalVal)} €`
       });
     }
-    const tp1Rate = (type === 'gana_mercado' ? 0.076 : (type === 'repsol_indexada' ? 0.075903 : r.tp1));
-    const tp1Disp = (tp1Rate != null && tp1Rate.toString().split('.')[1]?.length > 3) ? tp1Rate.toString() : tp1Rate.toFixed(3);
+    const tp1Rate = (appliedTp1 !== undefined ? appliedTp1 : r.tp1);
+    const tp1Disp = fmtPriceDec(tp1Rate, 4, 6);
     rows.push({
       concept: 'Potencia Punta',
       calc: `${pot1.toFixed(2)} kW × ${dias} dias × ${tp1Disp} €/kW/dia`,
       val: `${f2(pot1 * tp1Rate * dias)} €`
     });
     if (pot2 > 0) {
-      const tp2Rate = (type === 'gana_mercado' ? 0.002 : (type === 'repsol_indexada' ? 0.001987 : r.tp2));
-      const tp2Disp = (tp2Rate != null && tp2Rate.toString().split('.')[1]?.length > 3) ? tp2Rate.toString() : tp2Rate.toFixed(3);
+      const tp2Rate = (appliedTp2 !== undefined ? appliedTp2 : r.tp2);
+      const tp2Disp = fmtPriceDec(tp2Rate, 4, 6);
       rows.push({
         concept: 'Potencia Valle',
         calc: `${pot2.toFixed(2)} kW × ${dias} dias × ${tp2Disp} €/kW/dia`,
@@ -14059,13 +14318,13 @@ function printCompanyOffer(key) {
   } else {
     const curTv = (bandObj.tv_sin !== undefined && bandObj.tv_con !== undefined) ? (useSva ? bandObj.tv_con : bandObj.tv_sin) : bandObj.tv;
     const curTf = (bandObj.tf_sin !== undefined && bandObj.tf_con !== undefined) ? (useSva ? bandObj.tf_con : bandObj.tf_sin) : bandObj.tf;
-    const tvDisp = (curTv != null && curTv.toString().split('.')[1]?.length > 3) ? curTv.toString() : curTv.toFixed(3);
+    const tvDisp = fmtPriceDec(curTv, 4, 6);
     rows.push({
       concept: 'Termino Variable Gas',
       calc: `${gas.toFixed(2)} kWh × ${tvDisp} €/kWh`,
       val: `${f2(gasVar)} €`
     });
-    const tfDisp = (curTf != null && curTf.toString().split('.')[1]?.length > 3) ? curTf.toString() : curTf.toFixed(3);
+    const tfDisp = fmtPriceDec(curTf, 4, 6);
     rows.push({
       concept: 'Termino Fijo Gas',
       calc: `${dias} dias × ${tfDisp} €/dia`,
@@ -14207,20 +14466,21 @@ function printCompanyOffer(key) {
     </div>
   `;
   
+  const annualSavingDisplay = (ahorroAnual !== null && ahorroAnual !== undefined) ? ahorroAnual : (ahorro !== null ? ahorro * (DAYS_PER_YEAR / dias) : 0);
   if (ahorro > 0) {
     html += `
       <div style="border: 2px solid #047857; border-radius: 8px; overflow: hidden; margin-bottom: 8px; page-break-inside: avoid; font-family: inherit;">
         <div style="display: grid; grid-template-columns: 1fr 1fr; background: #047857; color: #ffffff; text-align: center; font-weight: 700; font-size: 11px; text-transform: uppercase; padding: 5px 0; -webkit-print-color-adjust: exact; print-color-adjust: exact;">
-          <div style="border-right: 1px solid rgba(255,255,255,0.3);">Resultado ahorro</div>
-          <div>Ahorro anual (estimado)</div>
+          <div style="border-right: 1px solid rgba(255,255,255,0.3);">Resultado ahorro (${dias} días)</div>
+          <div>Ahorro anual (estimado 365d)</div>
         </div>
         <div style="display: grid; grid-template-columns: 1fr 1fr; background: #ffffff; text-align: center; padding: 6px 0;">
           <div style="border-right: 2px solid #e2e8f0; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 800; color: #202854;">
             ${f2(ahorro)} €
           </div>
           <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 14px; font-weight: 800; color: #202854; line-height: 1.25;">
-            <span>${f2(ahorro * 12)} € al año</span>
-            ${pct !== null ? `<span style="font-size: 12px; font-weight: 700; color: #047857; margin-top: 1px;">${Math.round(pct)}% al año</span>` : ''}
+            <span>${f2(annualSavingDisplay)} € al año</span>
+            ${pct !== null ? `<span style="font-size: 12px; font-weight: 700; color: #047857; margin-top: 1px;">${Math.round(pct)}% de ahorro</span>` : ''}
           </div>
         </div>
       </div>
@@ -14229,15 +14489,15 @@ function printCompanyOffer(key) {
     html += `
       <div style="border: 2px solid #202854; border-radius: 8px; overflow: hidden; margin-bottom: 8px; page-break-inside: avoid; font-family: inherit;">
         <div style="display: grid; grid-template-columns: 1fr 1fr; background: #202854; color: #ffffff; text-align: center; font-weight: 700; font-size: 11px; text-transform: uppercase; padding: 5px 0; -webkit-print-color-adjust: exact; print-color-adjust: exact;">
-          <div style="border-right: 1px solid rgba(255,255,255,0.3);">Coste estimado mensual</div>
-          <div>Diferencia con actual</div>
+          <div style="border-right: 1px solid rgba(255,255,255,0.3);">Coste estimado (${dias} días)</div>
+          <div>Diferencia anual (365d)</div>
         </div>
         <div style="display: grid; grid-template-columns: 1fr 1fr; background: #ffffff; text-align: center; padding: 6px 0;">
           <div style="border-right: 2px solid #e2e8f0; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 800; color: #202854;">
             ${f2(total)} €
           </div>
           <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 14px; font-weight: 800; color: #dc2626; line-height: 1.25;">
-            <span>+${f2(Math.abs(ahorro * 12))} € al año</span>
+            <span>+${f2(Math.abs(annualSavingDisplay))} € al año</span>
             ${pct !== null ? `<span style="font-size: 12px; font-weight: 700; color: #dc2626; margin-top: 1px;">+${Math.round(Math.abs(pct))}% al año</span>` : ''}
           </div>
         </div>
@@ -14249,12 +14509,31 @@ function printCompanyOffer(key) {
     html += `
       <div style="border: 1.5px solid #38bdf8; background: #f0f9ff; border-radius: 6px; padding: 5px 10px; margin-bottom: 6px; font-size: 10px; color: #0369a1; page-break-inside: avoid; display: flex; align-items: center; justify-content: space-between; gap: 10px; -webkit-print-color-adjust: exact; print-color-adjust: exact;">
         <div>
-          <strong>🏠 Tarifa Endesa Luz 24h Mini (Segundos Domicilios):</strong> Aplicable exclusivamente para consumos ≤ 120 kWh/mes.<br>
-          <strong>⚡ Condiciones aplicadas:</strong> Base 0,28 €/kWh → <strong>${useSva ? '0,159 €/kWh (dto. 30% + 10% + 3%)' : '0,168 €/kWh (dto. 30% + 10%)'}</strong> · Potencia P1: 0,093 | P2: 0,027 €/kW·día.
+          <strong>🏠 Tarifa Endesa Luz 24h Mini (Segundos Domicilios · Cód. 021226):</strong> Aplicable exclusivamente para consumos ≤ 120 kWh/mes (PDF: 30% s/1.500 kWh/año).<br>
+          <strong>⚡ Condiciones aplicadas:</strong> Base 0,2800 €/kWh → <strong>${useSva ? '0,1596 €/kWh (dto. 30% + 10% + 3%)' : '0,1680 €/kWh (dto. 30% + 10%)'}</strong> (dtos. 10%/3% válidos 1 año; compromiso precio 24m) · Potencia P1: 2,849 €/kW·mes (0,093666 €/día) | P2: 0,849 €/kW·mes (0,027912 €/día).
         </div>
         <div style="text-align: right; font-weight: 800; font-size: 11px; color: #0284c7; white-space: nowrap;">
           ≤ 120 kWh/mes
         </div>
+      </div>
+    `;
+  } else if (cia === 'endesa' && compMode === 'luz' && type === 'endesa_3p') {
+    html += `
+      <div style="border: 1.5px solid #38bdf8; background: #f0f9ff; border-radius: 6px; padding: 5px 10px; margin-bottom: 6px; font-size: 10px; color: #0369a1; page-break-inside: avoid; -webkit-print-color-adjust: exact; print-color-adjust: exact;">
+        <strong>⏱️ Tarifa Endesa Luz 3 Periodos (Cód. 021226 · Vig. 03/12/2026 – 03/01/2027):</strong> Compromiso de precio 12 meses sin permanencia. ${useSva ? 'Incluye 3% dto. de servicio sobre TE durante 1 año (posteriormente aplica precio base P1 0,295823 / P2 0,203597 / P3 0,161729 €/kWh).' : 'Sin mantenimiento aplica precio base P1 0,295823 / P2 0,203597 / P3 0,161729 €/kWh.'} Potencia: 2,849 €/kW·mes (0,093666 €/kW·día).
+      </div>
+    `;
+  } else if (cia === 'endesa' && compMode === 'luz' && type === 'standard' && !(excedente > 0)) {
+    html += `
+      <div style="border: 1.5px solid #38bdf8; background: #f0f9ff; border-radius: 6px; padding: 5px 10px; margin-bottom: 6px; font-size: 10px; color: #0369a1; page-break-inside: avoid; -webkit-print-color-adjust: exact; print-color-adjust: exact;">
+        <strong>⚡ Tarifa Endesa Luz 24H (Cód. 021226 · Vig. 03/12/2026 – 03/01/2027):</strong> Descuento promocional de <strong>${useSva ? '13% (0,164324 €/kWh)' : '10% (0,169990 €/kWh)'}</strong> válido 1 año (posteriormente precio base 0,188878 €/kWh, compromiso 24 meses, sin permanencia). Potencia: 3,050 €/kW·mes (0,100274 €/kW·día). Promo Navidad: 100% dto. TE del 22 dic al 6 ene (no acumulable en esos días).
+      </div>
+    `;
+  } else if (cia === 'endesa' && compMode === 'gas') {
+    const isRl3 = band === 'rl3';
+    html += `
+      <div style="border: 1.5px solid #38bdf8; background: #f0f9ff; border-radius: 6px; padding: 5px 10px; margin-bottom: 6px; font-size: 10px; color: #0369a1; page-break-inside: avoid; -webkit-print-color-adjust: exact; print-color-adjust: exact;">
+        <strong>🔥 Tarifa Gas Endesa ${String(band || 'rl1').toUpperCase()} (Cód. 021226 · Península):</strong> Descuento sobre Término Variable de <strong>${isRl3 ? '10% Bienvenida (Salvo RL.3: sin +3% de servicio)' : (useSva ? '13% (10% Bienvenida + 3% Servicio)' : '10% Bienvenida')}</strong> válido 1 año (posteriormente aplica precio base; TF sin descuento). Sin permanencia.
       </div>
     `;
   }
@@ -18306,9 +18585,9 @@ const SEARCH_INDEX = [
   { title: "Comparador de Luz y Gas — CIFs/Pymes", keywords: ["comparador cif", "comparador pymes", "comparativa cif", "comparativa pymes", "empresas", "autonomos"], action: () => openComparativaModalidad('cif') },
 
   // Condiciones y Precios de Comercializadoras
-  { title: "Condiciones y Precios de Tarifas (Selector Residencial / CIFs/Pymes)", keywords: ["precios", "tarifas", "condiciones luz", "condiciones gas", "comercializadoras", "luz 24h", "mini", "tranquilisima", "indexada", "solar"], action: () => showPanel('condiciones', document.getElementById('btn-nav-condiciones')) },
-  { title: "Precios y Tarifas — Residencial", keywords: ["precios residencial", "tarifas residencial", "condiciones residencial", "por uso", "tranquilisima", "mini"], action: () => openCondicionesModalidad('residencial') },
-  { title: "Precios y Tarifas — CIFs/Pymes", keywords: ["precios cif", "precios pymes", "tarifas cif", "tarifas pymes", "condiciones cif", "sin horarios pyme", "fijo luz 24h"], action: () => openCondicionesModalidad('cif') },
+  { title: "Condiciones y Precios de Tarifas (Selector Residencial / CIFs/Pymes)", keywords: ["precios", "tarifas", "condiciones luz", "condiciones gas", "comercializadoras", "luz 24h", "luz 3 periodos", "mini", "noche luz eco", "dinamica luz", "plan especial", "plan estable", "supertranquilidad", "hogar especial", "impulsa 24h", "tranquilisima", "indexada", "solar"], action: () => showPanel('condiciones', document.getElementById('btn-nav-condiciones')) },
+  { title: "Precios y Tarifas — Residencial", keywords: ["precios residencial", "tarifas residencial", "condiciones residencial", "por uso", "noche luz eco", "e0004", "dinamica luz", "e0014", "luz 3 periodos", "tranquilisima", "mini", "gas"], action: () => openCondicionesModalidad('residencial') },
+  { title: "Precios y Tarifas — CIFs/Pymes", keywords: ["precios cif", "precios pymes", "tarifas cif", "tarifas pymes", "condiciones cif", "sin horarios pyme", "fijo luz 24h", "iberdrola", "plan especial", "impulsa 24h"], action: () => openCondicionesModalidad('cif') },
 
   // Calendario
   { title: "Calendario Laboral (Cierres e Inicio de Mes)", keywords: ["calendario", "cierre de mes", "cierre de mez", "comiendo de mes", "comienzo de mes", "cierre", "apertura", "festivos", "dias laborables"], action: () => showPanel('calendario', document.getElementById('btn-nav-calendario')) },
@@ -19749,19 +20028,63 @@ function getRenosurChatResponse(query) {
       `<em>*Pregúntame por una compañía específica (ej: "Servicios Repsol" o "Servicios Iberdrola") para ver el desglose completo de sus dos servicios.*</em>`;
   }
 
-  // ── BASE DE DATOS DE TARIFAS DE LUZ Y GAS ──
+  // ── BASE DE DATOS DE TARIFAS DE LUZ Y GAS (Sincronizada con BASE / PRECIOS Diciembre 2026) ──
   const TARIFFS_DATA = {
     iberdrola: {
       luz: {
         plan_especial: {
-          name: "Iberdrola Plan Especial",
-          base: "0,181125 €/kWh",
-          sin_mantenimiento: "0,153 €/kWh (15% de descuento)",
-          con_mantenimiento: "0,144 €/kWh (20% de descuento con Pack Iberdrola)",
+          name: "Iberdrola Plan Especial (2.0TD ≤10 kW / 2.1TD 10-15 kW)",
+          base: "0,181125 €/kWh (2.0TD) · 0,201125 €/kWh (2.1TD)",
+          sin_mantenimiento: "0,153956 €/kWh en 2.0TD · 0,170956 €/kWh en 2.1TD (15% de descuento)",
+          con_mantenimiento: "0,144900 €/kWh en 2.0TD · 0,160900 €/kWh en 2.1TD (20% de descuento con Pack Iberdrola)",
           descuento_sin_mantenimiento: "15%",
-          descuento_con_mantenimiento: "20%",
+          descuento_con_mantenimiento: "20% (15% + 5% PyS)",
           descuento_general: "15% sin mantenimiento / 20% con mantenimiento",
-          potencia: "TP1: 0,108 €/kW-día | TP2: 0,108 €/kW-día (39,42 €/kW-año)",
+          potencia: "TP1: 39,49 €/kW·año (0,108192 €/kW·día) | TP2: 39,49 €/kW·año (0,108192 €/kW·día)",
+          excedentes: "0,05 €/kWh",
+          mantenimiento: "4,48 €/mes",
+          permanencia: "No tiene permanencia.",
+          retrocomision: "0-2 meses: 100% | 2-4 meses: 50%"
+        },
+        impulsa_24h: {
+          name: "Iberdrola Impulsa 24h (2.0TD / 2.1TD ≤15 kW)",
+          base: "0,214143 €/kWh",
+          sin_mantenimiento: "0,171314 €/kWh (20% de descuento)",
+          con_mantenimiento: "0,149900 €/kWh (30% de descuento: 20% + 10% PyS)",
+          potencia: "TP1/TP2: 41,49 €/kW·año (0,113671 €/kW·día)",
+          excedentes: "0,05 €/kWh",
+          mantenimiento: "4,48 €/mes",
+          permanencia: "No tiene permanencia.",
+          retrocomision: "0-2 meses: 100% | 2-4 meses: 50%"
+        },
+        plan_estable: {
+          name: "Iberdrola Plan Estable (2.0TD / 2.1TD ≤15 kW)",
+          base: "0,213200 €/kWh",
+          sin_mantenimiento: "0,181220 €/kWh (15% de descuento)",
+          con_mantenimiento: "0,159900 €/kWh (25% de descuento: 15% + 10% PyS)",
+          potencia: "TP1/TP2: 39,49 €/kW·año (0,108192 €/kW·día)",
+          excedentes: "0,05 €/kWh",
+          mantenimiento: "4,48 €/mes",
+          permanencia: "No tiene permanencia.",
+          retrocomision: "0-2 meses: 100% | 2-4 meses: 50%"
+        },
+        plan_supertranquilidad: {
+          name: "Iberdrola Plan Supertranquilidad (2.0TD / 2.1TD ≤15 kW)",
+          base: "0,219867 €/kWh",
+          sin_mantenimiento: "0,186887 €/kWh (15% de descuento)",
+          con_mantenimiento: "0,164900 €/kWh (25% de descuento: 15% + 10% PyS)",
+          potencia: "TP1/TP2: 39,49 €/kW·año (0,108192 €/kW·día)",
+          excedentes: "0,05 €/kWh",
+          mantenimiento: "4,48 €/mes",
+          permanencia: "No tiene permanencia.",
+          retrocomision: "0-2 meses: 100% | 2-4 meses: 50%"
+        },
+        plan_hogar_especial: {
+          name: "Iberdrola Plan Hogar Especial (2.0TD / 2.1TD)",
+          base: "0,252824 €/kWh (2.0TD) · 0,257824 €/kWh (2.1TD)",
+          sin_mantenimiento: "0,214900 €/kWh (2.0TD) · 0,219150 €/kWh (2.1TD) [15% dto.]",
+          con_mantenimiento: "0,202259 €/kWh (2.0TD) · 0,206259 €/kWh (2.1TD) [20% dto.]",
+          potencia: "TP1: 31,00 €/kW·año (0,084932 €/kW·día) | TP2: 19,99 €/kW·año (0,054767 €/kW·día)",
           excedentes: "0,05 €/kWh",
           mantenimiento: "4,48 €/mes",
           permanencia: "No tiene permanencia.",
@@ -19769,29 +20092,44 @@ function getRenosurChatResponse(query) {
         }
       },
       gas: {
-        rl1: "Base: TV 0,140587 €/kWh | TF 0,2183 €/día (6,55 €/mes) — Sin mant. (-10% en TV): TV 0,1265 €/kWh | TF fijo sin dto. 0,2183 €/día (6,55 €/mes) — Con mant. (-15% en TV): TV 0,1195 €/kWh | TF fijo sin dto. 0,2183 €/día (6,55 €/mes)",
-        rl2: "Base: TV 0,139244 €/kWh | TF 0,3727 €/día (11,18 €/mes) — Sin mant. (-10% en TV): TV 0,1253 €/kWh | TF fijo sin dto. 0,3727 €/día (11,18 €/mes) — Con mant. (-15% en TV): TV 0,1184 €/kWh | TF fijo sin dto. 0,3727 €/día (11,18 €/mes)",
-        rl3: "Base: TV 0,139244 €/kWh | TF 0,7177 €/día (21,53 €/mes) — Sin mant. (-10% en TV): TV 0,1253 €/kWh | TF fijo sin dto. 0,7177 €/día (21,53 €/mes) — Con mant. (-15% en TV): TV 0,1184 €/kWh | TF fijo sin dto. 0,7177 €/día (21,53 €/mes)",
-        descuento_sin_mantenimiento: "10% únicamente en el término variable (TF sin descuento)",
-        descuento_con_mantenimiento: "15% únicamente en el término variable (TF sin descuento, Pack Mantenimiento Gas 9,95 €/mes sin descuento)",
-        mantenimiento: "9,95 €/mes",
+        rl1: "Base: TV 0,140587 €/kWh | TF 6,55 €/mes (0,215342 €/día) — Sin PMG (-10% TF y TV): TV 0,126528 €/kWh | TF 5,90 €/mes (0,193808 €/día) — Con PMG (-15% TF y TV): TV 0,119499 €/kWh | TF 5,57 €/mes (0,183041 €/día)",
+        rl2: "Base: TV 0,139244 €/kWh | TF 11,18 €/mes (0,367562 €/día) — Sin PMG (-10% TF y TV): TV 0,125320 €/kWh | TF 10,06 €/mes (0,330805 €/día) — Con PMG (-15% TF y TV): TV 0,118357 €/kWh | TF 9,50 €/mes (0,312427 €/día)",
+        rl3: "Base: TV 0,139244 €/kWh | TF 21,53 €/mes (0,707836 €/día) — Sin PMG (-10% TF y TV): TV 0,125320 €/kWh | TF 19,38 €/mes (0,637052 €/día) — Con PMG (-15% TF y TV): TV 0,118357 €/kWh | TF 18,30 €/mes (0,601660 €/día)",
+        descuento_sin_mantenimiento: "10% en Término Fijo y Término Variable (Exclusivo 10%TF/TV)",
+        descuento_con_mantenimiento: "15% en Término Fijo y Término Variable si contrata PMG (9,95 €/mes)",
+        mantenimiento: "9,95 €/mes (Pack Mantenimiento Gas)",
         retrocomision: "0-2 meses: 100% | 2-4 meses: 50%"
       }
     },
     naturgy: {
       luz: {
         por_uso: {
-          name: "Por Uso Luz",
-          base: "0,148 €/kWh",
-          sin_mantenimiento: "0,148 €/kWh (Igual que el precio base)",
-          con_mantenimiento: "0,148 €/kWh (Igual que el precio base)",
+          name: "Por Uso Luz (E0001)",
+          base: "0,148000 €/kWh",
+          sin_mantenimiento: "0,148000 €/kWh (Precio único 24h)",
+          con_mantenimiento: "0,148000 €/kWh (Precio único 24h)",
           descuento_sin_mantenimiento: "0%",
-          descuento_con_mantenimiento: "no indicado / —",
-          potencia: "TP1: 0,1230 €/kW-día | TP2: 0,0615 €/kW-día",
+          descuento_con_mantenimiento: "0%",
+          potencia: "TP1: 3,742151 €/kW·mes (0,123030 €/kW·día) | TP2: 1,872524 €/kW·mes (0,061562 €/kW·día)",
           excedentes: "0,06 €/kWh",
           mantenimiento: "8,48 €/mes",
           permanencia: "No tiene permanencia.",
           retrocomision: "0-2 meses: 100% | 2-4 meses: 50%"
+        },
+        noche_eco: {
+          name: "Tarifa Noche Luz ECO (E0004)",
+          base: "P1 (Punta): 0,218000 €/kWh | P2 (Llano): 0,145000 €/kWh | P3 (Valle): 0,110000 €/kWh",
+          potencia: "TP1: 3,742151 €/kW·mes (0,123030 €/kW·día) | TP2: 1,872524 €/kW·mes (0,061562 €/kW·día)",
+          excedentes: "0,06 €/kWh",
+          mantenimiento: "8,48 €/mes",
+          permanencia: "No tiene permanencia.",
+          retrocomision: "0-2 meses: 100% | 2-4 meses: 50%"
+        },
+        dinamica: {
+          name: "Tarifa Dinámica Luz (E0014 · Indexada)",
+          base: "Indexada a mercado (no calculable como precio fijo)",
+          potencia: "TP1: 3,223410 €/kW·mes (0,105975 €/kW·día) | TP2: 0,975161 €/kW·mes (0,032060 €/kW·día)",
+          permanencia: "No tiene permanencia."
         },
         cif: {
           name: "Fijo Luz 24h (CIF)",
@@ -19804,41 +20142,52 @@ function getRenosurChatResponse(query) {
           excedentes: "0,06 €/kWh",
           mantenimiento: "8,48 €/mes",
           permanencia: "Ese dato no aparece en la información disponible de esta tarifa.",
-          retrocomision: "Ese dato no aparece en la información disponible de esta tarifa."
+          retrocomision: "0-2 meses: 100% | 2-4 meses: 50%"
         }
       },
       gas: {
-        rl1: "TV (Término Variable): 0,101000 €/kWh | TF (Término Fijo): 0,175233 €/día (Equivalente mensual: 5,26 €/mes)",
-        rl2: "TV (Término Variable): 0,098902 €/kWh | TF (Término Fijo): 0,314118 €/día (Equivalente mensual: 9,42 €/mes)",
-        rl3: "TV (Término Variable): 0,095462 €/kWh | TF (Término Fijo): 0,678697 €/día (Equivalente mensual: 20,36 €/mes)",
-        mantenimiento: "11,81 €/mes",
+        rl1: "TV: 0,101000 €/kWh | TF: 0,174959 €/día (med. mensual 365/12: 5,32 €/mes · G0001 ≤5 MWh/año)",
+        rl2: "TV: 0,098902 €/kWh | TF: 0,313569 €/día (med. mensual 365/12: 9,54 €/mes · G0001 ≤15 MWh/año)",
+        rl3: "TV: 0,095462 €/kWh | TF: 0,677710 €/día (med. mensual 365/12: 20,61 €/mes · G0001 ≤50 MWh/año)",
+        mantenimiento: "8,48 €/mes (Servigas Complet)",
         retrocomision: "0-2 meses: 100% | 2-4 meses: 50%"
       }
     },
     endesa: {
       luz: {
         luz_24h: {
-          name: "Endesa Luz 24H",
-          base: "0,188878 €/kWh",
-          sin_mantenimiento: "0,1700 €/kWh (10% de descuento)",
-          con_mantenimiento: "0,1643 €/kWh (13% de descuento con Protección Luz 360)",
-          descuento_sin_mantenimiento: "10%",
-          descuento_con_mantenimiento: "13%",
-          potencia: "TP1: 0,098 €/kW-día | TP2: 0,098 €/kW-día",
+          name: "Endesa Luz 24H (Cód. 021226)",
+          base: "0,188878 €/kWh (compromiso precio 24 meses)",
+          sin_mantenimiento: "0,169990 €/kWh (10% de descuento 1er año)",
+          con_mantenimiento: "0,164324 €/kWh (13% de descuento 1er año con Protección Luz 360)",
+          descuento_sin_mantenimiento: "10% (1 año)",
+          descuento_con_mantenimiento: "13% (1 año)",
+          potencia: "TP1/TP2: 3,050 €/kW·mes (0,100274 €/kW·día)",
+          excedentes: "0,06 €/kWh",
+          mantenimiento: "4,77 €/mes (Protección Luz 360)",
+          permanencia: "No tiene permanencia. Promo Navidad: 100% dto. TE del 22 dic al 6 ene.",
+          retrocomision: "12 meses"
+        },
+        luz_3p: {
+          name: "Endesa Tarifa Luz 3 Periodos (Cód. 021226)",
+          base: "P1: 0,295823 | P2: 0,203597 | P3: 0,161729 €/kWh (compromiso 12m)",
+          sin_mantenimiento: "P1: 0,295823 | P2: 0,203597 | P3: 0,161729 €/kWh (0% dto.)",
+          con_mantenimiento: "P1: 0,286948 | P2: 0,197489 | P3: 0,156877 €/kWh (3% dto. 1er año)",
+          potencia: "TP1/TP2: 2,849 €/kW·mes (0,093666 €/kW·día)",
           excedentes: "0,06 €/kWh",
           mantenimiento: "4,77 €/mes (Protección Luz 360)",
           permanencia: "No tiene permanencia.",
           retrocomision: "12 meses"
         },
         luz_24h_mini: {
-          name: "Endesa Luz 24h Mini (Segundos Domicilios)",
-          base: "0,28 €/kWh",
-          sin_mantenimiento: "0,168 €/kWh (40% de descuento: 30% + 10%)",
-          con_mantenimiento: "0,159 €/kWh (43% de descuento: 30% + 10% + 3% con Protección Luz 360)",
+          name: "Endesa Luz 24h Mini (Segundos Domicilios · Cód. 021226)",
+          base: "0,280000 €/kWh (compromiso precio 24 meses)",
+          sin_mantenimiento: "0,168000 €/kWh (40% de descuento: 30% + 10%)",
+          con_mantenimiento: "0,159600 €/kWh (43% de descuento: 30% + 10% + 3% con Protección Luz 360)",
           descuento_sin_mantenimiento: "40% (30% + 10%)",
           descuento_con_mantenimiento: "43% (30% + 10% + 3%)",
-          limite_consumo: "Solo aplicable para consumos inferiores o iguales a 120 kWh/mes. Si supera 120 kWh/mes no se puede aplicar.",
-          potencia: "TP1: 0,093 €/kW-día | TP2: 0,027 €/kW-día",
+          limite_consumo: "Bloqueo operativo ≤ 120 kWh/mes (PDF: 30% s/1.500 kWh/año). Si supera 120 kWh/mes no se puede aplicar.",
+          potencia: "TP1: 2,849 €/kW·mes (0,093666 €/kW·día) | TP2: 0,849 €/kW·mes (0,027912 €/kW·día)",
           excedentes: "0,06 €/kWh",
           mantenimiento: "4,77 €/mes (Protección Luz 360)",
           permanencia: "No tiene permanencia.",
@@ -19860,9 +20209,9 @@ function getRenosurChatResponse(query) {
         }
       },
       gas: {
-        rl1: "TV (Término Variable): 0,096 €/kWh | TF (Término Fijo): 0,250 €/día (Equivalente mensual: 7,50 €/mes)",
-        rl2: "TV (Término Variable): 0,095 €/kWh | TF (Término Fijo): 0,4867 €/día (Equivalente mensual: 14,60 €/mes)",
-        rl3: "TV (Término Variable): 0,094 €/kWh | TF (Término Fijo): 1,0233 €/día (Equivalente mensual: 30,70 €/mes)",
+        rl1: "Base TV: 0,116500 €/kWh | TF: 7,50 €/mes (0,246575 €/día, sin dto.) — Sin mant. (-10% TV 1 año): 0,104850 €/kWh — Con mant. (-13% TV 1 año): 0,101355 €/kWh",
+        rl2: "Base TV: 0,116056 €/kWh | TF: 14,60 €/mes (0,480000 €/día, sin dto.) — Sin mant. (-10% TV 1 año): 0,104450 €/kWh — Con mant. (-13% TV 1 año): 0,100969 €/kWh",
+        rl3: "Base TV: 0,115500 €/kWh | TF: 30,70 €/mes (1,009315 €/día, sin dto.) — Sin y con mant. (-10% TV 1 año · Salvo RL.3 sin +3% Servicio): 0,103950 €/kWh",
         mantenimiento: "9,09 €/mes",
         retrocomision: "12 meses"
       }
@@ -19982,7 +20331,7 @@ function getRenosurChatResponse(query) {
   // 1. Iberdrola Plan Ahora
   if (q.includes('plan ahora') || q.includes('ahora 0-10') || q.includes('ahora 10-15') || (q.includes('ahora') && q.includes('iberdrola'))) {
     if (!isPlanAhoraActive()) {
-      return "La campaña del <strong>Plan Ahora</strong> de Iberdrola finalizó el 31 de octubre. Actualmente la tarifa vigente de Iberdrola en el asistente es el <strong>Plan Especial</strong> (0,153 €/kWh sin mant. y 0,144 €/kWh con mant.).";
+      return "La campaña del <strong>Plan Ahora</strong> de Iberdrola finalizó el 31 de octubre. Actualmente la tarifa principal vigente de Iberdrola (Diciembre 2026) es el <strong>Plan Especial</strong> (2.0TD: 0,153956 €/kWh sin mant. y 0,144900 €/kWh con mant.).";
     }
     return "⚡ <strong>Iberdrola — Plan Ahora (Campaña Temporal Activa):</strong><br><br>" +
            "⏳ <strong>Vigencia:</strong> Hasta el <strong>31 de octubre a las 23:59:59</strong>.<br>" +
@@ -20001,41 +20350,83 @@ function getRenosurChatResponse(query) {
            "• <strong>Retrocomisión:</strong> 0-2 meses: 100% | 2-4 meses: 50%";
   }
 
-  // 2. Iberdrola Plan Impulsa (eliminado)
+  // 2. Iberdrola Impulsa 24h (Ofertas Diciembre 2026)
   if (q.includes('plan impulsa') || q.includes('impulsa iberdrola') || q.includes('iberdrola impulsa') || q.includes('impulsa 24h') || q.includes('impulsa')) {
-    return "El <strong>Plan Impulsa</strong> de Iberdrola ha sido eliminado y descatalogado. Actualmente la tarifa vigente de Iberdrola en el asistente es el <strong>Plan Especial</strong>:<br><br>" +
+    return "<strong>Iberdrola — Impulsa 24h (2.0TD / 2.1TD ≤ 15 kW · Ofertas Diciembre 2026):</strong><br><br>" +
       "• <strong>Término de Energía:</strong><br>" +
-      "  - Precio Base: 0,181125 €/kWh<br>" +
-      "  - Sin Mantenimiento (15% dto.): <strong>0,153 €/kWh</strong><br>" +
-      "  - Con Mantenimiento (20% dto.): <strong>0,144 €/kWh</strong><br><br>" +
+      "  - Precio Base: 0,214143 €/kWh<br>" +
+      "  - Sin Mantenimiento (20% dto.): <strong>0,171314 €/kWh</strong><br>" +
+      "  - Con Mantenimiento (30% dto.: 20% + 10% PyS): <strong>0,149900 €/kWh</strong><br><br>" +
       "• <strong>Término de Potencia:</strong><br>" +
-      "  - TP1 (Punta): <strong>0,108 €/kW·día</strong> | TP2 (Valle): <strong>0,108 €/kW·día</strong> (39,42 €/kW·año)<br><br>" +
+      "  - TP1 (Punta) y TP2 (Valle): <strong>41,49 €/kW·año</strong> (<strong>0,113671 €/kW·día</strong>)<br><br>" +
       "• <strong>Compensación Excedentes:</strong> 0,05 €/kWh<br>" +
       "• <strong>Mantenimiento Luz (Pack Iberdrola Hogar):</strong> 4,48 €/mes<br>" +
-      "• <strong>Permanencia:</strong> Sin permanencia<br>" +
+      "• <strong>Permanencia:</strong> Sin permanencia · Disponible en Residencial y CIFs/Pymes<br>" +
       "• <strong>Retrocomisión:</strong> 0-2 meses: 100% | 2-4 meses: 50%";
+  }
+
+  // 2b. Iberdrola Plan Estable / Supertranquilidad / Hogar Especial
+  if (q.includes('plan estable') || (q.includes('iberdrola') && q.includes('estable'))) {
+    return "<strong>Iberdrola — Plan Estable (2.0TD / 2.1TD ≤ 15 kW · Diciembre 2026):</strong><br><br>" +
+      "• <strong>Término de Energía:</strong> Base 0,213200 €/kWh → Sin mant. (15%): <strong>0,181220 €/kWh</strong> · Con mant. (25%: 15%+10% PyS): <strong>0,159900 €/kWh</strong><br>" +
+      "• <strong>Término de Potencia:</strong> TP1/TP2: <strong>39,49 €/kW·año</strong> (0,108192 €/kW·día)<br>" +
+      "• <strong>Excedentes:</strong> 0,05 €/kWh · <strong>Mantenimiento:</strong> 4,48 €/mes · Sin permanencia";
+  }
+  if (q.includes('supertranquilidad')) {
+    return "<strong>Iberdrola — Plan Supertranquilidad (2.0TD / 2.1TD ≤ 15 kW · Diciembre 2026):</strong><br><br>" +
+      "• <strong>Término de Energía:</strong> Base 0,219867 €/kWh → Sin mant. (15%): <strong>0,186887 €/kWh</strong> · Con mant. (25%: 15%+10% PyS): <strong>0,164900 €/kWh</strong><br>" +
+      "• <strong>Término de Potencia:</strong> TP1/TP2: <strong>39,49 €/kW·año</strong> (0,108192 €/kW·día)<br>" +
+      "• <strong>Excedentes:</strong> 0,05 €/kWh · <strong>Mantenimiento:</strong> 4,48 €/mes · Sin permanencia";
+  }
+  if (q.includes('hogar especial')) {
+    return "<strong>Iberdrola — Plan Hogar Especial (2.0TD / 2.1TD · Diciembre 2026):</strong><br><br>" +
+      "• <strong>Término de Energía:</strong> 2.0TD Base 0,252824 €/kWh (Sin 15%: <strong>0,214900</strong> / Con 20%: <strong>0,202259 €/kWh</strong>) · 2.1TD Base 0,257824 €/kWh (Sin 15%: <strong>0,219150</strong> / Con 20%: <strong>0,206259 €/kWh</strong>)<br>" +
+      "• <strong>Término de Potencia:</strong> TP1: <strong>31,00 €/kW·año</strong> (0,084932 €/kW·día) | TP2: <strong>19,99 €/kW·año</strong> (0,054767 €/kW·día)<br>" +
+      "• <strong>Excedentes:</strong> 0,05 €/kWh · <strong>Mantenimiento:</strong> 4,48 €/mes · Sin permanencia";
   }
 
   // 3. Iberdrola Plan Especial
   if (q.includes('plan especial') || q.includes('especial iberdrola') || q.includes('iberdrola especial') || q.includes('especial')) {
-    return "<strong>Iberdrola — Plan Especial:</strong><br><br>" +
-      "• <strong>Término de Energía:</strong><br>" +
+    return "<strong>Iberdrola — Plan Especial (Ofertas Diciembre 2026):</strong><br><br>" +
+      "• <strong>Término de Energía (2.0TD ≤ 10 kW):</strong><br>" +
       "  - Precio Base: 0,181125 €/kWh<br>" +
-      "  - Sin Mantenimiento (15% dto.): <strong>0,153 €/kWh</strong><br>" +
-      "  - Con Mantenimiento (20% dto.): <strong>0,144 €/kWh</strong><br><br>" +
+      "  - Sin Mantenimiento (15% dto.): <strong>0,153956 €/kWh</strong><br>" +
+      "  - Con Mantenimiento (20% dto.: 15% + 5% PyS): <strong>0,144900 €/kWh</strong><br>" +
+      "• <strong>Término de Energía (2.1TD 10-15 kW):</strong><br>" +
+      "  - Precio Base: 0,201125 €/kWh · Sin mant. (15%): <strong>0,170956 €/kWh</strong> · Con mant. (20%): <strong>0,160900 €/kWh</strong><br><br>" +
       "• <strong>Término de Potencia:</strong><br>" +
-      "  - TP1 (Punta): <strong>0,108 €/kW·día</strong> | TP2 (Valle): <strong>0,108 €/kW·día</strong> (39,42 €/kW·año)<br><br>" +
+      "  - TP1 (Punta): <strong>39,49 €/kW·año</strong> (<strong>0,108192 €/kW·día</strong>) | TP2 (Valle): <strong>39,49 €/kW·año</strong> (<strong>0,108192 €/kW·día</strong>)<br><br>" +
       "• <strong>Compensación Excedentes:</strong> 0,05 €/kWh<br>" +
       "• <strong>Mantenimiento Luz (Pack Iberdrola Hogar):</strong> 4,48 €/mes<br>" +
-      "• <strong>Permanencia:</strong> Sin permanencia<br>" +
+      "• <strong>Permanencia:</strong> Sin permanencia · Disponible en Residencial y CIFs/Pymes<br>" +
       "• <strong>Retrocomisión:</strong> 0-2 meses: 100% | 2-4 meses: 50%";
   }
 
+  // 5a. Naturgy Tarifa Noche Luz ECO (E0004)
+  if (q.includes('noche luz') || q.includes('e0004') || (q.includes('naturgy') && q.includes('noche'))) {
+    return "<strong>Naturgy — Tarifa Noche Luz ECO (E0004 · Mercado Residencial):</strong><br><br>" +
+      "• <strong>Término de Energía (Precio fijo 3 periodos):</strong><br>" +
+      "  - P1 (Punta): <strong>0,218000 €/kWh</strong><br>" +
+      "  - P2 (Llano): <strong>0,145000 €/kWh</strong><br>" +
+      "  - P3 (Valle): <strong>0,110000 €/kWh</strong><br><br>" +
+      "• <strong>Término de Potencia:</strong> TP1: <strong>3,742151 €/kW·mes</strong> (0,123030 €/kW·día) | TP2: <strong>1,872524 €/kW·mes</strong> (0,061562 €/kW·día)<br>" +
+      "• <strong>Mantenimiento Luz (Servielectric):</strong> 8,48 €/mes · <strong>Permanencia:</strong> Sin permanencia<br>" +
+      "• <strong>Retrocomisión:</strong> 0-2 meses: 100% | 2-4 meses: 50%";
+  }
+
+  // 5b. Naturgy Tarifa Dinámica Luz (E0014)
+  if (q.includes('dinamica luz') || q.includes('dinámica luz') || q.includes('e0014') || (q.includes('naturgy') && q.includes('dinamic'))) {
+    return "<strong>Naturgy — Tarifa Dinámica Luz (E0014 · Indexada · Residencial):</strong><br><br>" +
+      "• <strong>Término de Energía:</strong> <strong>Indexada</strong> a mercado (sin precio fijo; solo informativa en Condiciones, no simulada como fija en Comparativas).<br>" +
+      "• <strong>Término de Potencia:</strong> TP1: <strong>3,223410 €/kW·mes</strong> (0,105975 €/kW·día) | TP2: <strong>0,975161 €/kW·mes</strong> (0,032060 €/kW·día)<br>" +
+      "• <strong>Permanencia:</strong> Sin permanencia";
+  }
+
   // 5. Naturgy Por Uso Luz DNI
-  if (q.includes('por uso luz dni') || (q.includes('por uso') && (q.includes('dni') || q.includes('particular') || q.includes('residencial')))) {
-    return "<strong>Naturgy — Por Uso Luz (Particulares / DNI):</strong><br><br>" +
-      "• <strong>Término de Energía:</strong> <strong>0,148 €/kWh</strong> (Precio único 24h, igual con/sin mantenimiento)<br>" +
-      "• <strong>Término de Potencia:</strong> TP1: <strong>0,1230 €/kW·día</strong> | TP2: <strong>0,0615 €/kW·día</strong><br>" +
+  if (q.includes('por uso luz dni') || q.includes('e0001') || (q.includes('por uso') && (q.includes('dni') || q.includes('particular') || q.includes('residencial')))) {
+    return "<strong>Naturgy — Por Uso Luz (E0001 · Mercado Residencial):</strong><br><br>" +
+      "• <strong>Término de Energía:</strong> <strong>0,148000 €/kWh</strong> (Precio único 24h, igual con/sin mantenimiento)<br>" +
+      "• <strong>Término de Potencia:</strong> TP1: <strong>3,742151 €/kW·mes</strong> (0,123030 €/kW·día) | TP2: <strong>1,872524 €/kW·mes</strong> (0,061562 €/kW·día)<br>" +
       "• <strong>Compensación Excedentes:</strong> 0,06 €/kWh<br>" +
       "• <strong>Mantenimiento Luz (Servielectric):</strong> 8,48 €/mes<br>" +
       "• <strong>Permanencia:</strong> Sin permanencia<br>" +
@@ -20055,27 +20446,38 @@ function getRenosurChatResponse(query) {
 
   // 7a. Endesa Luz 24h Mini (Segundos Domicilios)
   if (q.includes('luz 24h mini') || q.includes('24h mini') || q.includes('tarifa mini') || q.includes('segundos domicilios') || q.includes('segundo domicilio') || q.includes('segunda residencia') || (q.includes('endesa') && q.includes('mini'))) {
-    return "<strong>Endesa — Luz 24h Mini (Segundos Domicilios):</strong><br><br>" +
-      "🏠 <strong>Condición de aplicación:</strong> Tarifa pensada para <strong>segundos domicilios</strong>. <strong>Solo aplicable para consumos inferiores o iguales a 120 kWh/mes</strong> (si supera los 120 kWh/mes no se puede aplicar).<br><br>" +
+    return "<strong>Endesa — Luz 24h Mini (Segundos Domicilios · Cód. 021226 · Vig. 03/12/2026 – 03/01/2027):</strong><br><br>" +
+      "🏠 <strong>Condición de aplicación:</strong> Tarifa pensada para <strong>segundos domicilios</strong>. <strong>Bloqueo operativo ≤ 120 kWh/mes</strong> (PDF: 30% sobre 1.500 kWh/año). Compromiso de precio 24 meses, sin permanencia.<br><br>" +
       "• <strong>Término de Energía:</strong><br>" +
-      "  - Precio Base: 0,28 €/kWh<br>" +
-      "  - Sin Mantenimiento (40% dto.: 30% + 10%): <strong>0,168 €/kWh</strong><br>" +
-      "  - Con Mantenimiento (43% dto.: 30% + 10% + 3%): <strong>0,159 €/kWh</strong><br><br>" +
-      "• <strong>Término de Potencia:</strong> TP1: <strong>0,093 €/kW·día</strong> | TP2: <strong>0,027 €/kW·día</strong><br>" +
+      "  - Precio Base: 0,280000 €/kWh<br>" +
+      "  - Sin Mantenimiento (40% dto.: 30% + 10% Base 1 año): <strong>0,168000 €/kWh</strong><br>" +
+      "  - Con Mantenimiento (43% dto.: 30% + 10% + 3% Servicio 1 año): <strong>0,159600 €/kWh</strong><br><br>" +
+      "• <strong>Término de Potencia:</strong> TP1: <strong>2,849 €/kW·mes</strong> (0,093666 €/kW·día) | TP2: <strong>0,849 €/kW·mes</strong> (0,027912 €/kW·día)<br>" +
       "• <strong>Compensación Excedentes:</strong> 0,06 €/kWh<br>" +
       "• <strong>Mantenimiento Luz (Protección Luz 360):</strong> 4,77 €/mes<br>" +
-      "• <strong>Permanencia:</strong> Sin permanencia<br>" +
       "• <strong>Retrocomisión:</strong> 12 meses";
+  }
+
+  // 7b. Endesa Tarifa Luz 3 Periodos
+  if (q.includes('3 periodos') || q.includes('tres periodos') || (q.includes('endesa') && q.includes('periodo'))) {
+    return "<strong>Endesa — Tarifa Luz 3 Periodos (Cód. 021226 · Vig. 03/12/2026 – 03/01/2027 · Residencial):</strong><br><br>" +
+      "• <strong>Término de Energía Base (sin mantenimiento):</strong><br>" +
+      "  - P1 (Punta): <strong>0,295823 €/kWh</strong> · P2 (Llano): <strong>0,203597 €/kWh</strong> · P3 (Valle): <strong>0,161729 €/kWh</strong><br>" +
+      "• <strong>Con Mantenimiento (-3% dto. Servicio durante 1 año):</strong><br>" +
+      "  - P1: <strong>0,286948 €/kWh</strong> · P2: <strong>0,197489 €/kWh</strong> · P3: <strong>0,156877 €/kWh</strong><br>" +
+      "• <strong>Término de Potencia:</strong> TP1/TP2: <strong>2,849 €/kW·mes</strong> (0,093666 €/kW·día)<br>" +
+      "• <strong>Condiciones:</strong> Compromiso precio 12 meses · Sin permanencia · Mantenimiento 4,77 €/mes · Retrocomisión 12 meses";
   }
 
   // 7. Endesa Luz 24H
   if (q.includes('luz 24h') || q.includes('luz 24 h') || (q.includes('endesa') && q.includes('24h'))) {
-    return "<strong>Endesa — Luz 24H:</strong><br><br>" +
+    return "<strong>Endesa — Luz 24H (Cód. 021226 · Vig. 03/12/2026 – 03/01/2027 · Península):</strong><br><br>" +
       "• <strong>Término de Energía:</strong><br>" +
-      "  - Precio Base: 0,188878 €/kWh<br>" +
-      "  - Sin Mantenimiento (10% dto.): <strong>0,1700 €/kWh</strong><br>" +
-      "  - Con Mantenimiento (13% dto.): <strong>0,1643 €/kWh</strong><br><br>" +
-      "• <strong>Término de Potencia:</strong> TP1: <strong>0,098 €/kW·día</strong> | TP2: <strong>0,098 €/kW·día</strong><br>" +
+      "  - Precio Base (compromiso 24m / tras 1er año): 0,188878 €/kWh<br>" +
+      "  - Sin Mantenimiento (10% dto. 1er año): <strong>0,169990 €/kWh</strong><br>" +
+      "  - Con Mantenimiento (13% dto. 1er año): <strong>0,164324 €/kWh</strong><br>" +
+      "  - 🎄 <em>Promo Navidad:</em> 100% dto. TE del 22 dic al 6 ene (no acumulable en esos días).<br><br>" +
+      "• <strong>Término de Potencia:</strong> TP1/TP2: <strong>3,050 €/kW·mes</strong> (<strong>0,100274 €/kW·día</strong>)<br>" +
       "• <strong>Compensación Excedentes:</strong> 0,06 €/kWh<br>" +
       "• <strong>Mantenimiento Luz (Protección Luz 360):</strong> 4,77 €/mes<br>" +
       "• <strong>Permanencia:</strong> Sin permanencia<br>" +
@@ -20248,30 +20650,31 @@ function getRenosurChatResponse(query) {
       const isGasComp = q.includes('gas') || q.includes('rl1') || q.includes('rl2') || q.includes('rl3');
       if (isGasComp) {
         if (q.includes('rl1')) {
-          return `Según los precios mostrados, el término variable más bajo de gas RL1 es <strong>Repsol</strong> (0,0899 €/kWh) seguido de <strong>Gana Energía</strong> (0,0903 €/kWh), y el término fijo diario más bajo es de <strong>Gana Energía</strong> (0,1277 €/día o 3,83 €/mes). <strong>Repsol</strong> cuenta con 0,0899 €/kWh de variable y 0,2300 €/día de fijo (6,90 €/mes). <strong>Endesa</strong> cuenta con 0,096 €/kWh de variable y 0,250 €/día de fijo (7,50 €/mes). <strong>Naturgy</strong> cuenta con 0,1010 €/kWh de variable y 0,175233 €/día de fijo (5,26 €/mes). <strong>Iberdrola</strong> cuenta con 0,1265 €/kWh sin mant. (0,1195 €/kWh con mant.) y término fijo sin descuento de 0,2183 €/día (6,55 €/mes). Por tanto, la tarifa globalmente más barata dependerá del consumo total final y de la duración del suministro.`;
+          return `Según los precios vigentes (Península), el término variable más bajo de gas RL1 es <strong>Repsol</strong> (0,0899 €/kWh) seguido de <strong>Gana Energía</strong> (0,0903 €/kWh), y el término fijo diario más bajo es de <strong>Gana Energía</strong> (0,1277 €/día). <strong>Naturgy (G0001)</strong>: TV 0,101000 €/kWh y TF 0,174959 €/día. <strong>Endesa (021226)</strong>: TV 0,104850 €/kWh (-10% 1 año) / 0,101355 €/kWh con mant. (-13% 1 año) y TF 7,50 €/mes (0,246575 €/día). <strong>Iberdrola</strong>: TV 0,126528 €/kWh y TF 5,90 €/mes sin PMG (-10% TF/TV) · TV 0,119499 €/kWh y TF 5,57 €/mes con PMG (-15% TF/TV).`;
         }
         if (q.includes('rl2')) {
-          return `Según los precios mostrados, el término variable más bajo de gas RL2 es <strong>Gana Energía</strong> (0,0882 €/kWh) seguido de <strong>Repsol</strong> (0,0899 €/kWh), y el término fijo diario más bajo es de <strong>Gana Energía</strong> (0,2723 €/día o 8,17 €/mes). <strong>Repsol</strong> cuenta con 0,0899 €/kWh de variable y 0,463333 €/día de fijo (13,90 €/mes). <strong>Endesa</strong> cuenta con 0,095 €/kWh de variable y 0,4867 €/día de fijo (14,60 €/mes). <strong>Naturgy</strong> cuenta con 0,098902 €/kWh de variable y 0,314118 €/día de fijo (9,42 €/mes). <strong>Iberdrola</strong> cuenta con 0,1253 €/kWh sin mant. (0,1184 €/kWh con mant.) y término fijo sin descuento de 0,3727 €/día (11,18 €/mes). Por tanto, la tarifa globalmente más barata dependerá del consumo total final y de la duración del suministro.`;
+          return `Según los precios vigentes (Península), el término variable más bajo de gas RL2 es <strong>Gana Energía</strong> (0,0882 €/kWh) seguido de <strong>Repsol</strong> (0,0899 €/kWh), y el término fijo diario más bajo es de <strong>Gana Energía</strong> (0,2723 €/día). <strong>Naturgy (G0001)</strong>: TV 0,098902 €/kWh y TF 0,313569 €/día. <strong>Endesa (021226)</strong>: TV 0,104450 €/kWh (-10% 1 año) / 0,100969 €/kWh con mant. (-13% 1 año) y TF 14,60 €/mes (0,480000 €/día). <strong>Iberdrola</strong>: TV 0,125320 €/kWh y TF 10,06 €/mes sin PMG (-10% TF/TV) · TV 0,118357 €/kWh y TF 9,50 €/mes con PMG (-15% TF/TV).`;
         }
         if (q.includes('rl3')) {
-          return `Según los precios mostrados, el término variable más bajo de gas RL3 es <strong>Gana Energía</strong> (0,0848 €/kWh) seguido de <strong>Repsol</strong> (0,0899 €/kWh), y el término fijo diario más bajo es de <strong>Gana Energía</strong> (0,6440 €/día o 19,32 €/mes). <strong>Endesa</strong> cuenta con 0,094 €/kWh de variable y 1,0233 €/día de fijo (30,70 €/mes). <strong>Naturgy</strong> cuenta con 0,095462 €/kWh de variable y 0,678697 €/día de fijo (20,36 €/mes). <strong>Iberdrola</strong> cuenta con 0,1253 €/kWh sin mant. (0,1184 €/kWh con mant.) y término fijo sin descuento de 0,7177 €/día (21,53 €/mes). <strong>Repsol</strong> cuenta con 0,0899 €/kWh de variable y 0,763333 €/día de fijo (22,90 €/mes). Por tanto, la tarifa globalmente más barata dependerá del consumo total final y de la duración del suministro.`;
+          return `Según los precios vigentes (Península), el término variable más bajo de gas RL3 es <strong>Gana Energía</strong> (0,0848 €/kWh) seguido de <strong>Repsol</strong> (0,0899 €/kWh), y el término fijo diario más bajo es de <strong>Gana Energía</strong> (0,6440 €/día). <strong>Naturgy (G0001)</strong>: TV 0,095462 €/kWh y TF 0,677710 €/día. <strong>Endesa (021226)</strong>: TV 0,103950 €/kWh (-10% 1 año sin y con mant., Salvo RL.3 sin +3% servicio) y TF 30,70 €/mes (1,009315 €/día). <strong>Iberdrola</strong>: TV 0,125320 €/kWh y TF 19,38 €/mes sin PMG (-10% TF/TV) · TV 0,118357 €/kWh y TF 18,30 €/mes con PMG (-15% TF/TV).`;
         }
-        return `<strong>Comparativa de Gas por tramos (precios variables de consumo):</strong><br><br>` +
-               `• <strong>RL1:</strong> Variable más bajo: Repsol (0,0899 €/kWh) y Gana Energía (0,0903 €/kWh) | Fijo más bajo: Gana Energía (0,1277 €/día). Repsol: Var. 0,0899 €/kWh | Fijo 0,2300 €/día (6,90 €/mes). Endesa: Var. 0,096 €/kWh | Fijo 0,250 €/día (7,50 €/mes). Naturgy: Var. 0,1010 €/kWh | Fijo 0,175233 €/día (5,26 €/mes). Iberdrola: Var. 0,1265 €/kWh (0,1195 €/kWh con mant.) | Fijo 0,2183 €/día (6,55 €/mes).<br>` +
-               `• <strong>RL2:</strong> Variable más bajo: Gana Energía (0,0882 €/kWh) y Repsol (0,0899 €/kWh) | Fijo más bajo: Gana Energía (0,2723 €/día). Repsol: Var. 0,0899 €/kWh | Fijo 0,4633 €/día (13,90 €/mes). Endesa: Var. 0,095 €/kWh | Fijo 0,4867 €/día (14,60 €/mes). Naturgy: Var. 0,098902 €/kWh | Fijo 0,314118 €/día (9,42 €/mes). Iberdrola: Var. 0,1253 €/kWh (0,1184 €/kWh con mant.) | Fijo 0,3727 €/día (11,18 €/mes).<br>` +
-               `• <strong>RL3:</strong> Variable más bajo: Gana Energía (0,0848 €/kWh) y Repsol (0,0899 €/kWh) | Fijo más bajo: Gana Energía (0,6440 €/día). Repsol: Var. 0,0899 €/kWh | Fijo 0,7633 €/día (22,90 €/mes). Endesa: Var. 0,094 €/kWh | Fijo 1,0233 €/día (30,70 €/mes). Naturgy: Var. 0,095462 €/kWh | Fijo 0,678697 €/día (20,36 €/mes). Iberdrola: Var. 0,1253 €/kWh (0,1184 €/kWh con mant.) | Fijo 0,7177 €/día (21,53 €/mes).<br><br>` +
-               `<em>*Nota:* El precio final dependerá del consumo total mensual. No se puede afirmar que una compañía es globalmente la más barata sin realizar la estimación correspondiente.</em>`;
+        return `<strong>Comparativa de Gas por tramos (precios vigentes Península · Residencial):</strong><br><br>` +
+               `• <strong>RL1:</strong> Repsol 0,0899 €/kWh (6,90 €/mes) · Gana 0,0903 €/kWh (0,1277 €/día) · Naturgy 0,101000 €/kWh (0,174959 €/día) · Endesa 0,104850 / 0,101355 con mant. (7,50 €/mes) · Iberdrola 0,126528 / 0,119499 con PMG (5,90 / 5,57 €/mes).<br>` +
+               `• <strong>RL2:</strong> Gana 0,0882 €/kWh (0,2723 €/día) · Repsol 0,0899 €/kWh (13,90 €/mes) · Naturgy 0,098902 €/kWh (0,313569 €/día) · Endesa 0,104450 / 0,100969 con mant. (14,60 €/mes) · Iberdrola 0,125320 / 0,118357 con PMG (10,06 / 9,50 €/mes).<br>` +
+               `• <strong>RL3:</strong> Gana 0,0848 €/kWh (0,6440 €/día) · Repsol 0,0899 €/kWh (22,90 €/mes) · Naturgy 0,095462 €/kWh (0,677710 €/día) · Endesa 0,103950 sin/con mant. (Salvo RL.3 · 30,70 €/mes) · Iberdrola 0,125320 / 0,118357 con PMG (19,38 / 18,30 €/mes).<br><br>` +
+               `<em>*Nota:* El precio final dependerá del consumo total y los días facturados.</em>`;
       }
       
       // Luz más barata
-      const ibLuzBest = `• <strong>Iberdrola Plan Especial:</strong> 0,153 €/kWh (0,144 €/kWh con SVA)<br>`;
-      return `<strong>Comparativa rápida de tarifas de Luz (precio único 24h con descuento):</strong><br><br>` +
+      const ibLuzBest = `• <strong>Iberdrola Plan Especial (2.0TD):</strong> 0,153956 €/kWh (0,144900 €/kWh con PyS) · <strong>Impulsa 24h:</strong> 0,171314 / 0,149900 con PyS<br>`;
+      return `<strong>Comparativa rápida de tarifas de Luz (Península · vigentes Diciembre 2026):</strong><br><br>` +
              ibLuzBest +
-             `• <strong>Naturgy Por Uso Luz:</strong> 0,1230 €/kWh<br>` +
              `• <strong>Repsol Tarifa Tranquilísima:</strong> 0,1399 €/kWh (precio fijo 5 años)<br>` +
-             `• <strong>Gana Energía Plan 24 Horas:</strong> 0,1390 €/kWh<br>` +
-             `• <strong>Endesa Luz 24H:</strong> 0,1700 €/kWh (0,1643 €/kWh con mant.)<br>` +
-             `• <strong>Endesa Luz 24h Mini (Segundos Domicilios, ≤ 120 kWh/mes):</strong> 0,168 €/kWh (0,159 €/kWh con mant.)<br>` +
+             `• <strong>Naturgy Por Uso Luz (E0001):</strong> 0,1480 €/kWh · <strong>Noche Luz ECO (E0004):</strong> P1 0,218 / P2 0,145 / P3 0,110 €/kWh<br>` +
+             `• <strong>Gana Energía Plan 24 Horas:</strong> 0,1490 €/kWh<br>` +
+             `• <strong>Endesa Luz 24H:</strong> 0,169990 €/kWh (0,164324 €/kWh con mant., 1er año)<br>` +
+             `• <strong>Endesa Luz 3 Periodos:</strong> P1 0,295823 / P2 0,203597 / P3 0,161729 €/kWh (-3% 1er año con mant.)<br>` +
+             `• <strong>Endesa Luz 24h Mini (Segundos Domicilios, ≤ 120 kWh/mes):</strong> 0,1680 €/kWh (0,1596 €/kWh con mant.)<br>` +
              `• <strong>Endesa Solar Plus:</strong> 0,145 €/kWh (+2€/mes BV)<br>` +
              `• <strong>Repsol Tarifa Sin Horarios PYME (CIF):</strong> 0,1499 €/kWh (+60€ Waylet)<br>` +
              `• <strong>Repsol Solar:</strong> 0,1699 €/kWh (excedentes a 0,06 €/kWh, BV 1,99€/mes, 60€ saldo Waylet)<br><br>` +
@@ -20280,9 +20683,9 @@ function getRenosurChatResponse(query) {
 
     // Identificar compañía
     let company = null;
-    if (q.includes('iberdrola') || q.includes('especial') || q.includes('impulsa') || q.includes('ahora')) company = 'iberdrola';
-    else if (q.includes('naturgy') || q.includes('por uso')) company = 'naturgy';
-    else if (q.includes('endesa') || q.includes('mini') || q.includes('segundo domicilio') || q.includes('segundos domicilios') || (q.includes('solar') && !q.includes('repsol'))) company = 'endesa';
+    if (q.includes('iberdrola') || q.includes('especial') || q.includes('impulsa') || q.includes('ahora') || q.includes('estable') || q.includes('supertranquilidad')) company = 'iberdrola';
+    else if (q.includes('naturgy') || q.includes('por uso') || q.includes('noche luz') || q.includes('dinamica') || q.includes('dinámica') || q.includes('e0001') || q.includes('e0004') || q.includes('e0014')) company = 'naturgy';
+    else if (q.includes('endesa') || q.includes('mini') || q.includes('3 periodos') || q.includes('segundo domicilio') || q.includes('segundos domicilios') || (q.includes('solar') && !q.includes('repsol'))) company = 'endesa';
     else if (q.includes('gana')) company = 'gana';
     else if (q.includes('repsol') || q.includes('tranquilisima') || q.includes('tranquilísima') || q.includes('waylet')) company = 'repsol';
 
@@ -20307,7 +20710,7 @@ function getRenosurChatResponse(query) {
     }
 
     const isGas = q.includes('gas') || q.includes('rl1') || q.includes('rl2') || q.includes('rl3') || q.includes('rl.1') || q.includes('rl.2') || q.includes('rl.3');
-    const isLuz = q.includes('luz') || q.includes('electricidad') || q.includes('kwh') || q.includes('kw') || q.includes('potencia') || q.includes('excedent') || q.includes('ahora') || q.includes('impulsa') || q.includes('especial') || q.includes('por uso') || q.includes('solar') || q.includes('mercado') || q.includes('24h') || q.includes('24 horas') || q.includes('mini') || q.includes('tranquilisima') || q.includes('tranquilísima');
+    const isLuz = q.includes('luz') || q.includes('electricidad') || q.includes('kwh') || q.includes('kw') || q.includes('potencia') || q.includes('excedent') || q.includes('ahora') || q.includes('impulsa') || q.includes('especial') || q.includes('estable') || q.includes('supertranquilidad') || q.includes('por uso') || q.includes('noche') || q.includes('dinamic') || q.includes('3 periodos') || q.includes('solar') || q.includes('mercado') || q.includes('24h') || q.includes('24 horas') || q.includes('mini') || q.includes('tranquilisima') || q.includes('tranquilísima');
 
     // ── PASO 1: Si no especifica ni luz ni gas -> Preguntar si Luz o Gas
     if (!isLuz && !isGas) {
@@ -20321,23 +20724,29 @@ function getRenosurChatResponse(query) {
     // ── PASO 2: Si especifica LUZ pero no especifica qué tarifa concreta
     if (isLuz && !isGas) {
       if (company === 'iberdrola') {
-        return `<strong>Tarifas de Luz de Iberdrola disponibles:</strong><br>Selecciona la tarifa que deseas consultar:<br><br>` +
+        return `<strong>Tarifas de Luz de Iberdrola disponibles (Residencial y CIFs/Pymes · Diciembre 2026):</strong><br>Selecciona la tarifa que deseas consultar:<br><br>` +
           `<div style="display: flex; flex-direction: column; gap: 8px; margin-top: 4px;">` +
-          `  <button onclick="sendQuickChatQuery('Iberdrola Plan Especial')" style="background: var(--blue-bg); border: 1px solid rgba(53,127,191,0.2); color: var(--blue); padding: 9px 14px; border-radius: var(--rs); font-size: 13.5px; font-weight: 700; text-align: left; cursor: pointer; transition: all 0.15s;" onmouseover="this.style.background='var(--blue)'; this.style.color='white'" onmouseout="this.style.background='var(--blue-bg)'; this.style.color='var(--blue)'">⚡ Plan Especial — Desde 0,144 €/kWh</button>` +
+          `  <button onclick="sendQuickChatQuery('Iberdrola Plan Especial')" style="background: var(--blue-bg); border: 1px solid rgba(53,127,191,0.2); color: var(--blue); padding: 9px 14px; border-radius: var(--rs); font-size: 13.5px; font-weight: 700; text-align: left; cursor: pointer; transition: all 0.15s;" onmouseover="this.style.background='var(--blue)'; this.style.color='white'" onmouseout="this.style.background='var(--blue-bg)'; this.style.color='var(--blue)'">⚡ Plan Especial (2.0TD / 2.1TD) — Desde 0,1449 €/kWh</button>` +
+          `  <button onclick="sendQuickChatQuery('Iberdrola Impulsa 24h')" style="background: var(--blue-bg); border: 1px solid rgba(53,127,191,0.2); color: var(--blue); padding: 9px 14px; border-radius: var(--rs); font-size: 13.5px; font-weight: 700; text-align: left; cursor: pointer; transition: all 0.15s;" onmouseover="this.style.background='var(--blue)'; this.style.color='white'" onmouseout="this.style.background='var(--blue-bg)'; this.style.color='var(--blue)'">⚡ Impulsa 24h (2.0TD / 2.1TD) — Desde 0,1499 €/kWh (30% dto.)</button>` +
+          `  <button onclick="sendQuickChatQuery('Iberdrola Plan Estable')" style="background: var(--blue-bg); border: 1px solid rgba(53,127,191,0.2); color: var(--blue); padding: 9px 14px; border-radius: var(--rs); font-size: 13.5px; font-weight: 700; text-align: left; cursor: pointer; transition: all 0.15s;" onmouseover="this.style.background='var(--blue)'; this.style.color='white'" onmouseout="this.style.background='var(--blue-bg)'; this.style.color='var(--blue)'">⚡ Plan Estable — Desde 0,1599 €/kWh (25% dto.)</button>` +
+          `  <button onclick="sendQuickChatQuery('Iberdrola Plan Hogar Especial')" style="background: var(--blue-bg); border: 1px solid rgba(53,127,191,0.2); color: var(--blue); padding: 9px 14px; border-radius: var(--rs); font-size: 13.5px; font-weight: 700; text-align: left; cursor: pointer; transition: all 0.15s;" onmouseover="this.style.background='var(--blue)'; this.style.color='white'" onmouseout="this.style.background='var(--blue-bg)'; this.style.color='var(--blue)'">⚡ Plan Hogar Especial — Potencia reducida (31,00 / 19,99 €/kW·año)</button>` +
           `</div>`;
       }
       if (company === 'naturgy') {
         return `<strong>Tarifas de Luz de Naturgy disponibles:</strong><br>Selecciona cuál de las tarifas deseas consultar:<br><br>` +
           `<div style="display: flex; flex-direction: column; gap: 8px; margin-top: 4px;">` +
-          `  <button onclick="sendQuickChatQuery('Naturgy Por Uso Luz DNI')" style="background: var(--blue-bg); border: 1px solid rgba(53,127,191,0.2); color: var(--blue); padding: 9px 14px; border-radius: var(--rs); font-size: 13.5px; font-weight: 700; text-align: left; cursor: pointer; transition: all 0.15s;" onmouseover="this.style.background='var(--blue)'; this.style.color='white'" onmouseout="this.style.background='var(--blue-bg)'; this.style.color='var(--blue)'">⚡ Por Uso Luz (Particulares / DNI) — 0,148 €/kWh</button>` +
-          `  <button onclick="sendQuickChatQuery('Naturgy Fijo Luz 24h CIF')" style="background: var(--blue-bg); border: 1px solid rgba(53,127,191,0.2); color: var(--blue); padding: 9px 14px; border-radius: var(--rs); font-size: 13.5px; font-weight: 700; text-align: left; cursor: pointer; transition: all 0.15s;" onmouseover="this.style.background='var(--blue)'; this.style.color='white'" onmouseout="this.style.background='var(--blue-bg)'; this.style.color='var(--blue)'">⚡ Fijo Luz 24h (Autónomos y Pymes / CIF) — 0,209 €/kWh</button>` +
+          `  <button onclick="sendQuickChatQuery('Naturgy Por Uso Luz DNI')" style="background: var(--blue-bg); border: 1px solid rgba(53,127,191,0.2); color: var(--blue); padding: 9px 14px; border-radius: var(--rs); font-size: 13.5px; font-weight: 700; text-align: left; cursor: pointer; transition: all 0.15s;" onmouseover="this.style.background='var(--blue)'; this.style.color='white'" onmouseout="this.style.background='var(--blue-bg)'; this.style.color='var(--blue)'">⚡ Por Uso Luz (E0001 · Residencial) — 0,1480 €/kWh</button>` +
+          `  <button onclick="sendQuickChatQuery('Naturgy Noche Luz ECO')" style="background: var(--blue-bg); border: 1px solid rgba(53,127,191,0.2); color: var(--blue); padding: 9px 14px; border-radius: var(--rs); font-size: 13.5px; font-weight: 700; text-align: left; cursor: pointer; transition: all 0.15s;" onmouseover="this.style.background='var(--blue)'; this.style.color='white'" onmouseout="this.style.background='var(--blue-bg)'; this.style.color='var(--blue)'">🌙 Tarifa Noche Luz ECO (E0004 · 3 periodos) — 0,218 / 0,145 / 0,110 €/kWh</button>` +
+          `  <button onclick="sendQuickChatQuery('Naturgy Dinamica Luz')" style="background: var(--blue-bg); border: 1px solid rgba(53,127,191,0.2); color: var(--blue); padding: 9px 14px; border-radius: var(--rs); font-size: 13.5px; font-weight: 700; text-align: left; cursor: pointer; transition: all 0.15s;" onmouseover="this.style.background='var(--blue)'; this.style.color='white'" onmouseout="this.style.background='var(--blue-bg)'; this.style.color='var(--blue)'">📊 Tarifa Dinámica Luz (E0014 · Indexada)</button>` +
+          `  <button onclick="sendQuickChatQuery('Naturgy Fijo Luz 24h CIF')" style="background: var(--blue-bg); border: 1px solid rgba(53,127,191,0.2); color: var(--blue); padding: 9px 14px; border-radius: var(--rs); font-size: 13.5px; font-weight: 700; text-align: left; cursor: pointer; transition: all 0.15s;" onmouseover="this.style.background='var(--blue)'; this.style.color='white'" onmouseout="this.style.background='var(--blue-bg)'; this.style.color='var(--blue)'">🏢 Fijo Luz 24h (Autónomos y Pymes / CIF) — 0,209 €/kWh</button>` +
           `</div>`;
       }
       if (company === 'endesa') {
-        return `<strong>Tarifas de Luz de Endesa disponibles:</strong><br>Selecciona cuál de las tarifas deseas consultar:<br><br>` +
+        return `<strong>Tarifas de Luz de Endesa disponibles (Cód. 021226 · Residencial):</strong><br>Selecciona cuál de las tarifas deseas consultar:<br><br>` +
           `<div style="display: flex; flex-direction: column; gap: 8px; margin-top: 4px;">` +
-          `  <button onclick="sendQuickChatQuery('Endesa Luz 24H')" style="background: var(--blue-bg); border: 1px solid rgba(53,127,191,0.2); color: var(--blue); padding: 9px 14px; border-radius: var(--rs); font-size: 13.5px; font-weight: 700; text-align: left; cursor: pointer; transition: all 0.15s;" onmouseover="this.style.background='var(--blue)'; this.style.color='white'" onmouseout="this.style.background='var(--blue-bg)'; this.style.color='var(--blue)'">⚡ Luz 24H — Desde 0,1643 €/kWh (10% / 13% dto.)</button>` +
-          `  <button onclick="sendQuickChatQuery('Endesa Luz 24h Mini')" style="background: var(--blue-bg); border: 1px solid rgba(53,127,191,0.2); color: var(--blue); padding: 9px 14px; border-radius: var(--rs); font-size: 13.5px; font-weight: 700; text-align: left; cursor: pointer; transition: all 0.15s;" onmouseover="this.style.background='var(--blue)'; this.style.color='white'" onmouseout="this.style.background='var(--blue-bg)'; this.style.color='var(--blue)'">🏠 Luz 24h Mini (Segundos Domicilios, ≤ 120 kWh/mes) — Desde 0,159 €/kWh</button>` +
+          `  <button onclick="sendQuickChatQuery('Endesa Luz 24H')" style="background: var(--blue-bg); border: 1px solid rgba(53,127,191,0.2); color: var(--blue); padding: 9px 14px; border-radius: var(--rs); font-size: 13.5px; font-weight: 700; text-align: left; cursor: pointer; transition: all 0.15s;" onmouseover="this.style.background='var(--blue)'; this.style.color='white'" onmouseout="this.style.background='var(--blue-bg)'; this.style.color='var(--blue)'">⚡ Luz 24H — Desde 0,164324 €/kWh (10% / 13% dto. 1er año)</button>` +
+          `  <button onclick="sendQuickChatQuery('Endesa Luz 3 Periodos')" style="background: var(--blue-bg); border: 1px solid rgba(53,127,191,0.2); color: var(--blue); padding: 9px 14px; border-radius: var(--rs); font-size: 13.5px; font-weight: 700; text-align: left; cursor: pointer; transition: all 0.15s;" onmouseover="this.style.background='var(--blue)'; this.style.color='white'" onmouseout="this.style.background='var(--blue-bg)'; this.style.color='var(--blue)'">⏱️ Tarifa Luz 3 Periodos — 0,2958 / 0,2036 / 0,1617 €/kWh (-3% mant.)</button>` +
+          `  <button onclick="sendQuickChatQuery('Endesa Luz 24h Mini')" style="background: var(--blue-bg); border: 1px solid rgba(53,127,191,0.2); color: var(--blue); padding: 9px 14px; border-radius: var(--rs); font-size: 13.5px; font-weight: 700; text-align: left; cursor: pointer; transition: all 0.15s;" onmouseover="this.style.background='var(--blue)'; this.style.color='white'" onmouseout="this.style.background='var(--blue-bg)'; this.style.color='var(--blue)'">🏠 Luz 24h Mini (Segundos Domicilios, ≤ 120 kWh/mes) — Desde 0,1596 €/kWh</button>` +
           `  <button onclick="sendQuickChatQuery('Endesa Solar Plus')" style="background: var(--blue-bg); border: 1px solid rgba(53,127,191,0.2); color: var(--blue); padding: 9px 14px; border-radius: var(--rs); font-size: 13.5px; font-weight: 700; text-align: left; cursor: pointer; transition: all 0.15s;" onmouseover="this.style.background='var(--blue)'; this.style.color='white'" onmouseout="this.style.background='var(--blue-bg)'; this.style.color='var(--blue)'">⚡ Solar Plus (Con placas / Excedentes) — Desde 0,145 €/kWh (+2€/mes BV)</button>` +
           `</div>`;
       }
