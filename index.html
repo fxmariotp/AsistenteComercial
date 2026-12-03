@@ -6016,12 +6016,11 @@ input:not(.db-tool-input-sm):focus, select:not(.db-tool-input-sm):focus, textare
                 <span class="modality-pill cif">CIF / Empresas</span>
               </div>
               <h3 class="client-type-card-title" style="margin-top:16px;">CIFs/Pymes</h3>
-              <p class="client-type-card-desc">Tarifas específicas para empresas, autónomos y negocios con CIF, junto con las tarifas generales compatibles y servicios Pyme.</p>
+              <p class="client-type-card-desc">Tarifas específicas CIF/PYME y todo el catálogo de Iberdrola (luz y gas) aplicable a empresas, autónomos y negocios con CIF.</p>
               <div class="client-type-card-highlights" style="margin-top:14px;">
+                <span class="client-type-chip">Iberdrola (Luz y Gas)</span>
                 <span class="client-type-chip">Naturgy Fijo Luz 24h (CIF)</span>
                 <span class="client-type-chip">Repsol Sin Horarios PYME (CIF)</span>
-                <span class="client-type-chip">Iberdrola / Endesa / Gana</span>
-                <span class="client-type-chip">Gas RL1 · RL2 · RL3</span>
               </div>
             </div>
             <div class="client-type-card-cta">
@@ -6134,11 +6133,11 @@ input:not(.db-tool-input-sm):focus, select:not(.db-tool-input-sm):focus, textare
                 <span id="comp-draft-badge-cif" class="client-type-draft-badge">✓ Datos guardados</span>
               </div>
               <h3 class="client-type-card-title" style="margin-top:16px;">CIFs/Pymes</h3>
-              <p class="client-type-card-desc">Comparativa para empresas, autónomos y negocios con CIF: tarifas CIF/PYME, servicios profesionales y propuestas PDF.</p>
+              <p class="client-type-card-desc">Comparativa para empresas, autónomos y negocios con CIF: tarifas CIF/PYME (Naturgy, Repsol) y todo el catálogo de Iberdrola (luz y gas).</p>
               <div class="client-type-card-highlights" style="margin-top:14px;">
-                <span class="client-type-chip">Luz y Gas</span>
-                <span class="client-type-chip">Tarifas CIF / PYME</span>
-                <span class="client-type-chip">Asistente 24h Pyme</span>
+                <span class="client-type-chip">Iberdrola (Luz y Gas)</span>
+                <span class="client-type-chip">Naturgy CIF</span>
+                <span class="client-type-chip">Repsol PYME (CIF)</span>
                 <span class="client-type-chip">Propuesta PDF</span>
               </div>
             </div>
@@ -6232,6 +6231,7 @@ input:not(.db-tool-input-sm):focus, select:not(.db-tool-input-sm):focus, textare
 
           </div>
           <div>
+            <div id="comp-invalid-tariff-banner" style="display:none;background:linear-gradient(135deg,#fffbeb,#fef2f2);border:1.5px solid #f59e0b;border-left:5px solid #d97706;border-radius:10px;padding:12px 16px;margin-bottom:14px;color:#92400e;font-size:13px;line-height:1.45;"></div>
             <div class="empty-state" id="comp-empty">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="18" y="3" width="4" height="18"></rect><rect x="10" y="8" width="4" height="13"></rect><rect x="2" y="13" width="4" height="8"></rect></svg>
               <p>Introduce los datos de la factura para ver la comparativa</p>
@@ -8676,7 +8676,7 @@ const BASE = {
     desc_sin:0.15, desc_con:0.20,
     desc_gas_sin:0.10, desc_gas_con:0.15,
     tarifas_luz:[
-      {n:'Plan Especial', te:0.181125, tp1:0.108, tp2:0.108, te_sin:0.153, te_con:0.144, desc_sin:0.15, desc_con:0.20, nota:'Precio único 24h sin permanencia', clientTypes:['residencial','cif']}
+      {n:'Plan Especial', te:0.181125, tp1:0.108, tp2:0.108, te_sin:0.153, te_con:0.144, desc_sin:0.15, desc_con:0.20, nota:'Precio único 24h sin permanencia'}
     ],
     tarifas_gas:[
       {n:'Iberdrola Gas RL1', tv:0.140587, tf:0.218333, tv_base:0.140587, tf_base:0.218333, tv_sin:0.126528, tf_sin:0.218333, tv_con:0.119499, tf_con:0.218333, desc_sin:0.10, desc_con:0.15},
@@ -8695,8 +8695,8 @@ const BASE = {
     gas_rl3:{tf:0.678697, tv:0.095462},
     imp_electrico:0.0511,
     tarifas_luz:[
-      {n:'Por Uso Luz', te:0.148, tp1:0.123, tp2:0.0615, nota:'Precio unico 24h sin permanencia', clientTypes:['residencial']},
-      {n:'Fijo Luz 24h (CIF)', te:0.209, tp1:0.122, tp2:0.043, nota:'Tarifa especial para CIF', clientTypes:['cif']}
+      {n:'Por Uso Luz', te:0.148, tp1:0.123, tp2:0.0615, nota:'Precio unico 24h sin permanencia'},
+      {n:'Fijo Luz 24h (CIF)', te:0.209, tp1:0.122, tp2:0.043, nota:'Tarifa especial para CIF'}
     ],
     tarifas_gas:[
       {n:'Gas Por Uso RL1', tv:0.101000, tf:0.175233},
@@ -8716,9 +8716,9 @@ const BASE = {
     imp_electrico:0.0511,
     desc_sin:0.10, desc_con:0.13,
     tarifas_luz:[
-      {n:'Luz 24H', te:0.188878, tp1:0.098, tp2:0.098, te_sin:0.1700, te_con:0.1643, desc_sin:0.10, desc_con:0.13, nota:'Precio único 24h sin permanencia', clientTypes:['residencial','cif']},
-      {n:'Luz 24h Mini (Segundos Domicilios)', te:0.28, tp1:0.093, tp2:0.027, te_sin:0.168, te_con:0.159, desc_sin:0.40, desc_con:0.43, max_kwh_mes:120, nota:'Segundos domicilios · Consumo inferior a 120 kWh/mes (dto. 30% + 10% sin SVA / 30% + 10% + 3% con SVA)', clientTypes:['residencial','cif']},
-      {n:'Solar Plus', te:0.164, tp1:0.091, tp2:0.091, te_sin:0.145, te_con:0.145, desc_sin:0.1158, desc_con:0.1158, nota:'Tarifa Solar con excedentes (+2€/mes Batería Virtual)', extra_bateria_virtual:2.00, nota_extra:'"Fuera de Andalucía y Extremadura el precio final es 0.153 €/kWh"', clientTypes:['residencial','cif']}
+      {n:'Luz 24H', te:0.188878, tp1:0.098, tp2:0.098, te_sin:0.1700, te_con:0.1643, desc_sin:0.10, desc_con:0.13, nota:'Precio único 24h sin permanencia'},
+      {n:'Luz 24h Mini (Segundos Domicilios)', te:0.28, tp1:0.093, tp2:0.027, te_sin:0.168, te_con:0.159, desc_sin:0.40, desc_con:0.43, max_kwh_mes:120, nota:'Segundos domicilios · Consumo inferior a 120 kWh/mes (dto. 30% + 10% sin SVA / 30% + 10% + 3% con SVA)'},
+      {n:'Solar Plus', te:0.164, tp1:0.091, tp2:0.091, te_sin:0.145, te_con:0.145, desc_sin:0.1158, desc_con:0.1158, nota:'Tarifa Solar con excedentes (+2€/mes Batería Virtual)', extra_bateria_virtual:2.00, nota_extra:'"Fuera de Andalucía y Extremadura el precio final es 0.153 €/kWh"'}
     ],
     tarifas_gas:[
       {n:'Gas Endesa RL1', tv:0.096, tf:0.25},
@@ -8737,8 +8737,8 @@ const BASE = {
     gas_rl3:{tf:0.6440, tv:0.0848},
     imp_electrico:0.0511,
     tarifas_luz:[
-      {n:'Plan 24 Horas', te:0.149, tp1:0.0990, tp2:0.0990, nota:'Precio unico 24h sin permanencia', clientTypes:['residencial','cif']},
-      {n:'Precio de Mercado', dh:true, periodos:[{p:'P1 (Punta)', te:0.184}, {p:'P2 (Llano)', te:0.196}, {p:'P3 (Valle)', te:0.274}], tp1:0.0760, tp2:0.0020, nota:'Coste de gestion (+5.00 €/mes)', clientTypes:['residencial','cif']}
+      {n:'Plan 24 Horas', te:0.149, tp1:0.0990, tp2:0.0990, nota:'Precio unico 24h sin permanencia'},
+      {n:'Precio de Mercado', dh:true, periodos:[{p:'P1 (Punta)', te:0.184}, {p:'P2 (Llano)', te:0.196}, {p:'P3 (Valle)', te:0.274}], tp1:0.0760, tp2:0.0020, nota:'Coste de gestion (+5.00 €/mes)'}
     ],
     tarifas_gas:[
       {n:'Gana Gas RL1', tv:0.0903, tf:0.127667},
@@ -8757,10 +8757,10 @@ const BASE = {
     gas_rl3:{tf:0.763333, tv:0.089900},
     imp_electrico:0.0511,
     tarifas_luz:[
-      {n:'Tarifa Tranquilísima', te:0.1399, tp1:0.091507, tp2:0.091507, solo_mantenimiento:false, nota:'Precio único 24h sin permanencia · 5 años precio fijo · Disponible con o sin servicio (Tu Asistente 24h) · Saldo Waylet', clientTypes:['residencial']},
-      {n:'Tarifa Solar (Batería Virtual)', te:0.1699, tp1:0.099726, tp2:0.099726, cuota_bateria_virtual:1.99, sva_luz:6.99, solo_mantenimiento:true, nota:'Tarifa para autoconsumo con placas (+1,99€/mes Batería Virtual) · Excedente 0,06 €/kWh · Solo con servicio · 60€ Waylet · Asistente 24h Plus 2 meses gratis (6,99€/mes)', clientTypes:['residencial','cif']},
-      {n:'Tarifa Indexada', dh:true, periodos:[{p:'P1 (Punta)', te:0.209000}, {p:'P2 (Llano)', te:0.221000}, {p:'P3 (Valle)', te:0.299000}], tp1:0.075903, tp2:0.001987, sva_luz:5.78, solo_mantenimiento:false, nota:'Tarifa variable indexada · CREP 0,025 €/kWh · Disponible con o sin servicio (Tu Asistente 24h) · 40€ / 60€ Regalo Saldo Waylet', clientTypes:['residencial','cif']},
-      {n:'Tarifa Sin Horarios PYME (CIF)', te:0.1499, tp1:0.099726, tp2:0.099726, sva_luz:9.99, solo_mantenimiento:true, nota:'Tarifa 24h Autónomos y Pymes (CIF) · Solo con servicio (Asistente 24h Pyme 9,99€/mes) · 60€ Saldo Waylet', clientTypes:['cif']}
+      {n:'Tarifa Tranquilísima', te:0.1399, tp1:0.091507, tp2:0.091507, solo_mantenimiento:false, nota:'Precio único 24h sin permanencia · 5 años precio fijo · Disponible con o sin servicio (Tu Asistente 24h) · Saldo Waylet'},
+      {n:'Tarifa Solar (Batería Virtual)', te:0.1699, tp1:0.099726, tp2:0.099726, cuota_bateria_virtual:1.99, sva_luz:6.99, solo_mantenimiento:true, nota:'Tarifa para autoconsumo con placas (+1,99€/mes Batería Virtual) · Excedente 0,06 €/kWh · Solo con servicio · 60€ Waylet · Asistente 24h Plus 2 meses gratis (6,99€/mes)'},
+      {n:'Tarifa Indexada', dh:true, periodos:[{p:'P1 (Punta)', te:0.209000}, {p:'P2 (Llano)', te:0.221000}, {p:'P3 (Valle)', te:0.299000}], tp1:0.075903, tp2:0.001987, sva_luz:5.78, solo_mantenimiento:false, nota:'Tarifa variable indexada · CREP 0,025 €/kWh · Disponible con o sin servicio (Tu Asistente 24h) · 40€ / 60€ Regalo Saldo Waylet'},
+      {n:'Tarifa Sin Horarios PYME (CIF)', te:0.1499, tp1:0.099726, tp2:0.099726, sva_luz:9.99, solo_mantenimiento:true, nota:'Tarifa 24h Autónomos y Pymes (CIF) · Solo con servicio (Asistente 24h Pyme 9,99€/mes) · 60€ Saldo Waylet'}
     ],
     tarifas_gas:[
       {n:'Gas Ahorro RL1', tv:0.0899, tf:0.230000, nota:'Peaje RL.1 hasta 5.000 kWh/año · Fijo 6,90 €/mes · Con y sin servicio (Tu Asistente Gas 9,08 €/mes)'},
@@ -8773,6 +8773,27 @@ const BASE = {
 // Map of company logos (disabled)
 
 const RATES = BASE;
+
+// ── CLASIFICACIÓN COMPARTIDA DE TARIFAS (RESIDENCIAL VS CIFs/PYMES) ──
+// Regla única aplicada a Comparativas y Precios de Condiciones (Luz y Gas):
+// 1. Excepción general con prioridad: todas las tarifas de Iberdrola en ambas modalidades.
+// 2. Tarifas cuyo nombre contenga CIF, PYME o PYMES (case-insensitive): únicamente en CIFs/Pymes.
+// 3. Resto de tarifas: únicamente en Residencial.
+function getTariffAllowedModalities(cia, tariffName) {
+  if (String(cia || '').toLowerCase() === 'iberdrola') {
+    return ['residencial', 'cif'];
+  }
+  const normalizedName = String(tariffName || '');
+  if (/(?:cif|pymes?)/i.test(normalizedName)) {
+    return ['cif'];
+  }
+  return ['residencial'];
+}
+
+function isTariffAllowedForModality(cia, tariffName, modality) {
+  const targetMod = modality === 'cif' ? 'cif' : 'residencial';
+  return getTariffAllowedModalities(cia, tariffName).includes(targetMod);
+}
 
 // Precios editables para comparativa (por sesion)
 let CC = {
@@ -11781,8 +11802,7 @@ function renderCondiciones(){
           return false; // Ocultar Plan Ahora solo si ha finalizado
         }
       }
-      const allowedTypes = Array.isArray(t.clientTypes) ? t.clientTypes : ['residencial', 'cif'];
-      return allowedTypes.includes(activeModality);
+      return isTariffAllowedForModality(id, t.n, activeModality);
     });
     if (activeTarifasLuz.length === 0) return;
 
@@ -11948,7 +11968,7 @@ function renderCondiciones(){
       svaHtml = `<span>Mantenimiento: <strong>4.13 €/mes</strong></span>`;
     } else if (id === 'repsol') {
       svaHtml = activeModality === 'cif'
-        ? `<span>Mantenimiento Luz: <strong>9,99 €/mes</strong> (Asistente 24h Pyme) · Solar: <strong>6,99 €/mes</strong></span>`
+        ? `<span>Mantenimiento Luz: <strong>9,99 €/mes</strong> (Asistente 24h Pyme)</span>`
         : `<span>Mantenimiento Luz: <strong>5,78 €/mes</strong> (Tu Asistente 24h Plus) · Solar: <strong>6,99 €/mes</strong></span>`;
     } else if (r.sva_luz > 0) {
       svaHtml = `<span>Mantenimiento: <strong>${r.sva_luz.toFixed(2)} €/mes</strong></span>`;
@@ -11956,17 +11976,20 @@ function renderCondiciones(){
       svaHtml = `<span>Mantenimiento: <strong>No disponible</strong></span>`;
     }
 
+    const hasRepsolIndexada = id === 'repsol' && activeTarifasLuz.some(t => t.n === 'Tarifa Indexada');
+    const hasRepsolPyme = id === 'repsol' && activeTarifasLuz.some(t => /(?:cif|pymes?)/i.test(t.n));
+
     htmlLuz += `</tbody></table></div>
     <div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;font-size:12.5px;color:var(--t2);">
       <div style="line-height:1.5;">${potHtml}</div>
       <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
         <span>Excedentes: <strong style="color:var(--text);">${r.precio_excedente.toFixed(3)} €/kWh</strong></span>
         <span>${svaHtml}</span>
-        ${id === 'repsol' ? `<button onclick="openServiceDocumentModal('img-companias/repsol-indexada-ficha.jpg', 'Tarifa Luz Indexada — Repsol')" style="display:inline-flex;align-items:center;gap:5px;color:#c2410c;background:rgba(234,88,12,0.08);border-radius:6px;border:1px solid rgba(234,88,12,0.25);cursor:pointer;font-weight:700;font-size:12px;padding:5px 11px;transition:all 0.15s;" onmouseover="this.style.background='rgba(234,88,12,0.15)'" onmouseout="this.style.background='rgba(234,88,12,0.08)'">
+        ${id === 'repsol' ? `${hasRepsolIndexada ? `<button onclick="openServiceDocumentModal('img-companias/repsol-indexada-ficha.jpg', 'Tarifa Luz Indexada — Repsol')" style="display:inline-flex;align-items:center;gap:5px;color:#c2410c;background:rgba(234,88,12,0.08);border-radius:6px;border:1px solid rgba(234,88,12,0.25);cursor:pointer;font-weight:700;font-size:12px;padding:5px 11px;transition:all 0.15s;" onmouseover="this.style.background='rgba(234,88,12,0.15)'" onmouseout="this.style.background='rgba(234,88,12,0.08)'">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
           Ficha Indexada (P1 0,209 · P2 0,221 · P3 0,299)
-        </button>
-        ${activeModality === 'cif' ? `<button onclick="openServiceDocumentModal('img-companias/repsol-cif-ficha.png', 'Tarifa Luz Sin Horarios PYME (CIF) — Repsol')" style="display:inline-flex;align-items:center;gap:5px;color:#c2410c;background:rgba(234,88,12,0.08);border-radius:6px;border:1px solid rgba(234,88,12,0.25);cursor:pointer;font-weight:700;font-size:12px;padding:5px 11px;transition:all 0.15s;" onmouseover="this.style.background='rgba(234,88,12,0.15)'" onmouseout="this.style.background='rgba(234,88,12,0.08)'">
+        </button>` : ''}
+        ${hasRepsolPyme ? `<button onclick="openServiceDocumentModal('img-companias/repsol-cif-ficha.png', 'Tarifa Luz Sin Horarios PYME (CIF) — Repsol')" style="display:inline-flex;align-items:center;gap:5px;color:#c2410c;background:rgba(234,88,12,0.08);border-radius:6px;border:1px solid rgba(234,88,12,0.25);cursor:pointer;font-weight:700;font-size:12px;padding:5px 11px;transition:all 0.15s;" onmouseover="this.style.background='rgba(234,88,12,0.15)'" onmouseout="this.style.background='rgba(234,88,12,0.08)'">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
           Ficha Sin Horarios PYME (0,1499 €/kWh)
         </button>` : ''}
@@ -11995,6 +12018,9 @@ function renderCondiciones(){
 
   cias.forEach(id=>{
     const r=RATES[id];
+    const activeTarifasGas = (r.tarifas_gas || []).filter(t => isTariffAllowedForModality(id, t.n, activeModality));
+    if (activeTarifasGas.length === 0) return;
+
     let retrocomision = '';
     if (id === 'iberdrola') {
       retrocomision = '0-2 meses 100% / 2-4 meses 50%';
@@ -12023,7 +12049,7 @@ function renderCondiciones(){
     <table class="tariff-table" style="width:100%;margin-bottom:0;"><thead><tr>
       <th style="width:42%;">Tarifa</th><th style="width:20%;">TV (€/kWh)</th><th style="width:19%;">TF (€/dia)</th><th style="width:19%;">Equiv. mes</th>
     </tr></thead><tbody>`;
-    r.tarifas_gas.forEach(t=>{
+    activeTarifasGas.forEach(t=>{
       if (t.tv_sin !== undefined && t.tv_con !== undefined) {
         const tvBaseDisp = t.tv_base || t.tv;
         const tvSinDisp = (t.tv_sin.toString().split('.')[1]?.length > 4) ? t.tv_sin.toString() : t.tv_sin.toFixed(4);
@@ -12828,12 +12854,57 @@ function openComparativaModalidad(type) {
 function clearCurrentCompModality() {
   const mod = compClientType || 'residencial';
   clearComparisonInputs();
+  hideCompInvalidTariffBanner();
   compDraftStore[mod] = null;
   try {
     localStorage.removeItem(getCompStorageKey(mod));
   } catch (_) {}
   updateCompSelectorBadges();
   calcComp();
+}
+
+function resolveOfferCatalogTariffName(cia, offType, mode, isCif, excedente, band) {
+  if (mode === 'luz') {
+    if (cia === 'iberdrola') return 'Plan Especial';
+    if (cia === 'naturgy') return isCif ? 'Fijo Luz 24h (CIF)' : 'Por Uso Luz';
+    if (cia === 'endesa') {
+      if (offType === 'endesa_mini') return 'Luz 24h Mini (Segundos Domicilios)';
+      return excedente > 0 ? 'Solar Plus' : 'Luz 24H';
+    }
+    if (cia === 'gana') {
+      return offType === 'gana_mercado' ? 'Precio de Mercado' : 'Plan 24 Horas';
+    }
+    if (cia === 'repsol') {
+      if (offType === 'repsol_indexada') return 'Tarifa Indexada';
+      if (isCif) return 'Tarifa Sin Horarios PYME (CIF)';
+      return excedente > 0 ? 'Tarifa Solar (Batería Virtual)' : 'Tarifa Tranquilísima';
+    }
+  } else {
+    const rlName = String(band || 'rl1').toUpperCase();
+    if (cia === 'iberdrola') return `Iberdrola Gas ${rlName}`;
+    if (cia === 'naturgy') return `Gas Por Uso ${rlName}`;
+    if (cia === 'endesa') return `Gas Endesa ${rlName}`;
+    if (cia === 'gana') return `Gana Gas ${rlName}`;
+    if (cia === 'repsol') return `Gas Ahorro ${rlName}`;
+  }
+  return '';
+}
+
+function showCompInvalidTariffBanner(invalidTariffLabel, modality) {
+  const banner = document.getElementById('comp-invalid-tariff-banner');
+  if (!banner) return;
+  const modLabel = getClientTypeLabel(modality);
+  const safeName = escapeHtml(invalidTariffLabel || 'seleccionada previamente');
+  banner.innerHTML = `<strong>⚠️ Tarifa no disponible en ${modLabel}:</strong> La tarifa guardada en el borrador (<em>${safeName}</em>) ya no corresponde a la modalidad <strong>${modLabel}</strong>. Tus datos de la factura se han conservado intactos; selecciona una tarifa válida de las disponibles a continuación.`;
+  banner.style.display = 'block';
+}
+
+function hideCompInvalidTariffBanner() {
+  const banner = document.getElementById('comp-invalid-tariff-banner');
+  if (banner) {
+    banner.style.display = 'none';
+    banner.innerHTML = '';
+  }
 }
 
 function setCompMode(mode) {
@@ -12932,22 +13003,28 @@ function calcComp(){
     ];
   }
 
+  // Aplicar la clasificación compartida (Residencial vs CIFs/Pymes) a luz y gas
+  offers = offers
+    .map(off => ({
+      ...off,
+      baseTariffName: resolveOfferCatalogTariffName(off.id, off.type, compMode, isCif, excedente, band)
+    }))
+    .filter(off => isTariffAllowedForModality(off.id, off.baseTariffName, compClientType));
+
   const totalKwhPre = kwh1 + kwh2 + kwh3;
   const consumoMensualKwh = dias > 0 ? (totalKwhPre / dias) * 30 : totalKwhPre;
 
   const results=offers.map(off=>{
     const cia = off.id;
     const key = cia + '_' + off.type;
+    const baseTariffName = off.baseTariffName;
     const isPlanAhoraLocked = (compMode === 'luz' && off.type === 'ahora' && !useSva);
     const isRepsolLuzLocked = (compMode === 'luz' && cia === 'repsol' && !useSva && off.type !== 'repsol_indexada') && (isCif || (excedente > 0));
     const isEndesaMiniLocked = (compMode === 'luz' && off.type === 'endesa_mini' && consumoMensualKwh > 120);
     const isLocked = isPlanAhoraLocked || isRepsolLuzLocked || isEndesaMiniLocked;
     let r={...RATES[cia]};
-    if (isCif) {
-      r.name = r.name + ' (Precio CIF)';
-    }
     if (cia === 'iberdrola' && compMode === 'luz') {
-      r.name = isCif ? 'Iberdrola Plan Especial (Precio CIF)' : 'Iberdrola Plan Especial';
+      r.name = 'Iberdrola Plan Especial';
       r.tp1 = 0.108;
       r.tp2 = 0.108;
       r.te_sin = 0.153;
@@ -12958,7 +13035,8 @@ function calcComp(){
         {n:'Plan Especial', te:0.181125, tp1:0.108, tp2:0.108, te_sin:0.153, te_con:0.144, desc_sin:0.15, desc_con:0.20, nota:'Precio único 24h sin permanencia'}
       ];
     }
-    if (cia === 'naturgy' && isCif) {
+    if (cia === 'naturgy' && isCif && compMode === 'luz') {
+      r.name = 'Naturgy Fijo Luz 24h (CIF)';
       r.tp1 = 0.122;
       r.tp2 = 0.043;
       r.te_sin = 0.209;
@@ -12968,7 +13046,7 @@ function calcComp(){
       ];
     }
     if (cia === 'endesa' && off.type === 'endesa_mini' && compMode === 'luz') {
-      r.name = isCif ? 'Endesa Luz 24h Mini (Precio CIF)' : 'Endesa Luz 24h Mini (Segundos Domicilios)';
+      r.name = 'Endesa Luz 24h Mini (Segundos Domicilios)';
       r.tp1 = 0.093;
       r.tp2 = 0.027;
       r.te_sin = 0.168;
@@ -12978,8 +13056,8 @@ function calcComp(){
       r.tarifas_luz = [
         {n:'Luz 24h Mini (Segundos Domicilios)', te:0.28, tp1:0.093, tp2:0.027, te_sin:0.168, te_con:0.159, desc_sin:0.40, desc_con:0.43, max_kwh_mes:120, nota:'Segundos domicilios · Consumo inferior a 120 kWh/mes (dto. 30% + 10% sin SVA / 30% + 10% + 3% con SVA)'}
       ];
-    } else if (cia === 'endesa' && off.type === 'standard' && excedente > 0) {
-      r.name = isCif ? 'Endesa Solar Plus (Precio CIF)' : 'Endesa Solar Plus';
+    } else if (cia === 'endesa' && off.type === 'standard' && excedente > 0 && compMode === 'luz') {
+      r.name = 'Endesa Solar Plus';
       r.tp1 = 0.091;
       r.tp2 = 0.091;
       r.te_sin = 0.145;
@@ -12992,8 +13070,18 @@ function calcComp(){
         {n:'Solar Plus', te:0.164, tp1:0.091, tp2:0.091, te_sin:0.145, te_con:0.145, desc_sin:0.1158, desc_con:0.1158, nota:'Tarifa Solar Plus con excedentes (+2€/mes Batería Virtual)', extra_bateria_virtual:2.00, nota_extra:'"Fuera de Andalucía y Extremadura el precio final es 0.153 €/kWh"'}
       ];
     }
-    if (cia === 'repsol' && excedente > 0) {
-      r.name = isCif ? 'Repsol Solar (Precio CIF)' : 'Repsol Solar';
+    if (cia === 'repsol' && isCif && compMode === 'luz') {
+      r.name = 'Repsol Tarifa Sin Horarios PYME (CIF)';
+      r.tp1 = 0.099726;
+      r.tp2 = 0.099726;
+      r.te_sin = 0.1499;
+      r.te_con = 0.1499;
+      r.sva_luz = 9.99;
+      r.tarifas_luz = [
+        {n:'Tarifa Sin Horarios PYME (CIF)', te:0.1499, tp1:0.099726, tp2:0.099726, sva_luz:9.99, solo_mantenimiento:true, nota:'Tarifa especial 24h para CIF / Pymes · Solo con servicio (Asistente 24h Pyme 9,99€/mes) · 60€ Regalo Saldo Waylet'}
+      ];
+    } else if (cia === 'repsol' && !isCif && excedente > 0 && off.type === 'standard' && compMode === 'luz') {
+      r.name = 'Repsol Solar';
       r.tp1 = 0.099726;
       r.tp2 = 0.099726;
       r.te_sin = 0.1699;
@@ -13003,16 +13091,6 @@ function calcComp(){
       r.coste_bateria_virtual_activa = 1.99;
       r.tarifas_luz = [
         {n:'Tarifa Solar (Batería Virtual)', te:0.1699, tp1:0.099726, tp2:0.099726, cuota_bateria_virtual:1.99, sva_luz:6.99, solo_mantenimiento:true, nota:'Tarifa para autoconsumo con placas (+1,99€/mes Batería Virtual) · Excedente 0,06 €/kWh · Solo con servicio · 60€ Waylet · Asistente 24h Plus 2 meses gratis (6,99€/mes)'}
-      ];
-    } else if (cia === 'repsol' && isCif && compMode === 'luz') {
-      r.name = 'Repsol Tarifa Sin Horarios PYME (CIF)';
-      r.tp1 = 0.099726;
-      r.tp2 = 0.099726;
-      r.te_sin = 0.1499;
-      r.te_con = 0.1499;
-      r.sva_luz = 9.99;
-      r.tarifas_luz = [
-        {n:'Tarifa Sin Horarios PYME (CIF)', te:0.1499, tp1:0.099726, tp2:0.099726, sva_luz:9.99, solo_mantenimiento:true, nota:'Tarifa especial 24h para CIF / Pymes · Solo con servicio (Asistente 24h Pyme 9,99€/mes) · 60€ Regalo Saldo Waylet'}
       ];
     }
     
@@ -13066,7 +13144,7 @@ function calcComp(){
       cuotaBateriaVirtualEndesa = 2.00 * (dias / 30);
     }
     let cuotaBateriaVirtualRepsol = 0;
-    if (cia === 'repsol' && excedente > 0) {
+    if (cia === 'repsol' && !isCif && off.type === 'standard' && excedente > 0) {
       cuotaBateriaVirtualRepsol = 1.99 * (dias / 30);
     }
     
@@ -13145,39 +13223,11 @@ function calcComp(){
       total = total - appliedBateriaVirtual;
     }
 
-    let tariffName = '';
-    if (compMode === 'luz') {
-      if (cia === 'iberdrola') {
-        tariffName = isCif ? 'Plan Especial (CIF)' : 'Plan Especial';
-      } else if (cia === 'naturgy') {
-        tariffName = isCif ? 'Fijo Luz 24h (CIF)' : 'Por Uso Luz';
-      } else if (cia === 'endesa') {
-        if (off.type === 'endesa_mini') {
-          tariffName = 'Luz 24h Mini (Segundos Domicilios)' + (isCif ? ' (CIF)' : '');
-        } else {
-          tariffName = (excedente > 0 ? 'Solar Plus' : 'Luz 24H') + (isCif ? ' (CIF)' : '');
-        }
-      } else if (cia === 'gana') {
-        tariffName = (off.type === 'gana_mercado' ? 'Precio de Mercado' : 'Plan 24 Horas') + (isCif ? ' (CIF)' : '');
-      } else if (cia === 'repsol') {
-        if (off.type === 'repsol_indexada') {
-          tariffName = 'Tarifa Indexada' + (isCif ? ' (CIF)' : '');
-        } else {
-          tariffName = (excedente > 0 ? 'Tarifa Solar (BV)' : (isCif ? 'Tarifa Sin Horarios PYME (CIF)' : 'Tarifa Tranquilísima')) + (isCif && excedente > 0 ? ' (CIF)' : '');
-        }
-      }
-    } else {
-      const rlName = band.toUpperCase();
-      if (cia === 'iberdrola') tariffName = `Iberdrola Gas ${rlName}`;
-      else if (cia === 'naturgy') tariffName = `Gas Por Uso ${rlName}`;
-      else if (cia === 'endesa') tariffName = `Gas Endesa ${rlName}`;
-      else if (cia === 'gana') tariffName = `Gana Gas ${rlName}`;
-      else if (cia === 'repsol') tariffName = `Gas Ahorro ${rlName}`;
-    }
+    const tariffName = baseTariffName;
 
     const ahorro = actual > 0 ? actual - total : null;
     return {
-      key, cia, type: off.type, clientType: compClientType, clientTypeLabel, isCif, isLocked, isRepsolLuzLocked, isPlanAhoraLocked, isEndesaMiniLocked, consumoMensualKwh, r, tariffName, luzPot, luzP1, luzP2, luzP3, totalKwh, gasVar, gasFij, baseElec, impElec, alq, svaLuzAmt, svaGasAmt,
+      key, cia, type: off.type, baseTariffName, clientType: compClientType, clientTypeLabel, isCif, isLocked, isRepsolLuzLocked, isPlanAhoraLocked, isEndesaMiniLocked, consumoMensualKwh, r, tariffName, luzPot, luzP1, luzP2, luzP3, totalKwh, gasVar, gasFij, baseElec, impElec, alq, svaLuzAmt, svaGasAmt,
       excPrice, excAmt, excOffset, subtotalNoExc, subtotal, ivaAmt, total, ahorro,
       dias, iva, kwh1, kwh2, kwh3, gas, pot1, pot2, actual, band, excedente, useSva,
       costeGestion, cuotaBateriaVirtualEndesa, cuotaBateriaVirtualRepsol, bateriaVirtual, appliedBateriaVirtual
@@ -13215,9 +13265,14 @@ function calcComp(){
 
 let isRestoringInputs = false;
 
-function saveComparisonInputs(targetType) {
+function saveComparisonInputs(targetType, selectedTariffMeta) {
   const mod = targetType || compClientType;
   if (!mod || isRestoringInputs) return;
+  const prevDraft = compDraftStore[mod] || {};
+  const nextSelectedKey = selectedTariffMeta !== undefined ? (selectedTariffMeta ? selectedTariffMeta.key : null) : (prevDraft.selectedTariffKey || null);
+  const nextSelectedCia = selectedTariffMeta !== undefined ? (selectedTariffMeta ? selectedTariffMeta.cia : null) : (prevDraft.selectedCia || null);
+  const nextSelectedName = selectedTariffMeta !== undefined ? (selectedTariffMeta ? selectedTariffMeta.name : null) : (prevDraft.selectedTariffName || null);
+
   const inputs = {
     clienteNombre: document.getElementById('f-cliente-nombre') ? document.getElementById('f-cliente-nombre').value : '',
     dias: document.getElementById('f-dias') ? document.getElementById('f-dias').value : '',
@@ -13236,7 +13291,10 @@ function saveComparisonInputs(targetType) {
     sva: document.getElementById('f-sva') ? document.getElementById('f-sva').checked : true,
     asesorNombre: document.getElementById('f-asesor-nombre') ? document.getElementById('f-asesor-nombre').value : '',
     mode: compMode,
-    clientType: mod
+    clientType: mod,
+    selectedTariffKey: nextSelectedKey,
+    selectedCia: nextSelectedCia,
+    selectedTariffName: nextSelectedName
   };
   compDraftStore[mod] = inputs;
   try {
@@ -13251,6 +13309,7 @@ function saveComparisonInputs(targetType) {
 function loadComparisonInputs(targetType) {
   const mod = targetType || compClientType;
   if (!mod) return;
+  hideCompInvalidTariffBanner();
   const inputs = getSavedCompDraft(mod);
   if (!inputs) {
     isRestoringInputs = true;
@@ -13262,6 +13321,7 @@ function loadComparisonInputs(targetType) {
     calcComp();
     return;
   }
+  let invalidSavedTariffLabel = null;
   try {
     isRestoringInputs = true;
     if (document.getElementById('f-cliente-nombre')) document.getElementById('f-cliente-nombre').value = inputs.clienteNombre || '';
@@ -13292,12 +13352,32 @@ function loadComparisonInputs(targetType) {
       document.querySelectorAll('.luz-grp').forEach(el => el.classList.add('hidden-grp'));
       document.querySelectorAll('.gas-grp').forEach(el => el.classList.remove('hidden-grp'));
     }
+
+    // Validar si el borrador guardado contenía una tarifa que ya no corresponde a esta modalidad
+    const savedKey = inputs.selectedTariffKey || inputs.tariffKey || null;
+    const savedName = inputs.selectedTariffName || inputs.tariffName || null;
+    const savedCia = inputs.selectedCia || (savedKey ? String(savedKey).split('_')[0] : null);
+    if (savedCia || savedName || savedKey) {
+      const tariffLabelForCheck = savedName || savedKey || '';
+      const isValidForMod = isTariffAllowedForModality(savedCia, tariffLabelForCheck, mod);
+      if (!isValidForMod) {
+        invalidSavedTariffLabel = savedName || savedKey;
+        inputs.selectedTariffKey = null;
+        inputs.selectedCia = null;
+        inputs.selectedTariffName = null;
+        compDraftStore[mod] = inputs;
+      }
+    }
   } catch (e) {
     console.error("Error parsing comparison inputs", e);
   } finally {
     isRestoringInputs = false;
   }
   calcComp();
+  if (invalidSavedTariffLabel) {
+    showCompInvalidTariffBanner(invalidSavedTariffLabel, mod);
+    saveComparisonInputs(mod, null);
+  }
 }
 
 function clearComparisonInputs() {
@@ -13746,11 +13826,19 @@ function printCompanyOffer(key) {
     return;
   }
   
-  const targetRes = results.find(r => r.key === key) || results[0];
-  if (!targetRes) {
-    alert("No se encontro el resultado de la compañia seleccionada.");
+  const targetRes = results.find(r => r.key === key);
+  if (!targetRes || !isTariffAllowedForModality(targetRes.cia, targetRes.baseTariffName || targetRes.tariffName, targetRes.clientType || compClientType)) {
+    showCompInvalidTariffBanner(key, compClientType);
+    alert(`La tarifa seleccionada no corresponde a la modalidad ${getClientTypeLabel(compClientType)}. Tus datos de la factura se mantienen intactos; selecciona una tarifa válida de la lista.`);
     return;
   }
+
+  hideCompInvalidTariffBanner();
+  saveComparisonInputs(compClientType, {
+    key: targetRes.key,
+    cia: targetRes.cia,
+    name: targetRes.baseTariffName || targetRes.tariffName
+  });
 
   if (targetRes.isLocked) {
     if (targetRes.isEndesaMiniLocked) {
