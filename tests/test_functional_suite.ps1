@@ -718,6 +718,44 @@ $ccppAndDocsValid = ($baseBlockText.Length -gt 0 -and
 Report-Test -Category "PRECIOS Diciembre 2026" -TestName "Ofertas exclusivas CCPP excluidas de Residencial/CIFs y procedimiento de trazabilidad documentado" -Profile "Gobernanza PRECIOS" -Expected "Sin ofertas CCPP mezcladas en el catálogo y guía PRECIOS/PROCEDIMIENTO_ACTUALIZACION_PRECIOS.md creada" -Obtained "CCPP dejado pendiente documentado y procedimiento reutilizable guardado" -Condition $ccppAndDocsValid
 
 # ----------------------------------------------------------------------------
+# 21. TEMÁTICA NAVIDEÑA TEMPORAL CENTRALIZADA (04/12/2026 - 07/01/2027)
+# ----------------------------------------------------------------------------
+Write-Host "`n=== 21. TEMÁTICA NAVIDEÑA TEMPORAL CENTRALIZADA (2026-2027) ===" -ForegroundColor White
+
+$seasonalJsPath = "$PWD/js/seasonalTheme.js"
+$seasonalCssPath = "$PWD/css/seasonal-christmas.css"
+$loginHtmlContent = Get-Content -Path "$PWD/login.html" -Raw -Encoding UTF8
+$seasonalJsContent = if (Test-Path $seasonalJsPath) { Get-Content -Path $seasonalJsPath -Raw -Encoding UTF8 } else { "" }
+$seasonalCssContent = if (Test-Path $seasonalCssPath) { Get-Content -Path $seasonalCssPath -Raw -Encoding UTF8 } else { "" }
+
+$seasonalFilesAndLinksValid = ((Test-Path $seasonalJsPath) -and
+                               (Test-Path $seasonalCssPath) -and
+                               $indexContent.IndexOf('css/seasonal-christmas.css') -ge 0 -and
+                               $indexContent.IndexOf('js/seasonalTheme.js') -ge 0 -and
+                               $loginHtmlContent.IndexOf('css/seasonal-christmas.css') -ge 0 -and
+                               $loginHtmlContent.IndexOf('js/seasonalTheme.js') -ge 0)
+
+Report-Test -Category "Tematica Estacional" -TestName "Sistema centralizado seasonalTheme.js y seasonal-christmas.css integrado en index.html y login.html" -Profile "Arquitectura Estacional" -Expected "Modulo centralizado unico sin logica de fechas dispersa" -Obtained "Archivos js/seasonalTheme.js y css/seasonal-christmas.css vinculados en app y login" -Condition $seasonalFilesAndLinksValid
+
+$seasonalWindowValid = ($seasonalJsContent.IndexOf("startIso: '2026-12-04T00:00:00+01:00'") -ge 0 -and
+                        $seasonalJsContent.IndexOf("endExclusiveIso: '2027-01-07T00:00:00+01:00'") -ge 0 -and
+                        $seasonalJsContent.IndexOf("timezone: 'Europe/Madrid'") -ge 0 -and
+                        $seasonalJsContent.IndexOf("ms >= START_UTC_MS && ms < END_EXCLUSIVE_UTC_MS") -ge 0 -and
+                        $seasonalJsContent.IndexOf("visibilitychange") -ge 0 -and
+                        $seasonalJsContent.IndexOf("scheduleExactBoundaryCheck") -ge 0 -and
+                        $seasonalJsContent.IndexOf("unmount()") -ge 0)
+
+Report-Test -Category "Tematica Estacional" -TestName "Ventana exclusiva 04/12/2026 - 07/01/2027 00:00 Europe/Madrid con desactivacion automatica en vivo" -Profile "Control Temporal" -Expected "Fechas ISO con offset +01:00 no recurrentes, reevaluacion periodica, visibilitychange y desmontaje limpio" -Obtained "Rango UTC+1 exacto y desmontaje automatico sin recarga implementado" -Condition $seasonalWindowValid
+
+$seasonalUxPrintValid = ($seasonalCssContent.IndexOf("prefers-reduced-motion: reduce") -ge 0 -and
+                         $seasonalCssContent.IndexOf("pointer-events: none !important;") -ge 0 -and
+                         $seasonalCssContent.IndexOf("@media print") -ge 0 -and
+                         $seasonalJsContent.IndexOf("toggleAnimations") -ge 0 -and
+                         $seasonalJsContent.IndexOf("aria-hidden") -ge 0)
+
+Report-Test -Category "Tematica Estacional" -TestName "Accesibilidad, movimiento reducido, toggle de animaciones, pointer-events:none y limpieza en impresion PDF" -Profile "UX / Rendimiento" -Expected "Respeto a prefers-reduced-motion, toggle discreto, sin interferencias de clic ni elementos en PDF" -Obtained "Todas las salvaguardas UX, accesibilidad e impresion configuradas" -Condition $seasonalUxPrintValid
+
+# ----------------------------------------------------------------------------
 # Resumen Final
 # ----------------------------------------------------------------------------
 Write-Host "`n==================================================================" -ForegroundColor Cyan

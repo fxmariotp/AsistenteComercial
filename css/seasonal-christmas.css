@@ -1,0 +1,474 @@
+/* ============================================================================
+   SISTEMA TEMPORAL DE TEMÁTICA NAVIDEÑA — ASISTENTE COMERCIAL (2026–2027)
+   Todas las reglas están encapsuladas bajo `html.theme-christmas`.
+   Al retirarse la clase (07/01/2027 00:00 Europe/Madrid), la interfaz vuelve
+   exactamente a sus estilos, espacios y dimensiones originales sin residuos.
+   ============================================================================ */
+
+html.theme-christmas {
+  --xmas-gold: #c99a3b;
+  --xmas-gold-light: #e8cb7a;
+  --xmas-gold-soft: rgba(201, 154, 59, 0.16);
+  --xmas-gold-border: rgba(201, 154, 59, 0.34);
+  --xmas-pine: #1f5a43;
+  --xmas-pine-light: #2e775a;
+  --xmas-warm-glow: rgba(247, 215, 138, 0.42);
+  --xmas-ivory: #fffdf8;
+}
+
+/* ── CAPA DE NIEVE SUAVE (NO INTERACTIVA, SIN SCROLL HORIZONTAL) ── */
+.xmas-snow-layer {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none !important;
+  user-select: none;
+  overflow: hidden;
+  z-index: 45;
+}
+
+.xmas-flake {
+  position: absolute;
+  top: -28px;
+  left: var(--xmas-x, 50%);
+  width: var(--xmas-size, 12px);
+  height: var(--xmas-size, 12px);
+  opacity: var(--xmas-opacity, 0.55);
+  color: var(--xmas-color, #d9b45a);
+  filter: drop-shadow(0 0 3px rgba(255, 244, 210, 0.65));
+  will-change: transform;
+  animation:
+    xmasSnowFall var(--xmas-dur, 14s) linear var(--xmas-delay, 0s) infinite,
+    xmasSnowSway var(--xmas-sway, 5s) ease-in-out var(--xmas-delay, 0s) infinite alternate;
+}
+
+@keyframes xmasSnowFall {
+  0% {
+    transform: translate3d(0, -32px, 0) rotate(0deg);
+  }
+  100% {
+    transform: translate3d(0, calc(100vh + 48px), 0) rotate(220deg);
+  }
+}
+
+@keyframes xmasSnowSway {
+  0% {
+    margin-left: calc(var(--xmas-drift, 18px) * -1);
+  }
+  100% {
+    margin-left: var(--xmas-drift, 18px);
+  }
+}
+
+/* ── DESTELLOS Y LUCES CÁLIDAS ── */
+@keyframes xmasTwinkle {
+  0%, 100% {
+    opacity: 0.52;
+    filter: drop-shadow(0 0 2px rgba(246, 211, 101, 0.45));
+  }
+  50% {
+    opacity: 1;
+    filter: drop-shadow(0 0 6px rgba(246, 211, 101, 0.92));
+  }
+}
+
+@keyframes xmasStarPulse {
+  0%, 100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 0.78;
+  }
+  50% {
+    transform: scale(1.12) rotate(8deg);
+    opacity: 1;
+  }
+}
+
+.xmas-bulb {
+  animation: xmasTwinkle var(--bulb-dur, 3.2s) ease-in-out var(--bulb-delay, 0s) infinite;
+}
+
+.xmas-star-twinkle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: xmasStarPulse 4s ease-in-out infinite;
+}
+
+/* ── GUIRNALDA CABECERA (TOPBAR & LOGIN) ── */
+html.theme-christmas .topbar {
+  position: relative;
+  border-bottom-color: var(--xmas-gold-border);
+  background: linear-gradient(180deg, #fffdf9 0%, #ffffff 100%);
+  box-shadow: 0 2px 14px rgba(201, 154, 59, 0.09);
+}
+
+.xmas-topbar-garland {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  height: 24px;
+  pointer-events: none !important;
+  overflow: hidden;
+  z-index: 3;
+}
+
+.xmas-topbar-garland svg {
+  width: 100%;
+  height: 24px;
+  display: block;
+}
+
+/* Adorno sutil alrededor del logotipo (sin modificar los archivos originales) */
+html.theme-christmas .topbar-logo-wrap,
+html.theme-christmas .logo-area,
+html.theme-christmas .login-logo {
+  position: relative;
+}
+
+.xmas-logo-ornament {
+  position: absolute;
+  top: -5px;
+  right: -7px;
+  width: 20px;
+  height: 20px;
+  pointer-events: none !important;
+  z-index: 4;
+}
+
+html.theme-christmas .logo-area .xmas-logo-ornament {
+  top: 4px;
+  right: 14px;
+  width: 18px;
+  height: 18px;
+}
+
+html.theme-christmas .login-logo .xmas-logo-ornament {
+  top: -8px;
+  right: -8px;
+  width: 24px;
+  height: 24px;
+}
+
+/* ── MENÚ LATERAL (SIDEBAR) ── */
+html.theme-christmas #sidebar {
+  border-right-color: rgba(201, 154, 59, 0.24);
+  box-shadow: inset -1px 0 0 rgba(232, 203, 122, 0.14);
+}
+
+html.theme-christmas #sidebar .logo-area {
+  border-bottom: 1px solid rgba(232, 203, 122, 0.22);
+  background: linear-gradient(180deg, rgba(201, 154, 59, 0.14) 0%, transparent 100%);
+}
+
+html.theme-christmas #sidebar .nav-btn.active {
+  box-shadow: 0 0 0 1px rgba(232, 203, 122, 0.35), 0 4px 12px rgba(201, 154, 59, 0.14);
+}
+
+.xmas-sidebar-footer-badge {
+  margin: 0 14px 8px;
+  padding: 7px 10px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, rgba(201, 154, 59, 0.16), rgba(31, 90, 67, 0.16));
+  border: 1px solid rgba(232, 203, 122, 0.28);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #f6e3b4;
+  letter-spacing: 0.2px;
+  pointer-events: none;
+}
+
+/* ── BOTÓN DISCRETO PARA ACTIVAR/DESACTIVAR ANIMACIONES ── */
+.xmas-anim-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-radius: var(--rs, 10px);
+  border: 1.5px solid var(--xmas-gold-border);
+  background: linear-gradient(135deg, rgba(255, 250, 238, 0.95), rgba(252, 241, 212, 0.8));
+  color: #7c5814;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.xmas-anim-toggle:hover {
+  border-color: var(--xmas-gold);
+  box-shadow: 0 2px 10px rgba(201, 154, 59, 0.22);
+  transform: translateY(-1px);
+}
+
+.xmas-anim-toggle[aria-pressed="false"] {
+  background: rgba(248, 250, 252, 0.92);
+  color: #64748b;
+  border-color: rgba(148, 163, 184, 0.35);
+}
+
+.xmas-anim-toggle-login {
+  position: fixed;
+  bottom: 16px;
+  right: 16px;
+  z-index: 60;
+  box-shadow: 0 4px 16px rgba(32, 40, 84, 0.08);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+/* ── BANNER NAVIDEÑO EN DASHBOARD (INICIO) ── */
+.xmas-greeting-banner {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 12px 18px;
+  margin-bottom: 14px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(255, 253, 247, 0.96) 0%, rgba(253, 244, 224, 0.88) 55%, rgba(236, 247, 242, 0.88) 100%);
+  border: 1.5px solid var(--xmas-gold-border);
+  box-shadow: 0 4px 18px rgba(201, 154, 59, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.xmas-greeting-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  flex: 1 1 200px;
+  max-width: 100%;
+}
+
+.xmas-greeting-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: linear-gradient(135deg, #f7e4b2, #e5be63);
+  border: 1px solid rgba(201, 154, 59, 0.4);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 3px 10px rgba(201, 154, 59, 0.22);
+}
+
+.xmas-greeting-text {
+  min-width: 0;
+}
+
+.xmas-greeting-title {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #202854;
+  line-height: 1.35;
+}
+
+.xmas-greeting-sub {
+  font-size: 12px;
+  font-weight: 600;
+  color: #6b5324;
+  margin-top: 2px;
+}
+
+.xmas-greeting-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(31, 90, 67, 0.1);
+  border: 1px solid rgba(31, 90, 67, 0.22);
+  color: #1f5a43;
+  font-size: 11.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.xmas-corner-sprig {
+  position: absolute;
+  pointer-events: none !important;
+  opacity: 0.72;
+}
+
+.xmas-corner-sprig.top-right {
+  top: -2px;
+  right: -2px;
+  width: 68px;
+  height: 36px;
+}
+
+.xmas-corner-sprig.bottom-left {
+  bottom: -2px;
+  left: -2px;
+  width: 56px;
+  height: 30px;
+  transform: rotate(180deg);
+}
+
+/* ── DETALLES ELEGANTES EN TARJETAS (INICIO, COMPARATIVAS, CONDICIONES, GERENCIA) ── */
+html.theme-christmas .db-header {
+  border-color: var(--xmas-gold-border);
+  box-shadow: 0 4px 18px rgba(201, 154, 59, 0.08);
+}
+
+html.theme-christmas .db-widget-card,
+html.theme-christmas .db-tool-glass-card-sm,
+html.theme-christmas .client-type-card,
+html.theme-christmas .cond-cia-block,
+html.theme-christmas .inv-card {
+  border-color: rgba(201, 154, 59, 0.26);
+  background-image: linear-gradient(180deg, rgba(255, 252, 244, 0.55) 0%, transparent 48px);
+}
+
+html.theme-christmas .client-type-card:hover,
+html.theme-christmas .db-widget-card:hover {
+  border-color: var(--xmas-gold);
+  box-shadow: 0 10px 26px rgba(201, 154, 59, 0.14);
+}
+
+html.theme-christmas .inv-card.best {
+  box-shadow: 0 0 0 1.5px rgba(201, 154, 59, 0.35), 0 8px 24px rgba(5, 150, 105, 0.12);
+}
+
+/* Detalle discreto en Gerencia (prioridad absoluta a productividad y lectura) */
+.xmas-gerente-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  margin-bottom: 12px;
+  border-radius: 999px;
+  background: rgba(255, 250, 236, 0.95);
+  border: 1px solid var(--xmas-gold-border);
+  color: #7c5814;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+/* ── AMBIENTACIÓN EN PANTALLA DE ACCESO (LOGIN.HTML) ── */
+html.theme-christmas.xmas-page-login body {
+  background: linear-gradient(135deg, #fffdf8 0%, #f9f1e2 52%, #f1f6f3 100%);
+}
+
+html.theme-christmas.xmas-page-login .login-card {
+  position: relative;
+  border: 1.5px solid var(--xmas-gold-border);
+  box-shadow:
+    0 24px 52px -14px rgba(139, 106, 38, 0.16),
+    0 0 0 1px rgba(255, 255, 255, 0.8) inset;
+  overflow: visible;
+}
+
+.xmas-login-garland {
+  position: absolute;
+  top: -12px;
+  left: 16px;
+  right: 16px;
+  height: 28px;
+  pointer-events: none !important;
+  z-index: 5;
+}
+
+.xmas-login-garland svg {
+  width: 100%;
+  height: 28px;
+  display: block;
+}
+
+.xmas-login-greeting {
+  margin-top: 16px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, rgba(253, 245, 224, 0.85), rgba(236, 247, 242, 0.82));
+  border: 1px solid rgba(201, 154, 59, 0.28);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #5c4619;
+  line-height: 1.45;
+}
+
+/* ── RESPETO ESTRICTO A MOVIMIENTO REDUCIDO Y TOGGLE DEL USUARIO ── */
+html.theme-christmas.theme-christmas-no-anim .xmas-snow-layer,
+html.theme-christmas.theme-christmas-no-anim .xmas-flake {
+  display: none !important;
+  animation: none !important;
+}
+
+html.theme-christmas.theme-christmas-no-anim .xmas-bulb,
+html.theme-christmas.theme-christmas-no-anim .xmas-star-twinkle {
+  animation: none !important;
+  opacity: 0.9 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.theme-christmas .xmas-snow-layer,
+  html.theme-christmas .xmas-flake {
+    display: none !important;
+    animation: none !important;
+  }
+  html.theme-christmas .xmas-bulb,
+  html.theme-christmas .xmas-star-twinkle {
+    animation: none !important;
+    opacity: 0.9 !important;
+  }
+}
+
+/* ── ADAPTABILIDAD MÓVIL Y TABLET ── */
+@media (max-width: 768px) {
+  .xmas-anim-toggle .xmas-toggle-label {
+    display: none;
+  }
+  .xmas-anim-toggle {
+    padding: 7px 9px;
+  }
+  .xmas-greeting-banner {
+    padding: 10px 14px;
+    gap: 10px;
+  }
+  .xmas-greeting-left {
+    flex: 1 1 100%;
+    align-items: flex-start;
+  }
+  .xmas-greeting-title {
+    font-size: 12.5px;
+  }
+  .xmas-greeting-sub {
+    font-size: 11px;
+  }
+  .xmas-topbar-garland {
+    height: 18px;
+  }
+  .xmas-topbar-garland svg {
+    height: 18px;
+  }
+  .xmas-login-garland {
+    left: 12px;
+    right: 12px;
+  }
+}
+
+/* ── IMPRESIÓN Y PDF: LIMPIEZA TOTAL SIN ELEMENTOS NAVIDEÑOS ── */
+@media print {
+  [data-seasonal-el="christmas"],
+  .xmas-snow-layer,
+  .xmas-topbar-garland,
+  .xmas-login-garland,
+  .xmas-logo-ornament,
+  .xmas-greeting-banner,
+  .xmas-gerente-pill,
+  .xmas-sidebar-footer-badge,
+  .xmas-anim-toggle {
+    display: none !important;
+  }
+}
