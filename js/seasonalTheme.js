@@ -84,7 +84,7 @@
   function areAnimationsEffectivelyOn() {
     if (state.userAnimPref === 'off') return false;
     if (state.userAnimPref === 'on') return true;
-    return SEASONAL_THEME_CONFIG.animationsEnabledByDefault && !state.prefersReducedMotion;
+    return SEASONAL_THEME_CONFIG.animationsEnabledByDefault;
   }
 
   // ============================================================================
@@ -564,11 +564,7 @@
     const active = areAnimationsEffectivelyOn();
     if (active) {
       root.classList.remove('theme-christmas-no-anim');
-      if (state.userAnimPref === 'on') {
-        root.classList.add('theme-christmas-force-anim');
-      } else {
-        root.classList.remove('theme-christmas-force-anim');
-      }
+      root.classList.add('theme-christmas-force-anim');
     } else {
       root.classList.add('theme-christmas-no-anim');
       root.classList.remove('theme-christmas-force-anim');
