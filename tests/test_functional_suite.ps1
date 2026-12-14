@@ -770,6 +770,13 @@ $repsolQuotaValid = ($indexContent.IndexOf("untilIso: '2026-12-29T00:00:00+01:00
 
 Report-Test -Category "Cupo Repsol" -TestName "Bloqueo temporal de Repsol en Condiciones, Comparativas, PDF y Bot con cuenta atras hasta 29/12/2026" -Profile "Control Comercial" -Expected "Repsol oculto en Condiciones y Comparativas con cuenta atras en vivo y reapertura automatica el 29/12/2026 00:00" -Obtained "Bloqueo centralizado, cuenta atras en tiempo real y reapertura automatica implementados" -Condition $repsolQuotaValid
 
+$lastOptionSortValid = ($indexContent.IndexOf("const isLastOptionA = (a.cia === 'endesa' || a.cia === 'gana');") -ge 0 -and
+                        $indexContent.IndexOf("const isLastOptionB = (b.cia === 'endesa' || b.cia === 'gana');") -ge 0 -and
+                        $indexContent.IndexOf("if (isLastOptionA && !isLastOptionB) return 1;") -ge 0 -and
+                        $indexContent.IndexOf("if (!isLastOptionA && isLastOptionB) return -1;") -ge 0)
+
+Report-Test -Category "Comparator Integrity" -TestName "Ordenacion comparativas: mayor a menor ahorro con Endesa y Gana Energia siempre abajo (12m retro)" -Profile "Motor de Comparacion" -Expected "Bloque prioritario ordenado por mayor ahorro, seguido de Endesa y Gana Energia ordenadas por mayor ahorro, y bloqueadas al final" -Obtained "Criterio de ordenacion actualizado en calcComp para tarjetas y tabla resumen" -Condition $lastOptionSortValid
+
 # ----------------------------------------------------------------------------
 # Resumen Final
 # ----------------------------------------------------------------------------

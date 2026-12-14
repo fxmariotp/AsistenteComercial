@@ -13697,17 +13697,17 @@ function calcComp(){
   });
 
   results.sort((a,b)=>{
-    // 1. Las ofertas bloqueadas por cualquier motivo (ej. solo con mantenimiento sin SVA activo)
+    // 1. Las ofertas bloqueadas por cualquier motivo (ej. solo con mantenimiento sin SVA activo o > 120 kWh/mes)
     // se colocan AUTOMÁTICAMENTE LAS ÚLTIMAS de todas.
     if (a.isLocked && !b.isLocked) return 1;
     if (!a.isLocked && b.isLocked) return -1;
 
-    // 2. Si ambas están disponibles (o ambas bloqueadas), Gana Energía siempre la última de su bloque
-    const isGanaA = (a.cia === 'gana');
-    const isGanaB = (b.cia === 'gana');
-    if (isGanaA && !isGanaB) return 1;
-    if (!isGanaA && isGanaB) return -1;
-    if (isGanaA && isGanaB) return a.total - b.total;
+    // 2. Dentro de cada bloque, Endesa y Gana Energía (12 meses de retrocomisión) siempre abajo del todo,
+    // ordenadas entre ellas de mayor ahorro a menor ahorro (menor total primero).
+    const isLastOptionA = (a.cia === 'endesa' || a.cia === 'gana');
+    const isLastOptionB = (b.cia === 'endesa' || b.cia === 'gana');
+    if (isLastOptionA && !isLastOptionB) return 1;
+    if (!isLastOptionA && isLastOptionB) return -1;
 
     // 3. Mayor ahorro primero (menor total primero)
     return a.total - b.total;
