@@ -507,7 +507,7 @@ $naturgyProvValid = ($indexContent.IndexOf('<option value="A coruña">A Coruña<
                      $indexContent.IndexOf('<option value="Lleida">Lleida</option>') -ge 0 -and
                      $indexContent.IndexOf('<option value="Cádiz">Cádiz</option>') -ge 0 -and
                      $indexContent.IndexOf('<option value="Málaga">Málaga</option>') -ge 0 -and
-                     $indexContent.IndexOf('<option value="Jaén">Jaén</option>') -ge 0 -and
+                     $indexContent.IndexOf('<option value="Sevilla">Jaén</option>') -ge 0 -and
                      $indexContent.IndexOf('<option value="Ciudad Real">Ciudad Real</option>') -ge 0)
 
 Report-Test -Category "Textos Legales" -TestName "Mapeo actualizado de Provincias Venta a Provincias PDV en Naturgy" -Profile "Guion Naturgy" -Expected "Provincias reasignadas según tabla oficial (ej. Madrid/Bcn/Álava -> Sevilla, Guadalajara -> Toledo, etc.)" -Obtained "Selector #naturgy-prov completamente actualizado con los 52 destinos PDV" -Condition $naturgyProvValid
