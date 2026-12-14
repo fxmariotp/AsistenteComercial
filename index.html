@@ -6234,6 +6234,7 @@ input:not(.db-tool-input-sm):focus, select:not(.db-tool-input-sm):focus, textare
 
           </div>
           <div>
+            <div id="comp-repsol-quota-banner" style="display:none;margin-bottom:14px;"></div>
             <div id="comp-invalid-tariff-banner" style="display:none;background:linear-gradient(135deg,#fffbeb,#fef2f2);border:1.5px solid #f59e0b;border-left:5px solid #d97706;border-radius:10px;padding:12px 16px;margin-bottom:14px;color:#92400e;font-size:13px;line-height:1.45;"></div>
             <div class="empty-state" id="comp-empty">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="18" y="3" width="4" height="18"></rect><rect x="10" y="8" width="4" height="13"></rect><rect x="2" y="13" width="4" height="8"></rect></svg>
@@ -8674,6 +8675,156 @@ const fmtPriceDec = (v, minDec = 4, maxDec = 6) => {
 function isPlanAhoraActive() {
   return Date.now() <= new Date('2026-10-31T23:59:59+02:00').getTime();
 }
+
+// ── CUPO DE VENTAS REPSOL LLENO (BLOQUEO TEMPORAL HASTA 29/12/2026 00:00 Europe/Madrid) ──
+const REPSOL_QUOTA_FULL_CONFIG = Object.freeze({
+  enabled: true,
+  untilIso: '2026-12-29T00:00:00+01:00',
+  untilLabel: '29/12/2026',
+  timezone: 'Europe/Madrid'
+});
+const REPSOL_QUOTA_UNTIL_MS = Date.parse(REPSOL_QUOTA_FULL_CONFIG.untilIso);
+let repsolQuotaSimulatedNowMs = null;
+let repsolQuotaTimerId = null;
+let repsolQuotaWasFull = null;
+
+function getRepsolQuotaNowMs() {
+  return typeof repsolQuotaSimulatedNowMs === 'number' ? repsolQuotaSimulatedNowMs : Date.now();
+}
+
+function isRepsolQuotaFull(refMs) {
+  if (!REPSOL_QUOTA_FULL_CONFIG.enabled) return false;
+  const now = (refMs !== undefined && refMs !== null)
+    ? (typeof refMs === 'number' ? refMs : Date.parse(String(refMs)))
+    : getRepsolQuotaNowMs();
+  if (!Number.isFinite(now)) return false;
+  return now < REPSOL_QUOTA_UNTIL_MS;
+}
+
+function getRepsolQuotaCountdownParts(refMs) {
+  const now = (refMs !== undefined && refMs !== null)
+    ? (typeof refMs === 'number' ? refMs : Date.parse(String(refMs)))
+    : getRepsolQuotaNowMs();
+  const diff = Math.max(0, REPSOL_QUOTA_UNTIL_MS - now);
+  const totalSecs = Math.floor(diff / 1000);
+  const days = Math.floor(totalSecs / 86400);
+  const hours = Math.floor((totalSecs % 86400) / 3600);
+  const minutes = Math.floor((totalSecs % 3600) / 60);
+  const seconds = totalSecs % 60;
+  const pad = (n) => String(n).padStart(2, '0');
+  return {
+    expired: diff <= 0,
+    days,
+    hours,
+    minutes,
+    seconds,
+    formatted: diff <= 0 ? 'Reabierto' : `${days}d ${pad(hours)}h ${pad(minutes)}m ${pad(seconds)}s`
+  };
+}
+
+function buildRepsolQuotaFullBannerHtml(compact = false) {
+  const p = getRepsolQuotaCountdownParts();
+  const pad = (n) => String(n).padStart(2, '0');
+  const boxStyle = compact
+    ? 'background:#ffffff;border:1px solid rgba(234,88,12,0.28);border-radius:8px;padding:5px 8px;min-width:46px;text-align:center;'
+    : 'background:#ffffff;border:1.5px solid rgba(234,88,12,0.28);border-radius:10px;padding:6px 10px;min-width:54px;text-align:center;box-shadow:0 2px 6px rgba(234,88,12,0.08);';
+  const numStyle = compact
+    ? 'font-size:15px;font-weight:900;color:#c2410c;line-height:1.1;font-variant-numeric:tabular-nums;'
+    : 'font-size:18px;font-weight:900;color:#c2410c;line-height:1.1;font-variant-numeric:tabular-nums;';
+  const lblStyle = 'font-size:9.5px;font-weight:700;color:#9a3412;text-transform:uppercase;letter-spacing:0.4px;margin-top:2px;';
+
+  return `<div class="repsol-quota-banner" data-repsol-quota-banner="true" style="background:linear-gradient(135deg,#fff7ed 0%,#ffedd5 55%,#fef2f2 100%);border:1.5px solid #fb923c;border-left:5px solid #ea580c;border-radius:14px;padding:${compact ? '12px 15px' : '16px 20px'};margin-bottom:${compact ? '12px' : '18px'};display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;box-shadow:0 4px 16px rgba(234,88,12,0.1);">
+    <div style="display:flex;align-items:center;gap:12px;flex:1 1 260px;min-width:0;">
+      <div style="width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#ff5000,#ea580c);color:#ffffff;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;font-size:20px;box-shadow:0 4px 10px rgba(234,88,12,0.28);">⏳</div>
+      <div style="min-width:0;">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <strong style="font-size:${compact ? '13.5px' : '15px'};color:#9a3412;font-weight:900;">Cupo de ventas de Repsol completo</strong>
+          <span style="font-size:10.5px;font-weight:800;color:#b91c1c;background:rgba(220,38,38,0.1);border:1px solid rgba(220,38,38,0.25);padding:2px 8px;border-radius:999px;">Hasta el ${REPSOL_QUOTA_FULL_CONFIG.untilLabel}</span>
+        </div>
+        <div style="font-size:${compact ? '12px' : '13px'};color:#7c2d12;margin-top:3px;line-height:1.4;">
+          El cupo de ventas de <strong>Repsol</strong> se ha llenado temporalmente. Sus tarifas no se muestran en <strong>Condiciones</strong> ni en <strong>Comparativas</strong> hasta la reapertura del <strong>${REPSOL_QUOTA_FULL_CONFIG.untilLabel} (00:00 h)</strong>.
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0;">
+      <span style="font-size:10.5px;font-weight:800;color:#9a3412;text-transform:uppercase;letter-spacing:0.5px;">Reapertura automática en</span>
+      <div style="display:flex;align-items:center;gap:6px;">
+        <div style="${boxStyle}"><div style="${numStyle}" data-repsol-cd="d">${pad(p.days)}</div><div style="${lblStyle}">Días</div></div>
+        <div style="${boxStyle}"><div style="${numStyle}" data-repsol-cd="h">${pad(p.hours)}</div><div style="${lblStyle}">Horas</div></div>
+        <div style="${boxStyle}"><div style="${numStyle}" data-repsol-cd="m">${pad(p.minutes)}</div><div style="${lblStyle}">Min</div></div>
+        <div style="${boxStyle}"><div style="${numStyle}" data-repsol-cd="s">${pad(p.seconds)}</div><div style="${lblStyle}">Seg</div></div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function syncCompRepsolQuotaBanner() {
+  const el = document.getElementById('comp-repsol-quota-banner');
+  if (!el) return;
+  if (isRepsolQuotaFull()) {
+    if (!el.querySelector('[data-repsol-quota-banner="true"]')) {
+      el.innerHTML = buildRepsolQuotaFullBannerHtml(true);
+    }
+    el.style.display = 'block';
+  } else {
+    el.style.display = 'none';
+    el.innerHTML = '';
+  }
+}
+
+function updateRepsolQuotaCountdowns() {
+  const fullNow = isRepsolQuotaFull();
+  if (!fullNow) {
+    if (repsolQuotaTimerId !== null) {
+      clearInterval(repsolQuotaTimerId);
+      repsolQuotaTimerId = null;
+    }
+    if (repsolQuotaWasFull === true) {
+      repsolQuotaWasFull = false;
+      syncCompRepsolQuotaBanner();
+      if (typeof renderCondiciones === 'function' && typeof condClientType !== 'undefined' && condClientType) {
+        renderCondiciones();
+      }
+      if (typeof calcComp === 'function' && typeof compClientType !== 'undefined' && compClientType) {
+        calcComp();
+      }
+    }
+    return;
+  }
+  repsolQuotaWasFull = true;
+  const p = getRepsolQuotaCountdownParts();
+  const pad = (n) => String(n).padStart(2, '0');
+  document.querySelectorAll('[data-repsol-cd="d"]').forEach(el => { el.textContent = pad(p.days); });
+  document.querySelectorAll('[data-repsol-cd="h"]').forEach(el => { el.textContent = pad(p.hours); });
+  document.querySelectorAll('[data-repsol-cd="m"]').forEach(el => { el.textContent = pad(p.minutes); });
+  document.querySelectorAll('[data-repsol-cd="s"]').forEach(el => { el.textContent = pad(p.seconds); });
+}
+
+function ensureRepsolQuotaTimer() {
+  updateRepsolQuotaCountdowns();
+  if (isRepsolQuotaFull() && repsolQuotaTimerId === null) {
+    repsolQuotaTimerId = setInterval(updateRepsolQuotaCountdowns, 1000);
+  }
+}
+
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) updateRepsolQuotaCountdowns();
+});
+window.addEventListener('focus', updateRepsolQuotaCountdowns);
+
+window.RepsolQuotaControl = Object.freeze({
+  config: REPSOL_QUOTA_FULL_CONFIG,
+  isFullAt: (dateOrIso) => isRepsolQuotaFull(dateOrIso),
+  isCurrentlyFull: () => isRepsolQuotaFull(),
+  getCountdown: (dateOrIso) => getRepsolQuotaCountdownParts(dateOrIso),
+  setSimulatedDate(dateOrIsoOrNull) {
+    repsolQuotaSimulatedNowMs = (dateOrIsoOrNull === null || dateOrIsoOrNull === undefined)
+      ? null
+      : (typeof dateOrIsoOrNull === 'number' ? dateOrIsoOrNull : Date.parse(String(dateOrIsoOrNull)));
+    updateRepsolQuotaCountdowns();
+    return isRepsolQuotaFull();
+  }
+});
 
 const BASE = {
   iberdrola:{
@@ -12029,6 +12180,7 @@ function renderCondiciones(){
   }
   const activeModality = condClientType === 'cif' ? 'cif' : 'residencial';
   const modalityLabel = getClientTypeLabel(activeModality);
+  const repsolQuotaFull = isRepsolQuotaFull();
   const cias=['iberdrola','repsol','naturgy','endesa','gana'];
   const serviceFilesLuz = {
     'iberdrola': 'ServiciosCompanias/SERVICIOS MANTENIMIENTO IBERDROLA/PACK IBERDROLA HOGAR.pdf',
@@ -12051,9 +12203,11 @@ function renderCondiciones(){
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom:-2px"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
       Tarifas de Luz — ${modalityLabel}
     </h2>
+    ${repsolQuotaFull ? buildRepsolQuotaFullBannerHtml(false) : ''}
     <div class="cond-grid">`;
   
   cias.forEach(id=>{
+    if (id === 'repsol' && repsolQuotaFull) return;
     const r=RATES[id];
     const activeTarifasLuz = r.tarifas_luz.filter(t => {
       if (id === 'iberdrola') {
@@ -12293,9 +12447,11 @@ function renderCondiciones(){
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--orange)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom:-2px"><path d="M12 2c-4 4-5 7.5-5 10a5 5 0 0 0 10 0c0-2.5-1-6-5-10z"></path></svg>
       Tarifas de Gas — ${modalityLabel}
     </h2>
+    ${repsolQuotaFull ? buildRepsolQuotaFullBannerHtml(false) : ''}
     <div class="cond-grid">`;
 
   cias.forEach(id=>{
+    if (id === 'repsol' && repsolQuotaFull) return;
     const r=RATES[id];
     const activeTarifasGas = (r.tarifas_gas || []).filter(t => isTariffAllowedForModality(id, t.n, activeModality, 'gas'));
     if (activeTarifasGas.length === 0) return;
@@ -12410,6 +12566,7 @@ function renderCondiciones(){
   if (renderEl) {
     renderEl.innerHTML = htmlLuz + htmlGas;
   }
+  ensureRepsolQuotaTimer();
 
   // Sincronizar botones y leyendas
   const btnLuz = document.getElementById('cond-btn-luz');
@@ -13245,6 +13402,8 @@ function setCompMode(mode) {
 
 function calcComp(){
   if (!compClientType) return;
+  syncCompRepsolQuotaBanner();
+  ensureRepsolQuotaTimer();
   const dias=gv('f-dias')||30;
   const useSva=document.getElementById('f-sva').checked;
   const isCif = isCompCif();
@@ -13333,7 +13492,10 @@ function calcComp(){
   }
 
   // Aplicar la clasificación compartida (Residencial vs CIFs/Pymes) — Gas solo en Residencial
+  // + Excluir Repsol temporalmente si su cupo de ventas está completo (hasta 29/12/2026)
+  const repsolQuotaFull = isRepsolQuotaFull();
   offers = offers
+    .filter(off => !(off.id === 'repsol' && repsolQuotaFull))
     .map(off => ({
       ...off,
       baseTariffName: resolveOfferCatalogTariffName(off.id, off.type, compMode, isCif, excedente, band, pot1)
@@ -14129,6 +14291,10 @@ function renderSummary(results, actual){
 function printCompanyOffer(key) {
   // Siempre forzar recálculo actualizado para asegurar que cualquier cambio (ej. IVA 3%, 10%, 21%, días, etc.) esté 100% reflejado
   calcComp();
+  if (isRepsolQuotaFull() && String(key || '').toLowerCase().startsWith('repsol')) {
+    alert(`El cupo de ventas de Repsol se ha llenado temporalmente.\n\nSus tarifas no están disponibles en comparativas ni PDF hasta la reapertura el ${REPSOL_QUOTA_FULL_CONFIG.untilLabel} (00:00 h).`);
+    return;
+  }
   const results = window.lastCompResults;
   if (!results || results.length === 0) {
     alert("Por favor, introduce los datos de la factura primero.");
@@ -20527,6 +20693,15 @@ function getRenosurChatResponse(query) {
       "• <strong>Retrocomisión:</strong> 12 meses";
   }
 
+  // 10b. Aviso temporal de cupo de ventas lleno en Repsol (hasta 29/12/2026 00:00 Europe/Madrid)
+  if (isRepsolQuotaFull() && (q.includes('repsol') || q.includes('tranquilisima') || q.includes('tranquilísima') || q.includes('sin horarios pyme') || q.includes('asistente 24h pyme'))) {
+    const cd = getRepsolQuotaCountdownParts();
+    return `⏳ <strong>Cupo de ventas de Repsol completo (hasta el ${REPSOL_QUOTA_FULL_CONFIG.untilLabel}):</strong><br><br>` +
+      `El cupo de ventas de <strong>Repsol</strong> se ha llenado temporalmente, por lo que sus tarifas y condiciones no están disponibles ni en <strong>Condiciones</strong> ni en <strong>Comparativas</strong>.<br><br>` +
+      `• <strong>Reapertura automática:</strong> <strong>${REPSOL_QUOTA_FULL_CONFIG.untilLabel} a las 00:00 h</strong> (tiempo restante: <strong>${cd.formatted}</strong>).<br>` +
+      `• Mientras tanto, puedes seguir operando con normalidad con <strong>Iberdrola, Endesa, Naturgy y Gana Energía</strong>.`;
+  }
+
   // 11. Repsol Tarifa Tranquilísima
   if ((q.includes('tranquilisima') || q.includes('tranquilísima') || (q.includes('repsol') && (q.includes('luz') || q.includes('fijo') || q.includes('tranquila')))) && !q.includes('indexada') && !q.includes('variable') && !q.includes('mercado') && !q.includes('solar') && !q.includes('placa') && !q.includes('gas') && !q.includes('cif') && !q.includes('pyme') && !q.includes('pymes') && !q.includes('empresa') && !q.includes('empresas') && !q.includes('autonomo') && !q.includes('autónomo') && !q.includes('negocio')) {
     return "<strong>Repsol — Tarifa Tranquilísima:</strong><br><br>" +
@@ -20701,10 +20876,13 @@ function getRenosurChatResponse(query) {
 
     // Si la consulta es genérica sin compañía ("precios", "tarifas", "cuanto cuesta")
     if (!company) {
+      const repsolBtnHtml = isRepsolQuotaFull()
+        ? `  <div style="background:#fff7ed;border:1px solid #fb923c;color:#9a3412;padding:9px 14px;border-radius:var(--rs);font-size:12.5px;font-weight:700;">⏳ Repsol — Cupo de ventas completo hasta el ${REPSOL_QUOTA_FULL_CONFIG.untilLabel} (${getRepsolQuotaCountdownParts().formatted})</div>`
+        : `  <button onclick="sendQuickChatQuery('Tarifas Repsol')" style="background: var(--blue-bg); border: 1px solid rgba(53,127,191,0.2); color: var(--blue); padding: 9px 14px; border-radius: var(--rs); font-size: 13.5px; font-weight: 700; text-align: left; cursor: pointer; transition: all 0.15s;" onmouseover="this.style.background='var(--blue)'; this.style.color='white'" onmouseout="this.style.background='var(--blue-bg)'; this.style.color='var(--blue)'">🔴 Repsol</button>`;
       return `<strong>¿De qué comercializadora deseas consultar las tarifas y precios?</strong><br><br>` +
         `<div style="display: flex; flex-direction: column; gap: 8px; margin-top: 4px;">` +
         `  <button onclick="sendQuickChatQuery('Tarifas Iberdrola')" style="background: var(--blue-bg); border: 1px solid rgba(53,127,191,0.2); color: var(--blue); padding: 9px 14px; border-radius: var(--rs); font-size: 13.5px; font-weight: 700; text-align: left; cursor: pointer; transition: all 0.15s;" onmouseover="this.style.background='var(--blue)'; this.style.color='white'" onmouseout="this.style.background='var(--blue-bg)'; this.style.color='var(--blue)'">🟢 Iberdrola</button>` +
-        `  <button onclick="sendQuickChatQuery('Tarifas Repsol')" style="background: var(--blue-bg); border: 1px solid rgba(53,127,191,0.2); color: var(--blue); padding: 9px 14px; border-radius: var(--rs); font-size: 13.5px; font-weight: 700; text-align: left; cursor: pointer; transition: all 0.15s;" onmouseover="this.style.background='var(--blue)'; this.style.color='white'" onmouseout="this.style.background='var(--blue-bg)'; this.style.color='var(--blue)'">🔴 Repsol</button>` +
+        repsolBtnHtml +
         `  <button onclick="sendQuickChatQuery('Tarifas Naturgy')" style="background: var(--blue-bg); border: 1px solid rgba(53,127,191,0.2); color: var(--blue); padding: 9px 14px; border-radius: var(--rs); font-size: 13.5px; font-weight: 700; text-align: left; cursor: pointer; transition: all 0.15s;" onmouseover="this.style.background='var(--blue)'; this.style.color='white'" onmouseout="this.style.background='var(--blue-bg)'; this.style.color='var(--blue)'">🟠 Naturgy</button>` +
         `  <button onclick="sendQuickChatQuery('Tarifas Endesa')" style="background: var(--blue-bg); border: 1px solid rgba(53,127,191,0.2); color: var(--blue); padding: 9px 14px; border-radius: var(--rs); font-size: 13.5px; font-weight: 700; text-align: left; cursor: pointer; transition: all 0.15s;" onmouseover="this.style.background='var(--blue)'; this.style.color='white'" onmouseout="this.style.background='var(--blue-bg)'; this.style.color='var(--blue)'">🔵 Endesa</button>` +
         `  <button onclick="sendQuickChatQuery('Tarifas Gana Energia')" style="background: var(--blue-bg); border: 1px solid rgba(53,127,191,0.2); color: var(--blue); padding: 9px 14px; border-radius: var(--rs); font-size: 13.5px; font-weight: 700; text-align: left; cursor: pointer; transition: all 0.15s;" onmouseover="this.style.background='var(--blue)'; this.style.color='white'" onmouseout="this.style.background='var(--blue-bg)'; this.style.color='var(--blue)'">🟢 Gana Energía</button>` +

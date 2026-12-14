@@ -756,6 +756,21 @@ $seasonalUxPrintValid = ($seasonalCssContent.IndexOf("prefers-reduced-motion: re
 Report-Test -Category "Tematica Estacional" -TestName "Accesibilidad, movimiento reducido, toggle de animaciones, pointer-events:none y limpieza en impresion PDF" -Profile "UX / Rendimiento" -Expected "Respeto a prefers-reduced-motion, toggle discreto, sin interferencias de clic ni elementos en PDF" -Obtained "Todas las salvaguardas UX, accesibilidad e impresion configuradas" -Condition $seasonalUxPrintValid
 
 # ----------------------------------------------------------------------------
+# 22. CUPO DE VENTAS DE REPSOL LLENO (CUENTA ATRÁS HASTA 29/12/2026)
+# ----------------------------------------------------------------------------
+Write-Host "`n=== 22. CUPO DE VENTAS DE REPSOL LLENO (HASTA 29/12/2026) ===" -ForegroundColor White
+
+$repsolQuotaValid = ($indexContent.IndexOf("untilIso: '2026-12-29T00:00:00+01:00'") -ge 0 -and
+                     $indexContent.IndexOf("function isRepsolQuotaFull(") -ge 0 -and
+                     $indexContent.IndexOf("function buildRepsolQuotaFullBannerHtml(") -ge 0 -and
+                     $indexContent.IndexOf("if (id === 'repsol' && repsolQuotaFull) return;") -ge 0 -and
+                     $indexContent.IndexOf(".filter(off => !(off.id === 'repsol' && repsolQuotaFull))") -ge 0 -and
+                     $indexContent.IndexOf('id="comp-repsol-quota-banner"') -ge 0 -and
+                     $indexContent.IndexOf("Cupo de ventas de Repsol completo") -ge 0)
+
+Report-Test -Category "Cupo Repsol" -TestName "Bloqueo temporal de Repsol en Condiciones, Comparativas, PDF y Bot con cuenta atras hasta 29/12/2026" -Profile "Control Comercial" -Expected "Repsol oculto en Condiciones y Comparativas con cuenta atras en vivo y reapertura automatica el 29/12/2026 00:00" -Obtained "Bloqueo centralizado, cuenta atras en tiempo real y reapertura automatica implementados" -Condition $repsolQuotaValid
+
+# ----------------------------------------------------------------------------
 # Resumen Final
 # ----------------------------------------------------------------------------
 Write-Host "`n==================================================================" -ForegroundColor Cyan
