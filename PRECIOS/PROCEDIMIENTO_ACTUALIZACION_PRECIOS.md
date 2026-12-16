@@ -24,42 +24,38 @@ Este documento registra:
 
 ---
 
-## 2. Trazabilidad de cambios — Actualización Diciembre 2026
+## 2. Trazabilidad de cambios — Actualización 16 de Diciembre 2026
 
 ### 2.1 Iberdrola España (Evaria)
-- **Archivo origen:** `PRECIOS/01122026 Ofertas Diciembre.pdf` (página 1)
-- **Vigencia:** `01/12/2026` · **Ámbito:** Península · **Impuestos:** Sin impuestos
+- **Archivo origen:** `PRECIOS/16122026 Ofertas Diciembre.pdf` (página 1)
+- **Vigencia:** `16/12/2026` · **Ámbito:** Península · **Impuestos:** Sin impuestos
 - **Modalidad:** Luz en **Residencial y CIFs/Pymes** (excepción general Iberdrola); Gas exclusivamente en **Residencial**.
 
-| Tarifa / Código | Concepto | Valor anterior | Valor nuevo (exacto) | Notas / Condiciones |
+| Tarifa / Código | Concepto | Valor anterior (`01/12/2026`) | Valor nuevo exacto (`16/12/2026`) | Notas / Condiciones |
 |---|---|---|---|---|
-| **Plan Especial** (`2.0TD_2 Plan Especial plus 15%TE 1p`, ≤10 kW) | TP1 / TP2 | `0,108 €/kW·día` (`39,42 €/kW·año`) | **`39,49 €/kW·año`** (`0,108192 €/kW·día`) | Conversión `39,49 / 365` |
-| **Plan Especial** (2.0TD) | TE Base / Sin SVA (15%) / Con SVA (20%) | `0,181125` / `0,153` / `0,144` | **`0,181125`** / **`0,153956`** / **`0,144900 €/kWh`** | Sin truncamiento; Dto. `15% s/TE (+5% PyS)` · Exc. `0,05 €/kWh` |
-| **Plan Especial 2.1TD (10-15 kW)** (`2.1TD_3 Plan Especial plus 15%TE 1p`) | Nueva (auto en comparador si `10 < P1 ≤ 15 kW`) | — | TP `39,49 €/kW·año` (`0,108192 €/día`) · TE Base `0,201125` · Sin `0,170956` · Con `0,160900` | Dto. `15% s/TE (+5% PyS)` · Exc. `0,05` |
-| **Impulsa 24h** (`2.0TD_2 / 2.1TD_3`, ≤15 kW) | Nueva (reincorporada por PDF dic 2026) | Descatalogada anteriormente | TP `41,49 €/kW·año` (`0,113671 €/día`) · TE Base `0,214143` · Sin (20%) `0,171314` · Con (30%) `0,149900` | Dto. `20% s/TE (+10% PyS)` · Exc. `0,05` |
-| **Plan Estable** (`2.0TD_2 / 2.1TD_3`, ≤15 kW) | Nueva | — | TP `39,49 €/kW·año` (`0,108192 €/día`) · TE Base `0,213200` · Sin (15%) `0,181220` · Con (25%) `0,159900` | Dto. `15% s/TE (+10% PyS)` · Exc. `0,05` |
-| **Plan Supertranquilidad** (`2.0TD_2 / 2.1TD_3`, ≤15 kW) | Nueva | — | TP `39,49 €/kW·año` (`0,108192 €/día`) · TE Base `0,219867` · Sin (15%) `0,186887` · Con (25%) `0,164900` | Dto. `15% s/TE (+10% PyS)` · Exc. `0,05` |
-| **Plan Hogar Especial** (`2.0TD_2 / 2.1TD_3`) | Nueva | — | TP1 `31,00` (`0,084932`) / TP2 `19,99` (`0,054767 €/día`) · TE 2.0TD `0,252824` (`0,214900` / `0,202259`) · 2.1TD `0,257824` (`0,219150` / `0,206259`) | Dto. `15% s/TE (+5% PyS)` · Exc. `0,05` |
-| **Plan Exclusivo 15%TE/TP (2.1TD 10-15 kW)** (`2.1TD_3`) | Nueva (solo `10 < P1 ≤ 15 kW`) | — | TP1 `43,99` / TP2 `31,99 €/kW·año` · TE `0,246941` (`0,209900` / `0,197553`) | Dto. `15% (+5% PyS)` aplica a **TE y TP** |
-| **Iberdrola Gas RL1** (`RL.1 Exclusivo 10%TF/TV`) | TF / TV / Dto. | TF `0,218333 €/día` (`6,55/30`) **sin dto.** · TV `0,140587` (-10%/-15%) | TF Base `6,55 €/mes` (`0,215342 €/día`) · **Sin PMG (-10% TF/TV):** TF `5,90 €/mes` (`0,193808 €/día`), TV `0,126528` · **Con PMG (-15% TF/TV):** TF `5,57 €/mes` (`0,183041 €/día`), TV `0,119499` | PDF dic 2026 indica explícitamente `10% Tf/Tv (15% Tf/Tv si PMG)` |
-| **Iberdrola Gas RL2** (`RL.2 Exclusivo 10%TF/TV`) | TF / TV / Dto. | TF `0,372667 €/día` **sin dto.** · TV `0,139244` (-10%/-15%) | TF Base `11,18 €/mes` (`0,367562 €/día`) · **Sin PMG (-10% TF/TV):** TF `10,06 €/mes` (`0,330805`), TV `0,125320` · **Con PMG (-15% TF/TV):** TF `9,50 €/mes` (`0,312427`), TV `0,118357` | `10% Tf/Tv (15% Tf/Tv si PMG)` |
-| **Iberdrola Gas RL3** (`RL.3 Exclusivo 10%TF/TV`) | TF / TV / Dto. | TF `0,717667 €/día` **sin dto.** · TV `0,139244` (-10%/-15%) | TF Base `21,53 €/mes` (`0,707836 €/día`) · **Sin PMG (-10% TF/TV):** TF `19,38 €/mes` (`0,637052`), TV `0,125320` · **Con PMG (-15% TF/TV):** TF `18,30 €/mes` (`0,601660`), TV `0,118357` | `10% Tf/Tv (15% Tf/Tv si PMG)` |
+| **Plan Especial** (`2.0TD_2 Plan Especial plus 15%TE 1p`, ≤10 kW) | TP1 / TP2 | `39,49 €/kW·año` (`0,108192 €/día`) | **`40,99 €/kW·año`** (`0,112301 €/kW·día`) | Conversión `40,99 / 365` |
+| **Plan Especial** (2.0TD) | TE Base / Sin SVA (15%) / Con SVA (20%) | `0,181125` / `0,153956` / `0,144900` | **`0,193625`** / **`0,164581`** / **`0,154900 €/kWh`** | Dto. `15% s/TE (+5% PyS)` · Exc. `0,05 €/kWh` |
+| **Plan Especial 2.1TD (10-15 kW)** (`2.1TD_3 Plan Especial plus 15%TE 1p`) | TP1 / TP2 y TE | TP `39,49` · TE `0,201125` (`0,170956` / `0,160900`) | TP **`40,99 €/kW·año`** (`0,112301 €/día`) · TE Base **`0,213625`** · Sin **`0,181581`** · Con **`0,170900 €/kWh`** | Dto. `15% s/TE (+5% PyS)` · Exc. `0,05` |
+| **Impulsa 24h** (`2.0TD_2 / 2.1TD_3`, ≤15 kW) | TP1 / TP2 y TE | TP `41,49` (`0,113671`) · TE `0,214143` (`0,171314` / `0,149900`) | TP **`42,99 €/kW·año`** (`0,117781 €/día`) · TE Base **`0,228429`** · Sin (20%) **`0,182743`** · Con (30%) **`0,159900 €/kWh`** | Dto. `20% s/TE (+10% PyS)` · Exc. `0,05` |
+| **Plan Estable** (`2.0TD_2 / 2.1TD_3`, ≤15 kW) | TP1 / TP2 y TE | TP `39,49` · TE `0,213200` (`0,181220` / `0,159900`) | TP **`40,99 €/kW·año`** (`0,112301 €/día`) · TE Base **`0,226533`** · Sin (15%) **`0,192553`** · Con (25%) **`0,169900 €/kWh`** | Dto. `15% s/TE (+10% PyS)` · Exc. `0,05` |
+| **Plan Supertranquilidad** (`2.0TD_2 / 2.1TD_3`, ≤15 kW) | TP1 / TP2 y TE | TP `39,49` · TE `0,219867` (`0,186887` / `0,164900`) | TP **`40,99 €/kW·año`** (`0,112301 €/día`) · 2.0TD TE **`0,233300`** (`0,198305` / `0,174975`) · 2.1TD TE **`0,233200`** (`0,198220` / `0,174900`) | Dto. `15% s/TE (+10% PyS)` · Exc. `0,05` · 2.1TD diferenciado automáticamente |
+| **Plan Hogar Especial** (`2.0TD_2 / 2.1TD_3`) | TP1 / TP2 y TE | TP `31,00 / 19,99` · TE `0,252824` / `0,257824` | TP `31,00` (`0,084932`) / `19,99` (`0,054767 €/día`) · 2.0TD TE **`0,264589`** (`0,224901` / `0,211671`) · 2.1TD TE **`0,269588`** (`0,229150` / `0,215670`) | Dto. `15% s/TE (+5% PyS)` · Exc. `0,05` |
+| **Plan Exclusivo 15%TE/TP (2.1TD 10-15 kW)** (`2.1TD_3`) | TP1 / TP2 y TE | TP1 `43,99` / TP2 `31,99` · TE `0,246941` | TP1 `43,99` (`0,120521`) / TP2 **`34,99 €/kW·año`** (`0,095863 €/día`) · TE `0,246941` (`0,209900` / `0,197553`) | Dto. `15% (+5% PyS)` aplica a **TE y TP** |
+| **Iberdrola Gas RL1 / RL2 / RL3** (`Exclusivo 10%TF/TV`) | TF / TV / Dto. | RL1 `6,55` / `0,140587` · RL2 `11,18` / `0,139244` · RL3 `21,53` / `0,139244` | **Sin cambios** (`10% Tf/Tv`, `15% Tf/Tv si PMG`) | Confirmado en `16122026 Ofertas Diciembre.pdf` (p. 1) |
 
 ### 2.2 Endesa Energía, S.A.U.
-- **Archivo origen:** `PRECIOS/20261202_Multioferta_CCPP_ES (1).pdf` (páginas 1 y 2 · Código `021226` · Editado `02/12/2026`)
-- **Vigencia:** `03/12/2026 – 03/01/2027` · **Ámbito:** Península (excluyendo particularidades provinciales) · **Impuestos:** Sin impuestos
+- **Archivo origen:** `PRECIOS/20261211_Multioferta_CCPP_ES.pdf` (páginas 1 y 2 · Código **`11122026`** · Editado `11/12/2026`)
+- **Vigencia:** `03/12/2026 – 03/01/2027` · **Ámbito:** Península (excluyendo particularidades provinciales como Murcia) · **Impuestos:** Sin impuestos
 - **Modalidad:** Todas las tarifas de luz y gas integradas corresponden a **Residencial** (ninguna contiene `CIF`/`PYME`/`PYMES`).
+- **Comparación frente a `021226`:** Todos los precios, descuentos y condiciones de **Luz 24H**, **Tarifa Luz 3 Periodos**, **Luz 24h Mini** y **Gas Endesa RL.1–RL.3** permanecen idénticos; se actualiza la referencia documental al código **`11122026`** (`20261211_Multioferta_CCPP_ES.pdf`). El *Descuento Aliados y Colectivos* (5% 1 año) excluye expresamente a Agentes Comerciales y Retail, por lo que no se aplica.
 
-| Tarifa / Código | Concepto | Valor anterior | Valor nuevo (exacto) | Notas / Condiciones |
+| Tarifa / Código | Concepto | Valor anterior (`021226`) | Valor vigente (`11122026`) | Notas / Condiciones |
 |---|---|---|---|---|
-| **Luz 24H** (`021226`, Pc ≤ 15 kW) | TP1 / TP2 | `0,098 €/kW·día` | **`3,050 €/kW·mes`** (`0,100274 €/kW·día`) | Conversión `3,050 × 12 / 365` |
-| **Luz 24H** | TE Base / Sin mant. (-10% 1a) / Con mant. (-13% 1a) | `0,188878` / `0,1700` / `0,1643` | **`0,188878`** / **`0,169990`** / **`0,164324 €/kWh`** | Compromiso 24m; tras 1er año aplica base `0,188878` · Promo Navidad 100% TE (22 dic–6 ene) · Sin permanencia |
-| **Tarifa Luz 3 Periodos** (`021226`, Pc ≤ 15 kW) | **Nueva** (Residencial) | — | TP1/TP2 **`2,849 €/kW·mes`** (`0,093666 €/día`) · Base P1 `0,295823` / P2 `0,203597` / P3 `0,161729` · Con mant. (-3% 1a): `0,286948` / `0,197489` / `0,156877` | Compromiso 12m; tras 1er año aplica base · Sin permanencia |
-| **Luz 24h Mini (Segundos Domicilios)** (`021226`, Pc ≤ 15 kW) | TP1 / TP2 y TE | TP `0,093` / `0,027` · TE Base `0,28` · Sin `0,168` · Con `0,159` | TP1 **`2,849 €/kW·mes`** (`0,093666`) / TP2 **`0,849 €/kW·mes`** (`0,027912`) · TE Base `0,280000` · Sin (40%) **`0,168000`** · Con (43%) **`0,159600 €/kWh`** | Conserva bloqueo operativo `> 120 kWh/mes` (PDF: 30% s/1.500 kWh/año = 125 kWh/mes) · Compromiso 24m |
-| **Solar Plus** | Conservada vigente | `0,164` / `0,145` · TP `0,091` | Sin cambios | No figura en PDF `021226`; se conserva intacta |
-| **Gas Endesa RL1** (`021226`) | TF / TV / Dtos. 1er año | TF `0,25` (`7,50/30`) · TV `0,096` (sin dto.) | TF **`7,50 €/mes`** (`0,246575 €/día`, sin dto.) · TV Base **`0,116500`** · Sin mant. (-10%): **`0,104850`** · Con mant. (-13%): **`0,101355 €/kWh`** | Dtos. 1er año s/TV (posteriormente base) · Dual Gas Península (informativo): +10% (+20% si ya tiene luz) |
-| **Gas Endesa RL2** (`021226`) | TF / TV / Dtos. 1er año | TF `0,486667` (`14,60/30`) · TV `0,095` (sin dto.) | TF **`14,60 €/mes`** (`0,480000 €/día`, sin dto.) · TV Base **`0,116056`** · Sin mant. (-10%): **`0,104450`** · Con mant. (-13%): **`0,100969 €/kWh`** | Dtos. 1er año s/TV · Sin permanencia |
-| **Gas Endesa RL3** (`021226`) | TF / TV / Dtos. 1er año | TF `1,023333` (`30,70/30`) · TV `0,094` (sin dto.) | TF **`30,70 €/mes`** (`1,009315 €/día`, sin dto.) · TV Base **`0,115500`** · Sin y con mant. (-10%): **`0,103950 €/kWh`** | **Salvo RL.3:** el PDF excluye expresamente el +3% de Servicio en RL.3 |
+| **Luz 24H** (`11122026`, Pc ≤ 15 kW) | TP1 / TP2 y TE | TP `3,050 €/kW·mes` (`0,100274 €/día`) · TE `0,188878` (`0,169990` / `0,164324`) | **Sin cambios** (actualizado código `11122026`) | Compromiso 24m; tras 1er año base `0,188878` · Promo Navidad 100% TE (22 dic–6 ene) · Sin permanencia |
+| **Tarifa Luz 3 Periodos** (`11122026`, Pc ≤ 15 kW) | TP1 / TP2 y TE | TP `2,849 €/kW·mes` (`0,093666 €/día`) · Base `0,295823 / 0,203597 / 0,161729` · Con mant. `-3%`: `0,286948 / 0,197489 / 0,156877` | **Sin cambios** (actualizado código `11122026`) | Compromiso 12m; tras 1er año aplica base · Sin permanencia |
+| **Luz 24h Mini (Segundos Domicilios)** (`11122026`, Pc ≤ 15 kW) | TP1 / TP2 y TE | TP1 `2,849` (`0,093666`) / TP2 `0,849 €/kW·mes` (`0,027912`) · TE Base `0,280000` · Sin `0,168000` (40%) · Con `0,159600` (43%) | **Sin cambios** (actualizado código `11122026`) | Bloqueo operativo `> 120 kWh/mes` (PDF: 30% s/1.500 kWh/año) · Compromiso 24m |
+| **Solar Plus** | Conservada vigente | `0,164` / `0,145` · TP `0,091` | **Sin cambios** | No figura en PDF `11122026`; se conserva intacta |
+| **Gas Endesa RL1 / RL2 / RL3** (`11122026`) | TF / TV / Dtos. 1er año | RL1 `7,50` / `0,116500` (-10%/-13%) · RL2 `14,60` / `0,116056` (-10%/-13%) · RL3 `30,70` / `0,115500` (-10%/-10%, Salvo RL.3) | **Sin cambios** (actualizado código `11122026`) | Dtos. 1er año s/TV (TF sin dto.) · Sin permanencia |
 
 ### 2.3 Naturgy (Mercado Residencial · Tarifas Generales)
 - **Archivo origen:** `PRECIOS/97e5ba99-96a2-4df2-b00b-e5a0eaecfd2d.jfif` (tabla única: Mercado Residencial · Tarifas Generales)
@@ -81,21 +77,20 @@ Este documento registra:
 ## 3. Ofertas pendientes de integración y decisiones necesarias
 
 1. **Ofertas exclusivas de Comunidades de Propietarios (CCPP):**
-   - **Iberdrola** (`01122026 Ofertas Diciembre.pdf`, p. 1): `2.0TD_2 Plan Estable Comunidades de Propietarios`, `2.1TD_3 Plan Estable Comunidades de Propietarios`, `3.0TD Comunidad Impulsa`, `3.0TD Comunidad Optima`.
-   - **Endesa** (`20261202_Multioferta_CCPP_ES (1).pdf`, p. 1): Descuento promocional del `10%` de **Tempo Open** exclusivo para Pequeños Negocios y Comunidades de Propietarios (CCPP).
+   - **Iberdrola** (`16122026 Ofertas Diciembre.pdf`, p. 1): `2.0TD_2 Plan Estable Comunidades de Propietarios` (`39,49 €/kW·año`, TE `0,209999`), `2.1TD_3 Plan Estable Comunidades de Propietarios` (`39,49 €/kW·año`, TE `0,209900`), `3.0TD Comunidad Impulsa`, `3.0TD Comunidad Optima`.
    - **Motivo y decisión requerida:** Las modalidades actuales son únicamente **Residencial** y **CIFs/Pymes**; clasificar una tarifa exclusiva de CCPP en cualquiera de ellas permitiría presupuestarla erróneamente a particulares o empresas que no son comunidad de propietarios. **Decisión necesaria:** confirmar si se creará una modalidad específica para CCPP o si se habilitará un filtro/verificación explícita de titularidad CCPP dentro de CIFs/Pymes.
 
 2. **Tarifas de 6 periodos (`3.0TD` > 15 kW y `6.1TD` Alta Tensión):**
-   - **Iberdrola** (`01122026 Ofertas Diciembre.pdf`, p. 1): `3.0TD Impulsa 24h+`, `3.0TD Impulsa Zero+`, `3.0TD Impulsa Negocios`, `3.0TD Impulsa Nocturna`, `6.1TD Plan Exclusivo 15%TE`, `6.1TD Plan Especial 15%TE`.
-   - **Endesa** (`20261202_Multioferta_CCPP_ES (1).pdf`, p. 1): `Tempo Open Pc > 15 kW` (6 periodos de potencia P1–P6 y 1 año de permanencia).
+   - **Iberdrola** (`16122026 Ofertas Diciembre.pdf`, p. 1): `3.0TD Impulsa 24h+`, `3.0TD Impulsa Zero+`, `3.0TD Impulsa Negocios`, `3.0TD Impulsa Nocturna`, `6.1TD Plan Exclusivo 15%TE`, `6.1TD Plan Especial 15%TE`.
+   - **Endesa** (`20261211_Multioferta_CCPP_ES.pdf`, p. 1-2): `Tempo Open Pc > 15 kW` (6 periodos de potencia P1–P6, dto. promocional `3%/7%/10%` según canal y 1 año de permanencia).
    - **Motivo y decisión requerida:** El formulario del comparador dispone únicamente de 2 periodos de potencia (`P1`, `P2`) y 3 periodos de energía (`P1`, `P2`, `P3`). **Decisión necesaria:** confirmar si se ampliará el comparador CIFs/Pymes con un modo 6 periodos (`3.0TD`/`6.1TD`).
 
 3. **Tarifas con tramos o reglas no modelables con los campos actuales:**
-   - **Iberdrola `Plan Más Ahorro`** (`2.0TD`/`2.1TD`): descuento escalonado `10%/15%/20%/25%/30% (+5% PyS)` sin tabla de umbrales de consumo en el PDF.
+   - **Iberdrola `Plan Más Ahorro`** (`2.0TD` `0,222111` / `2.1TD` `0,232110`, TP `40,99`): descuento escalonado `10%/15%/20%/25%/30% (+5% PyS)` sin tabla de umbrales de consumo en el PDF.
    - **Iberdrola `Plan Ahorro Inteligente 8 horas`**, **`Plan Volver Vacaciones`**, **`Plan Solar` (franja solar/no solar)**: requieren reparto de consumo en franjas personalizadas (8h elegidas, días vacacionales o horas solares) distintas a P1/P2/P3.
-   - **Iberdrola `Plan Ahorro Eficiente`** (`0,129294 / 0,232956 / 0,267956`): orden creciente entre los 3 precios sin indicar explícitamente en el PDF a qué periodo (P1/P2/P3) corresponde cada uno.
+   - **Iberdrola `Plan Ahorro Eficiente`** (`0,129294 / 0,257956 / 0,292956`, TP `40,99`): orden creciente entre los 3 precios sin indicar explícitamente en el PDF a qué periodo (P1/P2/P3) corresponde cada uno.
    - **Endesa `Tarifa Recarga en Casa`** (`Pc ≤ 15 kW`, cuota `24,65 €/mes` incl. hasta `216,99 kWh/mes` con tope 60% del consumo y dto. 30% sobre cuota si contrata Punto de Recarga Endesa): requiere dato de contratación de Punto de Recarga y verificación del tope del 60%.
-   - **Endesa `Tempo Open Pc ≤ 15 kW`**: depende de 5 opciones horarias elegidas por el cliente y curva horaria REE.
+   - **Endesa `Tempo Open Pc ≤ 15 kW`** (`11122026`: dto. promocional 3% clientes activos / 10% nuevas contrataciones sin permanencia): depende de 5 opciones horarias elegidas por el cliente y curva horaria REE.
    - **Endesa variantes `Luz 24h` 3A / 5A / AD / ML**: `AD` es exclusiva de altas nuevas (sin suministro previo), `ML` es exclusiva de retención, y `3A`/`5A` tienen compromiso de precio 36/60 meses sin indicarse uso comercial estándar frente a la principal 24m.
    - **Naturgy `Tarifa Dinámica Luz (E0014)`** (simulación en comparador) e **Iberdrola Gas `RL.4 / RL.5 / RL.6 Indexada`**: son tarifas indexadas sin fórmula completa ni precio de mercado/margen fijo para presupuestar; `E0014` figura en Condiciones solo como informativa.
 
