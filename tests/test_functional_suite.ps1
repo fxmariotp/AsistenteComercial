@@ -903,7 +903,13 @@ $renewalModeValid = ($indexContent.IndexOf('id="comp-scenario-actual"') -ge 0 -a
                      $indexContent.IndexOf('function setCompScenarioMode(') -ge 0 -and
                      $indexContent.IndexOf('function calcRenewalScenario(') -ge 0 -and
                      $indexContent.IndexOf('id="f-ren-te1"') -ge 0 -and
+                     $indexContent.IndexOf('id="f-ren-te2"') -lt 0 -and
+                     $indexContent.IndexOf('id="f-ren-te3"') -lt 0 -and
+                     $indexContent.IndexOf('id="f-ren-pot-unit"') -lt 0 -and
                      $indexContent.IndexOf('id="f-ren-tp1"') -ge 0 -and
+                     $indexContent.IndexOf('id="f-ren-tp2"') -ge 0 -and
+                     $indexContent.IndexOf('id="f-ren-sva"') -ge 0 -and
+                     $indexContent.IndexOf('Mantenimiento de la renovación (€/mes)') -ge 0 -and
                      $indexContent.IndexOf('id="f-ren-gas-tv"') -ge 0 -and
                      $indexContent.IndexOf('id="f-ren-gas-tf"') -ge 0 -and
                      $indexContent.IndexOf('const actual = isRenewal ? 0 : gv(''f-actual'');') -ge 0 -and
@@ -911,7 +917,7 @@ $renewalModeValid = ($indexContent.IndexOf('id="comp-scenario-actual"') -ge 0 -a
                      $indexContent.IndexOf('>Nuestra oferta<') -ge 0 -and
                      $indexContent.IndexOf('Nuestra oferta es más cara que la renovación prevista') -ge 0)
 
-Report-Test -Category "Comparativas" -TestName "Modo Simular proxima renovacion independiente (solo Renovacion prevista vs Nuestra oferta, sin factura actual)" -Profile "Luz y Gas / Residencial y CIFs" -Expected "Dos columnas (Renovacion prevista | Nuestra oferta), ahorro EUR/%, estimacion mensual y anual, aviso si es mas cara y sin pedir factura actual" -Obtained "Modo Simular proxima renovacion implementado por separado con calculo en igualdad de condiciones y PDF propio" -Condition $renewalModeValid
+Report-Test -Category "Comparativas" -TestName "Modo Simular proxima renovacion simplificado (energia unica, P1/P2 EUR/kW/dia, mantenimiento sin IVA, sin factura actual)" -Profile "Luz y Gas / Residencial y CIFs" -Expected "Unico precio energia sobre P1+P2+P3, potencia fija EUR/kW/dia sin selector, mantenimiento renovacion EUR/mes sin IVA ni imp. electrico, dos columnas y PDF" -Obtained "Formulario de renovacion de Luz simplificado y calculo verificado conservando Gas y Comparativa habitual" -Condition $renewalModeValid
 
 # ----------------------------------------------------------------------------
 # Resumen Final
