@@ -129,7 +129,7 @@ Cuando lleguen nuevos PDFs o imágenes a la carpeta `PRECIOS/`:
    - Si un dato es ilegible, ambiguo o contradictorio, conservar el valor vigente y anotar la duda en la sección de pendientes.
 4. **Actualización en fuente única (`BASE`) y trazabilidad:**
    - Actualizar los valores originales (`tp1_anual`, `tp1_mes`, `tf_mes`, `te`, `desc_sin`, `desc_con`, `vigencia`, `fuente`) en `BASE` usando `annualToDaily` (`÷ 365`) y `monthlyToDaily` (`× 12 / 365`). No aplicar dos veces un descuento ya incluido en el precio.
-   - Sincronizar `SEARCH_INDEX` y el bloque `TARIFFS_DATA` / respuestas del chatbot en `index.html`.
+   - Sincronizar `SEARCH_INDEX` y el catálogo compartido `BASE` en `index.html` (Condiciones, Comparativas y PDF).
    - Actualizar la tabla de trazabilidad de este documento indicando valor anterior, valor nuevo, archivo, página/tabla y vigencia.
 5. **Validación y publicación:**
    - Ejecutar `powershell -ExecutionPolicy Bypass -File .\tests\test_functional_suite.ps1` y verificar que pasan todas las pruebas (incluyendo cálculos con distintos días facturados, modalidad Residencial vs CIFs/Pymes y coherencia Condiciones / Comparativas / PDF).

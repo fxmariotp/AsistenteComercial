@@ -491,9 +491,7 @@ Write-Host "`n=== 14. TABLA DE COMISIONES Y RAPPEL ===" -ForegroundColor White
 $gasSinServicioTableValid = ($indexContent.IndexOf("Gas sin servicio (de cualquier compañía)") -ge 0 -and
                              $indexContent.IndexOf('<td style="text-align: center; font-weight: 700; color: var(--text);">10 €</td>') -ge 0)
 
-$gasSinServicioBotValid = ($indexContent.IndexOf("<em>Gas sin servicio (cualquier Cía):</em> <strong>10 €</strong> (fijo en todos los tramos)") -ge 0)
-
-Report-Test -Category "Comisiones Fijas" -TestName "Gas sin servicio (cualquier compañía) fijado en 10 € de comisión fija" -Profile "Tabla Comisiones" -Expected "Comisión fija de 10 € en tabla visual y base de conocimiento bot" -Obtained "Actualizado a 10 € en tabla de comisiones y asistente virtual" -Condition ($gasSinServicioTableValid -and $gasSinServicioBotValid)
+Report-Test -Category "Comisiones Fijas" -TestName "Gas sin servicio (cualquier compañía) fijado en 10 € de comisión fija" -Profile "Tabla Comisiones" -Expected "Comisión fija de 10 € en tabla visual de Condiciones de Telemarketing" -Obtained "Actualizado a 10 € en tabla de comisiones" -Condition $gasSinServicioTableValid
 
 # ----------------------------------------------------------------------------
 # 15. PROVINCIAS Y PDV EN TEXTO LEGAL DE NATURGY
@@ -587,10 +585,9 @@ $endesaMiniValid = ($indexContent.IndexOf("n:'Luz 24h Mini (Segundos Domicilios)
                     $indexContent.IndexOf("te_sin:0.280000 * 0.60, te_con:0.280000 * 0.57") -ge 0 -and
                     $indexContent.IndexOf("{ id: 'endesa', type: 'endesa_mini' }") -ge 0 -and
                     $indexContent.IndexOf("const isEndesaMiniLocked = (compMode === 'luz' && off.type === 'endesa_mini' && consumoMensualKwh > 120);") -ge 0 -and
-                    $indexContent.IndexOf("if (targetRes.isEndesaMiniLocked)") -ge 0 -and
-                    $indexContent.IndexOf("luz_24h_mini:") -ge 0)
+                    $indexContent.IndexOf("if (targetRes.isEndesaMiniLocked)") -ge 0)
 
-Report-Test -Category "Comparator Integrity" -TestName "Endesa Luz 24h Mini (Segundos Domicilios) actualizada (2,849 / 0,849 €/kW·mes, 0,1680/0,1596 €/kWh) con bloqueo > 120 kWh/mes" -Profile "Tarifas Endesa" -Expected "Base 0,28, 0,1596 (43%) con SVA / 0,1680 (40%) sin SVA, TP1 2,849 y TP2 0,849 €/kW·mes y bloqueo > 120 kWh/mes" -Obtained "Tarifa Luz 24h Mini operativa en Condiciones, comparativa, PDF y asistente con bloqueo estricto" -Condition $endesaMiniValid
+Report-Test -Category "Comparator Integrity" -TestName "Endesa Luz 24h Mini (Segundos Domicilios) actualizada (2,849 / 0,849 €/kW·mes, 0,1680/0,1596 €/kWh) con bloqueo > 120 kWh/mes" -Profile "Tarifas Endesa" -Expected "Base 0,28, 0,1596 (43%) con SVA / 0,1680 (40%) sin SVA, TP1 2,849 y TP2 0,849 €/kW·mes y bloqueo > 120 kWh/mes" -Obtained "Tarifa Luz 24h Mini operativa en Condiciones, comparativa y PDF con bloqueo estricto" -Condition $endesaMiniValid
 
 # ----------------------------------------------------------------------------
 # 19. SEPARACIÓN RESIDENCIAL VS CIFs/PYMES EN COMPARATIVAS Y CONDICIONES
@@ -869,7 +866,13 @@ Write-Host "`n=== 25. OPTIMIZACIÓN DE RENDIMIENTO Y FLUIDEZ ===" -ForegroundCol
 
 $headEndIdx = $indexContent.IndexOf("</head>")
 $headText = if ($headEndIdx -gt 0) { $indexContent.Substring(0, $headEndIdx) } else { "" }
-$chatbotSizeKb = if (Test-Path "$PWD/img-companias/chatbot.png") { [math]::Round((Get-Item "$PWD/img-companias/chatbot.png").Length / 1KB, 1) } else { 9999 }
+$chatbotCompletelyRemoved = (-not (Test-Path "$PWD/img-companias/chatbot.png") -and
+                             -not (Test-Path "$PWD/Imagenes Compañía/Imagen ChatBot.png") -and
+                             $indexContent.IndexOf("renosur-chat-bubble") -lt 0 -and
+                             $indexContent.IndexOf("renosur-chat-window") -lt 0 -and
+                             $indexContent.IndexOf("KNOWLEDGE_BASE") -lt 0 -and
+                             $indexContent.IndexOf("toggleRenosurChat") -lt 0 -and
+                             $indexContent.IndexOf("sendRenosurChatMessage") -lt 0)
 
 $perfLazyResourcesValid = ($headText.IndexOf("html2pdf.bundle.min.js") -lt 0 -and
                            $headText.IndexOf("html2canvas.min.js") -lt 0 -and
@@ -877,9 +880,9 @@ $perfLazyResourcesValid = ($headText.IndexOf("html2pdf.bundle.min.js") -lt 0 -an
                            $indexContent.IndexOf("function ensureHtml2CanvasLoaded()") -ge 0 -and
                            $indexContent.IndexOf('id="ranking-fallback-iframe" data-src=') -ge 0 -and
                            $indexContent.IndexOf('src="about:blank" loading="lazy"') -ge 0 -and
-                           $chatbotSizeKb -lt 150)
+                           $chatbotCompletelyRemoved)
 
-Report-Test -Category "Rendimiento" -TestName "Carga bajo demanda de PDF/Canvas, iframe diferido y chatbot.png optimizado (<150 KB)" -Profile "Carga Inicial" -Expected "Sin librerias bloqueantes en <head>, iframe en about:blank hasta abrirse y chatbot.png optimizado" -Obtained "Librerias bajo demanda, iframe diferido y chatbot.png de $chatbotSizeKb KB" -Condition $perfLazyResourcesValid
+Report-Test -Category "Rendimiento" -TestName "Carga bajo demanda de PDF/Canvas, iframe diferido y eliminacion completa del chatbot" -Profile "Carga Inicial" -Expected "Sin librerias bloqueantes en <head>, iframe en about:blank hasta abrirse y cero rastros del chatbot" -Obtained "Librerias bajo demanda, iframe diferido y chatbot completamente eliminado" -Condition $perfLazyResourcesValid
 
 $perfRuntimeValid = ($indexContent.IndexOf("let condRenderState = {") -ge 0 -and
                      $indexContent.IndexOf("function scheduleCalcComp(") -ge 0 -and
@@ -918,6 +921,25 @@ $renewalModeValid = ($indexContent.IndexOf('id="comp-scenario-actual"') -ge 0 -a
                      $indexContent.IndexOf('Nuestra oferta es más cara que la renovación prevista') -ge 0)
 
 Report-Test -Category "Comparativas" -TestName "Modo Simular proxima renovacion simplificado (energia unica, P1/P2 EUR/kW/dia, mantenimiento sin IVA, sin factura actual)" -Profile "Luz y Gas / Residencial y CIFs" -Expected "Unico precio energia sobre P1+P2+P3, potencia fija EUR/kW/dia sin selector, mantenimiento renovacion EUR/mes sin IVA ni imp. electrico, dos columnas y PDF" -Obtained "Formulario de renovacion de Luz simplificado y calculo verificado conservando Gas y Comparativa habitual" -Condition $renewalModeValid
+
+# ----------------------------------------------------------------------------
+# 27. MODERNIZACIÓN VISUAL, NAVEGACIÓN AGRUPADA, DESGLOSE AMPLIABLE Y RETIRADA CHATBOT
+# ----------------------------------------------------------------------------
+Write-Host "`n=== 27. MODERNIZACIÓN VISUAL Y RETIRADA TOTAL DEL CHATBOT ===" -ForegroundColor White
+
+$modernUiValid = ($indexContent.IndexOf('--bg: #f4f6f9;') -ge 0 -and
+                  $indexContent.IndexOf('--blue: #0d5c9e;') -ge 0 -and
+                  $indexContent.IndexOf('font-variant-numeric: tabular-nums;') -ge 0 -and
+                  $indexContent.IndexOf('<div class="nav-section-label">Principal</div>') -ge 0 -and
+                  $indexContent.IndexOf('<div class="nav-section-label">Comercial</div>') -ge 0 -and
+                  $indexContent.IndexOf('<div class="nav-section-label">Operativa y Docs</div>') -ge 0 -and
+                  $indexContent.IndexOf('id="mobile-bottom-nav"') -ge 0 -and
+                  $indexContent.IndexOf('id="comp-advanced-options"') -ge 0 -and
+                  $indexContent.IndexOf('function buildOfferBreakdownHtml(') -ge 0 -and
+                  $indexContent.IndexOf('class="inv-breakdown-details"') -ge 0 -and
+                  $indexContent.IndexOf('function escapeHtml(') -ge 0)
+
+Report-Test -Category "Modernizacion UI" -TestName "Panel moderno Renosur (paleta limpia, tabular-nums, barra lateral agrupada, barra movil, opciones avanzadas plegables y desglose ampliable)" -Profile "Escritorio y Movil" -Expected "Tokens limpios sin cristal, navegacion agrupada por tareas, barra inferior movil, opciones avanzadas plegables y desglose ampliable en tarjetas" -Obtained "Modernizacion visual, navegacion y desglose ampliable verificados sin romper logica compartida" -Condition $modernUiValid
 
 # ----------------------------------------------------------------------------
 # Resumen Final
