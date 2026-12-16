@@ -17,8 +17,8 @@ Este documento registra:
   - Tarifas diarias originales (`€/día`, p. ej. Naturgy Gas `G0001`): se conservan íntegras sin conversión.
   - Anualización de ahorro en comparativa y PDF: `ahorroAnual = ahorro × (365 / dias)` (coherente para facturas de 28, 30, 31, 60 o cualquier número de días).
 - **Clasificación por modalidad (compartida entre Condiciones, Comparativas y PDF):**
-  - **Residencial:** Luz (tarifas generales/residenciales + Iberdrola) y **todo el Gas**.
-  - **CIFs/Pymes:** **Únicamente Luz** (tarifas cuyo nombre contenga `CIF`, `PYME` o `PYMES` + todas las tarifas de luz de **Iberdrola**).
+  - **Residencial:** Luz (tarifas generales/residenciales + Iberdrola + Gana Energía) y **todo el Gas**.
+  - **CIFs/Pymes:** **Únicamente Luz** (tarifas cuyo nombre contenga `CIF`, `PYME` o `PYMES` + todas las tarifas de luz de **Iberdrola** y **Gana Energía**).
   - **CCPP (Comunidades de Propietarios):** No se mezclan automáticamente en Residencial ni CIFs/Pymes; quedan documentadas como pendientes hasta definir criterio de negocio.
 - **No eliminación:** No se eliminan tarifas vigentes que no aparezcan en estos archivos (p. ej. Repsol, Gana Energía, Endesa Solar Plus, Naturgy Fijo Luz 24h CIF).
 
@@ -71,6 +71,17 @@ Este documento registra:
 | **Gas Por Uso RL1** (`G0001`, ≤5 MWh/año) | TF / TV | TF `0,175233 €/día` · TV `0,101000` | TF **`0,174959 €/día`** · TV **`0,101000 €/kWh`** | Precio original en `€/día` |
 | **Gas Por Uso RL2** (`G0001`, ≤15 MWh/año) | TF / TV | TF `0,314118 €/día` · TV `0,098902` | TF **`0,313569 €/día`** · TV **`0,098902 €/kWh`** | Precio original en `€/día` |
 | **Gas Por Uso RL3** (`G0001`, ≤50 MWh/año) | TF / TV | TF `0,678697 €/día` · TV `0,095462` | TF **`0,677710 €/día`** · TV **`0,095462 €/kWh`** | Precio original en `€/día` |
+
+### 2.4 Gana Energía (Luz — Residencial y CIFs/Pymes)
+- **Archivos origen:** `PRECIOS/Tarifa 24 horas Gana Energia (1).PNG` y `PRECIOS/Tarifa precio de mercad  Gana Energia (2).PNG`
+- **Vigencia:** `16/12/2026` · **Ámbito:** Península · **Impuestos:** Sin impuestos
+- **Modalidad:** Ambas tarifas de luz (**Plan 24 Horas** y **Precio de Mercado**) disponibles en **Residencial y CIFs/Pymes** (misma tarifa hasta 15 kW); **Gana Gas RL1–RL3** permanece exclusivamente en **Residencial** sin cambios.
+
+| Tarifa | Concepto | Valor anterior | Valor nuevo exacto (`16/12/2026`) | Notas / Condiciones |
+|---|---|---|---|---|
+| **Plan 24 Horas** (≤ 15 kW) | TE / TP1 / TP2 / Exc. | TE `0,149` · TP `0,099 / 0,099 €/día` · Exc. `0,06` | **Sin cambios** (`0,149 €/kWh`, TP `0,099 / 0,099 €/kW·día`, Exc. `0,06 €/kWh`) | Precio fijo 12 meses · Sin horarios · Sin permanencia · Ahora en **Residencial y CIFs/Pymes** |
+| **Precio de Mercado** (≤ 15 kW) | TE (media últimos 6 meses) | P1 `0,184` / P2 `0,196` / P3 `0,274` (orden invertido) | **P1 (Punta) `0,301`** / **P2 (Llano) `0,220`** / **P3 (Valle) `0,206 €/kWh`** | Corregida correspondencia Punta/Llano/Valle y actualizados precios medios 6m |
+| **Precio de Mercado** | Potencia (según BOE) y Cuota gestión | TP `0,076 / 0,002 €/día` · Gestión `5,00 €/mes` | TP **`0,076 / 0,002 €/kW·día`** · Cuota gestión **`0,20 €/día`** | Sin permanencia · Exc. `0,06 €/kWh` · Devolución `5 €/mes` en carburante · Ahora en **Residencial y CIFs/Pymes** |
 
 ---
 

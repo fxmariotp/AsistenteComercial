@@ -6018,12 +6018,13 @@ input:not(.db-tool-input-sm):focus, select:not(.db-tool-input-sm):focus, textare
                 <span class="modality-pill cif">CIF / Empresas</span>
               </div>
               <h3 class="client-type-card-title" style="margin-top:16px;">CIFs/Pymes</h3>
-              <p class="client-type-card-desc">Tarifas de luz específicas CIF/PYME y luz de Iberdrola para empresas, autónomos y negocios con CIF. El gas se gestiona únicamente en Residencial.</p>
+              <p class="client-type-card-desc">Tarifas de luz específicas CIF/PYME y tarifas válidas para empresas de Iberdrola y Gana Energía. El gas se gestiona únicamente en Residencial.</p>
               <div class="client-type-card-highlights" style="margin-top:14px;">
                 <span class="client-type-chip">Solo Luz</span>
-                <span class="client-type-chip">Iberdrola Plan Especial</span>
-                <span class="client-type-chip">Naturgy Fijo Luz 24h (CIF)</span>
-                <span class="client-type-chip">Repsol Sin Horarios PYME (CIF)</span>
+                <span class="client-type-chip">Iberdrola</span>
+                <span class="client-type-chip">Gana Energía</span>
+                <span class="client-type-chip">Naturgy CIF</span>
+                <span class="client-type-chip">Repsol PYME (CIF)</span>
               </div>
             </div>
             <div class="client-type-card-cta">
@@ -6136,10 +6137,11 @@ input:not(.db-tool-input-sm):focus, select:not(.db-tool-input-sm):focus, textare
                 <span id="comp-draft-badge-cif" class="client-type-draft-badge">✓ Datos guardados</span>
               </div>
               <h3 class="client-type-card-title" style="margin-top:16px;">CIFs/Pymes</h3>
-              <p class="client-type-card-desc">Comparativa de luz para empresas, autónomos y negocios con CIF: tarifas CIF/PYME (Naturgy, Repsol) e Iberdrola. El gas se compara únicamente en Residencial.</p>
+              <p class="client-type-card-desc">Comparativa de luz para empresas, autónomos y negocios con CIF: tarifas CIF/PYME (Naturgy, Repsol), Iberdrola y Gana Energía. El gas se compara únicamente en Residencial.</p>
               <div class="client-type-card-highlights" style="margin-top:14px;">
                 <span class="client-type-chip">Solo Luz</span>
-                <span class="client-type-chip">Iberdrola Plan Especial</span>
+                <span class="client-type-chip">Iberdrola</span>
+                <span class="client-type-chip">Gana Energía</span>
                 <span class="client-type-chip">Naturgy CIF</span>
                 <span class="client-type-chip">Repsol PYME (CIF)</span>
               </div>
@@ -8672,7 +8674,12 @@ function escapeHtml(str) {
       · RL.2: TF=14,60 €/mes (0,480000 €/día) · TV Base=0,116056 · Sin mant. (-10%): 0,104450 · Con mant. (-13%): 0,100969 €/kWh
       · RL.3: TF=30,70 €/mes (1,009315 €/día) · TV Base=0,115500 · Sin mant. (-10%): 0,103950 · Con mant. (-10%, Salvo RL.3 sin dto. servicio): 0,103950 €/kWh
 
-  REPSOL y GANA ENERGÍA: conservadas vigentes sin cambios.
+  GANA ENERGÍA (Fuente: PRECIOS/Tarifa 24 horas Gana Energia (1).PNG y Tarifa precio de mercad  Gana Energia (2).PNG · Vigencia 16/12/2026 · Península · Residencial y CIFs/Pymes en Luz):
+    - Plan 24 Horas (≤15 kW): TE=0,149 €/kWh (fijo 12m, sin permanencia) · TP1=TP2=0,099 €/kW·día · Excedentes=0,06 €/kWh
+    - Precio de Mercado (≤15 kW, variable media 6m): P1 (Punta)=0,301 / P2 (Llano)=0,220 / P3 (Valle)=0,206 €/kWh · TP1=0,076 / TP2=0,002 €/kW·día (según BOE) · Cuota gestión=0,20 €/día · Exc=0,06 €/kWh · 5 €/mes devolución carburante
+    - Gas (solo Residencial): conservado vigente sin cambios.
+
+  REPSOL: conservada vigente sin cambios.
 */
 
 const DAYS_PER_YEAR = 365;
@@ -9133,6 +9140,7 @@ const BASE = {
   },
   gana:{
     name:'Gana Energia', color:'#E30613',
+    vigencia:'16/12/2026', fuente:'PRECIOS/Tarifa 24 horas Gana Energia (1).PNG y Tarifa precio de mercad  Gana Energia (2).PNG',
     tp1:0.0990, tp2:0.0990,
     te_sin:0.149, te_con:0.149,
     precio_excedente:0.06,
@@ -9142,8 +9150,25 @@ const BASE = {
     gas_rl3:{tf:0.6440, tv:0.0848},
     imp_electrico:0.0511,
     tarifas_luz:[
-      {n:'Plan 24 Horas', te:0.149, tp1:0.0990, tp2:0.0990, nota:'Precio unico 24h sin permanencia'},
-      {n:'Precio de Mercado', dh:true, indexada:true, periodos:[{p:'P1 (Punta)', te:0.184}, {p:'P2 (Llano)', te:0.196}, {p:'P3 (Valle)', te:0.274}], tp1:0.0760, tp2:0.0020, nota:'Coste de gestion (+5.00 €/mes)'}
+      {
+        n:'Plan 24 Horas', peaje:'≤ 15 kW',
+        te:0.149, te_sin:0.149, te_con:0.149,
+        tp1:0.0990, tp2:0.0990,
+        vigencia:'16/12/2026', fuente:'Tarifa 24 horas Gana Energia (1).PNG',
+        nota:'Precio fijo 24h durante 12 meses · Sin permanencia · Hasta 15 kW · Excedentes 0,06 €/kWh · Residencial y CIFs/Pymes'
+      },
+      {
+        n:'Precio de Mercado', peaje:'≤ 15 kW',
+        dh:true, indexada:true, coste_gestion_dia:0.20,
+        periodos:[
+          {p:'P1 (Punta)', te:0.301},
+          {p:'P2 (Llano)', te:0.220},
+          {p:'P3 (Valle)', te:0.206}
+        ],
+        tp1:0.0760, tp2:0.0020,
+        vigencia:'16/12/2026', fuente:'Tarifa precio de mercad  Gana Energia (2).PNG',
+        nota:'Precio variable (media últimos 6 meses) · Cuota gestión 0,20 €/día · Hasta 15 kW · Excedentes 0,06 €/kWh · 5 €/mes devolución carburante · Residencial y CIFs/Pymes'
+      }
     ],
     tarifas_gas:[
       {n:'Gana Gas RL1', tv:0.0903, tf:0.127667},
@@ -9189,14 +9214,15 @@ const RATES = BASE;
 // ── CLASIFICACIÓN COMPARTIDA DE TARIFAS (RESIDENCIAL VS CIFs/PYMES) ──
 // Regla única aplicada a Comparativas y Precios de Condiciones:
 // 0. Gas: únicamente disponible en Residencial (solo se diferencia en Luz).
-// 1. Excepción general con prioridad en Luz: Iberdrola disponible en ambas modalidades.
+// 1. Excepción general con prioridad en Luz: Iberdrola y Gana Energía disponibles en ambas modalidades.
 // 2. Tarifas de Luz cuyo nombre contenga CIF, PYME o PYMES (case-insensitive): únicamente en CIFs/Pymes.
 // 3. Resto de tarifas de Luz: únicamente en Residencial.
 function getTariffAllowedModalities(cia, tariffName, supplyType = 'luz') {
   if (String(supplyType || 'luz').toLowerCase() === 'gas') {
     return ['residencial'];
   }
-  if (String(cia || '').toLowerCase() === 'iberdrola') {
+  const ciaLower = String(cia || '').toLowerCase();
+  if (ciaLower === 'iberdrola' || ciaLower === 'gana') {
     return ['residencial', 'cif'];
   }
   const normalizedName = String(tariffName || '');
@@ -13582,16 +13608,17 @@ function calcComp(){
     }
 
     if (cia === 'gana' && off.type === 'gana_mercado') {
-      r.name = isCif ? 'Gana Energia Precio de Mercado (Precio CIF)' : 'Gana Energia Precio de Mercado';
+      r.name = 'Gana Energia Precio de Mercado';
       appliedTp1 = catTariff ? catTariff.tp1 : 0.076;
       appliedTp2 = catTariff ? catTariff.tp2 : 0.002;
-      const pRates = catTariff && catTariff.periodos ? catTariff.periodos.map(p => p.te) : [0.184, 0.196, 0.274];
+      const pRates = catTariff && catTariff.periodos ? catTariff.periodos.map(p => p.te) : [0.301, 0.220, 0.206];
       appliedPeriodRates = pRates;
       luzPot = (pot1 * appliedTp1 + pot2 * appliedTp2) * dias;
       luzP1 = kwh1 * pRates[0];
       luzP2 = kwh2 * pRates[1];
       luzP3 = kwh3 * pRates[2];
-      costeGestion = monthlyToDaily(5.00) * dias;
+      const gestionDia = (catTariff && catTariff.coste_gestion_dia !== undefined) ? catTariff.coste_gestion_dia : 0.20;
+      costeGestion = gestionDia * dias;
     } else if (cia === 'repsol' && off.type === 'repsol_indexada') {
       r.name = isCif ? 'Repsol Tarifa Indexada (Precio CIF)' : 'Repsol Tarifa Indexada';
       appliedTp1 = catTariff ? catTariff.tp1 : 0.075903;
@@ -13619,7 +13646,7 @@ function calcComp(){
       luzP2 = kwh2 * currentTe;
       luzP3 = kwh3 * currentTe;
       if (cia === 'gana' && off.type === 'gana_24h') {
-        r.name = isCif ? 'Gana Energia 24h (Precio CIF)' : 'Gana Energia 24h';
+        r.name = 'Gana Energia Plan 24 Horas';
       }
     }
     
@@ -14446,9 +14473,10 @@ function printCompanyOffer(key) {
       });
     }
     if (costeGestion > 0) {
+      const gestionDiaPdf = (targetRes.catTariff && targetRes.catTariff.coste_gestion_dia !== undefined) ? targetRes.catTariff.coste_gestion_dia : 0.20;
       rows.push({
         concept: 'Coste Gestion Mercado Regulado',
-        calc: `Fijo de 5.00 €/mes prorrateado`,
+        calc: `${dias} dias × ${gestionDiaPdf.toFixed(2).replace('.', ',')} €/dia`,
         val: `${f2(costeGestion)} €`
       });
     }
@@ -18802,7 +18830,7 @@ const SEARCH_INDEX = [
   // Condiciones y Precios de Comercializadoras
   { title: "Condiciones y Precios de Tarifas (Selector Residencial / CIFs/Pymes)", keywords: ["precios", "tarifas", "condiciones luz", "condiciones gas", "comercializadoras", "luz 24h", "luz 3 periodos", "mini", "noche luz eco", "dinamica luz", "plan especial", "plan estable", "supertranquilidad", "hogar especial", "impulsa 24h", "tranquilisima", "indexada", "solar"], action: () => showPanel('condiciones', document.getElementById('btn-nav-condiciones')) },
   { title: "Precios y Tarifas — Residencial", keywords: ["precios residencial", "tarifas residencial", "condiciones residencial", "por uso", "noche luz eco", "e0004", "dinamica luz", "e0014", "luz 3 periodos", "tranquilisima", "mini", "gas"], action: () => openCondicionesModalidad('residencial') },
-  { title: "Precios y Tarifas — CIFs/Pymes", keywords: ["precios cif", "precios pymes", "tarifas cif", "tarifas pymes", "condiciones cif", "sin horarios pyme", "fijo luz 24h", "iberdrola", "plan especial", "impulsa 24h"], action: () => openCondicionesModalidad('cif') },
+  { title: "Precios y Tarifas — CIFs/Pymes", keywords: ["precios cif", "precios pymes", "tarifas cif", "tarifas pymes", "condiciones cif", "sin horarios pyme", "fijo luz 24h", "iberdrola", "plan especial", "impulsa 24h", "gana", "gana energia", "plan 24 horas", "precio de mercado"], action: () => openCondicionesModalidad('cif') },
 
   // Calendario
   { title: "Calendario Laboral (Cierres e Inicio de Mes)", keywords: ["calendario", "cierre de mes", "cierre de mez", "comiendo de mes", "comienzo de mes", "cierre", "apertura", "festivos", "dias laborables"], action: () => showPanel('calendario', document.getElementById('btn-nav-calendario')) },
@@ -20436,32 +20464,32 @@ function getRenosurChatResponse(query) {
     gana: {
       luz: {
         plan_24h: {
-          name: "Plan 24 Horas",
-          base: "0,149 €/kWh",
+          name: "Plan 24 Horas (Residencial y CIFs/Pymes · ≤ 15 kW)",
+          base: "0,149 €/kWh (precio fijo 12 meses)",
           sin_mantenimiento: "0,149 €/kWh (Igual que el precio base)",
           con_mantenimiento: "0,149 €/kWh (Igual que el precio base)",
           descuento_sin_mantenimiento: "0%",
           descuento_con_mantenimiento: "No se muestra descuento adicional con mantenimiento.",
-          potencia: "TP1: 0,0990 €/kW-día | TP2: 0,0990 €/kW-día",
+          potencia: "TP1: 0,099 €/kW·día | TP2: 0,099 €/kW·día",
           excedentes: "0,06 €/kWh",
-          mantenimiento: "No se indica un coste de mantenimiento específico en esta tarjeta.",
+          mantenimiento: "4,13 €/mes",
           permanencia: "No tiene permanencia.",
           retrocomision: "12 meses"
         },
         mercado: {
-          name: "Precio de Mercado",
-          base: "Tarifa variable indexada. P1 (Punta): 0,184 €/kWh | P2 (Llano): 0,196 €/kWh | P3 (Valle): 0,274 €/kWh",
-          sin_mantenimiento: "Ese dato no aparece en la información disponible de esta tarifa.",
-          con_mantenimiento: "Ese dato no aparece en la información disponible de esta tarifa.",
-          descuento_sin_mantenimiento: "Ese dato no aparece en la información disponible de esta tarifa.",
-          descuento_con_mantenimiento: "Ese dato no aparece en la información disponible de esta tarifa.",
-          potencia: "TP1: 0,0760 €/kW-día | TP2: 0,0020 €/kW-día",
+          name: "Precio de Mercado (Residencial y CIFs/Pymes · ≤ 15 kW)",
+          base: "Tarifa variable indexada (media últimos 6 meses). P1 (Punta): 0,301 €/kWh | P2 (Llano): 0,220 €/kWh | P3 (Valle): 0,206 €/kWh",
+          sin_mantenimiento: "P1: 0,301 | P2: 0,220 | P3: 0,206 €/kWh",
+          con_mantenimiento: "P1: 0,301 | P2: 0,220 | P3: 0,206 €/kWh",
+          descuento_sin_mantenimiento: "0%",
+          descuento_con_mantenimiento: "0%",
+          potencia: "TP1: 0,076 €/kW·día | TP2: 0,002 €/kW·día (según BOE)",
           excedentes: "0,06 €/kWh",
-          gestion: "5,00 €/mes",
-          mantenimiento: "no disponible",
-          permanencia: "Ese dato no aparece en la información disponible de esta tarifa.",
+          gestion: "0,20 €/día",
+          mantenimiento: "4,13 €/mes",
+          permanencia: "No tiene permanencia.",
           retrocomision: "12 meses",
-          nota: "Es una tarifa variable indexada y tiene un coste de gestión de 5 €/mes."
+          nota: "Tarifa variable indexada (media últimos 6 meses) con cuota de gestión de 0,20 €/día, compensación de excedentes a 0,06 €/kWh y devolución de 5 €/mes en carburante. Válida para Residencial y CIFs/Pymes (≤ 15 kW)."
         }
       },
       gas: {
@@ -20718,27 +20746,26 @@ function getRenosurChatResponse(query) {
 
   // 9. Gana Energía Plan 24 Horas
   if (q.includes('plan 24 horas') || q.includes('gana energia plan 24') || (q.includes('gana') && q.includes('24 horas'))) {
-    return "<strong>Gana Energía — Plan 24 Horas:</strong><br><br>" +
-      "• <strong>Término de Energía:</strong> <strong>0,149 €/kWh</strong> (Precio fijo 24h, sin dto. adicional)<br>" +
-      "• <strong>Término de Potencia:</strong> TP1: <strong>0,0990 €/kW·día</strong> | TP2: <strong>0,0990 €/kW·día</strong><br>" +
+    return "<strong>Gana Energía — Plan 24 Horas (Residencial y CIFs/Pymes · ≤ 15 kW):</strong><br><br>" +
+      "• <strong>Término de Energía:</strong> <strong>0,149 €/kWh</strong> (Precio fijo 24h durante 12 meses, sin horarios)<br>" +
+      "• <strong>Término de Potencia:</strong> TP1: <strong>0,099 €/kW·día</strong> | TP2: <strong>0,099 €/kW·día</strong><br>" +
       "• <strong>Compensación Excedentes:</strong> 0,06 €/kWh<br>" +
-      "• <strong>Mantenimiento Luz (Servicio Manitas):</strong> 4,25 €/mes (0,1374 €/día)<br>" +
-      "• <strong>Permanencia:</strong> Sin permanencia<br>" +
+      "• <strong>Mantenimiento Luz (Servicio Manitas):</strong> 4,13 €/mes (4,25 €/mes servicio comercial)<br>" +
+      "• <strong>Permanencia:</strong> Sin permanencia · Disponible en Residencial y CIFs/Pymes<br>" +
       "• <strong>Retrocomisión:</strong> 12 meses";
   }
 
   // 10. Gana Energía Precio de Mercado
   if (q.includes('precio de mercado') || (q.includes('gana') && (q.includes('mercado') || q.includes('indexad')))) {
-    return "<strong>Gana Energía — Precio de Mercado (Variable / Indexada):</strong><br><br>" +
-      "• <strong>Término de Energía por Tramos:</strong><br>" +
-      "  - P1 (Punta): <strong>0,184 €/kWh</strong><br>" +
-      "  - P2 (Llano): <strong>0,196 €/kWh</strong><br>" +
-      "  - P3 (Valle): <strong>0,274 €/kWh</strong><br><br>" +
-      "• <strong>Coste de Gestión del Suministro:</strong> <strong>+5,00 €/mes</strong><br>" +
-      "• <strong>Término de Potencia:</strong> TP1: <strong>0,0760 €/kW·día</strong> | TP2: <strong>0,0020 €/kW·día</strong><br>" +
-      "• <strong>Compensación Excedentes:</strong> 0,06 €/kWh<br>" +
-      "• <strong>Mantenimiento Luz:</strong> 4,25 €/mes<br>" +
-      "• <strong>Permanencia:</strong> Sin permanencia<br>" +
+    return "<strong>Gana Energía — Precio de Mercado (Variable / Indexada · Residencial y CIFs/Pymes · ≤ 15 kW):</strong><br><br>" +
+      "• <strong>Término de Energía (media últimos 6 meses):</strong><br>" +
+      "  - P1 (Punta): <strong>0,301 €/kWh</strong><br>" +
+      "  - P2 (Llano): <strong>0,220 €/kWh</strong><br>" +
+      "  - P3 (Valle): <strong>0,206 €/kWh</strong><br><br>" +
+      "• <strong>Cuota de Gestión (beneficio Gana Energía):</strong> <strong>0,20 €/día</strong><br>" +
+      "• <strong>Término de Potencia (según BOE):</strong> TP1: <strong>0,076 €/kW·día</strong> | TP2: <strong>0,002 €/kW·día</strong><br>" +
+      "• <strong>Compensación Excedentes:</strong> 0,06 €/kWh · <strong>Carburante:</strong> devolución de 5 €/mes<br>" +
+      "• <strong>Permanencia:</strong> Sin permanencia · Disponible en Residencial y CIFs/Pymes<br>" +
       "• <strong>Retrocomisión:</strong> 12 meses";
   }
 
@@ -20980,10 +21007,10 @@ function getRenosurChatResponse(query) {
           `</div>`;
       }
       if (company === 'gana') {
-        return `<strong>Tarifas de Luz de Gana Energía disponibles:</strong><br>Selecciona cuál de las tarifas deseas consultar:<br><br>` +
+        return `<strong>Tarifas de Luz de Gana Energía disponibles (Residencial y CIFs/Pymes · ≤ 15 kW):</strong><br>Selecciona cuál de las tarifas deseas consultar:<br><br>` +
           `<div style="display: flex; flex-direction: column; gap: 8px; margin-top: 4px;">` +
-          `  <button onclick="sendQuickChatQuery('Gana Energia Plan 24 Horas')" style="background: var(--blue-bg); border: 1px solid rgba(53,127,191,0.2); color: var(--blue); padding: 9px 14px; border-radius: var(--rs); font-size: 13.5px; font-weight: 700; text-align: left; cursor: pointer; transition: all 0.15s;" onmouseover="this.style.background='var(--blue)'; this.style.color='white'" onmouseout="this.style.background='var(--blue-bg)'; this.style.color='var(--blue)'">⚡ Plan 24 Horas (Precio Fijo) — 0,149 €/kWh</button>` +
-          `  <button onclick="sendQuickChatQuery('Gana Energia Precio de Mercado')" style="background: var(--blue-bg); border: 1px solid rgba(53,127,191,0.2); color: var(--blue); padding: 9px 14px; border-radius: var(--rs); font-size: 13.5px; font-weight: 700; text-align: left; cursor: pointer; transition: all 0.15s;" onmouseover="this.style.background='var(--blue)'; this.style.color='white'" onmouseout="this.style.background='var(--blue-bg)'; this.style.color='var(--blue)'">⚡ Precio de Mercado (Variable Indexada / 3 tramos)</button>` +
+          `  <button onclick="sendQuickChatQuery('Gana Energia Plan 24 Horas')" style="background: var(--blue-bg); border: 1px solid rgba(53,127,191,0.2); color: var(--blue); padding: 9px 14px; border-radius: var(--rs); font-size: 13.5px; font-weight: 700; text-align: left; cursor: pointer; transition: all 0.15s;" onmouseover="this.style.background='var(--blue)'; this.style.color='white'" onmouseout="this.style.background='var(--blue-bg)'; this.style.color='var(--blue)'">⚡ Plan 24 Horas (Precio Fijo 12m) — 0,149 €/kWh</button>` +
+          `  <button onclick="sendQuickChatQuery('Gana Energia Precio de Mercado')" style="background: var(--blue-bg); border: 1px solid rgba(53,127,191,0.2); color: var(--blue); padding: 9px 14px; border-radius: var(--rs); font-size: 13.5px; font-weight: 700; text-align: left; cursor: pointer; transition: all 0.15s;" onmouseover="this.style.background='var(--blue)'; this.style.color='white'" onmouseout="this.style.background='var(--blue-bg)'; this.style.color='var(--blue)'">⚡ Precio de Mercado (Variable / 3 tramos: 0,301 / 0,220 / 0,206 · 0,20 €/día)</button>` +
           `</div>`;
       }
       if (company === 'repsol') {
