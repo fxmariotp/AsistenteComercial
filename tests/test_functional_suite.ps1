@@ -779,6 +779,28 @@ $lastOptionSortValid = ($indexContent.IndexOf("const isLastOptionA = (a.cia === 
 Report-Test -Category "Comparator Integrity" -TestName "Ordenacion comparativas: mayor a menor ahorro con Endesa y Gana Energia siempre abajo (12m retro)" -Profile "Motor de Comparacion" -Expected "Bloque prioritario ordenado por mayor ahorro, seguido de Endesa y Gana Energia ordenadas por mayor ahorro, y bloqueadas al final" -Obtained "Criterio de ordenacion actualizado en calcComp para tarjetas y tabla resumen" -Condition $lastOptionSortValid
 
 # ----------------------------------------------------------------------------
+# 23. HUB DE GERENCIA — TARJETA SEGUIMIENTO TELEMARKETING (SOLO GERENTE)
+# ----------------------------------------------------------------------------
+Write-Host "`n=== 23. HUB DE GERENCIA: SEGUIMIENTO TELEMARKETING (EXCLUSIVO GERENTE) ===" -ForegroundColor White
+
+$searchStartIdx = $indexContent.IndexOf("const SEARCH_INDEX = [")
+$searchEndIdx = $indexContent.IndexOf("function handleGlobalSearch()")
+$searchBlockText = if ($searchStartIdx -ge 0 -and $searchEndIdx -gt $searchStartIdx) { $indexContent.Substring($searchStartIdx, $searchEndIdx - $searchStartIdx) } else { "" }
+$urlCount = ([regex]::Matches($indexContent, [regex]::Escape("https://renosur-telemarketing.franmorentepro.chatgpt.site/"))).Count
+
+$seguimientoCardValid = ($urlCount -eq 1 -and
+                         $indexContent.IndexOf('id="gerente-card-seguimiento-telemarketing"') -ge 0 -and
+                         $indexContent.IndexOf('href="https://renosur-telemarketing.franmorentepro.chatgpt.site/" target="_blank" rel="noopener noreferrer" hidden') -ge 0 -and
+                         $indexContent.IndexOf("Seguimiento Telemarketing") -ge 0 -and
+                         $indexContent.IndexOf("Seguimiento del equipo y evolución de objetivos") -ge 0 -and
+                         $indexContent.IndexOf("function getAuthenticatedUserRole()") -ge 0 -and
+                         $indexContent.IndexOf("seguimientoTelemarketingCard.hidden = !isGerente;") -ge 0 -and
+                         $searchBlockText.IndexOf("Seguimiento Telemarketing") -lt 0 -and
+                         $searchBlockText.IndexOf("franmorentepro") -lt 0)
+
+Report-Test -Category "Hub de Gerencia" -TestName "Tarjeta Seguimiento Telemarketing (solo rol gerente, target=_blank, sin duplicados ni buscador global)" -Profile "Control de Acceso por Rol" -Expected "Enlace exacto en #panel-gerenteHub visible solo para rol gerente autenticado, ausente en SEARCH_INDEX" -Obtained "Tarjeta única con visibilidad controlada por getAuthenticatedUserRole() y ausente en buscador global" -Condition $seguimientoCardValid
+
+# ----------------------------------------------------------------------------
 # Resumen Final
 # ----------------------------------------------------------------------------
 Write-Host "`n==================================================================" -ForegroundColor Cyan

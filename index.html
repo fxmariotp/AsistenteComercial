@@ -7213,6 +7213,23 @@ input:not(.db-tool-input-sm):focus, select:not(.db-tool-input-sm):focus, textare
             </div>
           </div>
 
+          <!-- Card 5: Seguimiento Telemarketing (Exclusivo rol gerente) -->
+          <a id="gerente-card-seguimiento-telemarketing" class="gerente-hub-card" href="https://renosur-telemarketing.franmorentepro.chatgpt.site/" target="_blank" rel="noopener noreferrer" hidden style="display: none; text-decoration: none; color: inherit;">
+            <div style="display: flex; align-items: center; gap: 16px; flex: 1; min-width: 0;">
+              <div style="width: 42px; height: 42px; border-radius: 10px; background: rgba(217, 119, 6, 0.09); color: #d97706; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+              </div>
+              <div style="display: flex; flex-direction: column; gap: 2px; min-width: 0;">
+                <h4 style="font-size: 15px; font-weight: 800; color: var(--text); margin: 0; letter-spacing: -0.01em;">Seguimiento Telemarketing</h4>
+                <p style="font-size: 12.5px; color: var(--t2); line-height: 1.4; margin: 0; letter-spacing: -0.01em;">Seguimiento del equipo y evolución de objetivos</p>
+              </div>
+            </div>
+            <div class="card-action-btn" style="font-size: 12px; font-weight: 700; color: #d97706; display: flex; align-items: center; gap: 6px; text-transform: uppercase; letter-spacing: 0.05em; flex-shrink: 0;">
+              <span>Abrir Seguimiento</span>
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+            </div>
+          </a>
+
         </div>
 
       </div>
@@ -11929,10 +11946,12 @@ function filterDistribuidoras() {
 
 // ── NAV ──
 function showPanel(id, btn){
-  // Permisos de rol para Trabajadores Evaria
-  const userRole = (typeof AGENT_ROLES !== 'undefined' && typeof currentAgentDni !== 'undefined')
-    ? (AGENT_ROLES[currentAgentDni] || 'comercial')
-    : 'comercial';
+  // Permisos de rol basados en el perfil autenticado
+  const userRole = typeof getAuthenticatedUserRole === 'function'
+    ? getAuthenticatedUserRole()
+    : ((typeof AGENT_ROLES !== 'undefined' && typeof currentAgentDni !== 'undefined')
+      ? (AGENT_ROLES[currentAgentDni] || 'comercial')
+      : 'comercial');
 
   if (userRole === 'evaria' && (id === 'ranking' || id === 'calendario')) {
     alert('Acceso denegado: Tu usuario pertenece al grupo "Trabajadores Evaria" y tiene bloqueado el acceso a esta seccion.');
@@ -11944,6 +11963,9 @@ function showPanel(id, btn){
   if (gerentePanels.includes(id) && userRole !== 'gerente') {
     alert('Acceso denegado: Solo los usuarios con rol de Gerencia pueden acceder a este panel.');
     return;
+  }
+  if (id === 'gerenteHub' && typeof applyAgentPermissions === 'function') {
+    applyAgentPermissions();
   }
 
   const activePanel = document.querySelector('.panel.active');
@@ -15244,6 +15266,7 @@ async function loadSession() {
 
   currentAgentDni = dni;
   currentAgentName = name;
+  currentAuthenticatedRole = role;
   AGENT_ROLES[dni] = role;
   AGENT_STATUSES[dni] = status;
 
@@ -15326,13 +15349,25 @@ async function logout() {
   localStorage.removeItem('renosur_comisiones_cache');
   currentAgentDni = null;
   currentAgentName = "";
+  currentAuthenticatedRole = null;
   agentVacations = [];
   agentVacationMotives = {};
   window.location.href = 'login.html';
 }
 
+let currentAuthenticatedRole = null;
 let AGENT_ROLES = {};
 let AGENT_STATUSES = {};
+
+function getAuthenticatedUserRole() {
+  if (typeof currentAuthenticatedRole === 'string' && currentAuthenticatedRole.trim()) {
+    return currentAuthenticatedRole.trim().toLowerCase();
+  }
+  if (typeof AGENT_ROLES !== 'undefined' && typeof currentAgentDni !== 'undefined' && currentAgentDni) {
+    return String(AGENT_ROLES[currentAgentDni] || 'comercial').toLowerCase();
+  }
+  return 'comercial';
+}
 
 // Roles predefinidos seguros
 AGENT_ROLES['MIGUELR'] = 'gerente';
@@ -15362,8 +15397,12 @@ async function fetchAgentRolesFromCloud() {
       .select('dni, rol, activo');
     if (!error && data) {
       data.forEach(row => {
-        AGENT_ROLES[row.dni] = row.rol;
+        const normalizedRol = String(row.rol || 'comercial').toLowerCase();
+        AGENT_ROLES[row.dni] = normalizedRol;
         AGENT_STATUSES[row.dni] = row.activo ? 'active' : 'inactive';
+        if (currentAgentDni && String(row.dni || '').toUpperCase() === String(currentAgentDni).toUpperCase()) {
+          currentAuthenticatedRole = normalizedRol;
+        }
       });
 
       // Update UI roles in real-time
@@ -15406,7 +15445,8 @@ async function saveAgentRoleToCloud(dni, rol) {
 }
 
 function applyAgentPermissions() {
-  const userRole = (typeof AGENT_ROLES !== 'undefined' && typeof currentAgentDni !== 'undefined') ? (AGENT_ROLES[currentAgentDni] || 'comercial') : 'comercial';
+  const userRole = getAuthenticatedUserRole();
+  const isGerente = userRole === 'gerente';
   const btnRanking = document.getElementById('btn-nav-ranking');
   const btnCalendario = document.getElementById('btn-nav-calendario');
   const cardRanking = document.querySelector('.db-tool-card[onclick*="\'ranking\'"]');
@@ -15414,9 +15454,15 @@ function applyAgentPermissions() {
   const topbarGerenteBtn = document.getElementById('btn-topbar-gerenteHub');
   const comisionContainer = document.getElementById('db-comision-container');
   const gerenteRankingActions = document.getElementById('gerente-ranking-actions');
+  const seguimientoTelemarketingCard = document.getElementById('gerente-card-seguimiento-telemarketing');
   
   if (topbarGerenteBtn) {
-    topbarGerenteBtn.style.display = userRole === 'gerente' ? 'inline-flex' : 'none';
+    topbarGerenteBtn.style.display = isGerente ? 'inline-flex' : 'none';
+  }
+
+  if (seguimientoTelemarketingCard) {
+    seguimientoTelemarketingCard.hidden = !isGerente;
+    seguimientoTelemarketingCard.style.display = isGerente ? 'flex' : 'none';
   }
 
   if (comisionContainer) {
@@ -15424,7 +15470,7 @@ function applyAgentPermissions() {
   }
 
   if (gerenteRankingActions) {
-    gerenteRankingActions.style.display = userRole === 'gerente' ? 'flex' : 'none';
+    gerenteRankingActions.style.display = isGerente ? 'flex' : 'none';
   }
   
   if (userRole === 'evaria') {
@@ -18792,7 +18838,9 @@ function handleGlobalSearch() {
     return;
   }
 
-  const userRole = (typeof AGENT_ROLES !== 'undefined' && typeof currentAgentDni !== 'undefined') ? (AGENT_ROLES[currentAgentDni] || 'comercial') : 'comercial';
+  const userRole = typeof getAuthenticatedUserRole === 'function'
+    ? getAuthenticatedUserRole()
+    : ((typeof AGENT_ROLES !== 'undefined' && typeof currentAgentDni !== 'undefined') ? (AGENT_ROLES[currentAgentDni] || 'comercial') : 'comercial');
   const isGerente = userRole === 'gerente';
 
   const results = SEARCH_INDEX
@@ -21097,7 +21145,9 @@ function getRenosurChatResponse(query) {
   }
   
   // 2. Fallback: Buscar en el índice de páginas para ofrecer navegación
-  const userRole = (typeof AGENT_ROLES !== 'undefined' && typeof currentAgentDni !== 'undefined') ? (AGENT_ROLES[currentAgentDni] || 'comercial') : 'comercial';
+  const userRole = typeof getAuthenticatedUserRole === 'function'
+    ? getAuthenticatedUserRole()
+    : ((typeof AGENT_ROLES !== 'undefined' && typeof currentAgentDni !== 'undefined') ? (AGENT_ROLES[currentAgentDni] || 'comercial') : 'comercial');
   const isGerente = userRole === 'gerente';
 
   const results = SEARCH_INDEX
