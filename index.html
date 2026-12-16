@@ -12561,6 +12561,12 @@ function renderCondiciones(){
   };
   
   const fmtNet = (v, minDec = 2, maxDec = 6) => fmtPriceDec(v, minDec, maxDec).replace('.', ',');
+  const arePricesNumericallyEqual = (a, b) => {
+    const na = Number(a);
+    const nb = Number(b);
+    if (!Number.isFinite(na) || !Number.isFinite(nb)) return false;
+    return Math.abs(na - nb) < 1e-9;
+  };
 
   // ── PESTAÑA: TARIFAS DE LUZ ──
   let htmlLuz = `<div id="cond-tab-luz" class="cond-tab-content" style="display:${currentTarifasTab === 'luz' ? 'block' : 'none'};">
@@ -12657,14 +12663,10 @@ function renderCondiciones(){
           <div class="tariff-price-row">
             <div class="tariff-metric metric-hero">
               <div class="tariff-price-hero">
-                <span class="tariff-price-hero-lbl">Con mantenimiento:</span>
                 <span class="tariff-price-hero-val">Indexada</span>
               </div>
             </div>
             ${potMetricsHtml}
-            <div class="tariff-metric metric-ref">
-              <span class="tariff-ref-sin">Sin mant.: Indexada</span>
-            </div>
           </div>
           ${tariffSubFeeHtml}
         </div>`;
@@ -12675,6 +12677,8 @@ function renderCondiciones(){
         const badgeHtml = isIdx
           ? `<span class="badge-dh">3 Periodos</span> <span class="badge-dh" style="background:rgba(16,185,129,0.08);color:#047857;border-color:rgba(16,185,129,0.25);">Variable indexada</span>`
           : `<span class="badge-dh">3 Periodos</span> <span class="badge-dh" style="background:rgba(37,99,235,0.08);color:#2563eb;border-color:rgba(37,99,235,0.2);">Precio fijo</span>`;
+        const dhSameConSin = t.periodos.every(p => arePricesNumericallyEqual(p.te * (1 - dCon), p.te * (1 - dSin)));
+        const dhHasBaseDiff = t.periodos.some(p => !arePricesNumericallyEqual(p.te * (1 - dCon), p.te));
         const baseInline = t.periodos.map(p => `${p.p.split(' ')[0]} ${fmtNet(p.te, 3, 6)}`).join(' · ') + ' €/kWh';
         const conInline = dCon > 0
           ? t.periodos.map(p => `${p.p.split(' ')[0]} ${fmtNet(p.te * (1 - dCon), 4, 6)}`).join(' · ') + ' €/kWh'
@@ -12683,12 +12687,14 @@ function renderCondiciones(){
           ? t.periodos.map(p => `${p.p.split(' ')[0]} ${fmtNet(p.te * (1 - dSin), 4, 6)}`).join(' · ') + ' €/kWh'
           : baseInline;
         const refPartsDh = [];
-        if (dCon > 0 && dSin === 0) {
-          refPartsDh.push(`<span class="tariff-ref-sin">Sin mant.: ${sinInline}</span>`);
-          refPartsDh.push(`<span class="tariff-ref-sep">·</span><span class="tariff-ref-base">Base: ${baseInline}</span>`);
-        } else {
+        if (!dhSameConSin) {
           refPartsDh.push(`<span class="tariff-ref-sin">Sin mant.: ${sinInline}</span>`);
         }
+        if (dhHasBaseDiff) {
+          if (refPartsDh.length > 0) refPartsDh.push(`<span class="tariff-ref-sep">·</span>`);
+          refPartsDh.push(`<span class="tariff-ref-base">Base: ${baseInline}</span>`);
+        }
+        const refHtmlDh = refPartsDh.length > 0 ? `<div class="tariff-metric metric-ref">${refPartsDh.join('')}</div>` : '';
         htmlLuz += `<div class="tariff-row">
           <div class="tariff-row-head">
             <div class="tariff-row-title">
@@ -12701,12 +12707,12 @@ function renderCondiciones(){
           <div class="tariff-price-row">
             <div class="tariff-metric metric-hero">
               <div class="tariff-price-hero">
-                <span class="tariff-price-hero-lbl">Con mantenimiento:</span>
+                ${dhSameConSin ? '' : '<span class="tariff-price-hero-lbl">Con mantenimiento:</span>'}
                 <span class="tariff-price-hero-val">${conInline}</span>
               </div>
             </div>
             ${potMetricsHtml}
-            <div class="tariff-metric metric-ref">${refPartsDh.join('')}</div>
+            ${refHtmlDh}
           </div>
           ${tariffSubFeeHtml}
         </div>`;
@@ -12716,31 +12722,35 @@ function renderCondiciones(){
         const teSin = t.te_sin !== undefined ? t.te_sin : (dSin > 0 ? t.te * (1 - dSin) : t.te);
         const teCon = t.te_con !== undefined ? t.te_con : (dCon > 0 ? t.te * (1 - dCon) : (r.te_con !== r.te_sin ? r.te_con : t.te));
 
-        const hasDistinctSin = (id !== 'repsol' && !t.solo_mantenimiento && teSin !== t.te);
-        const hasDistinctCon = (id !== 'repsol' && teCon !== null && teCon !== undefined && teCon !== t.te);
         const finalConVal = (id === 'repsol') ? t.te : (teCon !== null && teCon !== undefined ? teCon : t.te);
         const finalSinVal = (id === 'repsol') ? t.te : teSin;
+        const sameConSin = !t.solo_mantenimiento && arePricesNumericallyEqual(finalConVal, finalSinVal);
+        const hasBaseDiff = !arePricesNumericallyEqual(finalConVal, t.te) || (!sameConSin && !t.solo_mantenimiento && !arePricesNumericallyEqual(finalSinVal, t.te));
+        const hasDistinctSin = !sameConSin && !t.solo_mantenimiento && !arePricesNumericallyEqual(finalSinVal, t.te);
+        const hasDistinctCon = !arePricesNumericallyEqual(finalConVal, t.te);
 
         const refParts = [];
         if (t.solo_mantenimiento) {
           refParts.push(`<span class="tariff-ref-sin">Sin mant.: No disponible</span>`);
-        } else {
+        } else if (!sameConSin) {
           refParts.push(`<span class="tariff-ref-sin">Sin mant.: ${fmtNet(finalSinVal, hasDistinctSin ? 4 : 3, 6)} €/kWh</span>`);
         }
-        if (hasDistinctSin || hasDistinctCon) {
-          refParts.push(`<span class="tariff-ref-sep">·</span><span class="tariff-ref-base">Base: ${fmtNet(t.te, 3, 6)} €/kWh</span>`);
+        if (hasBaseDiff) {
+          if (refParts.length > 0) refParts.push(`<span class="tariff-ref-sep">·</span>`);
+          refParts.push(`<span class="tariff-ref-base">Base: ${fmtNet(t.te, 3, 6)} €/kWh</span>`);
         }
+        const refHtmlLuz = refParts.length > 0 ? `<div class="tariff-metric metric-ref">${refParts.join('')}</div>` : '';
 
         // Si tiene variante 2.1TD diferenciada (Plan Supertranquilidad / Plan Hogar Especial)
         let te21SubHtml = '';
         if (t.te_21td !== undefined && t.te_sin_21td !== undefined && t.te_con_21td !== undefined) {
+          const same21 = arePricesNumericallyEqual(t.te_con_21td, t.te_sin_21td);
+          const hasBase21 = !arePricesNumericallyEqual(t.te_con_21td, t.te_21td);
           te21SubHtml = `<div class="tariff-sub-fee" style="margin-top:6px;">
             <span>2.1TD (10-15 kW):</span>
-            <span class="tariff-sub-hero">Con mantenimiento: ${fmtNet(t.te_con_21td, 4, 6)} €/kWh</span>
-            <span class="tariff-ref-sep">·</span>
-            <span class="tariff-ref-sin">Sin mant.: ${fmtNet(t.te_sin_21td, 4, 6)} €/kWh</span>
-            <span class="tariff-ref-sep">·</span>
-            <span class="tariff-ref-base">Base: ${fmtNet(t.te_21td, 4, 6)} €/kWh</span>
+            <span class="tariff-sub-hero">${same21 ? '' : 'Con mantenimiento: '}${fmtNet(t.te_con_21td, 4, 6)} €/kWh</span>
+            ${same21 ? '' : `<span class="tariff-ref-sep">·</span><span class="tariff-ref-sin">Sin mant.: ${fmtNet(t.te_sin_21td, 4, 6)} €/kWh</span>`}
+            ${hasBase21 ? `<span class="tariff-ref-sep">·</span><span class="tariff-ref-base">Base: ${fmtNet(t.te_21td, 4, 6)} €/kWh</span>` : ''}
           </div>`;
         }
 
@@ -12763,12 +12773,12 @@ function renderCondiciones(){
           <div class="tariff-price-row">
             <div class="tariff-metric metric-hero">
               <div class="tariff-price-hero">
-                <span class="tariff-price-hero-lbl">Con mantenimiento:</span>
+                ${sameConSin ? '' : '<span class="tariff-price-hero-lbl">Con mantenimiento:</span>'}
                 <span class="tariff-price-hero-val">${fmtNet(finalConVal, hasDistinctCon ? 4 : 3, 6)} €/kWh</span>
               </div>
             </div>
             ${potMetricsHtml}
-            <div class="tariff-metric metric-ref">${refParts.join('')}</div>
+            ${refHtmlLuz}
           </div>
           ${te21SubHtml}
           ${tariffSubFeeHtml}
@@ -12865,32 +12875,50 @@ function renderCondiciones(){
     activeTarifasGas.forEach(t=>{
       let heroValTxt = '';
       let tfMainTxt = '';
+      let gasSameConSin = true;
       const gasRefParts = [];
 
       if (t.tv_sin !== undefined && t.tv_con !== undefined) {
-        const tvBaseTxt = fmtNet(t.tv_base || t.tv, 4, 6);
+        const tvBaseVal = t.tv_base !== undefined ? t.tv_base : t.tv;
+        const tvBaseTxt = fmtNet(tvBaseVal, 4, 6);
         const tvSinTxt = fmtNet(t.tv_sin, 4, 6);
         const tvConTxt = fmtNet(t.tv_con, 4, 6);
         heroValTxt = `${tvConTxt} €/kWh`;
 
         const hasTfDto = t.dto_aplica_tf === true && t.tf_mes !== undefined;
+        const mesSin = hasTfDto ? (t.tf_mes_sin !== undefined ? t.tf_mes_sin : t.tf_mes * (1 - (t.desc_sin || 0))) : t.tf_mes;
+        const mesCon = hasTfDto ? (t.tf_mes_con !== undefined ? t.tf_mes_con : t.tf_mes * (1 - (t.desc_con || 0))) : t.tf_mes;
+
+        const tvEqual = arePricesNumericallyEqual(t.tv_con, t.tv_sin);
+        const tfEqual = !hasTfDto || arePricesNumericallyEqual(mesCon, mesSin);
+        gasSameConSin = tvEqual && tfEqual;
+
         if (hasTfDto) {
-          const mesSin = t.tf_mes_sin !== undefined ? t.tf_mes_sin : t.tf_mes * (1 - (t.desc_sin || 0));
-          const mesCon = t.tf_mes_con !== undefined ? t.tf_mes_con : t.tf_mes * (1 - (t.desc_con || 0));
           tfMainTxt = `${fmtNet(mesCon, 2, 2)} €/mes`;
-          gasRefParts.push(`<span class="tariff-ref-sin">Sin mant.: ${tvSinTxt} €/kWh (TF ${fmtNet(mesSin, 2, 2)} €/mes)</span>`);
-          gasRefParts.push(`<span class="tariff-ref-sep">·</span><span class="tariff-ref-base">Base: ${tvBaseTxt} €/kWh (TF ${fmtNet(t.tf_mes, 2, 2)} €/mes)</span>`);
+          if (!gasSameConSin) {
+            gasRefParts.push(`<span class="tariff-ref-sin">Sin mant.: ${tvSinTxt} €/kWh (TF ${fmtNet(mesSin, 2, 2)} €/mes)</span>`);
+          }
+          if (!arePricesNumericallyEqual(t.tv_con, tvBaseVal) || !arePricesNumericallyEqual(mesCon, t.tf_mes)) {
+            if (gasRefParts.length > 0) gasRefParts.push(`<span class="tariff-ref-sep">·</span>`);
+            gasRefParts.push(`<span class="tariff-ref-base">Base: ${tvBaseTxt} €/kWh (TF ${fmtNet(t.tf_mes, 2, 2)} €/mes)</span>`);
+          }
         } else {
           tfMainTxt = t.tf_mes !== undefined ? `${fmtNet(t.tf_mes, 2, 2)} €/mes` : `${fmtNet(t.tf, 4, 6)} €/día`;
-          gasRefParts.push(`<span class="tariff-ref-sin">Sin mant.: ${tvSinTxt} €/kWh</span>`);
-          gasRefParts.push(`<span class="tariff-ref-sep">·</span><span class="tariff-ref-base">Base: ${tvBaseTxt} €/kWh</span>`);
+          if (!gasSameConSin) {
+            gasRefParts.push(`<span class="tariff-ref-sin">Sin mant.: ${tvSinTxt} €/kWh</span>`);
+          }
+          if (!arePricesNumericallyEqual(t.tv_con, tvBaseVal)) {
+            if (gasRefParts.length > 0) gasRefParts.push(`<span class="tariff-ref-sep">·</span>`);
+            gasRefParts.push(`<span class="tariff-ref-base">Base: ${tvBaseTxt} €/kWh</span>`);
+          }
         }
       } else {
-        const tvTxt = `${fmtNet(t.tv, 4, 6)} €/kWh`;
-        heroValTxt = tvTxt;
+        gasSameConSin = true;
+        heroValTxt = `${fmtNet(t.tv, 4, 6)} €/kWh`;
         tfMainTxt = t.tf_mes !== undefined ? `${fmtNet(t.tf_mes, 2, 2)} €/mes` : `${fmtNet(t.tf, 4, 6)} €/día`;
-        gasRefParts.push(`<span class="tariff-ref-sin">Sin mant.: ${tvTxt}</span>`);
       }
+
+      const gasRefHtml = gasRefParts.length > 0 ? `<div class="tariff-metric metric-ref">${gasRefParts.join('')}</div>` : '';
 
       htmlGas += `<div class="tariff-row">
         <div class="tariff-row-head">
@@ -12903,7 +12931,7 @@ function renderCondiciones(){
         <div class="tariff-price-row">
           <div class="tariff-metric metric-hero">
             <div class="tariff-price-hero">
-              <span class="tariff-price-hero-lbl">Con mantenimiento:</span>
+              ${gasSameConSin ? '' : '<span class="tariff-price-hero-lbl">Con mantenimiento:</span>'}
               <span class="tariff-price-hero-val">${heroValTxt}</span>
             </div>
           </div>
@@ -12911,7 +12939,7 @@ function renderCondiciones(){
             <span class="tariff-metric-lbl">Término Fijo:</span>
             <span class="tariff-metric-val">${tfMainTxt}</span>
           </div>
-          <div class="tariff-metric metric-ref">${gasRefParts.join('')}</div>
+          ${gasRefHtml}
         </div>
       </div>`;
     });

@@ -399,8 +399,8 @@ Report-Test -Category "Comparator Integrity" -TestName "Repsol Indexada permite 
 
 $repsolCondicionesIgualConfigured = ($indexContent.IndexOf("id === 'repsol'") -ge 0 -and
                                      $indexContent.IndexOf("Luz: Precios iguales con/sin servicio") -ge 0 -and
-                                     $indexContent.IndexOf("const hasDistinctSin = (id !== 'repsol'") -ge 0 -and
-                                     $indexContent.IndexOf("const hasDistinctCon = (id !== 'repsol'") -ge 0)
+                                     $indexContent.IndexOf("const arePricesNumericallyEqual = (a, b) =>") -ge 0 -and
+                                     $indexContent.IndexOf("const sameConSin = !t.solo_mantenimiento && arePricesNumericallyEqual(finalConVal, finalSinVal);") -ge 0)
 Report-Test -Category "Comparator Integrity" -TestName "Condiciones Repsol muestra precio unico neto igual con y sin mantenimiento" -Profile "UI / UX Condiciones" -Expected "Repsol muestra un unico precio neto de energia sin variaciones por mantenimiento junto a P1 y P2" -Obtained "Visualizacion unificada de precios netos sin diferencias por mantenimiento en Repsol" -Condition $repsolCondicionesIgualConfigured
 
 $repsolSinHorariosPymeConfigured = ($indexContent.IndexOf("n:'Tarifa Sin Horarios PYME (CIF)'") -ge 0 -and
@@ -835,6 +835,7 @@ $condBlockText = if ($condStartIdx -ge 0 -and $condEndIdx -gt $condStartIdx) { $
 $condRemodelValid = ($condBlockText.Length -gt 0 -and
                      $condBlockText.IndexOf('class="tariff-price-row"') -ge 0 -and
                      $condBlockText.IndexOf('class="tariff-price-hero"') -ge 0 -and
+                     $condBlockText.IndexOf('const arePricesNumericallyEqual = (a, b) =>') -ge 0 -and
                      $condBlockText.IndexOf('<span class="tariff-price-hero-lbl">Con mantenimiento:</span>') -ge 0 -and
                      $condBlockText.IndexOf('<span class="tariff-metric-lbl">P1:</span>') -ge 0 -and
                      $condBlockText.IndexOf('<span class="tariff-metric-lbl">P2:</span>') -ge 0 -and
@@ -848,7 +849,7 @@ $condRemodelValid = ($condBlockText.Length -gt 0 -and
                      $condBlockText.IndexOf('med. 365/12') -lt 0 -and
                      $indexContent.IndexOf('.tariff-price-hero {') -ge 0)
 
-Report-Test -Category "UI / UX Condiciones" -TestName "Jerarquia visual de precios: 1) Con mantenimiento destacado, 2) P1/P2 negrita, 3) Sin mant./Base gris sutil" -Profile "Escritorio y Movil" -Expected "Con mantenimiento protagonista primero, P1/P2 en misma fila, Sin mant. y Base al final en gris sin fondo verde ni negrita" -Obtained "Jerarquia visual aplicada en todas las tarifas de Luz y Gas (escritorio y movil) sin bloque de potencia duplicado" -Condition $condRemodelValid
+Report-Test -Category "UI / UX Condiciones" -TestName "Jerarquia visual + deduplicacion numerica cuando Con y Sin mant. son iguales (Luz y Gas, Residencial y CIFs)" -Profile "Escritorio y Movil" -Expected "Si Con==Sin numericamente muestra solo importe destacado sin etiquetas duplicadas; si son distintos conserva Con mantenimiento primero, P1/P2 negrita y Sin mant./Base en gris" -Obtained "Jerarquia visual y deduplicacion numerica activas en todas las tarifas sin bloque de potencia duplicado" -Condition $condRemodelValid
 
 # ----------------------------------------------------------------------------
 # Resumen Final
