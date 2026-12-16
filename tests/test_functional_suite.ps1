@@ -893,6 +893,27 @@ $perfRuntimeValid = ($indexContent.IndexOf("let condRenderState = {") -ge 0 -and
 Report-Test -Category "Rendimiento" -TestName "Render diferido de pestanas Condiciones, debounce en filtros/comparativas, deduplicacion y control de visibilidad" -Profile "Fluidez y Red" -Expected "Condiciones renderiza solo pestana activa; Comparativas/filtros con debounce; peticiones con TTL/AbortController y boton Actualizar forzado" -Obtained "Optimizaciones de render diferido, debounce, cache y cancelacion activas" -Condition $perfRuntimeValid
 
 # ----------------------------------------------------------------------------
+# 26. MODO SIMULAR PRÓXIMA RENOVACIÓN (COMPARATIVAS)
+# ----------------------------------------------------------------------------
+Write-Host "`n=== 26. MODO SIMULAR PRÓXIMA RENOVACIÓN ===" -ForegroundColor White
+
+$renewalModeValid = ($indexContent.IndexOf('id="comp-scenario-actual"') -ge 0 -and
+                     $indexContent.IndexOf('id="comp-scenario-renovacion"') -ge 0 -and
+                     $indexContent.IndexOf('Simular próxima renovación') -ge 0 -and
+                     $indexContent.IndexOf('function setCompScenarioMode(') -ge 0 -and
+                     $indexContent.IndexOf('function calcRenewalScenario(') -ge 0 -and
+                     $indexContent.IndexOf('id="f-ren-te1"') -ge 0 -and
+                     $indexContent.IndexOf('id="f-ren-tp1"') -ge 0 -and
+                     $indexContent.IndexOf('id="f-ren-gas-tv"') -ge 0 -and
+                     $indexContent.IndexOf('id="f-ren-gas-tf"') -ge 0 -and
+                     $indexContent.IndexOf('const actual = isRenewal ? 0 : gv(''f-actual'');') -ge 0 -and
+                     $indexContent.IndexOf('>Renovación prevista<') -ge 0 -and
+                     $indexContent.IndexOf('>Nuestra oferta<') -ge 0 -and
+                     $indexContent.IndexOf('Nuestra oferta es más cara que la renovación prevista') -ge 0)
+
+Report-Test -Category "Comparativas" -TestName "Modo Simular proxima renovacion independiente (solo Renovacion prevista vs Nuestra oferta, sin factura actual)" -Profile "Luz y Gas / Residencial y CIFs" -Expected "Dos columnas (Renovacion prevista | Nuestra oferta), ahorro EUR/%, estimacion mensual y anual, aviso si es mas cara y sin pedir factura actual" -Obtained "Modo Simular proxima renovacion implementado por separado con calculo en igualdad de condiciones y PDF propio" -Condition $renewalModeValid
+
+# ----------------------------------------------------------------------------
 # Resumen Final
 # ----------------------------------------------------------------------------
 Write-Host "`n==================================================================" -ForegroundColor Cyan

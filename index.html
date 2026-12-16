@@ -3588,6 +3588,170 @@ hr {
 .hidden-grp {
   display: none !important;
 }
+.hidden-scenario {
+  display: none !important;
+}
+.comp-scenario-tabs {
+  display: flex;
+  background: rgba(15, 23, 42, 0.05);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 4px;
+  margin-bottom: 14px;
+  gap: 4px;
+}
+.comp-scenario-btn {
+  flex: 1;
+  border: none;
+  background: transparent;
+  padding: 9px 10px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--t2);
+  border-radius: 7px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.comp-scenario-btn:hover {
+  color: var(--text);
+}
+.comp-scenario-btn.active {
+  background: var(--white);
+  color: var(--blue);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+.comp-scenario-btn.active.renovacion {
+  color: #b45309;
+  background: linear-gradient(135deg, #fffbeb, #ffffff);
+  box-shadow: 0 1px 4px rgba(217, 119, 6, 0.16);
+}
+.renov-overview-banner {
+  background: linear-gradient(135deg, #fffbeb, #f8fafc);
+  border: 1.5px solid #fcd34d;
+  border-left: 5px solid #d97706;
+  border-radius: 12px;
+  padding: 14px 18px;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.renov-cols-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  padding: 0 20px 12px 20px;
+}
+.renov-col-box {
+  border-radius: 10px;
+  padding: 12px 14px;
+  border: 1.5px solid var(--border);
+  background: #f8fafc;
+}
+.renov-col-box.col-renov {
+  border-color: #fde68a;
+  background: linear-gradient(180deg, #fffbeb 0%, #ffffff 100%);
+}
+.renov-col-box.col-offer {
+  border-color: rgba(13, 92, 158, 0.24);
+  background: linear-gradient(180deg, rgba(13, 92, 158, 0.04) 0%, #ffffff 100%);
+}
+.renov-col-title {
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 6px;
+}
+.renov-col-box.col-renov .renov-col-title { color: #b45309; }
+.renov-col-box.col-offer .renov-col-title { color: var(--blue); }
+.renov-col-main {
+  font-size: 22px;
+  font-weight: 900;
+  color: var(--text);
+  line-height: 1.15;
+}
+.renov-col-sub {
+  margin-top: 6px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  font-size: 12px;
+  color: var(--t2);
+  font-weight: 600;
+}
+.renov-diff-strip {
+  margin: 0 20px 14px 20px;
+  padding: 11px 14px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  border: 1.5px solid var(--border);
+}
+.renov-diff-strip.pos {
+  background: linear-gradient(135deg, #ecfdf5, #f0fdf4);
+  border-color: #86efac;
+  color: #166534;
+}
+.renov-diff-strip.neg {
+  background: linear-gradient(135deg, #fef2f2, #fff1f2);
+  border-color: #fecaca;
+  color: #991b1b;
+}
+.renov-diff-strip.neutral {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+  color: #334155;
+}
+.renov-diff-metrics {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  font-size: 13px;
+  font-weight: 800;
+}
+.renov-diff-pill {
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+}
+.renov-diff-strip.pos .renov-diff-pill {
+  background: #059669;
+  color: #ffffff;
+}
+.renov-diff-strip.neg .renov-diff-pill {
+  background: #dc2626;
+  color: #ffffff;
+}
+.renov-diff-strip.neutral .renov-diff-pill {
+  background: #64748b;
+  color: #ffffff;
+}
+@media (max-width: 640px) {
+  .renov-cols-grid {
+    grid-template-columns: 1fr;
+    padding: 0 14px 10px 14px;
+  }
+  .renov-diff-strip {
+    margin: 0 14px 12px 14px;
+  }
+  .comp-scenario-btn {
+    font-size: 11.5px;
+    padding: 8px 6px;
+  }
+}
 
 /* ── AGENDA PERSONAL STYLES ── */
 .agenda-list-container {
@@ -6501,7 +6665,15 @@ input:not(.db-tool-input-sm):focus, select:not(.db-tool-input-sm):focus, textare
 
         <div class="comp-layout">
           <div class="comp-form">
-            <div class="comp-form-title">Datos de la factura</div>
+            <div class="comp-form-title" id="comp-form-title">Datos de la factura</div>
+            <div class="comp-scenario-tabs" role="tablist" aria-label="Tipo de comparativa">
+              <button type="button" class="comp-scenario-btn active" id="comp-scenario-actual" onclick="setCompScenarioMode('actual')">
+                <span>Comparativa habitual</span>
+              </button>
+              <button type="button" class="comp-scenario-btn renovacion" id="comp-scenario-renovacion" onclick="setCompScenarioMode('renovacion')">
+                <span>Simular próxima renovación</span>
+              </button>
+            </div>
             <div class="comp-toggle-container">
               <button type="button" class="comp-toggle-btn active" id="mode-luz" onclick="setCompMode('luz')">Luz</button>
               <button type="button" class="comp-toggle-btn" id="mode-gas" onclick="setCompMode('gas')">Gas</button>
@@ -6525,8 +6697,8 @@ input:not(.db-tool-input-sm):focus, select:not(.db-tool-input-sm):focus, textare
               <div class="fgrp luz-grp"><label>Luz P2 (kWh) <span style="font-weight:400;color:var(--t3)">opcional</span></label><input type="number" id="f-kwh2" placeholder="0" autocomplete="off" value="" oninput="scheduleCalcComp()"></div>
               <div class="fgrp luz-grp"><label>Luz P3 (kWh) <span style="font-weight:400;color:var(--t3)">opcional</span></label><input type="number" id="f-kwh3" placeholder="0" autocomplete="off" value="" oninput="scheduleCalcComp()"></div>
               
-              <div class="fgrp luz-grp"><label>Excedentes (kWh) <span style="font-weight:400;color:var(--t3)">opcional</span></label><input type="number" id="f-excedente" placeholder="0" autocomplete="off" value="" min="0" oninput="scheduleCalcComp()"></div>
-              <div class="fgrp luz-grp"><label>Batería Virtual <span style="font-weight:400;color:var(--t3)">opcional</span></label><input type="number" id="f-bateria-virtual" placeholder="0.00" autocomplete="off" value="" min="0" step="0.01" oninput="scheduleCalcComp()"></div>
+              <div class="fgrp luz-grp actual-only-grp"><label>Excedentes (kWh) <span style="font-weight:400;color:var(--t3)">opcional</span></label><input type="number" id="f-excedente" placeholder="0" autocomplete="off" value="" min="0" oninput="scheduleCalcComp()"></div>
+              <div class="fgrp luz-grp actual-only-grp"><label>Batería Virtual <span style="font-weight:400;color:var(--t3)">opcional</span></label><input type="number" id="f-bateria-virtual" placeholder="0.00" autocomplete="off" value="" min="0" step="0.01" oninput="scheduleCalcComp()"></div>
               <div class="fgrp luz-grp"><label>Alquiler de equipos (€)</label><input type="number" id="f-alquiler" placeholder="0.85" autocomplete="off" value="0.85" step="0.01" oninput="scheduleCalcComp()"></div>
               
               <div class="fgrp gas-grp hidden-grp"><label>Gas (kWh)</label><input type="number" id="f-gas" placeholder="0" autocomplete="off" value="" oninput="scheduleCalcComp()"></div>
@@ -6539,9 +6711,57 @@ input:not(.db-tool-input-sm):focus, select:not(.db-tool-input-sm):focus, textare
                   <option value="rl3">RL.3 (Consumo alto)</option>
                 </select>
               </div>
+
+              <!-- Precios futuros de la próxima renovación (exclusivos del modo Simular próxima renovación) -->
+              <div class="fsec luz-grp renov-only-grp hidden-scenario" style="color:#b45309;">Precios futuros renovación (Luz)</div>
+              <div class="fgrp luz-grp renov-only-grp hidden-scenario">
+                <label>Energía P1 / única (€/kWh)</label>
+                <input type="number" id="f-ren-te1" placeholder="Ej. 0.2150" autocomplete="off" value="" min="0" step="0.000001" oninput="scheduleCalcComp()">
+              </div>
+              <div class="fgrp luz-grp renov-only-grp hidden-scenario">
+                <label>Energía P2 (€/kWh) <span style="font-weight:400;color:var(--t3)">opcional</span></label>
+                <input type="number" id="f-ren-te2" placeholder="Igual a P1" autocomplete="off" value="" min="0" step="0.000001" oninput="scheduleCalcComp()">
+              </div>
+              <div class="fgrp luz-grp renov-only-grp hidden-scenario">
+                <label>Energía P3 (€/kWh) <span style="font-weight:400;color:var(--t3)">opcional</span></label>
+                <input type="number" id="f-ren-te3" placeholder="Igual a P1" autocomplete="off" value="" min="0" step="0.000001" oninput="scheduleCalcComp()">
+              </div>
+              <div class="fgrp luz-grp renov-only-grp hidden-scenario">
+                <label>Unidad potencia futura</label>
+                <select id="f-ren-pot-unit" onchange="calcComp()">
+                  <option value="dia" selected>€/kW/día</option>
+                  <option value="mes">€/kW/mes</option>
+                  <option value="anio">€/kW/año</option>
+                </select>
+              </div>
+              <div class="fgrp luz-grp renov-only-grp hidden-scenario">
+                <label>Potencia P1 futura</label>
+                <input type="number" id="f-ren-tp1" placeholder="Ej. 0.1150" autocomplete="off" value="" min="0" step="0.000001" oninput="scheduleCalcComp()">
+              </div>
+              <div class="fgrp luz-grp renov-only-grp hidden-scenario">
+                <label>Potencia P2 futura <span style="font-weight:400;color:var(--t3)">opcional</span></label>
+                <input type="number" id="f-ren-tp2" placeholder="Igual a P1" autocomplete="off" value="" min="0" step="0.000001" oninput="scheduleCalcComp()">
+              </div>
+
+              <div class="fsec gas-grp hidden-grp renov-only-grp hidden-scenario" style="color:#b45309;">Precios futuros renovación (Gas)</div>
+              <div class="fgrp gas-grp hidden-grp renov-only-grp hidden-scenario">
+                <label>Término variable (€/kWh)</label>
+                <input type="number" id="f-ren-gas-tv" placeholder="Ej. 0.1150" autocomplete="off" value="" min="0" step="0.000001" oninput="scheduleCalcComp()">
+              </div>
+              <div class="fgrp gas-grp hidden-grp renov-only-grp hidden-scenario">
+                <label>Unidad término fijo</label>
+                <select id="f-ren-gas-tf-unit" onchange="calcComp()">
+                  <option value="dia" selected>€/día</option>
+                  <option value="mes">€/mes</option>
+                </select>
+              </div>
+              <div class="fgrp gas-grp hidden-grp renov-only-grp hidden-scenario" style="grid-column: span 2;">
+                <label>Término fijo futuro</label>
+                <input type="number" id="f-ren-gas-tf" placeholder="Ej. 0.2200 €/día o 6.50 €/mes" autocomplete="off" value="" min="0" step="0.000001" oninput="scheduleCalcComp()">
+              </div>
               
-              <div class="fsec">Facturacion actual</div>
-              <div class="fgrp"><label>Factura actual cliente (€ con IVA)</label><input type="number" id="f-actual" placeholder="138.41" autocomplete="off" value="" step="0.01" oninput="scheduleCalcComp()"></div>
+              <div class="fsec actual-only-grp">Facturacion actual</div>
+              <div class="fgrp actual-only-grp"><label>Factura actual cliente (€ con IVA)</label><input type="number" id="f-actual" placeholder="138.41" autocomplete="off" value="" step="0.01" oninput="scheduleCalcComp()"></div>
               <div class="fgrp fgrp-checkbox">
                 <input type="checkbox" id="f-sva" onchange="calcComp()" checked style="width:20px;height:20px;cursor:pointer">
                 <label for="f-sva" style="margin-bottom:0;cursor:pointer;font-weight:600">Activar SVA (Mantenimientos)</label>
@@ -6563,9 +6783,10 @@ input:not(.db-tool-input-sm):focus, select:not(.db-tool-input-sm):focus, textare
           <div>
             <div id="comp-repsol-quota-banner" style="display:none;margin-bottom:14px;"></div>
             <div id="comp-invalid-tariff-banner" style="display:none;background:linear-gradient(135deg,#fffbeb,#fef2f2);border:1.5px solid #f59e0b;border-left:5px solid #d97706;border-radius:10px;padding:12px 16px;margin-bottom:14px;color:#92400e;font-size:13px;line-height:1.45;"></div>
+            <div id="comp-renov-overview" style="display:none;"></div>
             <div class="empty-state" id="comp-empty">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="18" y="3" width="4" height="18"></rect><rect x="10" y="8" width="4" height="13"></rect><rect x="2" y="13" width="4" height="8"></rect></svg>
-              <p>Introduce los datos de la factura para ver la comparativa</p>
+              <p id="comp-empty-msg">Introduce los datos de la factura para ver la comparativa</p>
             </div>
             <div id="comp-cards"></div>
             <div id="comp-summary"></div>
@@ -13756,8 +13977,173 @@ function gv(id){return parseFloat(document.getElementById(id).value)||0;}
 
 
 let compMode = 'luz';
+let compScenarioMode = 'actual'; // 'actual' (Comparativa habitual) | 'renovacion' (Simular próxima renovación)
 let compClientType = null; // null (selector) | 'residencial' | 'cif'
 const compDraftStore = { residencial: null, cif: null };
+
+function isCompRenewalMode() {
+  return compScenarioMode === 'renovacion';
+}
+
+function applyCompScenarioUI() {
+  const isRenov = isCompRenewalMode();
+  const btnActual = document.getElementById('comp-scenario-actual');
+  const btnRenov = document.getElementById('comp-scenario-renovacion');
+  const titleEl = document.getElementById('comp-form-title');
+  const emptyMsg = document.getElementById('comp-empty-msg');
+  const overviewEl = document.getElementById('comp-renov-overview');
+
+  if (btnActual) btnActual.classList.toggle('active', !isRenov);
+  if (btnRenov) btnRenov.classList.toggle('active', isRenov);
+  if (titleEl) titleEl.textContent = isRenov ? 'Simular próxima renovación' : 'Datos de la factura';
+  if (emptyMsg) {
+    emptyMsg.textContent = isRenov
+      ? (compMode === 'gas'
+        ? 'Introduce el consumo de gas, días y precios futuros de la renovación para comparar frente a nuestras ofertas'
+        : 'Introduce consumo, días, potencia y precios futuros de la renovación para comparar frente a nuestras ofertas')
+      : 'Introduce los datos de la factura para ver la comparativa';
+  }
+  if (!isRenov && overviewEl) {
+    overviewEl.style.display = 'none';
+    overviewEl.innerHTML = '';
+  }
+
+  document.querySelectorAll('.actual-only-grp').forEach(el => {
+    el.classList.toggle('hidden-scenario', isRenov);
+  });
+  document.querySelectorAll('.renov-only-grp').forEach(el => {
+    el.classList.toggle('hidden-scenario', !isRenov);
+  });
+}
+
+function setCompScenarioMode(scenarioMode, skipCalc = false) {
+  compScenarioMode = (scenarioMode === 'renovacion') ? 'renovacion' : 'actual';
+  applyCompScenarioUI();
+  if (!skipCalc) {
+    calcComp();
+  }
+}
+
+function gvRaw(id) {
+  const el = document.getElementById(id);
+  return el ? String(el.value || '').trim() : '';
+}
+
+function calcRenewalScenario({ mode, dias, iva, pot1, pot2, kwh1, kwh2, kwh3, alq, gas }) {
+  const impElecRate = (BASE && BASE.iberdrola && BASE.iberdrola.imp_electrico) ? BASE.iberdrola.imp_electrico : 0.0511;
+  if (mode === 'luz') {
+    const te1 = gv('f-ren-te1') || 0;
+    const te2Raw = gvRaw('f-ren-te2');
+    const te3Raw = gvRaw('f-ren-te3');
+    const te2 = te2Raw !== '' ? (parseFloat(te2Raw) || 0) : te1;
+    const te3 = te3Raw !== '' ? (parseFloat(te3Raw) || 0) : te1;
+
+    const potUnitEl = document.getElementById('f-ren-pot-unit');
+    const potUnit = potUnitEl ? potUnitEl.value : 'dia';
+    const rawTp1 = gv('f-ren-tp1') || 0;
+    const tp2Raw = gvRaw('f-ren-tp2');
+    const rawTp2 = tp2Raw !== '' ? (parseFloat(tp2Raw) || 0) : rawTp1;
+
+    const toDailyPot = (v) => {
+      if (potUnit === 'mes') return monthlyToDaily(v);
+      if (potUnit === 'anio') return annualToDaily(v);
+      return v;
+    };
+    const tp1Daily = toDailyPot(rawTp1);
+    const tp2Daily = toDailyPot(rawTp2);
+
+    const hasPrices = te1 > 0 || te2 > 0 || te3 > 0 || tp1Daily > 0 || tp2Daily > 0;
+    const luzPot = (pot1 * tp1Daily + pot2 * tp2Daily) * dias;
+    const luzP1 = kwh1 * te1;
+    const luzP2 = kwh2 * te2;
+    const luzP3 = kwh3 * te3;
+    const baseElec = luzPot + luzP1 + luzP2 + luzP3;
+    const impElec = baseElec * impElecRate;
+    const subtotal = baseElec + impElec + alq;
+    const ivaAmt = subtotal * iva;
+    const total = subtotal + ivaAmt;
+    const totalAnual = dias > 0 ? total * (DAYS_PER_YEAR / dias) : 0;
+    const totalMensual = totalAnual / MONTHS_PER_YEAR;
+
+    return {
+      mode: 'luz',
+      hasPrices,
+      te1, te2, te3,
+      hasDistinctPeriods: (te2Raw !== '' || te3Raw !== '') && (Math.abs(te2 - te1) > 1e-9 || Math.abs(te3 - te1) > 1e-9),
+      potUnit,
+      rawTp1, rawTp2,
+      tp1Daily, tp2Daily,
+      luzPot, luzP1, luzP2, luzP3,
+      baseElec, impElec, impElecRate, alq,
+      subtotal, ivaAmt, total, totalMensual, totalAnual
+    };
+  } else {
+    const gasTv = gv('f-ren-gas-tv') || 0;
+    const rawGasTf = gv('f-ren-gas-tf') || 0;
+    const tfUnitEl = document.getElementById('f-ren-gas-tf-unit');
+    const gasTfUnit = tfUnitEl ? tfUnitEl.value : 'dia';
+    const gasTfDaily = gasTfUnit === 'mes' ? monthlyToDaily(rawGasTf) : rawGasTf;
+
+    const hasPrices = gasTv > 0 || gasTfDaily > 0;
+    const gasVar = gas * gasTv;
+    const gasFij = gasTfDaily * dias;
+    const subtotal = gasVar + gasFij;
+    const ivaAmt = subtotal * iva;
+    const total = subtotal + ivaAmt;
+    const totalAnual = dias > 0 ? total * (DAYS_PER_YEAR / dias) : 0;
+    const totalMensual = totalAnual / MONTHS_PER_YEAR;
+
+    return {
+      mode: 'gas',
+      hasPrices,
+      gasTv, rawGasTf, gasTfUnit, gasTfDaily,
+      gasVar, gasFij,
+      subtotal, ivaAmt, total, totalMensual, totalAnual
+    };
+  }
+}
+
+function renderRenewalOverview(renewalData, dias, iva) {
+  const overviewEl = document.getElementById('comp-renov-overview');
+  if (!overviewEl) return;
+  if (!isCompRenewalMode() || !renewalData || !renewalData.hasPrices) {
+    overviewEl.style.display = 'none';
+    overviewEl.innerHTML = '';
+    return;
+  }
+  const ivaPct = Math.round(iva * 100);
+  const priceSummary = renewalData.mode === 'luz'
+    ? (renewalData.hasDistinctPeriods
+      ? `Energía P1 ${fmtPriceDec(renewalData.te1, 4, 6).replace('.', ',')} · P2 ${fmtPriceDec(renewalData.te2, 4, 6).replace('.', ',')} · P3 ${fmtPriceDec(renewalData.te3, 4, 6).replace('.', ',')} €/kWh | Potencia P1 ${fmtPriceDec(renewalData.tp1Daily, 4, 6).replace('.', ',')} · P2 ${fmtPriceDec(renewalData.tp2Daily, 4, 6).replace('.', ',')} €/kW/día`
+      : `Energía ${fmtPriceDec(renewalData.te1, 4, 6).replace('.', ',')} €/kWh | Potencia P1 ${fmtPriceDec(renewalData.tp1Daily, 4, 6).replace('.', ',')} · P2 ${fmtPriceDec(renewalData.tp2Daily, 4, 6).replace('.', ',')} €/kW/día`)
+    : `Término variable ${fmtPriceDec(renewalData.gasTv, 4, 6).replace('.', ',')} €/kWh | Término fijo ${renewalData.gasTfUnit === 'mes' ? fmtPriceDec(renewalData.rawGasTf, 2, 2).replace('.', ',') + ' €/mes' : fmtPriceDec(renewalData.gasTfDaily, 4, 6).replace('.', ',') + ' €/día'}`;
+
+  overviewEl.innerHTML = `
+    <div class="renov-overview-banner">
+      <div>
+        <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.5px;color:#b45309;margin-bottom:3px;">
+          Simulación de próxima renovación · ${dias} días · IVA ${ivaPct}%
+        </div>
+        <div style="font-size:14px;font-weight:800;color:var(--text);">
+          Escenario base: Renovación prevista del cliente vs. Nuestra oferta
+        </div>
+        <div style="font-size:12px;color:var(--t2);margin-top:3px;">${priceSummary}</div>
+      </div>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center;">
+        <div style="text-align:right;">
+          <div style="font-size:10.5px;font-weight:700;color:#b45309;text-transform:uppercase;">Renovación (${dias} días)</div>
+          <div style="font-size:20px;font-weight:900;color:var(--text);">${f2(renewalData.total)} €</div>
+        </div>
+        <div style="width:1px;height:30px;background:#fde68a;"></div>
+        <div style="text-align:right;font-size:12px;color:var(--t2);font-weight:700;line-height:1.45;">
+          <div>Est. mensual: <strong style="color:var(--text);">${f2(renewalData.totalMensual)} €/mes</strong></div>
+          <div>Est. anual: <strong style="color:var(--text);">${f2(renewalData.totalAnual)} €/año</strong></div>
+        </div>
+      </div>
+    </div>
+  `;
+  overviewEl.style.display = 'block';
+}
 
 function isCompCif() {
   return compClientType === 'cif';
@@ -13781,7 +14167,11 @@ function hasDraftData(inputs) {
     (inputs.excedente && String(inputs.excedente).trim()) ||
     (inputs.bateriaVirtual && String(inputs.bateriaVirtual).trim()) ||
     (inputs.gas && String(inputs.gas).trim()) ||
-    (inputs.actual && String(inputs.actual).trim())
+    (inputs.actual && String(inputs.actual).trim()) ||
+    (inputs.renTe1 && String(inputs.renTe1).trim()) ||
+    (inputs.renTp1 && String(inputs.renTp1).trim()) ||
+    (inputs.renGasTv && String(inputs.renGasTv).trim()) ||
+    (inputs.renGasTf && String(inputs.renGasTf).trim())
   );
 }
 
@@ -13903,7 +14293,7 @@ function openComparativaModalidad(type) {
 
 function clearCurrentCompModality() {
   const mod = compClientType || 'residencial';
-  clearComparisonInputs();
+  clearComparisonInputs(true);
   hideCompInvalidTariffBanner();
   compDraftStore[mod] = null;
   try {
@@ -13984,6 +14374,7 @@ function setCompMode(mode) {
     document.querySelectorAll('.luz-grp').forEach(el => el.classList.add('hidden-grp'));
     document.querySelectorAll('.gas-grp').forEach(el => el.classList.remove('hidden-grp'));
   }
+  applyCompScenarioUI();
   calcComp();
 }
 
@@ -14016,13 +14407,14 @@ function calcComp(){
   if (!compClientType) return;
   syncCompRepsolQuotaBanner();
   ensureRepsolQuotaTimer();
+  const isRenewal = isCompRenewalMode();
   const dias=gv('f-dias')||30;
   const useSva=document.getElementById('f-sva').checked;
   const isCif = isCompCif();
   const clientTypeLabel = getClientTypeLabel(compClientType);
   const ivaSelectEl = document.getElementById('f-iva');
   const iva = (ivaSelectEl && !isNaN(parseFloat(ivaSelectEl.value))) ? parseFloat(ivaSelectEl.value) : 0.21;
-  const actual = gv('f-actual');
+  const actual = isRenewal ? 0 : gv('f-actual');
   
   let pot1 = 0, pot2 = 0, kwh1 = 0, kwh2 = 0, kwh3 = 0, excedente = 0, bateriaVirtual = 0, gas = 0, alq = 0;
   
@@ -14032,32 +14424,68 @@ function calcComp(){
     kwh1 = gv('f-kwh1') || 0;
     kwh2 = gv('f-kwh2') || 0;
     kwh3 = gv('f-kwh3') || 0;
-    excedente = gv('f-excedente') || 0;
-    bateriaVirtual = gv('f-bateria-virtual') || 0;
+    excedente = isRenewal ? 0 : (gv('f-excedente') || 0);
+    bateriaVirtual = isRenewal ? 0 : (gv('f-bateria-virtual') || 0);
     alq = gv('f-alquiler') || 0;
   }
   if (compMode === 'gas') {
     gas = gv('f-gas') || 0;
   }
 
+  const renewalData = isRenewal
+    ? calcRenewalScenario({ mode: compMode, dias, iva, pot1, pot2, kwh1, kwh2, kwh3, alq, gas })
+    : null;
+
+  const emptyEl = document.getElementById('comp-empty');
+  const emptyMsgEl = document.getElementById('comp-empty-msg');
+
   // Check empty states
-  if (compMode === 'luz' && !kwh1 && !pot1 && !excedente && !bateriaVirtual) {
-    document.getElementById('comp-empty').style.display='block';
-    document.getElementById('comp-cards').innerHTML='';
-    document.getElementById('comp-summary').innerHTML='';
-    window.lastCompResults = [];
-    saveComparisonInputs(compClientType);
-    return;
+  if (isRenewal) {
+    const missingUsage = compMode === 'luz'
+      ? (!kwh1 && !kwh2 && !kwh3 && !pot1)
+      : !gas;
+    const missingPrices = !renewalData || !renewalData.hasPrices;
+    if (missingUsage || missingPrices) {
+      if (emptyMsgEl) {
+        if (missingUsage) {
+          emptyMsgEl.textContent = compMode === 'gas'
+            ? 'Introduce el consumo de gas, días y precios futuros de la renovación para comparar frente a nuestras ofertas'
+            : 'Introduce consumo, días, potencia y precios futuros de la renovación para comparar frente a nuestras ofertas';
+        } else {
+          emptyMsgEl.textContent = compMode === 'gas'
+            ? 'Introduce el término variable (€/kWh) y/o término fijo de la próxima renovación para calcular ambos escenarios'
+            : 'Introduce los precios futuros de energía y/o potencia de la próxima renovación para calcular ambos escenarios';
+        }
+      }
+      renderRenewalOverview(null, dias, iva);
+      if (emptyEl) emptyEl.style.display = 'block';
+      document.getElementById('comp-cards').innerHTML = '';
+      document.getElementById('comp-summary').innerHTML = '';
+      window.lastCompResults = [];
+      saveComparisonInputs(compClientType);
+      return;
+    }
+  } else {
+    if (emptyMsgEl) emptyMsgEl.textContent = 'Introduce los datos de la factura para ver la comparativa';
+    renderRenewalOverview(null, dias, iva);
+    if (compMode === 'luz' && !kwh1 && !pot1 && !excedente && !bateriaVirtual) {
+      if (emptyEl) emptyEl.style.display='block';
+      document.getElementById('comp-cards').innerHTML='';
+      document.getElementById('comp-summary').innerHTML='';
+      window.lastCompResults = [];
+      saveComparisonInputs(compClientType);
+      return;
+    }
+    if (compMode === 'gas' && !gas) {
+      if (emptyEl) emptyEl.style.display='block';
+      document.getElementById('comp-cards').innerHTML='';
+      document.getElementById('comp-summary').innerHTML='';
+      window.lastCompResults = [];
+      saveComparisonInputs(compClientType);
+      return;
+    }
   }
-  if (compMode === 'gas' && !gas) {
-    document.getElementById('comp-empty').style.display='block';
-    document.getElementById('comp-cards').innerHTML='';
-    document.getElementById('comp-summary').innerHTML='';
-    window.lastCompResults = [];
-    saveComparisonInputs(compClientType);
-    return;
-  }
-  document.getElementById('comp-empty').style.display='none';
+  if (emptyEl) emptyEl.style.display='none';
 
   const scrollContainer = document.querySelector('.content');
   const scrollTop = scrollContainer ? scrollContainer.scrollTop : 0;
@@ -14299,11 +14727,17 @@ function calcComp(){
 
     const tariffName = baseTariffName;
 
-    const ahorro = actual > 0 ? actual - total : null;
+    const totalAnual = dias > 0 ? total * (DAYS_PER_YEAR / dias) : 0;
+    const totalMensual = totalAnual / MONTHS_PER_YEAR;
+    const baselineTotal = isRenewal ? renewalData.total : actual;
+    const ahorro = baselineTotal > 0 ? baselineTotal - total : null;
+    const ahorroPct = (baselineTotal > 0 && ahorro !== null) ? (ahorro / baselineTotal) * 100 : null;
     const ahorroAnual = ahorro !== null ? ahorro * (DAYS_PER_YEAR / dias) : null;
+    const ahorroMensual = ahorroAnual !== null ? ahorroAnual / MONTHS_PER_YEAR : null;
     return {
       key, cia, type: off.type, baseTariffName, catTariff, clientType: compClientType, clientTypeLabel, isCif, isLocked, isRepsolLuzLocked, isPlanAhoraLocked, isEndesaMiniLocked, consumoMensualKwh, r, tariffName, appliedTp1, appliedTp2, appliedPeriodRates, luzPot, luzP1, luzP2, luzP3, totalKwh, gasVar, gasFij, baseElec, impElec, alq, svaLuzAmt, svaGasAmt,
-      excPrice, excAmt, excOffset, subtotalNoExc, subtotal, ivaAmt, total, ahorro, ahorroAnual,
+      excPrice, excAmt, excOffset, subtotalNoExc, subtotal, ivaAmt, total, totalMensual, totalAnual, ahorro, ahorroPct, ahorroMensual, ahorroAnual,
+      scenarioMode: compScenarioMode, renewalData: isRenewal ? renewalData : null,
       dias, iva, kwh1, kwh2, kwh3, gas, pot1, pot2, actual, band, excedente, useSva,
       costeGestion, cuotaBateriaVirtualEndesa, cuotaBateriaVirtualRepsol, bateriaVirtual, appliedBateriaVirtual
     };
@@ -14326,8 +14760,9 @@ function calcComp(){
     return a.total - b.total;
   });
   window.lastCompResults = results; // Save for print report
+  renderRenewalOverview(isRenewal ? renewalData : null, dias, iva);
   renderInvCards(results, useSva);
-  renderSummary(results,actual);
+  renderSummary(results, isRenewal ? 0 : actual, isRenewal ? renewalData : null);
 
   // Restaurar scroll
   if (scrollContainer) {
@@ -14365,6 +14800,16 @@ function saveComparisonInputs(targetType, selectedTariffMeta) {
     actual: document.getElementById('f-actual') ? document.getElementById('f-actual').value : '',
     sva: document.getElementById('f-sva') ? document.getElementById('f-sva').checked : true,
     asesorNombre: document.getElementById('f-asesor-nombre') ? document.getElementById('f-asesor-nombre').value : '',
+    renTe1: document.getElementById('f-ren-te1') ? document.getElementById('f-ren-te1').value : '',
+    renTe2: document.getElementById('f-ren-te2') ? document.getElementById('f-ren-te2').value : '',
+    renTe3: document.getElementById('f-ren-te3') ? document.getElementById('f-ren-te3').value : '',
+    renPotUnit: document.getElementById('f-ren-pot-unit') ? document.getElementById('f-ren-pot-unit').value : 'dia',
+    renTp1: document.getElementById('f-ren-tp1') ? document.getElementById('f-ren-tp1').value : '',
+    renTp2: document.getElementById('f-ren-tp2') ? document.getElementById('f-ren-tp2').value : '',
+    renGasTv: document.getElementById('f-ren-gas-tv') ? document.getElementById('f-ren-gas-tv').value : '',
+    renGasTfUnit: document.getElementById('f-ren-gas-tf-unit') ? document.getElementById('f-ren-gas-tf-unit').value : 'dia',
+    renGasTf: document.getElementById('f-ren-gas-tf') ? document.getElementById('f-ren-gas-tf').value : '',
+    scenarioMode: compScenarioMode,
     mode: compMode,
     clientType: mod,
     selectedTariffKey: nextSelectedKey,
@@ -14415,7 +14860,17 @@ function loadComparisonInputs(targetType) {
     if (document.getElementById('f-actual')) document.getElementById('f-actual').value = inputs.actual || '';
     if (document.getElementById('f-sva')) document.getElementById('f-sva').checked = inputs.sva !== undefined ? !!inputs.sva : true;
     if (document.getElementById('f-asesor-nombre')) document.getElementById('f-asesor-nombre').value = inputs.asesorNombre || '';
+    if (document.getElementById('f-ren-te1')) document.getElementById('f-ren-te1').value = inputs.renTe1 || '';
+    if (document.getElementById('f-ren-te2')) document.getElementById('f-ren-te2').value = inputs.renTe2 || '';
+    if (document.getElementById('f-ren-te3')) document.getElementById('f-ren-te3').value = inputs.renTe3 || '';
+    if (document.getElementById('f-ren-pot-unit')) document.getElementById('f-ren-pot-unit').value = inputs.renPotUnit || 'dia';
+    if (document.getElementById('f-ren-tp1')) document.getElementById('f-ren-tp1').value = inputs.renTp1 || '';
+    if (document.getElementById('f-ren-tp2')) document.getElementById('f-ren-tp2').value = inputs.renTp2 || '';
+    if (document.getElementById('f-ren-gas-tv')) document.getElementById('f-ren-gas-tv').value = inputs.renGasTv || '';
+    if (document.getElementById('f-ren-gas-tf-unit')) document.getElementById('f-ren-gas-tf-unit').value = inputs.renGasTfUnit || 'dia';
+    if (document.getElementById('f-ren-gas-tf')) document.getElementById('f-ren-gas-tf').value = inputs.renGasTf || '';
     
+    compScenarioMode = (inputs.scenarioMode === 'renovacion') ? 'renovacion' : 'actual';
     compMode = (mod === 'cif') ? 'luz' : (inputs.mode || 'luz');
     document.querySelectorAll('.comp-toggle-btn').forEach(btn => btn.classList.remove('active'));
     document.getElementById('mode-' + compMode).classList.add('active');
@@ -14427,6 +14882,7 @@ function loadComparisonInputs(targetType) {
       document.querySelectorAll('.luz-grp').forEach(el => el.classList.add('hidden-grp'));
       document.querySelectorAll('.gas-grp').forEach(el => el.classList.remove('hidden-grp'));
     }
+    applyCompScenarioUI();
 
     // Validar si el borrador guardado contenía una tarifa que ya no corresponde a esta modalidad
     const savedKey = inputs.selectedTariffKey || inputs.tariffKey || null;
@@ -14456,7 +14912,7 @@ function loadComparisonInputs(targetType) {
   }
 }
 
-function clearComparisonInputs() {
+function clearComparisonInputs(preserveScenarioMode = false) {
   if (document.getElementById('f-cliente-nombre')) document.getElementById('f-cliente-nombre').value = '';
   if (document.getElementById('f-dias')) document.getElementById('f-dias').value = '';
   if (document.getElementById('f-iva')) document.getElementById('f-iva').value = '0.21';
@@ -14473,11 +14929,24 @@ function clearComparisonInputs() {
   if (document.getElementById('f-actual')) document.getElementById('f-actual').value = '';
   if (document.getElementById('f-sva')) document.getElementById('f-sva').checked = true;
   if (document.getElementById('f-asesor-nombre')) document.getElementById('f-asesor-nombre').value = '';
+  if (document.getElementById('f-ren-te1')) document.getElementById('f-ren-te1').value = '';
+  if (document.getElementById('f-ren-te2')) document.getElementById('f-ren-te2').value = '';
+  if (document.getElementById('f-ren-te3')) document.getElementById('f-ren-te3').value = '';
+  if (document.getElementById('f-ren-pot-unit')) document.getElementById('f-ren-pot-unit').value = 'dia';
+  if (document.getElementById('f-ren-tp1')) document.getElementById('f-ren-tp1').value = '';
+  if (document.getElementById('f-ren-tp2')) document.getElementById('f-ren-tp2').value = '';
+  if (document.getElementById('f-ren-gas-tv')) document.getElementById('f-ren-gas-tv').value = '';
+  if (document.getElementById('f-ren-gas-tf-unit')) document.getElementById('f-ren-gas-tf-unit').value = 'dia';
+  if (document.getElementById('f-ren-gas-tf')) document.getElementById('f-ren-gas-tf').value = '';
+  if (!preserveScenarioMode) {
+    compScenarioMode = 'actual';
+  }
   compMode = 'luz';
   document.querySelectorAll('.comp-toggle-btn').forEach(btn => btn.classList.remove('active'));
   document.getElementById('mode-luz').classList.add('active');
   document.querySelectorAll('.luz-grp').forEach(el => el.classList.remove('hidden-grp'));
   document.querySelectorAll('.gas-grp').forEach(el => el.classList.add('hidden-grp'));
+  applyCompScenarioUI();
 }
 
 function clearAllCompDrafts() {
@@ -14508,10 +14977,14 @@ function renderInvCards(results, useSva){
   const firstNonLockedIdx = results.findIndex(res => !res.isLocked);
   document.getElementById('comp-cards').innerHTML=results.map((res,idx)=>{
     const{cia,r,total,ahorro,actual,tariffName,isLocked,excedente}=res;
+    const isRenewalCard = (res.scenarioMode === 'renovacion' && !!res.renewalData);
     const isPlanAhora = res.cia === 'iberdrola' && res.type === 'ahora';
     const best = !isLocked && idx === firstNonLockedIdx;
-    const aPos=ahorro>0, aNeg=ahorro<0;
-    const pct=(actual>0 && ahorro!==null)?(ahorro/actual)*100:null;
+    const aPos = ahorro !== null && ahorro > 0.004;
+    const aNeg = ahorro !== null && ahorro < -0.004;
+    const pct = isRenewalCard
+      ? res.ahorroPct
+      : ((actual>0 && ahorro!==null)?(ahorro/actual)*100:null);
     
     let retrocomision = '';
     if (cia === 'iberdrola') {
@@ -14767,38 +15240,57 @@ function renderInvCards(results, useSva){
       actionBtnHtml = `
         <button class="btn btn-pdf" onclick="printCompanyOffer('${res.key}')">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right:8px;display:inline-block;vertical-align:middle"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          Descargar PDF Comparativa
+          ${isRenewalCard ? 'Descargar PDF Simulación' : 'Descargar PDF Comparativa'}
         </button>`;
     }
 
-    return `<div class="inv-card${best?' best':''}${isLocked?' locked':''}">
-      <!-- Header -->
-      <div class="inv-hdr-minimal" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
-        <div class="inv-hdr-left" style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
-          <img src="${getCompanyLogoUrl(cia)}" onerror="handleLogoError(this, '${cia}')" alt="${r.name}" style="height:44px;max-width:150px;object-fit:contain;display:block;">
-          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-            <span style="font-size:12.5px;font-weight:800;color:var(--text);background:rgba(0,0,0,0.05);padding:3px 9px;border-radius:6px;border:1px solid rgba(0,0,0,0.1);display:inline-flex;align-items:center;gap:4px;">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
-              ${tariffName || r.name}
-            </span>
-            <span style="${clientBadgeStyle}">${res.clientTypeLabel || activeClientLabel}</span>
-            ${best?'<span class="best-badge" style="background:#059669;color:#fff;font-weight:800;padding:2px 8px;border-radius:4px;font-size:11px;display:inline-flex;align-items:center;gap:4px;">🏆 Mayor Ahorro</span>':''}
-            ${cardExtraBadges}
-          </div>
-        </div>
-        <div class="inv-hdr-right" style="font-size:12.5px;color:var(--t2);font-weight:500;display:flex;flex-direction:column;align-items:flex-end;gap:4px;">
-          ${isLuz ? `<div>Excedentes: <strong style="color:var(--text);">${res.excPrice.toFixed(3)} €/kWh</strong></div>` : ''}
-          ${!isLuz ? `<div>Mant. Gas: <strong style="color:var(--text);">${r.sva_gas > 0 ? r.sva_gas.toFixed(2) + ' €/mes' : 'No disp.'}</strong></div>` : ''}
-          <div style="font-size:10.5px;color:#d97706;font-weight:700;background:rgba(217,119,6,0.08);padding:2px 6px;border-radius:4px;border:1px solid rgba(217,119,6,0.15);white-space:nowrap;">
-            Retrocomision: ${retrocomision}
-          </div>
-        </div>
-      </div>
-      
-      ${lockedBannerHtml}
-      ${promoEndesaBannerHtml}
-      ${promoRepsolBannerHtml}
+    let cardBodyMetricsHtml = '';
+    if (isRenewalCard) {
+      const ren = res.renewalData;
+      const diffCls = isLocked ? 'neutral' : (aPos ? 'pos' : (aNeg ? 'neg' : 'neutral'));
+      const diffHeadline = isLocked
+        ? 'Oferta no aplicable con la configuración actual'
+        : (aPos
+          ? 'Ahorro frente a la renovación prevista'
+          : (aNeg
+            ? 'Nuestra oferta es más cara que la renovación prevista'
+            : 'Mismo importe que la renovación prevista'));
+      const sign = aPos ? '−' : (aNeg ? '+' : '');
+      const absDiff = ahorro !== null ? Math.abs(ahorro) : 0;
+      const absPct = pct !== null ? Math.abs(pct) : 0;
+      const absMensual = res.ahorroMensual !== null && res.ahorroMensual !== undefined ? Math.abs(res.ahorroMensual) : 0;
+      const absAnual = res.ahorroAnual !== null && res.ahorroAnual !== undefined ? Math.abs(res.ahorroAnual) : 0;
 
+      cardBodyMetricsHtml = `
+        <div class="renov-cols-grid"${isLocked?' style="opacity:0.65;filter:grayscale(0.25);"':''}>
+          <div class="renov-col-box col-renov">
+            <div class="renov-col-title">Renovación prevista</div>
+            <div class="renov-col-main">${f2(ren.total)} € <span style="font-size:12px;font-weight:600;color:var(--t3);">(${res.dias} días)</span></div>
+            <div class="renov-col-sub">
+              <span>Mensual: <strong style="color:var(--text);">${f2(ren.totalMensual)} €/mes</strong></span>
+              <span>Anual: <strong style="color:var(--text);">${f2(ren.totalAnual)} €/año</strong></span>
+            </div>
+          </div>
+          <div class="renov-col-box col-offer">
+            <div class="renov-col-title">Nuestra oferta</div>
+            <div class="renov-col-main">${isLocked ? `<span style="font-size:15px;color:#dc2626;font-weight:800;">${res.isEndesaMiniLocked ? '🔒 &gt; 120 kWh/mes' : '🔒 Requiere SVA'}</span>` : `${f2(total)} € <span style="font-size:12px;font-weight:600;color:var(--t3);">(${res.dias} días)</span>`}</div>
+            <div class="renov-col-sub">
+              ${isLocked ? '<span>No disponible</span>' : `<span>Mensual: <strong style="color:var(--text);">${f2(res.totalMensual)} €/mes</strong></span><span>Anual: <strong style="color:var(--text);">${f2(res.totalAnual)} €/año</strong></span>`}
+            </div>
+          </div>
+        </div>
+        <div class="renov-diff-strip ${diffCls}">
+          <div style="font-size:12.5px;font-weight:800;">${diffHeadline}</div>
+          ${isLocked ? '<div style="font-size:12px;font-weight:700;">—</div>' : `
+          <div class="renov-diff-metrics">
+            <span class="renov-diff-pill">${sign}${f2(absDiff)} € (${sign}${f2(absPct)} %)</span>
+            <span>Est. mensual: <strong>${sign}${f2(absMensual)} €/mes</strong></span>
+            <span>Est. anual: <strong>${sign}${f2(absAnual)} €/año</strong></span>
+          </div>`}
+        </div>
+      `;
+    } else {
+      cardBodyMetricsHtml = `
       <!-- Savings Grid -->
       <div class="inv-savings-grid"${isLocked?' style="opacity:0.6;filter:grayscale(0.3);"':''}>
         <!-- Total Box -->
@@ -14824,7 +15316,38 @@ function renderInvCards(results, useSva){
           <span class="saving-lbl">% Ahorro</span>
           <span class="saving-val">${isLocked ? '—' : (pct!==null ? (aPos?'−':'+')+f2(Math.abs(pct))+' %' : '—')}</span>
         </div>
+      </div>`;
+    }
+
+    return `<div class="inv-card${best?' best':''}${isLocked?' locked':''}">
+      <!-- Header -->
+      <div class="inv-hdr-minimal" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+        <div class="inv-hdr-left" style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+          <img src="${getCompanyLogoUrl(cia)}" onerror="handleLogoError(this, '${cia}')" alt="${r.name}" style="height:44px;max-width:150px;object-fit:contain;display:block;">
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+            <span style="font-size:12.5px;font-weight:800;color:var(--text);background:rgba(0,0,0,0.05);padding:3px 9px;border-radius:6px;border:1px solid rgba(0,0,0,0.1);display:inline-flex;align-items:center;gap:4px;">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+              ${tariffName || r.name}
+            </span>
+            <span style="${clientBadgeStyle}">${res.clientTypeLabel || activeClientLabel}</span>
+            ${best?'<span class="best-badge" style="background:#059669;color:#fff;font-weight:800;padding:2px 8px;border-radius:4px;font-size:11px;display:inline-flex;align-items:center;gap:4px;">🏆 Mayor Ahorro</span>':''}
+            ${cardExtraBadges}
+          </div>
+        </div>
+        <div class="inv-hdr-right" style="font-size:12.5px;color:var(--t2);font-weight:500;display:flex;flex-direction:column;align-items:flex-end;gap:4px;">
+          ${isLuz && !isRenewalCard ? `<div>Excedentes: <strong style="color:var(--text);">${res.excPrice.toFixed(3)} €/kWh</strong></div>` : ''}
+          ${!isLuz ? `<div>Mant. Gas: <strong style="color:var(--text);">${r.sva_gas > 0 ? r.sva_gas.toFixed(2) + ' €/mes' : 'No disp.'}</strong></div>` : ''}
+          <div style="font-size:10.5px;color:#d97706;font-weight:700;background:rgba(217,119,6,0.08);padding:2px 6px;border-radius:4px;border:1px solid rgba(217,119,6,0.15);white-space:nowrap;">
+            Retrocomision: ${retrocomision}
+          </div>
+        </div>
       </div>
+      
+      ${lockedBannerHtml}
+      ${promoEndesaBannerHtml}
+      ${promoRepsolBannerHtml}
+
+      ${cardBodyMetricsHtml}
       
       <!-- Actions Area -->
       <div class="inv-actions">
@@ -14837,11 +15360,79 @@ function renderInvCards(results, useSva){
   }
 }
 
-function renderSummary(results, actual){
+function renderSummary(results, actual, renewalData = null){
   const isLuz = compMode === 'luz';
+  const isRenewal = !!(renewalData && isCompRenewalMode());
   const summaryClientType = results[0]?.clientType || compClientType || 'residencial';
   const summaryClientLabel = getClientTypeLabel(summaryClientType);
   const firstNonLockedIdx = results.findIndex(res => !res.isLocked);
+  const dias = results[0]?.dias || 30;
+
+  if (isRenewal) {
+    document.getElementById('comp-summary').innerHTML = `<div class="sum-card">
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:8px;">
+        <div class="sum-card-title" style="margin-bottom:0;">Resumen — Simulación próxima renovación (${summaryClientLabel})</div>
+        <span class="modality-pill ${summaryClientType === 'cif' ? 'cif' : 'residencial'}">${summaryClientLabel}</span>
+      </div>
+      <div style="font-size:13.5px;color:var(--t2);margin-bottom:14px;">
+        Renovación prevista (${dias} días): <strong>${f2(renewalData.total)} €</strong> · Est. mensual: <strong>${f2(renewalData.totalMensual)} €/mes</strong> · Est. anual: <strong>${f2(renewalData.totalAnual)} €/año</strong>
+      </div>
+      <div class="table-responsive">
+      <table class="sum-table"><thead><tr>
+        <th>Compañía / Tarifa</th>
+        <th style="text-align:right">Renovación prevista</th>
+        <th style="text-align:right">Nuestra oferta</th>
+        <th style="text-align:right">Ahorro / Dif. (${dias}d)</th>
+        <th style="text-align:right">%</th>
+        <th style="text-align:right">Est. mensual</th>
+        <th style="text-align:right">Est. anual</th>
+      </tr></thead><tbody>
+      ${results.map((r,i)=>{
+        const ah = r.ahorro;
+        const pos = ah !== null && ah > 0.004;
+        const neg = ah !== null && ah < -0.004;
+        const sign = pos ? '−' : (neg ? '+' : '');
+        const diffColor = pos ? 'var(--green)' : (neg ? 'var(--red)' : 'var(--t2)');
+        const logoHtml = `<span class="cdot" style="background:${r.r.color};display:inline-block;margin-right:8px;vertical-align:2px"></span>`;
+        if (r.isLocked) {
+          const lockedBadgeTxt = r.isEndesaMiniLocked ? '🔒 &gt; 120 kWh/mes' : '🔒 Requiere SVA';
+          return `<tr class="sum-row-locked" style="background:#fffbeb;opacity:0.95;">
+            <td>
+              <div style="display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                ${logoHtml}
+                <span><strong>${RATES[r.cia]?.name || r.r.name.split(' ')[0]}</strong> <span style="font-size:11.5px;color:#b45309;font-weight:700;background:rgba(245,158,11,0.12);padding:2px 6px;border-radius:4px;border:1px solid rgba(245,158,11,0.25);">${r.tariffName || r.r.name}</span></span>
+                <span style="font-size:10.5px;color:#dc2626;font-weight:800;background:rgba(220,38,38,0.08);padding:1px 6px;border-radius:4px;border:1px solid rgba(220,38,38,0.2);">${lockedBadgeTxt}</span>
+              </div>
+            </td>
+            <td style="text-align:right;font-weight:700;color:#b45309;">${f2(renewalData.total)} €</td>
+            <td style="text-align:right;font-weight:700;color:#dc2626;">${lockedBadgeTxt}</td>
+            <td style="text-align:right;color:#94a3b8;">—</td>
+            <td style="text-align:right;color:#94a3b8;">—</td>
+            <td style="text-align:right;color:#94a3b8;">—</td>
+            <td style="text-align:right;color:#94a3b8;">—</td>
+          </tr>`;
+        }
+        const isBest = !r.isLocked && i === firstNonLockedIdx;
+        return `<tr class="${isBest?'brow':''}">
+          <td>
+            <div style="display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;">
+              ${logoHtml}
+              <span><strong>${RATES[r.cia]?.name || r.r.name.split(' ')[0]}</strong> <span style="font-size:11.5px;color:var(--blue);font-weight:700;background:rgba(13,92,158,0.08);padding:2px 6px;border-radius:4px;border:1px solid rgba(13,92,158,0.15);">${r.tariffName || r.r.name}</span></span>
+              ${isBest?'<span class="badge-best" style="margin-left:4px;background:#059669;color:#fff;font-weight:800;padding:2px 6px;border-radius:4px;font-size:10.5px;">🏆 Mayor Ahorro</span>':''}
+            </div>
+          </td>
+          <td style="text-align:right;font-weight:700;color:#b45309;">${f2(renewalData.total)} €</td>
+          <td style="text-align:right;font-weight:800;">${f2(r.total)} €</td>
+          <td style="text-align:right;font-weight:800;color:${diffColor};">${ah!==null ? sign+f2(Math.abs(ah))+' €' : '—'}</td>
+          <td style="text-align:right;font-weight:800;color:${diffColor};">${r.ahorroPct!==null ? sign+f2(Math.abs(r.ahorroPct))+' %' : '—'}</td>
+          <td style="text-align:right;font-weight:700;color:${diffColor};">${r.ahorroMensual!==null ? sign+f2(Math.abs(r.ahorroMensual))+' €/mes' : '—'}</td>
+          <td style="text-align:right;font-weight:800;color:${diffColor};">${r.ahorroAnual!==null ? sign+f2(Math.abs(r.ahorroAnual))+' €/año' : '—'}</td>
+        </tr>`;
+      }).join('')}
+      </tbody></table></div></div>`;
+    return;
+  }
+
   document.getElementById('comp-summary').innerHTML=`<div class="sum-card">
     <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:8px;">
       <div class="sum-card-title" style="margin-bottom:0;">Resumen comparativo — ${summaryClientLabel}</div>
@@ -14941,10 +15532,12 @@ async function printCompanyOffer(key) {
 
   const {
     cia, type, r, appliedTp1, appliedTp2, appliedPeriodRates, luzPot, luzP1, luzP2, luzP3, totalKwh, gasVar, gasFij, baseElec, impElec, alq, svaLuzAmt, svaGasAmt,
-    excPrice, excAmt, excOffset, subtotalNoExc, subtotal, ivaAmt, total, ahorro, ahorroAnual,
+    excPrice, excAmt, excOffset, subtotalNoExc, subtotal, ivaAmt, total, totalMensual, totalAnual, ahorro, ahorroPct, ahorroMensual, ahorroAnual,
+    scenarioMode, renewalData,
     dias, iva, kwh1, kwh2, kwh3, gas, pot1, pot2, actual, band, excedente, useSva,
     costeGestion, cuotaBateriaVirtualEndesa, cuotaBateriaVirtualRepsol, appliedBateriaVirtual
   } = targetRes;
+  const isRenewalPrint = (scenarioMode === 'renovacion' && !!renewalData);
 
   const ivaSelectEl = document.getElementById('f-iva');
   const domIva = ivaSelectEl && !isNaN(parseFloat(ivaSelectEl.value)) ? parseFloat(ivaSelectEl.value) : 0.21;
@@ -14958,7 +15551,9 @@ async function printCompanyOffer(key) {
     ? Math.round((kwh1 + kwh2 + kwh3) * (365 / dias)) 
     : Math.round(gas * (365 / dias));
     
-  const pct = (actual > 0 && ahorro !== null) ? (ahorro / actual) * 100 : null;
+  const pct = isRenewalPrint
+    ? ahorroPct
+    : ((actual > 0 && ahorro !== null) ? (ahorro / actual) * 100 : null);
 
   let printColor = r.color;
   if (cia === 'naturgy') {
@@ -15180,8 +15775,8 @@ async function printCompanyOffer(key) {
           <img src="logo-renosur-black.png" alt="Renosur Grupo" style="height: 48px; width: auto; object-fit: contain; display: block;" />
         </div>
         <div class="print-title-area" style="text-align: left;">
-          <div style="font-size: 20px; font-weight: 900; color: var(--text); margin-bottom: 0;">¿Cómo realizamos su estudio?</div>
-          <div style="font-size: 11px; font-weight: 700; color: #475569;">Comparativa de ${compMode === 'luz' ? 'Luz' : 'Gas'} · Modalidad ${clientTypePrintLabel}</div>
+          <div style="font-size: 20px; font-weight: 900; color: var(--text); margin-bottom: 0;">${isRenewalPrint ? 'Simulación de Próxima Renovación' : '¿Cómo realizamos su estudio?'}</div>
+          <div style="font-size: 11px; font-weight: 700; color: #475569;">${isRenewalPrint ? `Renovación prevista vs. Nuestra oferta (${compMode === 'luz' ? 'Luz' : 'Gas'}) · Modalidad ${clientTypePrintLabel}` : `Comparativa de ${compMode === 'luz' ? 'Luz' : 'Gas'} · Modalidad ${clientTypePrintLabel}`}</div>
         </div>
       </div>
       <div style="padding: 4px 11px; border-radius: 9999px; font-size: 11px; font-weight: 800; background: ${clientBadgeBg}; color: ${clientBadgeColor}; border: 1.5px solid ${clientBadgeBorder}; white-space: nowrap; -webkit-print-color-adjust: exact; print-color-adjust: exact;">
@@ -15249,7 +15844,64 @@ async function printCompanyOffer(key) {
   `;
   
   const annualSavingDisplay = (ahorroAnual !== null && ahorroAnual !== undefined) ? ahorroAnual : (ahorro !== null ? ahorro * (DAYS_PER_YEAR / dias) : 0);
-  if (ahorro > 0) {
+  const monthlySavingDisplay = (ahorroMensual !== null && ahorroMensual !== undefined) ? ahorroMensual : (annualSavingDisplay / MONTHS_PER_YEAR);
+  if (isRenewalPrint) {
+    const renPos = ahorro > 0.004;
+    const renNeg = ahorro < -0.004;
+    const renSign = renPos ? '−' : (renNeg ? '+' : '');
+    const renAccent = renPos ? '#047857' : (renNeg ? '#dc2626' : '#475569');
+    const renBg = renPos ? '#ecfdf5' : (renNeg ? '#fef2f2' : '#f8fafc');
+    const renTitle = renPos
+      ? 'Ahorro frente a la renovación prevista'
+      : (renNeg ? 'Diferencia: nuestra oferta es más cara que la renovación prevista' : 'Mismo importe que la renovación prevista');
+    html += `
+      <table style="width: 100%; border-collapse: collapse; margin-bottom: 8px; font-size: 11px; border: 1.5px solid #cbd5e1; page-break-inside: avoid;">
+        <thead>
+          <tr>
+            <th style="padding: 5px 8px; text-align: left; background: #f1f5f9; color: #334155; font-weight: 800; border-bottom: 1.5px solid #cbd5e1;">Concepto</th>
+            <th style="padding: 5px 8px; text-align: right; background: #fef3c7; color: #92400e; font-weight: 800; border-bottom: 1.5px solid #cbd5e1; -webkit-print-color-adjust: exact; print-color-adjust: exact;">Renovación prevista</th>
+            <th style="padding: 5px 8px; text-align: right; background: #dbeafe; color: #1e40af; font-weight: 800; border-bottom: 1.5px solid #cbd5e1; -webkit-print-color-adjust: exact; print-color-adjust: exact;">Nuestra oferta</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="padding: 5px 8px; border-bottom: 1px solid #e2e8f0; font-weight: 700;">Total periodo (${dias} días)</td>
+            <td style="padding: 5px 8px; border-bottom: 1px solid #e2e8f0; text-align: right; font-weight: 800; color: #b45309;">${f2(renewalData.total)} €</td>
+            <td style="padding: 5px 8px; border-bottom: 1px solid #e2e8f0; text-align: right; font-weight: 800; color: #1d4ed8;">${f2(total)} €</td>
+          </tr>
+          <tr>
+            <td style="padding: 5px 8px; border-bottom: 1px solid #e2e8f0; font-weight: 600;">Estimación mensual</td>
+            <td style="padding: 5px 8px; border-bottom: 1px solid #e2e8f0; text-align: right; font-weight: 700;">${f2(renewalData.totalMensual)} €/mes</td>
+            <td style="padding: 5px 8px; border-bottom: 1px solid #e2e8f0; text-align: right; font-weight: 700;">${f2(totalMensual)} €/mes</td>
+          </tr>
+          <tr>
+            <td style="padding: 5px 8px; font-weight: 600;">Estimación anual (365 días)</td>
+            <td style="padding: 5px 8px; text-align: right; font-weight: 700;">${f2(renewalData.totalAnual)} €/año</td>
+            <td style="padding: 5px 8px; text-align: right; font-weight: 700;">${f2(totalAnual)} €/año</td>
+          </tr>
+        </tbody>
+      </table>
+      <div style="border: 2px solid ${renAccent}; border-radius: 8px; overflow: hidden; margin-bottom: 8px; page-break-inside: avoid; font-family: inherit;">
+        <div style="background: ${renAccent}; color: #ffffff; text-align: center; font-weight: 800; font-size: 11px; text-transform: uppercase; padding: 5px 8px; -webkit-print-color-adjust: exact; print-color-adjust: exact;">
+          ${renTitle}
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; background: ${renBg}; text-align: center; padding: 7px 6px; -webkit-print-color-adjust: exact; print-color-adjust: exact;">
+          <div style="border-right: 1.5px solid #e2e8f0;">
+            <div style="font-size: 9px; font-weight: 700; color: #64748b; text-transform: uppercase;">Periodo (${dias} días)</div>
+            <div style="font-size: 15px; font-weight: 900; color: ${renAccent};">${renSign}${f2(Math.abs(ahorro || 0))} € (${renSign}${f2(Math.abs(pct || 0))}%)</div>
+          </div>
+          <div style="border-right: 1.5px solid #e2e8f0;">
+            <div style="font-size: 9px; font-weight: 700; color: #64748b; text-transform: uppercase;">Estimación mensual</div>
+            <div style="font-size: 15px; font-weight: 900; color: ${renAccent};">${renSign}${f2(Math.abs(monthlySavingDisplay))} €/mes</div>
+          </div>
+          <div>
+            <div style="font-size: 9px; font-weight: 700; color: #64748b; text-transform: uppercase;">Estimación anual</div>
+            <div style="font-size: 15px; font-weight: 900; color: ${renAccent};">${renSign}${f2(Math.abs(annualSavingDisplay))} €/año</div>
+          </div>
+        </div>
+      </div>
+    `;
+  } else if (ahorro > 0) {
     html += `
       <div style="border: 2px solid #047857; border-radius: 8px; overflow: hidden; margin-bottom: 8px; page-break-inside: avoid; font-family: inherit;">
         <div style="display: grid; grid-template-columns: 1fr 1fr; background: #047857; color: #ffffff; text-align: center; font-weight: 700; font-size: 11px; text-transform: uppercase; padding: 5px 0; -webkit-print-color-adjust: exact; print-color-adjust: exact;">
@@ -15442,9 +16094,10 @@ async function printCompanyOffer(key) {
       clientPart = '';
     }
 
+    const pdfPrefix = isRenewalPrint ? 'SIMULACION RENOVACION' : 'COMPARATIVA';
     const pdfFilename = (clientPart 
-      ? `COMPARATIVA ${clientPart} ${companyAndTariff}.pdf` 
-      : `COMPARATIVA ${companyAndTariff}.pdf`).replace(/\s+/g, ' ');
+      ? `${pdfPrefix} ${clientPart} ${companyAndTariff}.pdf` 
+      : `${pdfPrefix} ${companyAndTariff}.pdf`).replace(/\s+/g, ' ');
 
     const opt = {
       margin:       [6, 6, 6, 6],
