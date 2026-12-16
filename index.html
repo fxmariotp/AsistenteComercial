@@ -10,13 +10,11 @@
 <link rel="icon" type="image/png" href="favicon.png?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
-<script src="js/tramos-alert.js"></script>
-<script src="js/retrocomision.js"></script>
+<script src="js/tramos-alert.js" defer></script>
+<script src="js/retrocomision.js" defer></script>
 <link rel="stylesheet" href="css/seasonal-christmas.css">
 <script src="js/seasonalTheme.js" defer></script>
 <script>
@@ -1013,6 +1011,7 @@ hr {
   flex-direction: column;
   width: 100%;
   box-sizing: border-box;
+  contain: layout style;
   transition: all 0.2s ease;
 }
 
@@ -1137,6 +1136,7 @@ hr {
 .tariff-row {
   padding: 14px 18px;
   border-bottom: 1px solid #f1f5f9;
+  contain: layout style;
   transition: background 0.15s ease;
 }
 
@@ -5125,6 +5125,17 @@ input:not(.db-tool-input-sm):focus, select:not(.db-tool-input-sm):focus, textare
   .tariff-ref-base {
     white-space: normal;
   }
+  /* Rendimiento móvil: evitar blur GPU en scroll y aislar repintados */
+  .topbar, .card, .cond-cia-block, .inv-card, .db-tool-card, .sum-card, .modal-box, #sidebar {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  .topbar {
+    background: rgba(255, 255, 255, 0.97) !important;
+  }
+  .inv-card, .db-tool-card {
+    contain: layout style;
+  }
 }
 @media (max-width: 360px) {
   .tariff-price-row {
@@ -5688,31 +5699,31 @@ input:not(.db-tool-input-sm):focus, select:not(.db-tool-input-sm):focus, textare
     <div class="panel" id="panel-scripts">
       <div class="cia-tabs" style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 20px; align-items: center;">
         <button class="ctab active" id="ctab-iberdrola" onclick="switchCia('iberdrola')" style="display:inline-flex;align-items:center;gap:6px;height:44px;padding:4px 16px;border:1.5px solid #008B3C;background:rgba(0, 139, 60, 0.08);color:#008B3C;border-radius:10px;cursor:pointer;">
-          <img src="img-companias/iberdrola.png" onerror="handleLogoError(this, 'iberdrola')" alt="Iberdrola" style="height:28px;max-width:110px;object-fit:contain;display:block;">
+          <img loading="lazy" decoding="async" src="img-companias/iberdrola.png" onerror="handleLogoError(this, 'iberdrola')" alt="Iberdrola" style="height:28px;max-width:110px;object-fit:contain;display:block;">
         </button>
         <button class="ctab" id="ctab-iberdrola-cif" onclick="switchCia('iberdrola-cif')" style="display:inline-flex;align-items:center;gap:6px;height:44px;padding:4px 16px;border:1.5px solid transparent;background:transparent;color:var(--t2);border-radius:10px;cursor:pointer;">
-          <img src="img-companias/iberdrola.png" onerror="handleLogoError(this, 'iberdrola')" alt="Iberdrola" style="height:28px;max-width:110px;object-fit:contain;display:block;">
+          <img loading="lazy" decoding="async" src="img-companias/iberdrola.png" onerror="handleLogoError(this, 'iberdrola')" alt="Iberdrola" style="height:28px;max-width:110px;object-fit:contain;display:block;">
           <span style="font-weight: 800; font-size: 13px; color: var(--text);">(CIF)</span>
         </button>
         <button class="ctab" id="ctab-repsol" onclick="switchCia('repsol')" style="display:inline-flex;align-items:center;gap:6px;height:44px;padding:4px 16px;border:1.5px solid transparent;background:transparent;color:var(--t2);border-radius:10px;cursor:pointer;">
-          <img src="img-companias/repsol.svg" onerror="handleLogoError(this, 'repsol')" alt="Repsol" style="height:28px;max-width:110px;object-fit:contain;display:block;">
+          <img loading="lazy" decoding="async" src="img-companias/repsol.svg" onerror="handleLogoError(this, 'repsol')" alt="Repsol" style="height:28px;max-width:110px;object-fit:contain;display:block;">
         </button>
         <button class="ctab" id="ctab-repsol-cif" onclick="switchCia('repsol-cif')" style="display:inline-flex;align-items:center;gap:6px;height:44px;padding:4px 16px;border:1.5px solid transparent;background:transparent;color:var(--t2);border-radius:10px;cursor:pointer;">
-          <img src="img-companias/repsol.svg" onerror="handleLogoError(this, 'repsol')" alt="Repsol" style="height:28px;max-width:110px;object-fit:contain;display:block;">
+          <img loading="lazy" decoding="async" src="img-companias/repsol.svg" onerror="handleLogoError(this, 'repsol')" alt="Repsol" style="height:28px;max-width:110px;object-fit:contain;display:block;">
           <span style="font-weight: 800; font-size: 13px; color: var(--text);">(CIF)</span>
         </button>
         <button class="ctab" id="ctab-naturgy" onclick="switchCia('naturgy')" style="display:inline-flex;align-items:center;gap:6px;height:44px;padding:4px 16px;border:1.5px solid transparent;background:transparent;color:var(--t2);border-radius:10px;cursor:pointer;">
-          <img src="img-companias/naturgy.png" onerror="handleLogoError(this, 'naturgy')" alt="Naturgy" style="height:28px;max-width:110px;object-fit:contain;display:block;">
+          <img loading="lazy" decoding="async" src="img-companias/naturgy.png" onerror="handleLogoError(this, 'naturgy')" alt="Naturgy" style="height:28px;max-width:110px;object-fit:contain;display:block;">
         </button>
         <button class="ctab" id="ctab-naturgy-cif" onclick="switchCia('naturgy-cif')" style="display:inline-flex;align-items:center;gap:6px;height:44px;padding:4px 16px;border:1.5px solid transparent;background:transparent;color:var(--t2);border-radius:10px;cursor:pointer;">
-          <img src="img-companias/naturgy.png" onerror="handleLogoError(this, 'naturgy')" alt="Naturgy" style="height:28px;max-width:110px;object-fit:contain;display:block;">
+          <img loading="lazy" decoding="async" src="img-companias/naturgy.png" onerror="handleLogoError(this, 'naturgy')" alt="Naturgy" style="height:28px;max-width:110px;object-fit:contain;display:block;">
           <span style="font-weight: 800; font-size: 13px; color: var(--text);">(CIF)</span>
         </button>
         <button class="ctab" id="ctab-endesa" onclick="switchCia('endesa')" style="display:inline-flex;align-items:center;gap:6px;height:44px;padding:4px 16px;border:1.5px solid transparent;background:transparent;color:var(--t2);border-radius:10px;cursor:pointer;">
-          <img src="img-companias/endesa.png" onerror="handleLogoError(this, 'endesa')" alt="Endesa" style="height:28px;max-width:110px;object-fit:contain;display:block;">
+          <img loading="lazy" decoding="async" src="img-companias/endesa.png" onerror="handleLogoError(this, 'endesa')" alt="Endesa" style="height:28px;max-width:110px;object-fit:contain;display:block;">
         </button>
         <button class="ctab" id="ctab-gana" onclick="switchCia('gana')" style="display:inline-flex;align-items:center;gap:6px;height:44px;padding:4px 16px;border:1.5px solid transparent;background:transparent;color:var(--t2);border-radius:10px;cursor:pointer;">
-          <img src="img-companias/gana.png" onerror="handleLogoError(this, 'gana')" alt="Gana Energia" style="height:28px;max-width:110px;object-fit:contain;display:block;">
+          <img loading="lazy" decoding="async" src="img-companias/gana.png" onerror="handleLogoError(this, 'gana')" alt="Gana Energia" style="height:28px;max-width:110px;object-fit:contain;display:block;">
         </button>
       </div>
 
@@ -6498,27 +6509,27 @@ input:not(.db-tool-input-sm):focus, select:not(.db-tool-input-sm):focus, textare
             <div class="comp-form-grid">
               <div class="fgrp" style="grid-column: span 2;">
                 <label>Nombre del cliente</label>
-                <input type="text" id="f-cliente-nombre" placeholder="Ej. Juan Perez" autocomplete="off" oninput="calcComp()">
+                <input type="text" id="f-cliente-nombre" placeholder="Ej. Juan Perez" autocomplete="off" oninput="scheduleSaveCompDraft()">
               </div>
 
               <div class="fsec">Periodo</div>
-              <div class="fgrp"><label>Dias facturados</label><input type="number" id="f-dias" placeholder="30" autocomplete="off" value="" min="1" max="90" oninput="calcComp()"></div>
-              <div class="fgrp"><label>IVA</label><select id="f-iva" onchange="calcComp()" oninput="calcComp()"><option value="0.03">3%</option><option value="0.10">10%</option><option value="0.21" selected>21%</option></select></div>
+              <div class="fgrp"><label>Dias facturados</label><input type="number" id="f-dias" placeholder="30" autocomplete="off" value="" min="1" max="90" oninput="scheduleCalcComp()"></div>
+              <div class="fgrp"><label>IVA</label><select id="f-iva" onchange="calcComp()"><option value="0.03">3%</option><option value="0.10">10%</option><option value="0.21" selected>21%</option></select></div>
               
               <div class="fsec luz-grp">Potencia contratada</div>
-              <div class="fgrp luz-grp"><label>P1 (kW)</label><input type="number" id="f-pot1" placeholder="4.6" autocomplete="off" value="" step="0.001" oninput="calcComp()"></div>
-              <div class="fgrp luz-grp"><label>P2 (kW)</label><input type="number" id="f-pot2" placeholder="4.6" autocomplete="off" value="" step="0.001" oninput="calcComp()"></div>
+              <div class="fgrp luz-grp"><label>P1 (kW)</label><input type="number" id="f-pot1" placeholder="4.6" autocomplete="off" value="" step="0.001" oninput="scheduleCalcComp()"></div>
+              <div class="fgrp luz-grp"><label>P2 (kW)</label><input type="number" id="f-pot2" placeholder="4.6" autocomplete="off" value="" step="0.001" oninput="scheduleCalcComp()"></div>
               
               <div class="fsec luz-grp">Consumo energia</div>
-              <div class="fgrp luz-grp"><label>Luz P1 (kWh)</label><input type="number" id="f-kwh1" placeholder="414" autocomplete="off" value="" oninput="calcComp()"></div>
-              <div class="fgrp luz-grp"><label>Luz P2 (kWh) <span style="font-weight:400;color:var(--t3)">opcional</span></label><input type="number" id="f-kwh2" placeholder="0" autocomplete="off" value="" oninput="calcComp()"></div>
-              <div class="fgrp luz-grp"><label>Luz P3 (kWh) <span style="font-weight:400;color:var(--t3)">opcional</span></label><input type="number" id="f-kwh3" placeholder="0" autocomplete="off" value="" oninput="calcComp()"></div>
+              <div class="fgrp luz-grp"><label>Luz P1 (kWh)</label><input type="number" id="f-kwh1" placeholder="414" autocomplete="off" value="" oninput="scheduleCalcComp()"></div>
+              <div class="fgrp luz-grp"><label>Luz P2 (kWh) <span style="font-weight:400;color:var(--t3)">opcional</span></label><input type="number" id="f-kwh2" placeholder="0" autocomplete="off" value="" oninput="scheduleCalcComp()"></div>
+              <div class="fgrp luz-grp"><label>Luz P3 (kWh) <span style="font-weight:400;color:var(--t3)">opcional</span></label><input type="number" id="f-kwh3" placeholder="0" autocomplete="off" value="" oninput="scheduleCalcComp()"></div>
               
-              <div class="fgrp luz-grp"><label>Excedentes (kWh) <span style="font-weight:400;color:var(--t3)">opcional</span></label><input type="number" id="f-excedente" placeholder="0" autocomplete="off" value="" min="0" oninput="calcComp()"></div>
-              <div class="fgrp luz-grp"><label>Batería Virtual <span style="font-weight:400;color:var(--t3)">opcional</span></label><input type="number" id="f-bateria-virtual" placeholder="0.00" autocomplete="off" value="" min="0" step="0.01" oninput="calcComp()"></div>
-              <div class="fgrp luz-grp"><label>Alquiler de equipos (€)</label><input type="number" id="f-alquiler" placeholder="0.85" autocomplete="off" value="0.85" step="0.01" oninput="calcComp()"></div>
+              <div class="fgrp luz-grp"><label>Excedentes (kWh) <span style="font-weight:400;color:var(--t3)">opcional</span></label><input type="number" id="f-excedente" placeholder="0" autocomplete="off" value="" min="0" oninput="scheduleCalcComp()"></div>
+              <div class="fgrp luz-grp"><label>Batería Virtual <span style="font-weight:400;color:var(--t3)">opcional</span></label><input type="number" id="f-bateria-virtual" placeholder="0.00" autocomplete="off" value="" min="0" step="0.01" oninput="scheduleCalcComp()"></div>
+              <div class="fgrp luz-grp"><label>Alquiler de equipos (€)</label><input type="number" id="f-alquiler" placeholder="0.85" autocomplete="off" value="0.85" step="0.01" oninput="scheduleCalcComp()"></div>
               
-              <div class="fgrp gas-grp hidden-grp"><label>Gas (kWh)</label><input type="number" id="f-gas" placeholder="0" autocomplete="off" value="" oninput="calcComp()"></div>
+              <div class="fgrp gas-grp hidden-grp"><label>Gas (kWh)</label><input type="number" id="f-gas" placeholder="0" autocomplete="off" value="" oninput="scheduleCalcComp()"></div>
               <div class="fgrp gas-grp hidden-grp">
                 <label>Segmento de Gas</label>
                 <select id="f-gas-segmento" onchange="calcComp()">
@@ -6530,14 +6541,14 @@ input:not(.db-tool-input-sm):focus, select:not(.db-tool-input-sm):focus, textare
               </div>
               
               <div class="fsec">Facturacion actual</div>
-              <div class="fgrp"><label>Factura actual cliente (€ con IVA)</label><input type="number" id="f-actual" placeholder="138.41" autocomplete="off" value="" step="0.01" oninput="calcComp()"></div>
+              <div class="fgrp"><label>Factura actual cliente (€ con IVA)</label><input type="number" id="f-actual" placeholder="138.41" autocomplete="off" value="" step="0.01" oninput="scheduleCalcComp()"></div>
               <div class="fgrp fgrp-checkbox">
                 <input type="checkbox" id="f-sva" onchange="calcComp()" checked style="width:20px;height:20px;cursor:pointer">
                 <label for="f-sva" style="margin-bottom:0;cursor:pointer;font-weight:600">Activar SVA (Mantenimientos)</label>
               </div>
               <div class="fgrp" style="grid-column: span 2; margin-top: 4px;">
                 <label>Nombre del asesor <span style="font-weight:400;color:var(--t3)">opcional</span></label>
-                <input type="text" id="f-asesor-nombre" placeholder="Si se deja en blanco se usara tu nombre" autocomplete="off" oninput="calcComp()" style="width: 100%;">
+                <input type="text" id="f-asesor-nombre" placeholder="Si se deja en blanco se usara tu nombre" autocomplete="off" oninput="scheduleSaveCompDraft()" style="width: 100%;">
               </div>
               
               <div class="fgrp" style="grid-column: span 2; margin-top: 10px; display: flex; justify-content: flex-end;">
@@ -7753,14 +7764,14 @@ input:not(.db-tool-input-sm):focus, select:not(.db-tool-input-sm):focus, textare
             </div>
 
             <div style="position: relative; display: inline-block;">
-              <input type="text" id="input-search-login-logs" placeholder="Buscar agente, IP, dispositivo, fecha..." oninput="filterLoginLogs()" style="padding: 8px 14px 8px 36px !important; border: 1.5px solid var(--border); border-radius: var(--rs); font-size: 13px; width: 250px; outline: none; background: var(--surface); color: var(--text); transition: all 0.2s; box-shadow: 0 1px 2px rgba(0,0,0,0.01);" onfocus="this.style.borderColor='var(--blue)'" onblur="this.style.borderColor='var(--border)'" />
+              <input type="text" id="input-search-login-logs" placeholder="Buscar agente, IP, dispositivo, fecha..." oninput="scheduleFilterLoginLogs()" style="padding: 8px 14px 8px 36px !important; border: 1.5px solid var(--border); border-radius: var(--rs); font-size: 13px; width: 250px; outline: none; background: var(--surface); color: var(--text); transition: all 0.2s; box-shadow: 0 1px 2px rgba(0,0,0,0.01);" onfocus="this.style.borderColor='var(--blue)'" onblur="this.style.borderColor='var(--border)'" />
               <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--t3); pointer-events: none;"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
             </div>
             <button id="btn-toggle-ips-visibility" onclick="toggleIpVisibility()" style="background: var(--surface); color: var(--text); border: 1.5px solid var(--border); padding: 8px 14px; border-radius: var(--rs); font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; font-size: 13px; transition: all 0.2s;" title="Mostrar u ocultar las direcciones IP completas">
               <svg id="icon-eye-ips" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
               <span id="text-toggle-ips">Mostrar IPs completas</span>
             </button>
-            <button onclick="loadLoginLogs()" style="background: var(--border); color: var(--text); border: 1.5px solid var(--border); padding: 8px 16px; border-radius: var(--rs); font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; font-size: 13px; transition: all 0.2s;">
+            <button onclick="loadLoginLogs(true)" style="background: var(--border); color: var(--text); border: 1.5px solid var(--border); padding: 8px 16px; border-radius: var(--rs); font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; font-size: 13px; transition: all 0.2s;">
               <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
               Actualizar Registro
             </button>
@@ -7999,7 +8010,7 @@ input:not(.db-tool-input-sm):focus, select:not(.db-tool-input-sm):focus, textare
             </div>
             <div>
               <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
-                <img src="img-companias/iberdrola.png" alt="Iberdrola" style="height: 24px; max-width: 95px; object-fit: contain;">
+                <img loading="lazy" decoding="async" src="img-companias/iberdrola.png" alt="Iberdrola" style="height: 24px; max-width: 95px; object-fit: contain;">
                 <h3 class="promo-section-title" style="color: #008B3C;">Iberdrola — Promociones y Tarjetas de Supermercado</h3>
               </div>
               <div class="promo-section-subtitle">Tarjetas regalo físicas o electrónicas para compras en grandes superficies, exclusivas para contrataciones con Iberdrola.</div>
@@ -8050,7 +8061,7 @@ input:not(.db-tool-input-sm):focus, select:not(.db-tool-input-sm):focus, textare
               </div>
               <div>
                 <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
-                  <img src="img-companias/naturgy.png" alt="Naturgy" style="height: 22px; max-width: 85px; object-fit: contain;">
+                  <img loading="lazy" decoding="async" src="img-companias/naturgy.png" alt="Naturgy" style="height: 22px; max-width: 85px; object-fit: contain;">
                   <span style="font-weight: 900; color: #002d72; font-size: 16px;">&amp; Moeve gow</span>
                   <h3 class="promo-section-title" style="color: #00a3e0;">Naturgy — Promoción Carburante Moeve gow (Ahorro de 15 a 35 cts./litro)</h3>
                 </div>
@@ -8064,7 +8075,7 @@ input:not(.db-tool-input-sm):focus, select:not(.db-tool-input-sm):focus, textare
             <div class="promo-card-header" style="background: linear-gradient(to right, rgba(0,163,224,0.06), transparent);">
               <div style="display: flex; align-items: center; gap: 10px;">
                 <div style="display: flex; align-items: center; gap: 6px;">
-                  <img src="img-companias/naturgy.png" alt="Naturgy" style="height: 22px; max-width: 80px; object-fit: contain;">
+                  <img loading="lazy" decoding="async" src="img-companias/naturgy.png" alt="Naturgy" style="height: 22px; max-width: 80px; object-fit: contain;">
                   <span style="font-weight: 900; color: #002d72; font-size: 15px;">&amp; Moeve gow</span>
                 </div>
                 <div>
@@ -8193,7 +8204,7 @@ input:not(.db-tool-input-sm):focus, select:not(.db-tool-input-sm):focus, textare
               <!-- Miniatura y Botón -->
               <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border);">
                 <div onclick="openServiceDocumentModal('img-companias/promocion-naturgy-moeve-gow.jpg', 'Promoción Naturgy & Moeve gow — Ahorra de 15 a 35 cts./l')" style="cursor: pointer; display: flex; align-items: center; gap: 10px; background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 5px 10px; transition: border-color 0.15s;" onmouseover="this.style.borderColor='#00a3e0'" onmouseout="this.style.borderColor='var(--border)'">
-                  <img src="img-companias/promocion-naturgy-moeve-gow.jpg" alt="Cartel Naturgy Moeve" style="width: 48px; height: 34px; object-fit: cover; border-radius: 3px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
+                  <img loading="lazy" decoding="async" width="48" height="34" src="img-companias/promocion-naturgy-moeve-gow.jpg" alt="Cartel Naturgy Moeve" style="width: 48px; height: 34px; object-fit: cover; border-radius: 3px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
                   <span style="font-size: 11.5px; font-weight: 700; color: var(--t2);">Ver miniatura</span>
                 </div>
                 <button type="button" onclick="openServiceDocumentModal('img-companias/promocion-naturgy-moeve-gow.jpg', 'Promoción Naturgy & Moeve gow — Ahorra de 15 a 35 cts./l')" style="display: inline-flex; align-items: center; gap: 6px; background: #00a3e0; color: #fff; border: none; border-radius: 7px; padding: 8px 14px; font-size: 12.5px; font-weight: 800; cursor: pointer; transition: background 0.15s; box-shadow: 0 2px 6px rgba(0,163,224,0.25);" onmouseover="this.style.background='#0284c7'" onmouseout="this.style.background='#00a3e0'">
@@ -8214,7 +8225,7 @@ input:not(.db-tool-input-sm):focus, select:not(.db-tool-input-sm):focus, textare
               </div>
               <div>
                 <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
-                  <img src="img-companias/repsol.svg" alt="Repsol" style="height: 24px; max-width: 95px; object-fit: contain;">
+                  <img loading="lazy" decoding="async" src="img-companias/repsol.svg" alt="Repsol" style="height: 24px; max-width: 95px; object-fit: contain;">
                   <h3 class="promo-section-title" style="color: #FF5000;">Repsol — Promoción Oficial Waylet (Hasta 100 € en Saldo)</h3>
                 </div>
                 <div class="promo-section-subtitle">Campañas oficiales de captación con saldo Waylet para facturas y repostajes + descuentos continuos en combustible. Válida hasta el 30 de noviembre de 2026.</div>
@@ -8226,7 +8237,7 @@ input:not(.db-tool-input-sm):focus, select:not(.db-tool-input-sm):focus, textare
           <div class="promo-card" style="border-top: 4px solid #FF5000;">
             <div class="promo-card-header" style="background: linear-gradient(to right, rgba(255,80,0,0.06), transparent);">
               <div style="display: flex; align-items: center; gap: 10px;">
-                <img src="img-companias/repsol.svg" alt="Repsol" style="height: 24px; max-width: 90px; object-fit: contain;">
+                <img loading="lazy" decoding="async" src="img-companias/repsol.svg" alt="Repsol" style="height: 24px; max-width: 90px; object-fit: contain;">
                 <div>
                   <h4 style="margin: 0; font-size: 16px; font-weight: 800; color: var(--text);">Repsol — Tu energía, con ventajas</h4>
                   <div style="font-size: 12px; color: var(--t2); font-weight: 600;">Contrata luz y/o gas y consigue hasta 100 € en saldo Waylet</div>
@@ -8319,7 +8330,7 @@ input:not(.db-tool-input-sm):focus, select:not(.db-tool-input-sm):focus, textare
               <!-- Miniatura y Botón -->
               <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto; padding-top: 10px; border-top: 1px solid var(--border);">
                 <div onclick="openServiceDocumentModal('img-companias/promocion-repsol-waylet-100.jpg', 'Promoción Repsol — Hasta 100€ en Saldo Waylet')" style="cursor: pointer; display: flex; align-items: center; gap: 10px; background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 5px 10px; transition: border-color 0.15s;" onmouseover="this.style.borderColor='#FF5000'" onmouseout="this.style.borderColor='var(--border)'">
-                  <img src="img-companias/promocion-repsol-waylet-100.jpg" alt="Cartel Repsol Waylet" style="width: 32px; height: 42px; object-fit: cover; border-radius: 3px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
+                  <img loading="lazy" decoding="async" width="32" height="42" src="img-companias/promocion-repsol-waylet-100.jpg" alt="Cartel Repsol Waylet" style="width: 32px; height: 42px; object-fit: cover; border-radius: 3px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
                   <span style="font-size: 11.5px; font-weight: 700; color: var(--t2);">Ver miniatura</span>
                 </div>
                 <button type="button" onclick="openServiceDocumentModal('img-companias/promocion-repsol-waylet-100.jpg', 'Promoción Repsol — Hasta 100€ en Saldo Waylet')" style="display: inline-flex; align-items: center; gap: 6px; background: #FF5000; color: #fff; border: none; border-radius: 7px; padding: 8px 14px; font-size: 12.5px; font-weight: 800; cursor: pointer; transition: background 0.15s; box-shadow: 0 2px 6px rgba(255,80,0,0.25);" onmouseover="this.style.background='#e04600'" onmouseout="this.style.background='#FF5000'">
@@ -8913,7 +8924,7 @@ input:not(.db-tool-input-sm):focus, select:not(.db-tool-input-sm):focus, textare
           </div>
         </div>
         <div style="flex: 1; height: 100%; border-radius: var(--r); overflow: hidden; box-shadow: var(--shadow-sm); border: 1px solid var(--border);">
-          <iframe src="https://script.google.com/macros/s/AKfycbzY2EB-cS_DciqXZ4Rfphu1sbyVs4SzVvEVKmkjeaKPoGXDD6UYc-31lNv2K0ti6Bf_eg/exec" style="width: 100%; height: 100%; border: none;" allow="autoplay"></iframe>
+          <iframe id="ranking-fallback-iframe" data-src="https://script.google.com/macros/s/AKfycbzY2EB-cS_DciqXZ4Rfphu1sbyVs4SzVvEVKmkjeaKPoGXDD6UYc-31lNv2K0ti6Bf_eg/exec" src="about:blank" loading="lazy" style="width: 100%; height: 100%; border: none;" allow="autoplay"></iframe>
         </div>
       </div>
     </div>
@@ -10352,10 +10363,9 @@ let controlCalMonth = new Date().getMonth();
 
 function initControlVacaciones() {
   controlCalMonth = new Date().getMonth();
+  renderControlVacationsTimeline();
   if (typeof fetchAllVacationsFromCloud === 'function') {
     fetchAllVacationsFromCloud();
-  } else {
-    renderControlVacationsTimeline();
   }
 }
 
@@ -11122,6 +11132,49 @@ function checkAndTrackRankingChanges(newData) {
   return false;
 }
 
+// ── CARGA BAJO DEMANDA DE LIBRERÍAS PESADAS (PDF / CAPTURA) ──
+const _externalScriptPromises = new Map();
+function loadExternalScriptOnce(src, globalCheck) {
+  if (typeof globalCheck === 'function' && globalCheck()) {
+    return Promise.resolve(true);
+  }
+  if (_externalScriptPromises.has(src)) {
+    return _externalScriptPromises.get(src);
+  }
+  const p = new Promise((resolve, reject) => {
+    const existing = document.querySelector(`script[src="${src}"]`);
+    if (existing && typeof globalCheck === 'function' && globalCheck()) {
+      resolve(true);
+      return;
+    }
+    const script = document.createElement('script');
+    script.src = src;
+    script.async = true;
+    script.onload = () => resolve(true);
+    script.onerror = (err) => {
+      _externalScriptPromises.delete(src);
+      reject(err);
+    };
+    document.head.appendChild(script);
+  });
+  _externalScriptPromises.set(src, p);
+  return p;
+}
+
+function ensureHtml2PdfLoaded() {
+  return loadExternalScriptOnce(
+    'https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js',
+    () => typeof html2pdf !== 'undefined'
+  );
+}
+
+function ensureHtml2CanvasLoaded() {
+  return loadExternalScriptOnce(
+    'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js',
+    () => typeof html2canvas !== 'undefined'
+  );
+}
+
 // Helper to fetch Ranking with server verification (Edge Vercel Proxy with Supabase Auth Bearer token)
 async function fetchGoogleScript(targetUrl, timeoutMs = 15000, forceFresh = false) {
   const timestamp = Date.now();
@@ -11177,6 +11230,8 @@ async function fetchGoogleScript(targetUrl, timeoutMs = 15000, forceFresh = fals
 }
 
 let rankingInFlightPromise = null;
+let lastRankingFetchAt = 0;
+let rankingNeedsRender = false;
 
 // Contrato único de datos de ranking: compatible tanto con propiedades de objeto (.nombre, .puntos)
 // como con índices de desestructuración de array [nombre, puntos, objetivo, pendientes]
@@ -11234,12 +11289,18 @@ async function loadNativeRanking(isUserAction = false) {
   if (iframeContainer) iframeContainer.style.display = 'none';
 
   // 1. CARGA INMEDIATA DESDE CACHÉ (0ms de latencia, evita pantalla en blanco o spinner molesto)
+  const isRankingPanelActive = !!document.getElementById('panel-ranking')?.classList.contains('active');
   if (!rawRankingData || rawRankingData.length === 0) {
     const cached = getCachedRankingData();
     if (cached && cached.length > 0) {
       rawRankingData = cached;
-      renderNativeRanking(rawRankingData);
-    } else {
+      if (isRankingPanelActive) {
+        renderNativeRanking(rawRankingData);
+        rankingNeedsRender = false;
+      } else {
+        rankingNeedsRender = true;
+      }
+    } else if (isRankingPanelActive) {
       // Solo si es la primera vez que se entra en la vida de este navegador y no hay caché previa
       if (podiumContainer) podiumContainer.innerHTML = '';
       if (listContainer) {
@@ -11249,6 +11310,14 @@ async function loadNativeRanking(isUserAction = false) {
         </div>`;
       }
     }
+  } else if (isRankingPanelActive && rankingNeedsRender) {
+    renderNativeRanking(rawRankingData);
+    rankingNeedsRender = false;
+  }
+
+  // 1b. TTL de 30s para navegaciones automáticas (el botón Actualizar con isUserAction=true siempre refresca)
+  if (!isUserAction && rawRankingData && rawRankingData.length > 0 && (Date.now() - lastRankingFetchAt) < 30000) {
+    return rawRankingData;
   }
 
   // 2. Deduplicación: si ya hay una solicitud en vuelo, reutilizar la promesa
@@ -11275,6 +11344,7 @@ async function loadNativeRanking(isUserAction = false) {
         const validRows = dataList.map((r, idx) => normalizeRankingRow(r, idx)).filter(r => r && r[0]);
         if (validRows.length > 0) {
           rawRankingData = validRows;
+          lastRankingFetchAt = Date.now();
           localStorage.setItem('renosur_ranking_raw_cache', JSON.stringify(rawRankingData));
           localStorage.setItem('ranking_connected', 'true');
           checkAndTrackRankingChanges(rawRankingData);
@@ -11292,7 +11362,12 @@ async function loadNativeRanking(isUserAction = false) {
             liveDot.style.background = "#10b981";
           }
 
-          renderNativeRanking(rawRankingData);
+          if (document.getElementById('panel-ranking')?.classList.contains('active')) {
+            renderNativeRanking(rawRankingData);
+            rankingNeedsRender = false;
+          } else {
+            rankingNeedsRender = true;
+          }
 
           if (refreshBtn && isUserAction) {
             if (refreshText) refreshText.textContent = "¡Actualizado!";
@@ -11875,7 +11950,12 @@ async function copyShiftReport() {
   document.body.appendChild(reportDiv);
   
   if (typeof html2canvas === 'undefined') {
-    alert("La libreria de captura de pantalla todavia se esta cargando. Por favor, reintenta en un segundo.");
+    try {
+      await ensureHtml2CanvasLoaded();
+    } catch (_) {}
+  }
+  if (typeof html2canvas === 'undefined') {
+    alert("No se pudo cargar la librería de captura de pantalla. Comprueba tu conexión y reintenta.");
     document.body.removeChild(reportDiv);
     return;
   }
@@ -11926,11 +12006,24 @@ async function copyShiftReport() {
   }
 }
 
+let rankingFilterDebounceTimer = null;
+function scheduleFilterRankingList() {
+  if (rankingFilterDebounceTimer) clearTimeout(rankingFilterDebounceTimer);
+  rankingFilterDebounceTimer = setTimeout(() => {
+    rankingFilterDebounceTimer = null;
+    filterRankingList();
+  }, 90);
+}
+
 function filterRankingList() {
+  if (rankingFilterDebounceTimer) {
+    clearTimeout(rankingFilterDebounceTimer);
+    rankingFilterDebounceTimer = null;
+  }
   const input = document.getElementById('ranking-search-input');
   const query = input ? input.value.toLowerCase().trim() : '';
   
-  let filtered = [...rawRankingData];
+  let filtered = rawRankingData.slice();
   
   if (query) {
     filtered = filtered.filter(row => row[0].toLowerCase().includes(query));
@@ -11945,6 +12038,17 @@ function filterRankingList() {
   }
   
   renderNativeRanking(filtered);
+}
+
+function hydrateRankingFallbackIframeIfVisible() {
+  const panelRanking = document.getElementById('panel-ranking');
+  const iframeContainer = document.getElementById('ranking-iframe-container');
+  if (!panelRanking || !panelRanking.classList.contains('active')) return;
+  if (!iframeContainer || iframeContainer.style.display === 'none') return;
+  const ifr = document.getElementById('ranking-fallback-iframe');
+  if (ifr && ifr.dataset && ifr.dataset.src && ifr.getAttribute('src') !== ifr.dataset.src) {
+    ifr.src = ifr.dataset.src;
+  }
 }
 
 function toggleTargetFilter() {
@@ -11973,6 +12077,7 @@ function switchRankingView(view) {
   } else {
     if (nativeContainer) nativeContainer.style.display = 'none';
     if (iframeContainer) iframeContainer.style.display = 'flex';
+    hydrateRankingFallbackIframeIfVisible();
   }
 }
 
@@ -12231,21 +12336,39 @@ function renderTelefonos() {
   }
 }
 
-function renderDistributorsRows() {
-  const query = document.getElementById('dist-search-input') ? document.getElementById('dist-search-input').value.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "") : '';
+let _distNormalizedReady = false;
+let _lastDistQuery = null;
+let _distFilterDebounceTimer = null;
+
+function ensureDistributorsNormalized() {
+  if (_distNormalizedReady) return;
+  const norm = s => String(s || '').toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  DISTRIBUIDORAS_LUZ.forEach(d => {
+    d._search = `${norm(d.name)}|${String(d.cups || '').toLowerCase()}|${norm(d.provincias)}`;
+  });
+  DISTRIBUIDORAS_GAS.forEach(d => {
+    d._search = `${norm(d.name)}|${String(d.cups || '').toLowerCase()}|${norm(d.provincias)}`;
+  });
+  _distNormalizedReady = true;
+}
+
+function renderDistributorsRows(force = false) {
+  ensureDistributorsNormalized();
+  const inputEl = document.getElementById('dist-search-input');
+  const query = inputEl ? inputEl.value.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim() : '';
+  const luzTbody = document.getElementById('dist-luz-tbody');
+  const gasTbody = document.getElementById('dist-gas-tbody');
+  if (!luzTbody || !gasTbody) return;
+
+  if (!force && query === _lastDistQuery && luzTbody.childElementCount > 0 && gasTbody.childElementCount > 0) {
+    return;
+  }
+  _lastDistQuery = query;
+
+  const luzFiltered = query ? DISTRIBUIDORAS_LUZ.filter(d => d._search.includes(query)) : DISTRIBUIDORAS_LUZ;
+  const gasFiltered = query ? DISTRIBUIDORAS_GAS.filter(d => d._search.includes(query)) : DISTRIBUIDORAS_GAS;
   
-  const filterFn = d => {
-    if (!query) return true;
-    const nameMatch = d.name.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").includes(query);
-    const cupsMatch = d.cups.toLowerCase().includes(query);
-    const provMatch = d.provincias.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").includes(query);
-    return nameMatch || cupsMatch || provMatch;
-  };
-  
-  const luzFiltered = DISTRIBUIDORAS_LUZ.filter(filterFn);
-  const gasFiltered = DISTRIBUIDORAS_GAS.filter(filterFn);
-  
-  document.getElementById('dist-luz-tbody').innerHTML = luzFiltered.length > 0 ? luzFiltered.map(d => `
+  luzTbody.innerHTML = luzFiltered.length > 0 ? luzFiltered.map(d => `
     <tr>
       <td><strong>${d.name}</strong></td>
       <td><span class="badge-dh" style="background:#e0f2fe;color:#0369a1;font-weight:700;">${d.cups}</span></td>
@@ -12260,7 +12383,7 @@ function renderDistributorsRows() {
     </tr>
   `).join('') : `<tr><td colspan="5" style="text-align:center;color:var(--t3);padding:20px;">No se encontraron distribuidoras de luz</td></tr>`;
 
-  document.getElementById('dist-gas-tbody').innerHTML = gasFiltered.length > 0 ? gasFiltered.map(d => `
+  gasTbody.innerHTML = gasFiltered.length > 0 ? gasFiltered.map(d => `
     <tr>
       <td><strong>${d.name}</strong></td>
       <td><span class="badge-dh" style="background:#ffedd5;color:#c2410c;font-weight:700;">${d.cups}</span></td>
@@ -12282,7 +12405,11 @@ function switchTelefonosTab(tab) {
 }
 
 function filterDistribuidoras() {
-  renderDistributorsRows();
+  if (_distFilterDebounceTimer) clearTimeout(_distFilterDebounceTimer);
+  _distFilterDebounceTimer = setTimeout(() => {
+    _distFilterDebounceTimer = null;
+    renderDistributorsRows();
+  }, 90);
 }
 
 // ── NAV ──
@@ -12341,19 +12468,29 @@ function showPanel(id, btn){
     iconEl.style.color=p.color;
     iconEl.innerHTML=p.icon;
   }
+  if(id==='scripts') {
+    if (typeof ensureScriptsAgentPlaceholders === 'function') ensureScriptsAgentPlaceholders();
+  }
   if(id==='comparativa') showCompClientSelector(false);
   if(id==='condiciones') showCondClientSelector();
   if(id==='archivos') renderAdmin();
   if(id==='calendario') {
     renderCalendar();
+    if (typeof renderVacationList === 'function') renderVacationList();
     const isGerente = (AGENT_ROLES[currentAgentDni] || 'comercial') === 'gerente';
     if (isGerente && typeof fetchAllVacationsFromCloud === 'function') {
       fetchAllVacationsFromCloud().then(() => {
-        renderCalendar();
+        if (document.getElementById('panel-calendario')?.classList.contains('active')) {
+          renderCalendar();
+          if (typeof renderVacationList === 'function') renderVacationList();
+        }
       });
     }
   }
-  if(id==='ranking') loadNativeRanking();
+  if(id==='ranking') {
+    hydrateRankingFallbackIframeIfVisible();
+    loadNativeRanking();
+  }
   if(id==='telefonos') renderTelefonos();
   if(id==='agenda') {
     renderAgenda();
@@ -12425,6 +12562,7 @@ function switchCia(id){
 // ── CONDICIONES Y TARIFAS ──
 let currentTarifasTab = 'luz';
 let condClientType = null; // null (selector) | 'residencial' | 'cif'
+let condRenderState = { modality: null, repsolQuotaFull: null, rendered: { luz: false, gas: false } };
 
 function getClientTypeLabel(type) {
   return type === 'cif' ? 'CIFs/Pymes' : 'Residencial';
@@ -12511,6 +12649,12 @@ function setTarifasTab(tab) {
     tab = 'luz';
   }
   currentTarifasTab = tab;
+
+  // Renderizado diferido bajo demanda: construir la pestaña solo la primera vez que se abre
+  if (condClientType && (!condRenderState.rendered[tab] || !document.getElementById('cond-tab-' + tab))) {
+    renderCondiciones(false);
+    return;
+  }
   
   const btnLuz = document.getElementById('cond-btn-luz');
   const btnGas = document.getElementById('cond-btn-gas');
@@ -12536,7 +12680,7 @@ function setTarifasTab(tab) {
   }
 }
 
-function renderCondiciones(){
+function renderCondiciones(force = false){
   if (!condClientType) {
     showCondClientSelector();
     return;
@@ -12544,6 +12688,32 @@ function renderCondiciones(){
   const activeModality = condClientType === 'cif' ? 'cif' : 'residencial';
   const modalityLabel = getClientTypeLabel(activeModality);
   const repsolQuotaFull = isRepsolQuotaFull();
+  const activeTab = (activeModality === 'cif') ? 'luz' : (currentTarifasTab === 'gas' ? 'gas' : 'luz');
+  currentTarifasTab = activeTab;
+
+  const renderEl = document.getElementById('cond-render');
+  if (!renderEl) return;
+
+  const needsShellReset = force
+    || condRenderState.modality !== activeModality
+    || condRenderState.repsolQuotaFull !== repsolQuotaFull
+    || !document.getElementById('cond-tab-luz')
+    || !document.getElementById('cond-tab-gas');
+
+  if (needsShellReset) {
+    renderEl.innerHTML = `<div id="cond-tab-luz" class="cond-tab-content" style="display:${activeTab === 'luz' ? 'block' : 'none'};"></div><div id="cond-tab-gas" class="cond-tab-content" style="display:${activeTab === 'gas' ? 'block' : 'none'};"></div>`;
+    condRenderState = {
+      modality: activeModality,
+      repsolQuotaFull,
+      rendered: { luz: false, gas: false }
+    };
+  }
+
+  const tabLuzEl = document.getElementById('cond-tab-luz');
+  const tabGasEl = document.getElementById('cond-tab-gas');
+  if (tabLuzEl) tabLuzEl.style.display = activeTab === 'luz' ? 'block' : 'none';
+  if (tabGasEl) tabGasEl.style.display = activeTab === 'gas' ? 'block' : 'none';
+
   const cias=['iberdrola','repsol','naturgy','endesa','gana'];
   const serviceFilesLuz = {
     'iberdrola': 'ServiciosCompanias/SERVICIOS MANTENIMIENTO IBERDROLA/PACK IBERDROLA HOGAR.pdf',
@@ -12568,8 +12738,9 @@ function renderCondiciones(){
     return Math.abs(na - nb) < 1e-9;
   };
 
-  // ── PESTAÑA: TARIFAS DE LUZ ──
-  let htmlLuz = `<div id="cond-tab-luz" class="cond-tab-content" style="display:${currentTarifasTab === 'luz' ? 'block' : 'none'};">
+  // ── PESTAÑA: TARIFAS DE LUZ (renderizado diferido solo si está activa y pendiente) ──
+  if (activeTab === 'luz' && !condRenderState.rendered.luz && tabLuzEl) {
+  let htmlLuz = `
     <h2 class="cond-sec-title" style="margin-top:4px;">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom:-2px"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
       Tarifas de Luz — ${modalityLabel}
@@ -12612,7 +12783,7 @@ function renderCondiciones(){
 
     htmlLuz += `<div class="cond-cia-block">
       <div class="cond-cia-hdr" style="display:flex;align-items:center;gap:14px;margin-bottom:14px;flex-wrap:wrap;min-height:42px;">
-        <img src="${getCompanyLogoUrl(id)}" onerror="handleLogoError(this, '${id}')" alt="${r.name}" style="height:36px;max-width:160px;object-fit:contain;display:block;">
+        <img loading="lazy" decoding="async" src="${getCompanyLogoUrl(id)}" onerror="handleLogoError(this, '${id}')" alt="${r.name}" style="height:36px;max-width:160px;object-fit:contain;display:block;">
         <div style="font-size:11px;color:#d97706;font-weight:700;background:rgba(217,119,6,0.08);padding:3px 8px;border-radius:6px;border:1px solid rgba(217,119,6,0.18);white-space:nowrap;">
           Retrocomisión: ${retrocomision}
         </div>
@@ -12835,10 +13006,14 @@ function renderCondiciones(){
     </div>`;
   });
 
-  htmlLuz += `</div></div>`;
+  htmlLuz += `</div>`;
+  tabLuzEl.innerHTML = htmlLuz;
+  condRenderState.rendered.luz = true;
+  }
 
-  // ── PESTAÑA: TARIFAS DE GAS ──
-  let htmlGas = `<div id="cond-tab-gas" class="cond-tab-content" style="display:${currentTarifasTab === 'gas' ? 'block' : 'none'};">
+  // ── PESTAÑA: TARIFAS DE GAS (renderizado diferido solo si está activa y pendiente) ──
+  if (activeTab === 'gas' && !condRenderState.rendered.gas && tabGasEl) {
+  let htmlGas = `
     <h2 class="cond-sec-title" style="margin-top:4px;">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--orange)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom:-2px"><path d="M12 2c-4 4-5 7.5-5 10a5 5 0 0 0 10 0c0-2.5-1-6-5-10z"></path></svg>
       Tarifas de Gas — ${modalityLabel}
@@ -12867,7 +13042,7 @@ function renderCondiciones(){
 
     htmlGas += `<div class="cond-cia-block">
       <div class="cond-cia-hdr" style="display:flex;align-items:center;gap:14px;margin-bottom:14px;flex-wrap:wrap;min-height:42px;">
-        <img src="${getCompanyLogoUrl(id)}" onerror="handleLogoError(this, '${id}')" alt="${r.name}" style="height:36px;max-width:160px;object-fit:contain;display:block;">
+        <img loading="lazy" decoding="async" src="${getCompanyLogoUrl(id)}" onerror="handleLogoError(this, '${id}')" alt="${r.name}" style="height:36px;max-width:160px;object-fit:contain;display:block;">
         <div style="font-size:11px;color:#d97706;font-weight:700;background:rgba(217,119,6,0.08);padding:3px 8px;border-radius:6px;border:1px solid rgba(217,119,6,0.18);white-space:nowrap;">
           Retrocomisión: ${retrocomision}
         </div>
@@ -12973,12 +13148,11 @@ function renderCondiciones(){
     </div>`;
   });
 
-  htmlGas += `</div></div>`;
-
-  const renderEl = document.getElementById('cond-render');
-  if (renderEl) {
-    renderEl.innerHTML = htmlLuz + htmlGas;
+  htmlGas += `</div>`;
+  tabGasEl.innerHTML = htmlGas;
+  condRenderState.rendered.gas = true;
   }
+
   ensureRepsolQuotaTimer();
 
   // Sincronizar botones y leyendas
@@ -13813,7 +13987,32 @@ function setCompMode(mode) {
   calcComp();
 }
 
+let _calcCompDebounceTimer = null;
+let _saveCompDraftDebounceTimer = null;
+
+function scheduleCalcComp(delayMs = 90) {
+  if (_calcCompDebounceTimer) clearTimeout(_calcCompDebounceTimer);
+  _calcCompDebounceTimer = setTimeout(() => {
+    _calcCompDebounceTimer = null;
+    calcComp();
+  }, delayMs);
+}
+
+function scheduleSaveCompDraft(delayMs = 150) {
+  if (_saveCompDraftDebounceTimer) clearTimeout(_saveCompDraftDebounceTimer);
+  _saveCompDraftDebounceTimer = setTimeout(() => {
+    _saveCompDraftDebounceTimer = null;
+    if (compClientType && typeof saveComparisonInputs === 'function') {
+      saveComparisonInputs(compClientType);
+    }
+  }, delayMs);
+}
+
 function calcComp(){
+  if (_calcCompDebounceTimer) {
+    clearTimeout(_calcCompDebounceTimer);
+    _calcCompDebounceTimer = null;
+  }
   if (!compClientType) return;
   syncCompRepsolQuotaBanner();
   ensureRepsolQuotaTimer();
@@ -14702,7 +14901,7 @@ function renderSummary(results, actual){
     </tbody></table></div></div>`;
 }
 
-function printCompanyOffer(key) {
+async function printCompanyOffer(key) {
   // Siempre forzar recálculo actualizado para asegurar que cualquier cambio (ej. IVA 3%, 10%, 21%, días, etc.) esté 100% reflejado
   calcComp();
   if (isRepsolQuotaFull() && String(key || '').toLowerCase().startsWith('repsol')) {
@@ -15218,6 +15417,12 @@ function printCompanyOffer(key) {
   `;
 
   document.getElementById('print-report-container').innerHTML = html;
+
+  if (typeof html2pdf === 'undefined' && typeof ensureHtml2PdfLoaded === 'function') {
+    try {
+      await ensureHtml2PdfLoaded();
+    } catch (_) {}
+  }
   
   if (typeof html2pdf !== 'undefined') {
     const cleanClientName = clientNameVal.replace(/[\\\/:\*\?"<>\|]/g, '').toUpperCase().trim();
@@ -15533,14 +15738,14 @@ async function checkAppVersion() {
   } catch (e) {}
 }
 
-function startAgentStatusCheck() {
-  if (agentStatusCheckInterval) clearInterval(agentStatusCheckInterval);
-  if (!currentAgentDni) return;
-  
-  lastVersionCheckTime = Date.now();
-  agentStatusCheckInterval = setInterval(async () => {
-    if (!currentAgentDni) return;
-    
+let agentStatusCheckInFlight = false;
+let lastAutoLoginLogsRefreshAt = 0;
+let agentVisibilityListenerBound = false;
+
+async function runAgentStatusCheckOnce() {
+  if (!currentAgentDni || document.hidden || agentStatusCheckInFlight) return;
+  agentStatusCheckInFlight = true;
+  try {
     // Check build version every 60 seconds to auto-reload client browser tabs in office
     const nowTime = Date.now();
     if (nowTime - lastVersionCheckTime > 60000) {
@@ -15548,34 +15753,50 @@ function startAgentStatusCheck() {
       checkAppVersion();
     }
 
-    // Auto-refresh connection logs table if Gerente is currently looking at connection registry panel
+    // Auto-refresh connection logs table if Gerente is currently looking at connection registry panel (máx. cada 30s)
     const activePanel = document.querySelector('.panel.active');
-    if (activePanel && activePanel.id === 'panel-registroConexiones') {
+    if (activePanel && activePanel.id === 'panel-registroConexiones' && (nowTime - lastAutoLoginLogsRefreshAt) >= 30000) {
+      lastAutoLoginLogsRefreshAt = nowTime;
       if (typeof loadLoginLogs === 'function') {
-        loadLoginLogs();
+        loadLoginLogs(false);
       }
     }
 
     if (typeof supabaseClient !== 'undefined' && supabaseClient) {
-      try {
-        const { data, error } = await supabaseClient
-          .from('agentes_perfiles')
-          .select('activo')
-          .eq('dni', currentAgentDni)
-          .maybeSingle();
-          
-        if (!error && data) {
-          if (data.activo === false) {
-            clearInterval(agentStatusCheckInterval);
-            alert('Tu cuenta de agente ha sido desactivada por la gerencia. Se cerrará la sesión.');
-            logout();
-          }
-        }
-      } catch (e) {
-        console.error("Error in real-time status check:", e);
+      const { data, error } = await supabaseClient
+        .from('agentes_perfiles')
+        .select('activo')
+        .eq('dni', currentAgentDni)
+        .maybeSingle();
+        
+      if (!error && data && data.activo === false) {
+        clearInterval(agentStatusCheckInterval);
+        alert('Tu cuenta de agente ha sido desactivada por la gerencia. Se cerrará la sesión.');
+        logout();
       }
     }
-  }, 5000);
+  } catch (e) {
+    console.error("Error in real-time status check:", e);
+  } finally {
+    agentStatusCheckInFlight = false;
+  }
+}
+
+function startAgentStatusCheck() {
+  if (agentStatusCheckInterval) clearInterval(agentStatusCheckInterval);
+  if (!currentAgentDni) return;
+  
+  lastVersionCheckTime = Date.now();
+  agentStatusCheckInterval = setInterval(runAgentStatusCheckOnce, 20000);
+
+  if (!agentVisibilityListenerBound && typeof document !== 'undefined') {
+    agentVisibilityListenerBound = true;
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && currentAgentDni) {
+        runAgentStatusCheckOnce();
+      }
+    });
+  }
 }
 
 function getTodayIsoDate(d = new Date()) {
@@ -16183,7 +16404,10 @@ function toggleIpVisibility() {
   filterLoginLogs();
 }
 
-async function loadLoginLogs() {
+let loginLogsInFlightPromise = null;
+let lastLoginLogsFetchAt = 0;
+
+async function loadLoginLogs(force = false) {
   const tbody = document.getElementById('tbl-login-logs-body');
   if (!tbody) return;
   
@@ -16192,45 +16416,71 @@ async function loadLoginLogs() {
     return;
   }
 
-  try {
-    const { data, error } = await supabaseClient
-      .from('conexiones_audit')
-      .select('*')
-      .order('created_at', { ascending: false })
-      .limit(3000);
-      
-    if (error) {
-      console.error("Error fetching login logs:", error);
-      tbody.innerHTML = `<tr><td colspan="6" style="text-align: center; padding: 20px; color: var(--red);">Error al cargar los registros de auditoría.</td></tr>`;
-      return;
-    }
-
-    if (!data || data.length === 0) {
-      tbody.innerHTML = `<tr><td colspan="6" style="text-align: center; padding: 30px; color: var(--t3); font-style: italic;">No hay registros de conexión guardados.</td></tr>`;
-      cachedLoginLogs = [];
-      return;
-    }
-
-    const mapped = data.map(r => ({
-      id: r.id,
-      user_id: r.user_id,
-      dni: r.dni,
-      title: r.dni,
-      name: r.nombre,
-      type: r.nombre,
-      phone: r.ip,
-      date: typeof r.fecha === 'string' ? r.fecha.substring(0, 10) : r.fecha,
-      time: r.hora,
-      notes: (r.detalles && r.detalles.notes) || (typeof r.detalles === 'string' ? r.detalles : ''),
-      created_at: r.created_at
-    }));
-
-    cachedLoginLogs = mapped;
-    filterLoginLogs();
-  } catch (e) {
-    console.error("Exception loading login logs:", e);
-    tbody.innerHTML = `<tr><td colspan="6" style="text-align: center; padding: 20px; color: var(--red);">Excepción al cargar los registros: ${e && e.message ? e.message : 'Error inesperado'}</td></tr>`;
+  if (!force && loginLogsInFlightPromise) {
+    return loginLogsInFlightPromise;
   }
+  if (!force && Array.isArray(cachedLoginLogs) && cachedLoginLogs.length > 0 && (Date.now() - lastLoginLogsFetchAt) < 15000) {
+    filterLoginLogs();
+    return;
+  }
+
+  const reqPromise = (async () => {
+    try {
+      const { data, error } = await supabaseClient
+        .from('conexiones_audit')
+        .select('*')
+        .order('created_at', { ascending: false })
+        .limit(3000);
+        
+      if (error) {
+        console.error("Error fetching login logs:", error);
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align: center; padding: 20px; color: var(--red);">Error al cargar los registros de auditoría.</td></tr>`;
+        return;
+      }
+
+      lastLoginLogsFetchAt = Date.now();
+      if (!data || data.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align: center; padding: 30px; color: var(--t3); font-style: italic;">No hay registros de conexión guardados.</td></tr>`;
+        cachedLoginLogs = [];
+        return;
+      }
+
+      const mapped = data.map(r => {
+        const dateStr = typeof r.fecha === 'string' ? r.fecha.substring(0, 10) : (r.fecha || '');
+        const notesStr = (r.detalles && r.detalles.notes) || (typeof r.detalles === 'string' ? r.detalles : '');
+        const devInfo = formatDeviceAndOs(notesStr);
+        const formattedDate = dateStr ? dateStr.split('-').reverse().join('/') : '';
+        return {
+          id: r.id,
+          user_id: r.user_id,
+          dni: r.dni,
+          title: r.dni,
+          name: r.nombre,
+          type: r.nombre,
+          phone: r.ip,
+          date: dateStr,
+          time: r.hora,
+          notes: notesStr,
+          created_at: r.created_at,
+          _devInfo: devInfo,
+          _searchHaystack: `${r.nombre || 'desconocido'}|${r.dni || ''}|${dateStr}|${formattedDate}|${r.hora || ''}|${r.ip || ''}|${notesStr}|${(devInfo && devInfo.label) || ''}`.toLowerCase()
+        };
+      });
+
+      cachedLoginLogs = mapped;
+      filterLoginLogs();
+    } catch (e) {
+      console.error("Exception loading login logs:", e);
+      tbody.innerHTML = `<tr><td colspan="6" style="text-align: center; padding: 20px; color: var(--red);">Excepción al cargar los registros: ${e && e.message ? e.message : 'Error inesperado'}</td></tr>`;
+    } finally {
+      if (loginLogsInFlightPromise === reqPromise) {
+        loginLogsInFlightPromise = null;
+      }
+    }
+  })();
+
+  loginLogsInFlightPromise = reqPromise;
+  return reqPromise;
 }
 
 function formatDeviceAndOs(notesStr) {
@@ -16483,10 +16733,14 @@ function renderLoginLogs(logs) {
       }
     }
     
-    let devInfo = { label: 'Dispositivo', iconSvg: '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect></svg>', osType: 'Desconocido', screenRes: '' };
-    try {
-      devInfo = formatDeviceAndOs(log.notes || '');
-    } catch (_) {}
+    let devInfo = log._devInfo;
+    if (!devInfo) {
+      devInfo = { label: 'Dispositivo', iconSvg: '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect></svg>', osType: 'Desconocido', screenRes: '' };
+      try {
+        devInfo = formatDeviceAndOs(log.notes || '');
+        log._devInfo = devInfo;
+      } catch (_) {}
+    }
 
     const key = userKey + '_' + dateKey;
     const ipSet = uniqueIpsByUserAndDate[key];
@@ -16547,7 +16801,20 @@ function renderLoginLogs(logs) {
   }).join('');
 }
 
+let _loginLogsFilterTimer = null;
+function scheduleFilterLoginLogs() {
+  if (_loginLogsFilterTimer) clearTimeout(_loginLogsFilterTimer);
+  _loginLogsFilterTimer = setTimeout(() => {
+    _loginLogsFilterTimer = null;
+    filterLoginLogs();
+  }, 100);
+}
+
 function filterLoginLogs() {
+  if (_loginLogsFilterTimer) {
+    clearTimeout(_loginLogsFilterTimer);
+    _loginLogsFilterTimer = null;
+  }
   const todayStr = getTodayIsoDate();
   
   // 1. Filtrar por fecha según loginLogsViewMode ('today' vs 'all')
@@ -16566,6 +16833,9 @@ function filterLoginLogs() {
 
   const searchFiltered = dateFilteredLogs.filter(log => {
     if (!log) return false;
+    if (typeof log._searchHaystack === 'string') {
+      return log._searchHaystack.includes(query);
+    }
     const name = (log.type || 'desconocido').toLowerCase();
     const dni = (log.title || '').toLowerCase();
     const rawDate = log.date || '';
@@ -16573,20 +16843,11 @@ function filterLoginLogs() {
     const time = (log.time || '').toLowerCase();
     const rawPhone = (log.phone || '').toLowerCase();
     const notes = (log.notes || '').toLowerCase();
-    let devLabel = '';
-    try {
-      const devInfo = formatDeviceAndOs(log.notes || '');
-      devLabel = (devInfo && devInfo.label) ? devInfo.label.toLowerCase() : '';
-    } catch (_) {}
-
-    return name.includes(query) || 
-           dni.includes(query) || 
-           rawDate.includes(query) || 
-           formattedDate.includes(query) || 
-           time.includes(query) || 
-           rawPhone.includes(query) || 
-           notes.includes(query) ||
-           devLabel.includes(query);
+    const devInfo = log._devInfo || formatDeviceAndOs(log.notes || '');
+    const devLabel = (devInfo && devInfo.label) ? devInfo.label.toLowerCase() : '';
+    log._devInfo = devInfo;
+    log._searchHaystack = `${name}|${dni}|${rawDate}|${formattedDate}|${time}|${rawPhone}|${notes}|${devLabel}`;
+    return log._searchHaystack.includes(query);
   });
 
   renderLoginLogs(searchFiltered);
@@ -17062,6 +17323,16 @@ function updateDashboardLaborablesWidget() {
     cierreEl.innerHTML = `<strong>Cierre de mes:</strong> ${cierreDiaSemana} ${cierreDiaNum} de ${cierreMesNom}`;
   }
 }
+let _scriptsPlaceholdersAgent = '';
+function ensureScriptsAgentPlaceholders() {
+  const shortName = getShortName(currentAgentName);
+  if (!shortName || _scriptsPlaceholdersAgent === shortName) return;
+  document.querySelectorAll('.agent-name-placeholder').forEach(el => {
+    el.textContent = shortName;
+  });
+  _scriptsPlaceholdersAgent = shortName;
+}
+
 async function onLoginSuccess() {
   const shortName = getShortName(currentAgentName);
   
@@ -17069,40 +17340,27 @@ async function onLoginSuccess() {
   const dbAgentName = document.getElementById('db-agent-name');
   if (dbAgentName) dbAgentName.textContent = shortName;
   
-  // 2. Rellenar los placeholders de los guiones con el nombre corto formateado
-  document.querySelectorAll('.agent-name-placeholder').forEach(el => {
-    el.textContent = shortName;
-  });
+  // 2. Diferir relleno de .agent-name-placeholder hasta abrir Textos Legales
+  _scriptsPlaceholdersAgent = '';
   
   // 3. Actualizar saludo dinamico (Buenos dias/tardes/noches)
   updateGreeting();
   
-  // 4. Canvas Neural removed
-  
-  // 5. Ir a dashboard
-  showPanel('dashboard', document.getElementById('btn-nav-dashboard'));
-  
-  // Restore saved comparison inputs
+  // 4. Resetear estados de modalidad y borrador antes de mostrar el Dashboard
   if (typeof clearComparisonInputs === 'function') {
     clearComparisonInputs();
   }
   compClientType = null;
   condClientType = null;
+
+  // 5. Ir a dashboard (actualiza agenda, laborables, ranking widget, retros y permanencia en una sola pasada)
+  showPanel('dashboard', document.getElementById('btn-nav-dashboard'));
   
-  // 6. Iniciar alertas de agenda
+  // 6. Iniciar alertas de agenda (sin duplicar fetchAgendaFromCloud ya lanzado por showPanel('dashboard'))
   initAgendaNotifications();
-  if (typeof fetchAgendaFromCloud === 'function') fetchAgendaFromCloud();
-  if (typeof updateDashboardAgendaWidget === 'function') {
-    updateDashboardAgendaWidget();
-  }
-  if (typeof updateDashboardLaborablesWidget === 'function') {
-    updateDashboardLaborablesWidget();
-  }
   
   // 7. Cargar datos de ranking para dashboard
   fetchRankingForDashboard();
-  
-
   
   // 8. Mostrar/ocultar seccion de Gerencia en topbar y permisos
   applyAgentPermissions();
@@ -17366,6 +17624,10 @@ function parseComisionesCSV(text) {
   return map;
 }
 
+let comisionesInFlightPromise = null;
+let comisionesAbortCtrl = null;
+let lastComisionesFetchAt = 0;
+
 async function loadComisionesData(force = false) {
   const userRole = (typeof AGENT_ROLES !== 'undefined' && typeof currentAgentDni !== 'undefined') 
     ? (AGENT_ROLES[currentAgentDni] || 'comercial') 
@@ -17373,65 +17635,96 @@ async function loadComisionesData(force = false) {
   
   if (userRole !== 'comercial' && userRole !== 'gerente') return;
 
-  const timestamp = Date.now();
-  let authToken = '';
-  if (typeof supabaseClient !== 'undefined' && supabaseClient) {
-    try {
-      const session = (await supabaseClient.auth.getSession())?.data?.session;
-      if (session) authToken = session.access_token;
-    } catch (_) {}
+  if (!force && comisionesInFlightPromise) {
+    return comisionesInFlightPromise;
+  }
+  if (!force && renosurComisionesData && (Date.now() - lastComisionesFetchAt) < 30000) {
+    return;
+  }
+  if (force && comisionesAbortCtrl) {
+    try { comisionesAbortCtrl.abort(); } catch (_) {}
   }
 
-  // 1. Invocación autorizada a Vercel Serverless API (/api/comisiones) con Bearer token
-  try {
-    const headers = {
-      'Cache-Control': 'no-cache',
-      'Pragma': 'no-cache'
-    };
-    if (authToken) {
-      headers['Authorization'] = `Bearer ${authToken}`;
+  const ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+  comisionesAbortCtrl = ctrl;
+
+  const reqPromise = (async () => {
+    const timestamp = Date.now();
+    let authToken = '';
+    if (typeof supabaseClient !== 'undefined' && supabaseClient) {
+      try {
+        const session = (await supabaseClient.auth.getSession())?.data?.session;
+        if (session) authToken = session.access_token;
+      } catch (_) {}
     }
 
-    const res = await fetch(`/api/comisiones?t=${timestamp}`, {
-      cache: 'no-store',
-      headers
-    });
+    // 1. Invocación autorizada a Vercel Serverless API (/api/comisiones) con Bearer token
+    try {
+      const headers = {
+        'Cache-Control': 'no-cache',
+        'Pragma': 'no-cache'
+      };
+      if (authToken) {
+        headers['Authorization'] = `Bearer ${authToken}`;
+      }
 
-    if (res.status === 401) {
-      console.warn("Comisiones: Sesión no válida o expirada.");
-      return;
-    }
-    if (res.status === 403) {
-      console.warn("Comisiones: Acceso denegado para el perfil actual.");
-      return;
-    }
+      const fetchOpts = {
+        cache: 'no-store',
+        headers
+      };
+      if (ctrl) fetchOpts.signal = ctrl.signal;
 
-    if (res.ok) {
-      const json = await res.json();
-      if (json && json.success) {
-        if (json.isGerente && json.data) {
-          // Gerente: recibe mapa consolidado para gestión de equipo (solo memoria volátil)
-          renosurComisionesData = json.data;
-        } else if (json.comision !== undefined) {
-          // Comercial: recibe exclusivamente su propia comisión individual
-          renosurComisionesData = {};
-          if (json.dni) renosurComisionesData[json.dni] = json.comision;
-          if (json.nombre) renosurComisionesData[json.nombre] = json.comision;
-          if (currentAgentDni) renosurComisionesData[currentAgentDni] = json.comision;
-        }
-        // Erradicar almacenamiento persistente de comisiones en el navegador
-        localStorage.removeItem('renosur_comisiones_cache');
+      const res = await fetch(`/api/comisiones?t=${timestamp}`, fetchOpts);
+
+      if (res.status === 401) {
+        console.warn("Comisiones: Sesión no válida o expirada.");
         return;
       }
+      if (res.status === 403) {
+        console.warn("Comisiones: Acceso denegado para el perfil actual.");
+        return;
+      }
+
+      if (res.ok) {
+        const json = await res.json();
+        if (json && json.success) {
+          if (json.isGerente && json.data) {
+            // Gerente: recibe mapa consolidado para gestión de equipo (solo memoria volátil)
+            renosurComisionesData = json.data;
+          } else if (json.comision !== undefined) {
+            // Comercial: recibe exclusivamente su propia comisión individual
+            renosurComisionesData = {};
+            if (json.dni) renosurComisionesData[json.dni] = json.comision;
+            if (json.nombre) renosurComisionesData[json.nombre] = json.comision;
+            if (currentAgentDni) renosurComisionesData[currentAgentDni] = json.comision;
+          }
+          lastComisionesFetchAt = Date.now();
+          // Erradicar almacenamiento persistente de comisiones en el navegador
+          localStorage.removeItem('renosur_comisiones_cache');
+          return;
+        }
+      }
+    } catch (e) {
+      if (e && e.name === 'AbortError') return;
+      console.warn("Error al consultar API segura de comisiones:", e);
+    } finally {
+      if (comisionesInFlightPromise === reqPromise) {
+        comisionesInFlightPromise = null;
+      }
+      if (comisionesAbortCtrl === ctrl) {
+        comisionesAbortCtrl = null;
+      }
     }
-  } catch (e) {
-    console.warn("Error al consultar API segura de comisiones:", e);
-  }
+  })();
+
+  comisionesInFlightPromise = reqPromise;
+  return reqPromise;
 }
 
-// Auto-sync comisiones y ranking de forma periódica y al enfocar la pestaña
+// Auto-sync comisiones y ranking de forma periódica y al enfocar la pestaña (respetando pestaña oculta y TTL)
 let lastRankingBackgroundSync = 0;
 function triggerBackgroundRankingSync() {
+  if (typeof document !== 'undefined' && document.hidden) return;
   const now = Date.now();
   if (now - lastRankingBackgroundSync < 45000) return; // Debounce de 45s
   lastRankingBackgroundSync = now;
@@ -17442,14 +17735,16 @@ function triggerBackgroundRankingSync() {
 
 if (typeof window !== 'undefined') {
   window.addEventListener('focus', () => {
+    if (typeof document !== 'undefined' && document.hidden) return;
     if (typeof currentAgentDni !== 'undefined' && currentAgentDni) {
-      loadComisionesData(true);
+      loadComisionesData(false);
     }
     triggerBackgroundRankingSync();
   });
   setInterval(() => {
+    if (typeof document !== 'undefined' && document.hidden) return;
     if (typeof currentAgentDni !== 'undefined' && currentAgentDni) {
-      loadComisionesData(true);
+      loadComisionesData(false);
     }
     triggerBackgroundRankingSync();
   }, 60000);
@@ -17876,53 +18171,84 @@ function toggleMobileSidebar() {
   }
 }
 
-// ── RELOJ EN TIEMPO REAL ──
-function updateClock(){
+// ── RELOJ EN TIEMPO REAL (optimizado: refs cacheadas y actualización por cambio de minuto/fecha) ──
+let _clockRefs = null;
+let _lastClockMinuteKey = '';
+let _lastClockDateKey = '';
+
+function updateClock(force = false){
+  if (!force && typeof document !== 'undefined' && document.hidden) return;
+  if (!_clockRefs) {
+    _clockRefs = {
+      dbPanel: document.getElementById('panel-dashboard'),
+      dbTime: document.getElementById('db-clock-time'),
+      dbDate: document.getElementById('db-clock-date'),
+      ibFecha: document.getElementById('ib-fecha'),
+      ibHora: document.getElementById('ib-hora'),
+      ibCifFecha: document.getElementById('ib-cif-fecha'),
+      ibCifHora: document.getElementById('ib-cif-hora'),
+      natCifFecha: document.getElementById('naturgy-cif-fecha'),
+      gaFecha: document.getElementById('gana-fecha'),
+      gaHora: document.getElementById('gana-hora'),
+      repFecha: document.getElementById('rep-fecha'),
+      repHora: document.getElementById('rep-hora')
+    };
+  }
   const now = new Date();
-  const fecha = now.toLocaleDateString('es-ES', {day:'2-digit', month:'2-digit', year:'numeric'});
-  const hora  = now.toLocaleTimeString('es-ES', {hour:'2-digit', minute:'2-digit'});
-  const elIbFecha = document.getElementById('ib-fecha');
-  const elIbHora  = document.getElementById('ib-hora');
-  const elIbCifFecha = document.getElementById('ib-cif-fecha');
-  const elIbCifHora  = document.getElementById('ib-cif-hora');
-  const elNatCifFecha = document.getElementById('naturgy-cif-fecha');
-  const elGaFecha = document.getElementById('gana-fecha');
-  const elGaHora  = document.getElementById('gana-hora');
-  const elRepFecha = document.getElementById('rep-fecha');
-  const elRepHora  = document.getElementById('rep-hora');
-  
-  if(elIbFecha) elIbFecha.textContent = fecha;
-  if(elIbHora)  elIbHora.textContent  = hora;
-  if(elIbCifFecha) elIbCifFecha.textContent = fecha;
-  if(elIbCifHora)  elIbCifHora.textContent  = hora;
-  if(elNatCifFecha) elNatCifFecha.textContent = fecha;
-  if(elGaFecha) elGaFecha.textContent = fecha;
-  if(elGaHora)  elGaHora.textContent  = hora;
-  if(elRepFecha) elRepFecha.textContent = fecha;
-  if(elRepHora)  elRepHora.textContent  = hora;
-  
-  // Reloj digital en Dashboard
-  const elDbTime = document.getElementById('db-clock-time');
-  const elDbDate = document.getElementById('db-clock-date');
-  if(elDbTime) elDbTime.textContent = now.toLocaleTimeString('es-ES', {hour:'2-digit', minute:'2-digit', second:'2-digit'});
-  if(elDbDate) elDbDate.textContent = now.toLocaleDateString('es-ES', {weekday:'long', day:'numeric', month:'long', year:'numeric'});
-  updateGreeting();
+  if (_clockRefs.dbTime && (force || !_clockRefs.dbPanel || _clockRefs.dbPanel.classList.contains('active'))) {
+    _clockRefs.dbTime.textContent = now.toLocaleTimeString('es-ES', {hour:'2-digit', minute:'2-digit', second:'2-digit'});
+  }
+
+  const minuteKey = `${now.getFullYear()}-${now.getMonth()}-${now.getDate()}-${now.getHours()}-${now.getMinutes()}`;
+  if (force || minuteKey !== _lastClockMinuteKey) {
+    _lastClockMinuteKey = minuteKey;
+    const hora = now.toLocaleTimeString('es-ES', {hour:'2-digit', minute:'2-digit'});
+    if (_clockRefs.ibHora) _clockRefs.ibHora.textContent = hora;
+    if (_clockRefs.ibCifHora) _clockRefs.ibCifHora.textContent = hora;
+    if (_clockRefs.gaHora) _clockRefs.gaHora.textContent = hora;
+    if (_clockRefs.repHora) _clockRefs.repHora.textContent = hora;
+    updateGreeting();
+  }
+
+  const dateKey = `${now.getFullYear()}-${now.getMonth()}-${now.getDate()}`;
+  if (force || dateKey !== _lastClockDateKey) {
+    _lastClockDateKey = dateKey;
+    const fecha = now.toLocaleDateString('es-ES', {day:'2-digit', month:'2-digit', year:'numeric'});
+    if (_clockRefs.ibFecha) _clockRefs.ibFecha.textContent = fecha;
+    if (_clockRefs.ibCifFecha) _clockRefs.ibCifFecha.textContent = fecha;
+    if (_clockRefs.natCifFecha) _clockRefs.natCifFecha.textContent = fecha;
+    if (_clockRefs.gaFecha) _clockRefs.gaFecha.textContent = fecha;
+    if (_clockRefs.repFecha) _clockRefs.repFecha.textContent = fecha;
+    if (_clockRefs.dbDate) _clockRefs.dbDate.textContent = now.toLocaleDateString('es-ES', {weekday:'long', day:'numeric', month:'long', year:'numeric'});
+  }
 }
-updateClock();
-setInterval(updateClock, 1000);
+updateClock(true);
+setInterval(() => updateClock(false), 1000);
 
 // ── AGENDA PERSONAL JS ──
 let currentModalTab = 'call';
 let agendaNotifyInterval = null;
 
-async function fetchVacationsFromCloud(dni) {
+const _vacationsInFlight = new Map();
+const _vacationsLastFetchAt = new Map();
+let _allVacationsInFlight = null;
+let _allVacationsLastFetchAt = 0;
+
+async function fetchVacationsFromCloud(dni, force = false) {
   if (!supabaseClient || !dni) return;
+  if (!force && _vacationsInFlight.has(dni)) return _vacationsInFlight.get(dni);
+  if (!force && (Date.now() - (_vacationsLastFetchAt.get(dni) || 0)) < 30000) return;
+
+  const p = (async () => {
   try {
     const { data, error } = await supabaseClient
       .from('vacaciones')
       .select('fecha')
       .eq('dni', dni);
     if (!error && data) {
+      _vacationsLastFetchAt.set(dni, Date.now());
+      const isCalActive = !!document.getElementById('panel-calendario')?.classList.contains('active');
+      const isCtrlActive = !!document.getElementById('panel-controlVacaciones')?.classList.contains('active');
       const migrationKey = 'vacaciones_migradas_a_supabase_' + dni;
       const alreadyMigrated = localStorage.getItem(migrationKey) === 'true';
       
@@ -17932,8 +18258,8 @@ async function fetchVacationsFromCloud(dni) {
         localStorage.setItem(migrationKey, 'true');
         if (dni === currentAgentDni) {
           agentVacations = dates;
-          if (typeof renderCalendar === 'function') renderCalendar();
-          if (typeof renderVacationList === 'function') renderVacationList();
+          if (isCalActive && typeof renderCalendar === 'function') renderCalendar();
+          if (isCalActive && typeof renderVacationList === 'function') renderVacationList();
         }
       } else {
         if (!alreadyMigrated) {
@@ -17977,36 +18303,46 @@ async function fetchVacationsFromCloud(dni) {
             localStorage.setItem(migrationKey, 'true');
             if (dni === currentAgentDni) {
               agentVacations = localVacs;
-              if (typeof renderCalendar === 'function') renderCalendar();
-              if (typeof renderVacationList === 'function') renderVacationList();
+              if (isCalActive && typeof renderCalendar === 'function') renderCalendar();
+              if (isCalActive && typeof renderVacationList === 'function') renderVacationList();
             }
           }
         } else {
           localStorage.setItem('vacaciones_' + dni, '[]');
           if (dni === currentAgentDni) {
             agentVacations = [];
-            if (typeof renderCalendar === 'function') renderCalendar();
-            if (typeof renderVacationList === 'function') renderVacationList();
+            if (isCalActive && typeof renderCalendar === 'function') renderCalendar();
+            if (isCalActive && typeof renderVacationList === 'function') renderVacationList();
           }
         }
       }
-      const timelineTable = document.getElementById('ctrl-timeline-table');
-      if (timelineTable && typeof renderControlVacationsTimeline === 'function') {
+      if (isCtrlActive && document.getElementById('ctrl-timeline-table') && typeof renderControlVacationsTimeline === 'function') {
         renderControlVacationsTimeline();
       }
     }
   } catch (e) {
     console.error("Error fetching vacations from cloud", e);
+  } finally {
+    if (_vacationsInFlight.get(dni) === p) _vacationsInFlight.delete(dni);
   }
+  })();
+
+  _vacationsInFlight.set(dni, p);
+  return p;
 }
 
-async function fetchAllVacationsFromCloud() {
+async function fetchAllVacationsFromCloud(force = false) {
   if (!supabaseClient) return;
+  if (!force && _allVacationsInFlight) return _allVacationsInFlight;
+  if (!force && (Date.now() - _allVacationsLastFetchAt) < 30000) return;
+
+  const p = (async () => {
   try {
     const { data, error } = await supabaseClient
       .from('vacaciones')
       .select('*');
     if (!error && data) {
+      _allVacationsLastFetchAt = Date.now();
       const grouped = {};
       Object.keys(COMERCIALES).forEach(dni => {
         grouped[dni] = [];
@@ -18054,13 +18390,19 @@ async function fetchAllVacationsFromCloud() {
         }
       }
       
-      if (typeof renderControlVacationsTimeline === 'function') {
+      if (document.getElementById('panel-controlVacaciones')?.classList.contains('active') && typeof renderControlVacationsTimeline === 'function') {
         renderControlVacationsTimeline();
       }
     }
   } catch (e) {
     console.error("Error fetching all vacations from cloud", e);
+  } finally {
+    if (_allVacationsInFlight === p) _allVacationsInFlight = null;
   }
+  })();
+
+  _allVacationsInFlight = p;
+  return p;
 }
 
 function showCloudSyncWarning(msg) {
@@ -18147,8 +18489,15 @@ async function deleteVacationDayFromCloud(dni, dateStr) {
   }
 }
 
-async function fetchAgendaFromCloud() {
+let _agendaInFlightPromise = null;
+let _lastAgendaFetchAt = 0;
+
+async function fetchAgendaFromCloud(force = false) {
   if (!supabaseClient || !currentAgentDni) return;
+  if (!force && _agendaInFlightPromise) return _agendaInFlightPromise;
+  if (!force && (Date.now() - _lastAgendaFetchAt) < 15000) return;
+
+  const reqPromise = (async () => {
   try {
     const { data, error } = await supabaseClient
       .from('tareas')
@@ -18161,6 +18510,7 @@ async function fetchAgendaFromCloud() {
     }
     
     if (data) {
+      _lastAgendaFetchAt = Date.now();
       const localList = loadAgenda();
       const cloudList = data.map(item => ({
         id: item.id,
@@ -18203,7 +18553,9 @@ async function fetchAgendaFromCloud() {
 
       const formattedList = Array.from(mergedMap.values());
       localStorage.setItem('agenda_' + currentAgentDni, JSON.stringify(formattedList));
-      if (typeof renderAgenda === 'function') renderAgenda();
+      if (document.getElementById('panel-agenda')?.classList.contains('active') && typeof renderAgenda === 'function') {
+        renderAgenda();
+      }
       if (typeof updateDashboardAgendaWidget === 'function') updateDashboardAgendaWidget();
       checkAgendaNotifications();
 
@@ -18216,7 +18568,13 @@ async function fetchAgendaFromCloud() {
     }
   } catch (e) {
     console.error("Error fetching agenda from cloud", e);
+  } finally {
+    if (_agendaInFlightPromise === reqPromise) _agendaInFlightPromise = null;
   }
+  })();
+
+  _agendaInFlightPromise = reqPromise;
+  return reqPromise;
 }
 
 async function saveAgendaItemToCloud(item) {
@@ -19220,12 +19578,29 @@ const SEARCH_INDEX = [
   { title: "Gerencia: Registro de Conexiones (IPs)", keywords: ["gerencia", "conexiones", "ips", "auditoria", "accesos"], action: () => showPanel('registroConexiones', document.getElementById('btn-topbar-gerenteHub')), requireGerente: true }
 ];
 
+let _searchIndexNormCache = null;
+let _lastGlobalSearchKey = '';
+
+function getNormalizedSearchIndex() {
+  if (!_searchIndexNormCache) {
+    _searchIndexNormCache = SEARCH_INDEX.map((item, idx) => ({
+      title: item.title,
+      requireGerente: !!item.requireGerente,
+      originalIdx: idx,
+      _haystack: `${item.title} ${(item.keywords || []).join(' ')}`.toLowerCase()
+    }));
+  }
+  return _searchIndexNormCache;
+}
+
 function handleGlobalSearch() {
-  const query = document.getElementById('global-search-input').value.toLowerCase().trim();
+  const inputEl = document.getElementById('global-search-input');
+  const query = inputEl ? inputEl.value.toLowerCase().trim() : '';
   const dropdown = document.getElementById('global-search-dropdown');
   if (!dropdown) return;
 
   if (!query) {
+    _lastGlobalSearchKey = '';
     dropdown.innerHTML = '';
     dropdown.style.display = 'none';
     return;
@@ -19235,13 +19610,16 @@ function handleGlobalSearch() {
     ? getAuthenticatedUserRole()
     : ((typeof AGENT_ROLES !== 'undefined' && typeof currentAgentDni !== 'undefined') ? (AGENT_ROLES[currentAgentDni] || 'comercial') : 'comercial');
   const isGerente = userRole === 'gerente';
+  const searchKey = `${isGerente ? '1' : '0'}|${query}`;
+  if (searchKey === _lastGlobalSearchKey && dropdown.style.display === 'block') {
+    return;
+  }
+  _lastGlobalSearchKey = searchKey;
 
-  const results = SEARCH_INDEX
-    .map((item, idx) => ({ ...item, originalIdx: idx }))
-    .filter(item => {
-      if (item.requireGerente && !isGerente) return false;
-      return item.title.toLowerCase().includes(query) || item.keywords.some(keyword => keyword.toLowerCase().includes(query));
-    });
+  const results = getNormalizedSearchIndex().filter(item => {
+    if (item.requireGerente && !isGerente) return false;
+    return item._haystack.includes(query);
+  });
 
   if (results.length === 0) {
     dropdown.innerHTML = `<div style="padding: 12px 16px; font-size: 13px; color: var(--t3); font-style: italic; text-align: center;">No se encontraron resultados</div>`;
@@ -21565,19 +21943,18 @@ function getRenosurChatResponse(query) {
 
 // ── INIT ──
 document.addEventListener('DOMContentLoaded',()=>{
-  document.getElementById('today-date').textContent=new Date().toLocaleDateString('es-ES',{weekday:'short',day:'numeric',month:'long',year:'numeric'});
+  const todayEl = document.getElementById('today-date');
+  if (todayEl) todayEl.textContent = new Date().toLocaleDateString('es-ES',{weekday:'short',day:'numeric',month:'long',year:'numeric'});
   migrateLocalStorageVacations();
   loadSession();
   initUserActivityTracking();
-  if (typeof renderRetrocomisionCheck === 'function') renderRetrocomisionCheck();
-  if (typeof calcPermanenciaBoe === 'function') calcPermanenciaBoe();
 });
 </script>
 
 <!-- ══════════ CHATBOT VIRTUAL RENOSUR AI ══════════ -->
 <!-- Botón flotante del Chatbot -->
 <div id="renosur-chat-bubble" onclick="toggleRenosurChat()" style="position: fixed; bottom: 24px; right: 24px; width: 68px; height: 68px; border-radius: 50%; background: #ffffff; border: 1.5px solid var(--border); cursor: pointer; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15); z-index: 999999; transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); display: flex; align-items: center; justify-content: center; overflow: visible; padding: 4px;" onmouseover="this.style.transform='scale(1.08)'" onmouseout="this.style.transform='scale(1)'">
-  <img src="img-companias/chatbot.png" onerror="this.src='Imagenes%20Compa%C3%B1%C3%ADa/Imagen%20ChatBot.png'" style="width: 100%; height: 100%; border-radius: 50%; object-fit: contain; display: block;">
+  <img decoding="async" width="60" height="60" src="img-companias/chatbot.png" onerror="this.src='Imagenes%20Compa%C3%B1%C3%ADa/Imagen%20ChatBot.png'" style="width: 100%; height: 100%; border-radius: 50%; object-fit: contain; display: block;">
   <span id="chat-notification-dot" style="position: absolute; top: -2px; right: -2px; width: 14px; height: 14px; border-radius: 50%; background: #ef4444; border: 2px solid white; display: block; animation: pulseRedDot 1.5s infinite ease-in-out;"></span>
 </div>
 
@@ -21588,7 +21965,7 @@ document.addEventListener('DOMContentLoaded',()=>{
     <div style="display: flex; align-items: center; gap: 12px;">
       <div style="position: relative;">
         <div style="width: 44px; height: 44px; border-radius: 50%; overflow: hidden; border: 1px solid rgba(255,255,255,0.15); display: flex; align-items: center; justify-content: center; background: white; padding: 2px;">
-          <img src="img-companias/chatbot.png" onerror="this.src='Imagenes%20Compa%C3%B1%C3%ADa/Imagen%20ChatBot.png'" style="width: 100%; height: 100%; object-fit: contain;">
+          <img loading="lazy" decoding="async" width="40" height="40" src="img-companias/chatbot.png" onerror="this.src='Imagenes%20Compa%C3%B1%C3%ADa/Imagen%20ChatBot.png'" style="width: 100%; height: 100%; object-fit: contain;">
         </div>
         <span style="position: absolute; bottom: 0; right: 0; width: 10px; height: 10px; border-radius: 50%; background: #10b981; border: 2px solid #0f172a;"></span>
       </div>

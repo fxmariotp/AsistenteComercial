@@ -828,7 +828,7 @@ Report-Test -Category "Hub de Gerencia" -TestName "Tarjeta Seguimiento Telemarke
 # ----------------------------------------------------------------------------
 Write-Host "`n=== 24. REMODELACIÓN DE PRESENTACIÓN DE PRECIOS EN CONDICIONES ===" -ForegroundColor White
 
-$condStartIdx = $indexContent.IndexOf("function renderCondiciones(){")
+$condStartIdx = $indexContent.IndexOf("function renderCondiciones(")
 $condEndIdx = $indexContent.IndexOf("function updatePlanAhoraCountdown()")
 $condBlockText = if ($condStartIdx -ge 0 -and $condEndIdx -gt $condStartIdx) { $indexContent.Substring($condStartIdx, $condEndIdx - $condStartIdx) } else { "" }
 
@@ -850,6 +850,36 @@ $condRemodelValid = ($condBlockText.Length -gt 0 -and
                      $indexContent.IndexOf('.tariff-price-hero {') -ge 0)
 
 Report-Test -Category "UI / UX Condiciones" -TestName "Jerarquia visual + deduplicacion numerica cuando Con y Sin mant. son iguales (Luz y Gas, Residencial y CIFs)" -Profile "Escritorio y Movil" -Expected "Si Con==Sin numericamente muestra solo importe destacado sin etiquetas duplicadas; si son distintos conserva Con mantenimiento primero, P1/P2 negrita y Sin mant./Base en gris" -Obtained "Jerarquia visual y deduplicacion numerica activas en todas las tarifas sin bloque de potencia duplicado" -Condition $condRemodelValid
+
+# ----------------------------------------------------------------------------
+# 25. OPTIMIZACIÓN DE RENDIMIENTO Y FLUIDEZ (ESCRITORIO Y MÓVIL)
+# ----------------------------------------------------------------------------
+Write-Host "`n=== 25. OPTIMIZACIÓN DE RENDIMIENTO Y FLUIDEZ ===" -ForegroundColor White
+
+$headEndIdx = $indexContent.IndexOf("</head>")
+$headText = if ($headEndIdx -gt 0) { $indexContent.Substring(0, $headEndIdx) } else { "" }
+$chatbotSizeKb = if (Test-Path "$PWD/img-companias/chatbot.png") { [math]::Round((Get-Item "$PWD/img-companias/chatbot.png").Length / 1KB, 1) } else { 9999 }
+
+$perfLazyResourcesValid = ($headText.IndexOf("html2pdf.bundle.min.js") -lt 0 -and
+                           $headText.IndexOf("html2canvas.min.js") -lt 0 -and
+                           $indexContent.IndexOf("function ensureHtml2PdfLoaded()") -ge 0 -and
+                           $indexContent.IndexOf("function ensureHtml2CanvasLoaded()") -ge 0 -and
+                           $indexContent.IndexOf('id="ranking-fallback-iframe" data-src=') -ge 0 -and
+                           $indexContent.IndexOf('src="about:blank" loading="lazy"') -ge 0 -and
+                           $chatbotSizeKb -lt 150)
+
+Report-Test -Category "Rendimiento" -TestName "Carga bajo demanda de PDF/Canvas, iframe diferido y chatbot.png optimizado (<150 KB)" -Profile "Carga Inicial" -Expected "Sin librerias bloqueantes en <head>, iframe en about:blank hasta abrirse y chatbot.png optimizado" -Obtained "Librerias bajo demanda, iframe diferido y chatbot.png de $chatbotSizeKb KB" -Condition $perfLazyResourcesValid
+
+$perfRuntimeValid = ($indexContent.IndexOf("let condRenderState = {") -ge 0 -and
+                     $indexContent.IndexOf("function scheduleCalcComp(") -ge 0 -and
+                     $indexContent.IndexOf("function scheduleSaveCompDraft(") -ge 0 -and
+                     $indexContent.IndexOf("function ensureDistributorsNormalized()") -ge 0 -and
+                     $indexContent.IndexOf("function scheduleFilterLoginLogs()") -ge 0 -and
+                     $indexContent.IndexOf("let comisionesAbortCtrl = null;") -ge 0 -and
+                     $indexContent.IndexOf("if (!currentAgentDni || document.hidden || agentStatusCheckInFlight) return;") -ge 0 -and
+                     $indexContent.IndexOf("onclick=`"loadLoginLogs(true)`"") -ge 0)
+
+Report-Test -Category "Rendimiento" -TestName "Render diferido de pestanas Condiciones, debounce en filtros/comparativas, deduplicacion y control de visibilidad" -Profile "Fluidez y Red" -Expected "Condiciones renderiza solo pestana activa; Comparativas/filtros con debounce; peticiones con TTL/AbortController y boton Actualizar forzado" -Obtained "Optimizaciones de render diferido, debounce, cache y cancelacion activas" -Condition $perfRuntimeValid
 
 # ----------------------------------------------------------------------------
 # Resumen Final
