@@ -6386,12 +6386,12 @@ input:not(.db-tool-input-sm):focus, select:not(.db-tool-input-sm):focus, textare
           </div>
 
           <div id="cond-legend-luz" class="legend cond-legend" style="margin:0;">
-            <div class="legend-item"><div class="legend-dot" style="background:#dbeafe;border:1.5px solid #2563eb"></div>Con mantenimiento (precio final)</div>
+            <div class="legend-item"><div class="legend-dot" style="background:#dbeafe;border:1.5px solid #2563eb"></div>Precio final destacado (con mant. si aplica dto.)</div>
             <div class="legend-item"><div class="legend-dot" style="background:#f8fafc;border:1.5px solid #94a3b8"></div>Sin mant. / Base (consulta)</div>
             <div class="legend-item"><div class="legend-dot" style="background:var(--orange-bg);border:1.5px solid var(--orange2)"></div>3 Periodos / Indexada</div>
           </div>
           <div id="cond-legend-gas" class="legend cond-legend" style="margin:0;display:none;">
-            <div class="legend-item"><div class="legend-dot" style="background:#dbeafe;border:1.5px solid #2563eb"></div>Con mantenimiento (precio final)</div>
+            <div class="legend-item"><div class="legend-dot" style="background:#dbeafe;border:1.5px solid #2563eb"></div>Precio final destacado (con mant. si aplica dto.)</div>
             <div class="legend-item"><div class="legend-dot" style="background:var(--surface);border:1.5px solid #475569"></div>Término Fijo (neto en su unidad)</div>
             <div class="legend-item"><div class="legend-dot" style="background:#f8fafc;border:1.5px solid #94a3b8"></div>Sin mant. / Base (consulta)</div>
           </div>
@@ -12686,12 +12686,18 @@ function renderCondiciones(){
         const sinInline = dSin > 0
           ? t.periodos.map(p => `${p.p.split(' ')[0]} ${fmtNet(p.te * (1 - dSin), 4, 6)}`).join(' · ') + ' €/kWh'
           : baseInline;
+        const dhSinEqualsBase = t.periodos.every(p => arePricesNumericallyEqual(p.te * (1 - dSin), p.te));
         const refPartsDh = [];
         if (!dhSameConSin) {
-          refPartsDh.push(`<span class="tariff-ref-sin">Sin mant.: ${sinInline}</span>`);
-        }
-        if (dhHasBaseDiff) {
-          if (refPartsDh.length > 0) refPartsDh.push(`<span class="tariff-ref-sep">·</span>`);
+          if (dhSinEqualsBase) {
+            refPartsDh.push(`<span class="tariff-ref-sin">Sin mant. / Base: ${sinInline}</span>`);
+          } else {
+            refPartsDh.push(`<span class="tariff-ref-sin">Sin mant.: ${sinInline}</span>`);
+            if (dhHasBaseDiff) {
+              refPartsDh.push(`<span class="tariff-ref-sep">·</span><span class="tariff-ref-base">Base: ${baseInline}</span>`);
+            }
+          }
+        } else if (dhHasBaseDiff) {
           refPartsDh.push(`<span class="tariff-ref-base">Base: ${baseInline}</span>`);
         }
         const refHtmlDh = refPartsDh.length > 0 ? `<div class="tariff-metric metric-ref">${refPartsDh.join('')}</div>` : '';
