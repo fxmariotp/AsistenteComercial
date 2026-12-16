@@ -1179,7 +1179,7 @@ hr {
   flex-wrap: wrap;
   gap: 8px 0;
   margin-top: 10px;
-  padding: 9px 14px;
+  padding: 9px 13px;
   background: #f8fafc;
   border: 1px solid #e2e8f0;
   border-radius: 10px;
@@ -1189,7 +1189,7 @@ hr {
 .tariff-metric {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   flex-wrap: wrap;
   font-size: 13.5px;
   line-height: 1.35;
@@ -1197,49 +1197,79 @@ hr {
 
 .tariff-metric:not(:first-child) {
   border-left: 1px solid #cbd5e1;
-  padding-left: 14px;
-  margin-left: 14px;
+  padding-left: 13px;
+  margin-left: 13px;
 }
 
-.tariff-metric-lbl {
+/* 1. Protagonista: Precio final con mantenimiento */
+.tariff-price-hero {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  flex-wrap: wrap;
+  background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+  border: 1.5px solid #93c5fd;
+  border-radius: 8px;
+  padding: 5px 11px;
+  color: #1e3a8a;
+  box-shadow: 0 1px 3px rgba(37, 99, 235, 0.08);
+}
+
+.tariff-price-hero-lbl {
   font-size: 12px;
   font-weight: 700;
-  color: var(--t2);
+  color: #1d4ed8;
+  white-space: nowrap;
+}
+
+.tariff-price-hero-val {
+  font-size: 15px;
+  font-weight: 800;
+  color: #1e3a8a;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+/* 2. Potencias P1 y P2 / Término Fijo: bien visibles en negrita, segundo nivel */
+.tariff-metric-lbl {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #475569;
   white-space: nowrap;
 }
 
 .tariff-metric-val {
   font-size: 13.5px;
-  font-weight: 800;
-  color: var(--text);
-  white-space: nowrap;
-}
-
-.tariff-energy-variants {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  flex-wrap: wrap;
-}
-
-.tariff-energy-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  font-size: 12.5px;
   font-weight: 700;
+  color: #1e293b;
   white-space: nowrap;
 }
 
-.tariff-energy-chip.base {
-  color: var(--t2);
-  font-weight: 600;
+/* 3. Referencia secundaria: Sin mantenimiento y Precio Base (sin fondos ni negrita) */
+.tariff-metric.metric-ref {
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 400;
+  color: #64748b;
 }
 
-.tariff-energy-chip .price-sin,
-.tariff-energy-chip .price-con {
-  padding: 2px 8px;
-  font-size: 12.5px;
+.tariff-ref-sin {
+  font-size: 12px;
+  font-weight: 400;
+  color: #64748b;
+  white-space: nowrap;
+}
+
+.tariff-ref-sep {
+  color: #cbd5e1;
+  font-weight: 400;
+}
+
+.tariff-ref-base {
+  font-size: 11.5px;
+  font-weight: 400;
+  color: #94a3b8;
+  white-space: nowrap;
 }
 
 .tariff-sub-fee {
@@ -1247,6 +1277,7 @@ hr {
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  flex-wrap: wrap;
   font-size: 12.5px;
   color: var(--t2);
   font-variant-numeric: tabular-nums;
@@ -1254,7 +1285,12 @@ hr {
 
 .tariff-sub-fee strong {
   color: var(--text);
-  font-weight: 800;
+  font-weight: 700;
+}
+
+.tariff-sub-hero {
+  color: #1d4ed8;
+  font-weight: 700;
 }
 
 .cond-cia-footer {
@@ -1299,10 +1335,13 @@ hr {
     gap: 8px 10px;
     padding: 10px 11px;
   }
-  .tariff-metric.metric-energy {
+  .tariff-metric.metric-hero {
     grid-column: 1 / -1;
-    padding-bottom: 7px;
-    border-bottom: 1px solid #e2e8f0;
+  }
+  .tariff-price-hero {
+    width: 100%;
+    box-sizing: border-box;
+    justify-content: flex-start;
   }
   .tariff-metric:not(:first-child) {
     border-left: none;
@@ -1316,8 +1355,13 @@ hr {
   .tariff-metric.metric-tf {
     grid-column: 1 / -1;
   }
+  .tariff-metric.metric-ref {
+    grid-column: 1 / -1;
+    padding-top: 6px;
+    border-top: 1px solid #e2e8f0;
+  }
   .tariff-metric-val {
-    font-size: 13px;
+    font-size: 12.5px;
   }
   .cond-cia-footer {
     flex-direction: column;
@@ -5072,14 +5116,13 @@ input:not(.db-tool-input-sm):focus, select:not(.db-tool-input-sm):focus, textare
     white-space: normal;
     word-break: break-word;
   }
-  .tariff-energy-chip {
-    font-size: 12px;
+  .tariff-price-hero-val {
+    font-size: 14px;
     white-space: normal;
+    word-break: break-word;
   }
-  .tariff-energy-chip .price-sin,
-  .tariff-energy-chip .price-con {
-    font-size: 11.5px;
-    padding: 2px 6px;
+  .tariff-ref-sin,
+  .tariff-ref-base {
     white-space: normal;
   }
 }
@@ -6343,14 +6386,14 @@ input:not(.db-tool-input-sm):focus, select:not(.db-tool-input-sm):focus, textare
           </div>
 
           <div id="cond-legend-luz" class="legend cond-legend" style="margin:0;">
-            <div class="legend-item"><div class="legend-dot" style="background:var(--green-bg);border:1.5px solid var(--green2)"></div>Sin mantenimiento</div>
-            <div class="legend-item"><div class="legend-dot" style="background:var(--blue-bg);border:1.5px solid var(--blue2)"></div>Con mantenimiento (+descuento extra)</div>
-            <div class="legend-item"><div class="legend-dot" style="background:var(--orange-bg);border:1.5px solid var(--orange2)"></div>Discriminación horaria</div>
+            <div class="legend-item"><div class="legend-dot" style="background:#dbeafe;border:1.5px solid #2563eb"></div>Con mantenimiento (precio final)</div>
+            <div class="legend-item"><div class="legend-dot" style="background:#f8fafc;border:1.5px solid #94a3b8"></div>Sin mant. / Base (consulta)</div>
+            <div class="legend-item"><div class="legend-dot" style="background:var(--orange-bg);border:1.5px solid var(--orange2)"></div>3 Periodos / Indexada</div>
           </div>
           <div id="cond-legend-gas" class="legend cond-legend" style="margin:0;display:none;">
-            <div class="legend-item"><div class="legend-dot" style="background:var(--orange-bg);border:1.5px solid var(--orange)"></div>Energía / Término Variable (€/kWh)</div>
-            <div class="legend-item"><div class="legend-dot" style="background:var(--surface);border:1.5px solid var(--t3)"></div>Término Fijo (neto en su unidad)</div>
-            <div class="legend-item"><div class="legend-dot" style="background:var(--blue-bg);border:1.5px solid var(--blue)"></div>Mantenimiento Gas</div>
+            <div class="legend-item"><div class="legend-dot" style="background:#dbeafe;border:1.5px solid #2563eb"></div>Con mantenimiento (precio final)</div>
+            <div class="legend-item"><div class="legend-dot" style="background:var(--surface);border:1.5px solid #475569"></div>Término Fijo (neto en su unidad)</div>
+            <div class="legend-item"><div class="legend-dot" style="background:#f8fafc;border:1.5px solid #94a3b8"></div>Sin mant. / Base (consulta)</div>
           </div>
         </div>
         <div id="cond-render"></div>
@@ -12612,11 +12655,16 @@ function renderCondiciones(){
           </div>
           ${t.nota ? `<div class="tariff-row-meta">${t.nota}</div>` : ''}
           <div class="tariff-price-row">
-            <div class="tariff-metric metric-energy">
-              <span class="tariff-metric-lbl">Energía:</span>
-              <span class="tariff-metric-val" style="color:var(--t2);">Indexada</span>
+            <div class="tariff-metric metric-hero">
+              <div class="tariff-price-hero">
+                <span class="tariff-price-hero-lbl">Con mantenimiento:</span>
+                <span class="tariff-price-hero-val">Indexada</span>
+              </div>
             </div>
             ${potMetricsHtml}
+            <div class="tariff-metric metric-ref">
+              <span class="tariff-ref-sin">Sin mant.: Indexada</span>
+            </div>
           </div>
           ${tariffSubFeeHtml}
         </div>`;
@@ -12627,16 +12675,19 @@ function renderCondiciones(){
         const badgeHtml = isIdx
           ? `<span class="badge-dh">3 Periodos</span> <span class="badge-dh" style="background:rgba(16,185,129,0.08);color:#047857;border-color:rgba(16,185,129,0.25);">Variable indexada</span>`
           : `<span class="badge-dh">3 Periodos</span> <span class="badge-dh" style="background:rgba(37,99,235,0.08);color:#2563eb;border-color:rgba(37,99,235,0.2);">Precio fijo</span>`;
-        const baseInline = t.periodos.map(p => `${p.p.split(' ')[0]} <strong>${fmtNet(p.te, 3, 6)}</strong>`).join(' · ') + ' €/kWh';
-        let energyInnerHtml = '';
-        if (dSin > 0 || dCon > 0) {
-          const conInline = t.periodos.map(p => `${p.p.split(' ')[0]} ${fmtNet(p.te * (1 - dCon), 4, 6)}`).join(' · ') + ' €/kWh';
-          energyInnerHtml = `<div class="tariff-energy-variants">
-            <span class="tariff-energy-chip base">Sin mant.: ${baseInline}</span>
-            <span class="tariff-energy-chip"><span class="price-con">Con mant.: ${conInline}</span></span>
-          </div>`;
+        const baseInline = t.periodos.map(p => `${p.p.split(' ')[0]} ${fmtNet(p.te, 3, 6)}`).join(' · ') + ' €/kWh';
+        const conInline = dCon > 0
+          ? t.periodos.map(p => `${p.p.split(' ')[0]} ${fmtNet(p.te * (1 - dCon), 4, 6)}`).join(' · ') + ' €/kWh'
+          : baseInline;
+        const sinInline = dSin > 0
+          ? t.periodos.map(p => `${p.p.split(' ')[0]} ${fmtNet(p.te * (1 - dSin), 4, 6)}`).join(' · ') + ' €/kWh'
+          : baseInline;
+        const refPartsDh = [];
+        if (dCon > 0 && dSin === 0) {
+          refPartsDh.push(`<span class="tariff-ref-sin">Sin mant.: ${sinInline}</span>`);
+          refPartsDh.push(`<span class="tariff-ref-sep">·</span><span class="tariff-ref-base">Base: ${baseInline}</span>`);
         } else {
-          energyInnerHtml = `<span class="tariff-metric-val">${baseInline}</span>`;
+          refPartsDh.push(`<span class="tariff-ref-sin">Sin mant.: ${sinInline}</span>`);
         }
         htmlLuz += `<div class="tariff-row">
           <div class="tariff-row-head">
@@ -12648,11 +12699,14 @@ function renderCondiciones(){
           </div>
           ${t.nota ? `<div class="tariff-row-meta" style="color:var(--green);font-weight:600;">✓ ${t.nota}</div>` : ''}
           <div class="tariff-price-row">
-            <div class="tariff-metric metric-energy">
-              <span class="tariff-metric-lbl">Energía:</span>
-              ${energyInnerHtml}
+            <div class="tariff-metric metric-hero">
+              <div class="tariff-price-hero">
+                <span class="tariff-price-hero-lbl">Con mantenimiento:</span>
+                <span class="tariff-price-hero-val">${conInline}</span>
+              </div>
             </div>
             ${potMetricsHtml}
+            <div class="tariff-metric metric-ref">${refPartsDh.join('')}</div>
           </div>
           ${tariffSubFeeHtml}
         </div>`;
@@ -12660,37 +12714,33 @@ function renderCondiciones(){
         const dSin = t.desc_sin !== undefined ? t.desc_sin : (r.desc_sin || 0);
         const dCon = t.desc_con !== undefined ? t.desc_con : (r.desc_con || 0);
         const teSin = t.te_sin !== undefined ? t.te_sin : (dSin > 0 ? t.te * (1 - dSin) : t.te);
-        const teCon = t.te_con !== undefined ? t.te_con : (dCon > 0 ? t.te * (1 - dCon) : (r.te_con !== r.te_sin ? r.te_con : null));
+        const teCon = t.te_con !== undefined ? t.te_con : (dCon > 0 ? t.te * (1 - dCon) : (r.te_con !== r.te_sin ? r.te_con : t.te));
 
         const hasDistinctSin = (id !== 'repsol' && !t.solo_mantenimiento && teSin !== t.te);
         const hasDistinctCon = (id !== 'repsol' && teCon !== null && teCon !== undefined && teCon !== t.te);
+        const finalConVal = (id === 'repsol') ? t.te : (teCon !== null && teCon !== undefined ? teCon : t.te);
+        const finalSinVal = (id === 'repsol') ? t.te : teSin;
 
-        let energyHtml = '';
+        const refParts = [];
         if (t.solo_mantenimiento) {
-          energyHtml = `<div class="tariff-energy-variants">
-            <span class="tariff-energy-chip"><span class="price-con">${fmtNet(teCon || t.te, 4, 6)} €/kWh</span></span>
-            <span style="font-size:11.5px;color:#dc2626;font-weight:700;">Solo con mant.</span>
-          </div>`;
-        } else if (hasDistinctSin || hasDistinctCon) {
-          const parts = [];
-          parts.push(`<span class="tariff-energy-chip base">Base: ${fmtNet(t.te, 3, 6)} €/kWh</span>`);
-          if (hasDistinctSin) {
-            parts.push(`<span class="tariff-energy-chip"><span class="price-sin">Sin mant.: ${fmtNet(teSin, 4, 6)} €/kWh</span></span>`);
-          }
-          if (hasDistinctCon) {
-            parts.push(`<span class="tariff-energy-chip"><span class="price-con">Con mant.: ${fmtNet(teCon, 4, 6)} €/kWh</span></span>`);
-          }
-          energyHtml = `<div class="tariff-energy-variants">${parts.join('')}</div>`;
+          refParts.push(`<span class="tariff-ref-sin">Sin mant.: No disponible</span>`);
         } else {
-          energyHtml = `<span class="tariff-metric-val">${fmtNet(t.te, 3, 6)} €/kWh</span>`;
+          refParts.push(`<span class="tariff-ref-sin">Sin mant.: ${fmtNet(finalSinVal, hasDistinctSin ? 4 : 3, 6)} €/kWh</span>`);
+        }
+        if (hasDistinctSin || hasDistinctCon) {
+          refParts.push(`<span class="tariff-ref-sep">·</span><span class="tariff-ref-base">Base: ${fmtNet(t.te, 3, 6)} €/kWh</span>`);
         }
 
         // Si tiene variante 2.1TD diferenciada (Plan Supertranquilidad / Plan Hogar Especial)
         let te21SubHtml = '';
         if (t.te_21td !== undefined && t.te_sin_21td !== undefined && t.te_con_21td !== undefined) {
           te21SubHtml = `<div class="tariff-sub-fee" style="margin-top:6px;">
-            <span>2.1TD (10-15 kW) — Energía:</span>
-            <strong>Sin mant. ${fmtNet(t.te_sin_21td, 4, 6)} €/kWh · Con mant. ${fmtNet(t.te_con_21td, 4, 6)} €/kWh</strong>
+            <span>2.1TD (10-15 kW):</span>
+            <span class="tariff-sub-hero">Con mantenimiento: ${fmtNet(t.te_con_21td, 4, 6)} €/kWh</span>
+            <span class="tariff-ref-sep">·</span>
+            <span class="tariff-ref-sin">Sin mant.: ${fmtNet(t.te_sin_21td, 4, 6)} €/kWh</span>
+            <span class="tariff-ref-sep">·</span>
+            <span class="tariff-ref-base">Base: ${fmtNet(t.te_21td, 4, 6)} €/kWh</span>
           </div>`;
         }
 
@@ -12711,11 +12761,14 @@ function renderCondiciones(){
           ${t.nota ? `<div class="tariff-row-meta" style="color:var(--green);font-weight:600;">✓ ${t.nota}</div>` : ''}
           ${t.nota_extra ? `<div class="tariff-row-meta" style="font-style:italic;color:var(--t3);">${t.nota_extra}</div>` : ''}
           <div class="tariff-price-row">
-            <div class="tariff-metric metric-energy">
-              <span class="tariff-metric-lbl">Energía:</span>
-              ${energyHtml}
+            <div class="tariff-metric metric-hero">
+              <div class="tariff-price-hero">
+                <span class="tariff-price-hero-lbl">Con mantenimiento:</span>
+                <span class="tariff-price-hero-val">${fmtNet(finalConVal, hasDistinctCon ? 4 : 3, 6)} €/kWh</span>
+              </div>
             </div>
             ${potMetricsHtml}
+            <div class="tariff-metric metric-ref">${refParts.join('')}</div>
           </div>
           ${te21SubHtml}
           ${tariffSubFeeHtml}
@@ -12810,37 +12863,33 @@ function renderCondiciones(){
     <div class="tariff-list">`;
 
     activeTarifasGas.forEach(t=>{
-      let tvHtml = '';
-      let tfHtml = '';
+      let heroValTxt = '';
+      let tfMainTxt = '';
+      const gasRefParts = [];
 
       if (t.tv_sin !== undefined && t.tv_con !== undefined) {
         const tvBaseTxt = fmtNet(t.tv_base || t.tv, 4, 6);
         const tvSinTxt = fmtNet(t.tv_sin, 4, 6);
         const tvConTxt = fmtNet(t.tv_con, 4, 6);
-        tvHtml = `<div class="tariff-energy-variants">
-          <span class="tariff-energy-chip base">Base: ${tvBaseTxt} €/kWh</span>
-          <span class="tariff-energy-chip"><span class="price-sin">Sin mant.: ${tvSinTxt} €/kWh</span></span>
-          ${t.tv_con !== t.tv_sin ? `<span class="tariff-energy-chip"><span class="price-con">Con mant.: ${tvConTxt} €/kWh</span></span>` : ''}
-        </div>`;
+        heroValTxt = `${tvConTxt} €/kWh`;
 
         const hasTfDto = t.dto_aplica_tf === true && t.tf_mes !== undefined;
         if (hasTfDto) {
           const mesSin = t.tf_mes_sin !== undefined ? t.tf_mes_sin : t.tf_mes * (1 - (t.desc_sin || 0));
           const mesCon = t.tf_mes_con !== undefined ? t.tf_mes_con : t.tf_mes * (1 - (t.desc_con || 0));
-          tfHtml = `<div class="tariff-energy-variants">
-            <span class="tariff-energy-chip"><span class="price-sin">Sin mant.: ${fmtNet(mesSin, 2, 2)} €/mes</span></span>
-            <span class="tariff-energy-chip"><span class="price-con">Con mant.: ${fmtNet(mesCon, 2, 2)} €/mes</span></span>
-          </div>`;
-        } else if (t.tf_mes !== undefined) {
-          tfHtml = `<span class="tariff-metric-val">${fmtNet(t.tf_mes, 2, 2)} €/mes</span>`;
+          tfMainTxt = `${fmtNet(mesCon, 2, 2)} €/mes`;
+          gasRefParts.push(`<span class="tariff-ref-sin">Sin mant.: ${tvSinTxt} €/kWh (TF ${fmtNet(mesSin, 2, 2)} €/mes)</span>`);
+          gasRefParts.push(`<span class="tariff-ref-sep">·</span><span class="tariff-ref-base">Base: ${tvBaseTxt} €/kWh (TF ${fmtNet(t.tf_mes, 2, 2)} €/mes)</span>`);
         } else {
-          tfHtml = `<span class="tariff-metric-val">${fmtNet(t.tf, 4, 6)} €/día</span>`;
+          tfMainTxt = t.tf_mes !== undefined ? `${fmtNet(t.tf_mes, 2, 2)} €/mes` : `${fmtNet(t.tf, 4, 6)} €/día`;
+          gasRefParts.push(`<span class="tariff-ref-sin">Sin mant.: ${tvSinTxt} €/kWh</span>`);
+          gasRefParts.push(`<span class="tariff-ref-sep">·</span><span class="tariff-ref-base">Base: ${tvBaseTxt} €/kWh</span>`);
         }
       } else {
-        tvHtml = `<span class="tariff-metric-val">${fmtNet(t.tv, 4, 6)} €/kWh</span>`;
-        tfHtml = t.tf_mes !== undefined
-          ? `<span class="tariff-metric-val">${fmtNet(t.tf_mes, 2, 2)} €/mes</span>`
-          : `<span class="tariff-metric-val">${fmtNet(t.tf, 4, 6)} €/día</span>`;
+        const tvTxt = `${fmtNet(t.tv, 4, 6)} €/kWh`;
+        heroValTxt = tvTxt;
+        tfMainTxt = t.tf_mes !== undefined ? `${fmtNet(t.tf_mes, 2, 2)} €/mes` : `${fmtNet(t.tf, 4, 6)} €/día`;
+        gasRefParts.push(`<span class="tariff-ref-sin">Sin mant.: ${tvTxt}</span>`);
       }
 
       htmlGas += `<div class="tariff-row">
@@ -12852,14 +12901,17 @@ function renderCondiciones(){
         </div>
         ${t.nota ? `<div class="tariff-row-meta">${t.nota}</div>` : ''}
         <div class="tariff-price-row">
-          <div class="tariff-metric metric-energy">
-            <span class="tariff-metric-lbl">Energía:</span>
-            ${tvHtml}
+          <div class="tariff-metric metric-hero">
+            <div class="tariff-price-hero">
+              <span class="tariff-price-hero-lbl">Con mantenimiento:</span>
+              <span class="tariff-price-hero-val">${heroValTxt}</span>
+            </div>
           </div>
           <div class="tariff-metric metric-tf">
             <span class="tariff-metric-lbl">Término Fijo:</span>
-            ${tfHtml}
+            <span class="tariff-metric-val">${tfMainTxt}</span>
           </div>
+          <div class="tariff-metric metric-ref">${gasRefParts.join('')}</div>
         </div>
       </div>`;
     });

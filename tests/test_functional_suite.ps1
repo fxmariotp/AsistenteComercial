@@ -834,18 +834,21 @@ $condBlockText = if ($condStartIdx -ge 0 -and $condEndIdx -gt $condStartIdx) { $
 
 $condRemodelValid = ($condBlockText.Length -gt 0 -and
                      $condBlockText.IndexOf('class="tariff-price-row"') -ge 0 -and
-                     $condBlockText.IndexOf('<span class="tariff-metric-lbl">Energía:</span>') -ge 0 -and
+                     $condBlockText.IndexOf('class="tariff-price-hero"') -ge 0 -and
+                     $condBlockText.IndexOf('<span class="tariff-price-hero-lbl">Con mantenimiento:</span>') -ge 0 -and
                      $condBlockText.IndexOf('<span class="tariff-metric-lbl">P1:</span>') -ge 0 -and
                      $condBlockText.IndexOf('<span class="tariff-metric-lbl">P2:</span>') -ge 0 -and
+                     $condBlockText.IndexOf('class="tariff-metric metric-ref"') -ge 0 -and
+                     $condBlockText.IndexOf('class="price-sin"') -lt 0 -and
                      $condBlockText.IndexOf('€/kW/día') -ge 0 -and
                      $condBlockText.IndexOf('let potHtml') -lt 0 -and
                      $condBlockText.IndexOf('÷ 365') -lt 0 -and
                      $condBlockText.IndexOf('× 12/365') -lt 0 -and
                      $condBlockText.IndexOf('Equiv. mes') -lt 0 -and
                      $condBlockText.IndexOf('med. 365/12') -lt 0 -and
-                     $indexContent.IndexOf('.tariff-price-row {') -ge 0)
+                     $indexContent.IndexOf('.tariff-price-hero {') -ge 0)
 
-Report-Test -Category "UI / UX Condiciones" -TestName "Tarifas compactas: Energia + P1/P2 en misma fila, sin bloque potencia duplicado ni equivalencias" -Profile "Escritorio y Movil" -Expected "Precio neto de energia y potencia P1/P2 en la misma fila, sin bloque inferior duplicado ni conversiones, cuotas independientes en su unidad real" -Obtained "Presentacion compacta y responsive implementada en renderCondiciones para todas las tarifas" -Condition $condRemodelValid
+Report-Test -Category "UI / UX Condiciones" -TestName "Jerarquia visual de precios: 1) Con mantenimiento destacado, 2) P1/P2 negrita, 3) Sin mant./Base gris sutil" -Profile "Escritorio y Movil" -Expected "Con mantenimiento protagonista primero, P1/P2 en misma fila, Sin mant. y Base al final en gris sin fondo verde ni negrita" -Obtained "Jerarquia visual aplicada en todas las tarifas de Luz y Gas (escritorio y movil) sin bloque de potencia duplicado" -Condition $condRemodelValid
 
 # ----------------------------------------------------------------------------
 # Resumen Final
