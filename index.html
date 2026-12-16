@@ -1124,6 +1124,211 @@ hr {
   display: inline-block;
 }
 
+/* ── TARIFAS COMPACTAS (ENERGÍA + POTENCIA EN LA MISMA FILA) ── */
+.tariff-list {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.tariff-row {
+  padding: 14px 18px;
+  border-bottom: 1px solid #f1f5f9;
+  transition: background 0.15s ease;
+}
+
+.tariff-row:last-child {
+  border-bottom: none;
+}
+
+.tariff-row:hover {
+  background: #fafcff;
+}
+
+.tariff-row-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 14px;
+  flex-wrap: wrap;
+}
+
+.tariff-row-title {
+  font-size: 14.5px;
+  font-weight: 800;
+  color: var(--text);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.tariff-row-meta {
+  font-size: 12px;
+  color: var(--t2);
+  margin-top: 3px;
+  line-height: 1.4;
+}
+
+.tariff-price-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 0;
+  margin-top: 10px;
+  padding: 9px 14px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+.tariff-metric {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-size: 13.5px;
+  line-height: 1.35;
+}
+
+.tariff-metric:not(:first-child) {
+  border-left: 1px solid #cbd5e1;
+  padding-left: 14px;
+  margin-left: 14px;
+}
+
+.tariff-metric-lbl {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--t2);
+  white-space: nowrap;
+}
+
+.tariff-metric-val {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.tariff-energy-variants {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.tariff-energy-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.tariff-energy-chip.base {
+  color: var(--t2);
+  font-weight: 600;
+}
+
+.tariff-energy-chip .price-sin,
+.tariff-energy-chip .price-con {
+  padding: 2px 8px;
+  font-size: 12.5px;
+}
+
+.tariff-sub-fee {
+  margin-top: 7px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  color: var(--t2);
+  font-variant-numeric: tabular-nums;
+}
+
+.tariff-sub-fee strong {
+  color: var(--text);
+  font-weight: 800;
+}
+
+.cond-cia-footer {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  font-size: 12.5px;
+  color: var(--t2);
+}
+
+.cond-cia-fees {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  font-variant-numeric: tabular-nums;
+}
+
+.cond-cia-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-left: auto;
+}
+
+@media (max-width: 768px) {
+  .cond-cia-block {
+    padding: 16px 14px;
+  }
+  .tariff-row {
+    padding: 12px 12px;
+  }
+  .tariff-price-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 10px;
+    padding: 10px 11px;
+  }
+  .tariff-metric.metric-energy {
+    grid-column: 1 / -1;
+    padding-bottom: 7px;
+    border-bottom: 1px solid #e2e8f0;
+  }
+  .tariff-metric:not(:first-child) {
+    border-left: none;
+    padding-left: 0;
+    margin-left: 0;
+  }
+  .tariff-metric.metric-p2 {
+    border-left: 1px solid #e2e8f0;
+    padding-left: 10px;
+  }
+  .tariff-metric.metric-tf {
+    grid-column: 1 / -1;
+  }
+  .tariff-metric-val {
+    font-size: 13px;
+  }
+  .cond-cia-footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .cond-cia-actions {
+    margin-left: 0;
+    width: 100%;
+  }
+}
+
 .legend {
   display: flex;
   gap: 16px;
@@ -4820,6 +5025,72 @@ input:not(.db-tool-input-sm):focus, select:not(.db-tool-input-sm):focus, textare
   .topbar-search-wrapper {
     display: none !important;
   }
+  .main {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100vw !important;
+  }
+  .app:has(#panel-condiciones.active) .content {
+    padding: 14px 10px !important;
+    width: 100% !important;
+    max-width: 100vw !important;
+    box-sizing: border-box !important;
+  }
+  #panel-condiciones,
+  .cond-grid,
+  .cond-cia-block,
+  .tariff-list,
+  .tariff-row,
+  .tariff-price-row {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+  .cond-cia-block {
+    padding: 14px 11px !important;
+  }
+  .cond-cia-hdr > div {
+    white-space: normal !important;
+  }
+  .tariff-row {
+    padding: 11px 10px;
+  }
+  .tariff-price-row {
+    gap: 6px 8px;
+    padding: 9px 10px;
+  }
+  .tariff-metric {
+    gap: 4px;
+    min-width: 0;
+  }
+  .tariff-metric-lbl {
+    font-size: 11.5px;
+  }
+  .tariff-metric-val {
+    font-size: 12px;
+    white-space: normal;
+    word-break: break-word;
+  }
+  .tariff-energy-chip {
+    font-size: 12px;
+    white-space: normal;
+  }
+  .tariff-energy-chip .price-sin,
+  .tariff-energy-chip .price-con {
+    font-size: 11.5px;
+    padding: 2px 6px;
+    white-space: normal;
+  }
+}
+@media (max-width: 360px) {
+  .tariff-price-row {
+    grid-template-columns: 1fr;
+  }
+  .tariff-metric.metric-p2 {
+    border-left: none;
+    padding-left: 0;
+  }
 }
 @media (max-width: 480px) {
   #renosur-chat-window {
@@ -6077,8 +6348,8 @@ input:not(.db-tool-input-sm):focus, select:not(.db-tool-input-sm):focus, textare
             <div class="legend-item"><div class="legend-dot" style="background:var(--orange-bg);border:1.5px solid var(--orange2)"></div>Discriminación horaria</div>
           </div>
           <div id="cond-legend-gas" class="legend cond-legend" style="margin:0;display:none;">
-            <div class="legend-item"><div class="legend-dot" style="background:var(--orange-bg);border:1.5px solid var(--orange)"></div>Término Variable (€/kWh)</div>
-            <div class="legend-item"><div class="legend-dot" style="background:var(--surface);border:1.5px solid var(--t3)"></div>Término Fijo (€/día y mes)</div>
+            <div class="legend-item"><div class="legend-dot" style="background:var(--orange-bg);border:1.5px solid var(--orange)"></div>Energía / Término Variable (€/kWh)</div>
+            <div class="legend-item"><div class="legend-dot" style="background:var(--surface);border:1.5px solid var(--t3)"></div>Término Fijo (neto en su unidad)</div>
             <div class="legend-item"><div class="legend-dot" style="background:var(--blue-bg);border:1.5px solid var(--blue)"></div>Mantenimiento Gas</div>
           </div>
         </div>
@@ -12246,6 +12517,8 @@ function renderCondiciones(){
     'repsol': 'ServiciosCompanias/SERVICIOS MANTENIMIENTO REPSOL/SERVICIOS MANTENIMIENTO REPSOL.pdf'
   };
   
+  const fmtNet = (v, minDec = 2, maxDec = 6) => fmtPriceDec(v, minDec, maxDec).replace('.', ',');
+
   // ── PESTAÑA: TARIFAS DE LUZ ──
   let htmlLuz = `<div id="cond-tab-luz" class="cond-tab-content" style="display:${currentTarifasTab === 'luz' ? 'block' : 'none'};">
     <h2 class="cond-sec-title" style="margin-top:4px;">
@@ -12298,186 +12571,191 @@ function renderCondiciones(){
         ${dtoHdrText}
       </div>`;
 
-    // LUZ
-    htmlLuz += `<div class="cond-sub-title" style="margin-top:14px;margin-bottom:8px;">Luz — Término de Energía (€/kWh)</div>
-    <div class="table-responsive">
-    <table class="tariff-table" style="width:100%;margin-bottom:0;"><thead><tr>
-      <th style="width:42%;">Tarifa</th><th style="width:18%;">Precio Base</th><th style="width:20%;">Sin mantenimiento</th><th style="width:20%;">Con mantenimiento</th>
-    </tr></thead><tbody>`;
+    // LUZ — Tarifa con Energía (€/kWh) y Potencia P1/P2 (€/kW/día) en la misma fila
+    htmlLuz += `<div class="cond-sub-title" style="margin-top:8px;margin-bottom:8px;">Luz — Energía (€/kWh) y Potencia (€/kW/día)</div>
+    <div class="tariff-list">`;
+
     activeTarifasLuz.forEach(t=>{
+      const v1 = (t.tp1 !== undefined ? t.tp1 : r.tp1);
+      const v2 = (t.tp2 !== undefined ? t.tp2 : r.tp2);
+      const p1Txt = fmtNet(v1, 3, 6);
+      const p2Txt = fmtNet(v2, 3, 6);
+      const dtoTpTag = t.dto_aplica_tp ? ` <span style="font-size:11px;color:var(--green);font-weight:700;">(-${Math.round((t.desc_sin||0)*100)}%/-${Math.round((t.desc_con||0)*100)}%)</span>` : '';
+      const potMetricsHtml = `
+        <div class="tariff-metric metric-p1">
+          <span class="tariff-metric-lbl">P1:</span>
+          <span class="tariff-metric-val">${p1Txt} €/kW/día${dtoTpTag}</span>
+        </div>
+        <div class="tariff-metric metric-p2">
+          <span class="tariff-metric-lbl">P2:</span>
+          <span class="tariff-metric-val">${p2Txt} €/kW/día${dtoTpTag}</span>
+        </div>`;
+
+      // Cuota independiente específica de esta tarifa (si existe)
+      let tariffSubFeeHtml = '';
+      if (t.extra_bateria_virtual > 0) {
+        tariffSubFeeHtml = `<div class="tariff-sub-fee"><span>Batería Virtual:</span> <strong>${fmtNet(t.extra_bateria_virtual, 2, 2)} €/mes</strong></div>`;
+      } else if (t.cuota_bateria_virtual > 0) {
+        tariffSubFeeHtml = `<div class="tariff-sub-fee"><span>Batería Virtual:</span> <strong>${fmtNet(t.cuota_bateria_virtual, 2, 2)} €/mes</strong></div>`;
+      } else if (t.coste_gestion_dia > 0) {
+        tariffSubFeeHtml = `<div class="tariff-sub-fee"><span>Cuota de gestión:</span> <strong>${fmtNet(t.coste_gestion_dia, 2, 2)} €/día</strong></div>`;
+      }
+
       if (t.indexada_sin_fijo === true) {
-        htmlLuz += `<tr><td><strong>${t.n}</strong>${t.codigo?` <span style="font-size:11px;color:var(--t3);font-weight:600;">(${t.codigo})</span>`:''}<br><span class="badge-dh" style="background:rgba(16,185,129,0.08);color:#047857;border-color:rgba(16,185,129,0.25);">Indexada a mercado</span>${t.nota?`<br><span style="font-size:12.5px;color:var(--t3)">${t.nota}</span>`:''}</td>
-          <td class="price-base"><strong>Indexada</strong><br><span style="font-size:11px;color:var(--t3);">Precio mercado</span></td>
-          <td><span style="color:var(--t3)">Indexada</span></td>
-          <td><span style="color:var(--t3)">Indexada</span></td></tr>`;
-      } else if(t.dh===true && t.periodos){
-        // Tarifa con discriminacion horaria (fija 3 periodos o variable indexada)
+        htmlLuz += `<div class="tariff-row">
+          <div class="tariff-row-head">
+            <div class="tariff-row-title">
+              <span>${t.n}</span>
+              ${t.codigo ? `<span style="font-size:11px;color:var(--t3);font-weight:600;">(${t.codigo})</span>` : ''}
+              <span class="badge-dh" style="background:rgba(16,185,129,0.08);color:#047857;border-color:rgba(16,185,129,0.25);">Indexada a mercado</span>
+            </div>
+          </div>
+          ${t.nota ? `<div class="tariff-row-meta">${t.nota}</div>` : ''}
+          <div class="tariff-price-row">
+            <div class="tariff-metric metric-energy">
+              <span class="tariff-metric-lbl">Energía:</span>
+              <span class="tariff-metric-val" style="color:var(--t2);">Indexada</span>
+            </div>
+            ${potMetricsHtml}
+          </div>
+          ${tariffSubFeeHtml}
+        </div>`;
+      } else if (t.dh === true && t.periodos) {
         const isIdx = t.indexada === true;
         const dSin = t.desc_sin || 0;
         const dCon = t.desc_con || 0;
         const badgeHtml = isIdx
-          ? `<span class="badge-dh">Discriminacion Horaria</span> <span class="badge-dh" style="background:rgba(16,185,129,0.08);color:#10b981;border-color:rgba(16,185,129,0.2);">Precio variable indexado</span>`
-          : `<span class="badge-dh">Discriminacion Horaria</span> <span class="badge-dh" style="background:rgba(37,99,235,0.08);color:#2563eb;border-color:rgba(37,99,235,0.2);">Precio fijo 3 periodos</span>`;
-        const baseLines = t.periodos.map(p=>`<div>${p.p}: <strong>${fmtPriceDec(p.te, 3, 6)}</strong></div>`).join('');
-        const sinLines = dSin > 0
-          ? t.periodos.map(p=>`<div>${p.p.split(' ')[0]}: <span class="price-sin">${fmtPriceDec(p.te * (1 - dSin), 4, 6)}</span></div>`).join('')
-          : `<span style="color:var(--t3)">igual</span>`;
-        const conLines = dCon > 0
-          ? t.periodos.map(p=>`<div>${p.p.split(' ')[0]}: <span class="price-con">${fmtPriceDec(p.te * (1 - dCon), 4, 6)}</span></div>`).join('')
-          : `<span style="color:var(--t3)">igual</span>`;
-        const dtoDhLine = (!isIdx && (dSin > 0 || dCon > 0))
-          ? `<br><span style="font-size:12px;color:var(--t3)">Dto. s/TE (1er año): ${(dSin*100).toFixed(0)}% / ${(dCon*100).toFixed(0)}%</span>`
-          : '';
-        htmlLuz += `<tr><td><strong>${t.n}</strong>${t.codigo?` <span style="font-size:11px;color:var(--t3);font-weight:600;">(${t.codigo})</span>`:''}<br>${badgeHtml}${t.nota?`<br><span style="font-size:12.5px;color:var(--green);font-weight:600">✓ ${t.nota}</span>`:''}${dtoDhLine}</td>
-          <td class="price-base">${baseLines}</td>
-          <td>${sinLines}</td>
-          <td>${conLines}</td></tr>`;
-      } else if(t.te!==null && t.te!==undefined){
+          ? `<span class="badge-dh">3 Periodos</span> <span class="badge-dh" style="background:rgba(16,185,129,0.08);color:#047857;border-color:rgba(16,185,129,0.25);">Variable indexada</span>`
+          : `<span class="badge-dh">3 Periodos</span> <span class="badge-dh" style="background:rgba(37,99,235,0.08);color:#2563eb;border-color:rgba(37,99,235,0.2);">Precio fijo</span>`;
+        const baseInline = t.periodos.map(p => `${p.p.split(' ')[0]} <strong>${fmtNet(p.te, 3, 6)}</strong>`).join(' · ') + ' €/kWh';
+        let energyInnerHtml = '';
+        if (dSin > 0 || dCon > 0) {
+          const conInline = t.periodos.map(p => `${p.p.split(' ')[0]} ${fmtNet(p.te * (1 - dCon), 4, 6)}`).join(' · ') + ' €/kWh';
+          energyInnerHtml = `<div class="tariff-energy-variants">
+            <span class="tariff-energy-chip base">Sin mant.: ${baseInline}</span>
+            <span class="tariff-energy-chip"><span class="price-con">Con mant.: ${conInline}</span></span>
+          </div>`;
+        } else {
+          energyInnerHtml = `<span class="tariff-metric-val">${baseInline}</span>`;
+        }
+        htmlLuz += `<div class="tariff-row">
+          <div class="tariff-row-head">
+            <div class="tariff-row-title">
+              <span>${t.n}</span>
+              ${t.codigo ? `<span style="font-size:11px;color:var(--t3);font-weight:600;">(${t.codigo})</span>` : ''}
+              ${badgeHtml}
+            </div>
+          </div>
+          ${t.nota ? `<div class="tariff-row-meta" style="color:var(--green);font-weight:600;">✓ ${t.nota}</div>` : ''}
+          <div class="tariff-price-row">
+            <div class="tariff-metric metric-energy">
+              <span class="tariff-metric-lbl">Energía:</span>
+              ${energyInnerHtml}
+            </div>
+            ${potMetricsHtml}
+          </div>
+          ${tariffSubFeeHtml}
+        </div>`;
+      } else if (t.te !== null && t.te !== undefined) {
         const dSin = t.desc_sin !== undefined ? t.desc_sin : (r.desc_sin || 0);
         const dCon = t.desc_con !== undefined ? t.desc_con : (r.desc_con || 0);
-        const teSin = t.te_sin !== undefined ? t.te_sin : (dSin>0 ? t.te*(1-dSin) : t.te);
-        const teCon = t.te_con !== undefined ? t.te_con : (dCon>0 ? t.te*(1-dCon) : (r.te_con !== r.te_sin ? r.te_con : null));
-        let extraNoteHtml = '';
-        if (t.nota_extra) {
-          extraNoteHtml = `<br><span style="font-size:11px;color:var(--t3);font-style:italic;">${t.nota_extra}</span>`;
-        }
-        let temporalBannerHtml = '';
-        if (t.temporal) {
-          temporalBannerHtml = `
-            <div style="margin-top:6px;display:flex;flex-direction:column;gap:5px;">
-              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-                <span style="font-size:10.5px;font-weight:800;color:#dc2626;background:rgba(220,38,38,0.08);padding:2px 7px;border-radius:4px;border:1px solid rgba(220,38,38,0.2);display:inline-flex;align-items:center;gap:3px;">
-                  ⏳ Campaña hasta 31/10 (23:59:59)
-                </span>
-                <span style="font-size:10.5px;font-weight:700;color:#d97706;background:rgba(217,119,6,0.08);padding:2px 7px;border-radius:4px;border:1px solid rgba(217,119,6,0.2);">
-                  ⚠️ Solo con mantenimiento
-                </span>
-                <span style="font-size:10.5px;font-weight:700;color:#2563eb;background:rgba(37,99,235,0.08);padding:2px 7px;border-radius:4px;border:1px solid rgba(37,99,235,0.2);">
-                  📍 Sevilla, Huelva, Barcelona y A Coruña
-                </span>
-                <span style="font-size:10.5px;font-weight:700;color:#dc2626;background:rgba(220,38,38,0.08);padding:2px 7px;border-radius:4px;border:1px solid rgba(220,38,38,0.2);">
-                  🚫 Sin tarjetas promocionales
-                </span>
-              </div>
-            </div>`;
-        } else if (t.max_kwh_mes) {
-          temporalBannerHtml = `
-            <div style="margin-top:6px;display:flex;flex-direction:column;gap:5px;">
-              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-                <span style="font-size:10.5px;font-weight:800;color:#0284c7;background:rgba(2,132,199,0.08);padding:2px 7px;border-radius:4px;border:1px solid rgba(2,132,199,0.2);display:inline-flex;align-items:center;gap:3px;">
-                  🏠 Segundos domicilios
-                </span>
-                <span style="font-size:10.5px;font-weight:700;color:#dc2626;background:rgba(220,38,38,0.08);padding:2px 7px;border-radius:4px;border:1px solid rgba(220,38,38,0.2);display:inline-flex;align-items:center;gap:3px;">
-                  ⚠️ Máx. ${t.max_kwh_mes} kWh/mes (PDF: 30% s/1.500 kWh/año)
-                </span>
-              </div>
-            </div>`;
-        }
-        let dtoText = `Dto: ${(dSin*100).toFixed(0)}% / ${teCon?(dCon*100).toFixed(0)+'%':'—'}${t.dto_aplica_tp ? ' (aplica sobre TE y TP)' : ''}`;
-        if (id === 'repsol') {
-          dtoText = `Dto: 0% / 0% (Precios iguales sin y con mantenimiento)`;
-        } else if (t.solo_mantenimiento) {
-          dtoText = `Dto: ❌ / ${(dCon*100).toFixed(0)}% (Solo con mantenimiento)`;
-        } else if (t.n === 'Solar Plus') {
-          dtoText = `Dto: 12% / 12% (+2€/mes Batería Virtual)`;
-        } else if (t.max_kwh_mes) {
-          dtoText = `Dto: 40% (30% + 10%) / 43% (30% + 10% + 3%) · Solo consumo ≤ ${t.max_kwh_mes} kWh/mes`;
-        } else if (id === 'endesa' && t.n === 'Luz 24H') {
-          dtoText = `Dto. 1er año: 10% sin mant. / 13% con mant. (tras 1er año: precio base 0,188878 €/kWh)`;
-        }
-        let sinMantHtml = '';
-        if (id === 'repsol') {
-          sinMantHtml = '<span style="color:var(--t3)">igual</span>';
-        } else if (t.solo_mantenimiento) {
-          sinMantHtml = '<span style="color:#dc2626;font-size:15px;font-weight:900;display:inline-block;" title="Prohibido tramitar sin servicio">❌</span>';
-        } else if (teSin !== t.te) {
-          sinMantHtml = `<span class="price-sin">${fmtPriceDec(teSin, 4, 6)}</span>`;
+        const teSin = t.te_sin !== undefined ? t.te_sin : (dSin > 0 ? t.te * (1 - dSin) : t.te);
+        const teCon = t.te_con !== undefined ? t.te_con : (dCon > 0 ? t.te * (1 - dCon) : (r.te_con !== r.te_sin ? r.te_con : null));
+
+        const hasDistinctSin = (id !== 'repsol' && !t.solo_mantenimiento && teSin !== t.te);
+        const hasDistinctCon = (id !== 'repsol' && teCon !== null && teCon !== undefined && teCon !== t.te);
+
+        let energyHtml = '';
+        if (t.solo_mantenimiento) {
+          energyHtml = `<div class="tariff-energy-variants">
+            <span class="tariff-energy-chip"><span class="price-con">${fmtNet(teCon || t.te, 4, 6)} €/kWh</span></span>
+            <span style="font-size:11.5px;color:#dc2626;font-weight:700;">Solo con mant.</span>
+          </div>`;
+        } else if (hasDistinctSin || hasDistinctCon) {
+          const parts = [];
+          parts.push(`<span class="tariff-energy-chip base">Base: ${fmtNet(t.te, 3, 6)} €/kWh</span>`);
+          if (hasDistinctSin) {
+            parts.push(`<span class="tariff-energy-chip"><span class="price-sin">Sin mant.: ${fmtNet(teSin, 4, 6)} €/kWh</span></span>`);
+          }
+          if (hasDistinctCon) {
+            parts.push(`<span class="tariff-energy-chip"><span class="price-con">Con mant.: ${fmtNet(teCon, 4, 6)} €/kWh</span></span>`);
+          }
+          energyHtml = `<div class="tariff-energy-variants">${parts.join('')}</div>`;
         } else {
-          sinMantHtml = '<span style="color:var(--t3)">igual</span>';
+          energyHtml = `<span class="tariff-metric-val">${fmtNet(t.te, 3, 6)} €/kWh</span>`;
         }
-        const teBaseDisp = fmtPriceDec(t.te, 3, 6);
-        const teConDisp = teCon ? fmtPriceDec(teCon, 4, 6) : '';
-        let conMantHtml = '';
-        if (id === 'repsol') {
-          conMantHtml = '<span style="color:var(--t3)">igual</span>';
-        } else if (teCon && teCon !== t.te) {
-          conMantHtml = `<span class="price-con">${teConDisp}</span>`;
-        } else if (t.solo_mantenimiento) {
-          conMantHtml = `<span class="price-con">${teBaseDisp}</span>`;
-        } else {
-          conMantHtml = '<span style="color:var(--t3)">igual</span>';
+
+        // Si tiene variante 2.1TD diferenciada (Plan Supertranquilidad / Plan Hogar Especial)
+        let te21SubHtml = '';
+        if (t.te_21td !== undefined && t.te_sin_21td !== undefined && t.te_con_21td !== undefined) {
+          te21SubHtml = `<div class="tariff-sub-fee" style="margin-top:6px;">
+            <span>2.1TD (10-15 kW) — Energía:</span>
+            <strong>Sin mant. ${fmtNet(t.te_sin_21td, 4, 6)} €/kWh · Con mant. ${fmtNet(t.te_con_21td, 4, 6)} €/kWh</strong>
+          </div>`;
         }
-        htmlLuz += `<tr><td><strong>${t.n}</strong>${t.peaje?` <span style="font-size:11px;color:var(--t3);font-weight:600;">[${t.peaje}]</span>`:''}${t.nota?`<br><span style="font-size:12.5px;color:var(--green);font-weight:600">✓ ${t.nota}</span>`:''}${extraNoteHtml}${temporalBannerHtml}<br><span style="font-size:12px;color:var(--t3)">${dtoText}</span></td>
-          <td class="price-base">${teBaseDisp}</td>
-          <td>${sinMantHtml}</td>
-          <td>${conMantHtml}</td>
-          </tr>`;
+
+        let extraBadgesHtml = '';
+        if (t.max_kwh_mes) {
+          extraBadgesHtml = `<span style="font-size:10.5px;font-weight:800;color:#0284c7;background:rgba(2,132,199,0.08);padding:2px 7px;border-radius:4px;border:1px solid rgba(2,132,199,0.2);">🏠 Segundos domicilios</span>
+            <span style="font-size:10.5px;font-weight:700;color:#dc2626;background:rgba(220,38,38,0.08);padding:2px 7px;border-radius:4px;border:1px solid rgba(220,38,38,0.2);">⚠️ Máx. ${t.max_kwh_mes} kWh/mes</span>`;
+        }
+
+        htmlLuz += `<div class="tariff-row">
+          <div class="tariff-row-head">
+            <div class="tariff-row-title">
+              <span>${t.n}</span>
+              ${t.peaje ? `<span style="font-size:11px;color:var(--t3);font-weight:600;">[${t.peaje}]</span>` : ''}
+              ${extraBadgesHtml}
+            </div>
+          </div>
+          ${t.nota ? `<div class="tariff-row-meta" style="color:var(--green);font-weight:600;">✓ ${t.nota}</div>` : ''}
+          ${t.nota_extra ? `<div class="tariff-row-meta" style="font-style:italic;color:var(--t3);">${t.nota_extra}</div>` : ''}
+          <div class="tariff-price-row">
+            <div class="tariff-metric metric-energy">
+              <span class="tariff-metric-lbl">Energía:</span>
+              ${energyHtml}
+            </div>
+            ${potMetricsHtml}
+          </div>
+          ${te21SubHtml}
+          ${tariffSubFeeHtml}
+        </div>`;
       }
     });
-    let potHtml = '';
-    if (id === 'repsol') {
-      const potLinesRepsol = activeTarifasLuz.map((t, idx) => {
-        const marginStyle = idx > 0 ? 'margin-top:2px;display:inline-block;' : '';
-        if (t.n === 'Tarifa Tranquilísima') {
-          return `<span style="${marginStyle}">Potencia Tranquilísima: TP1 0,0915 · TP2 0,0915 €/kW·día (33,40 €/kW·año)</span>`;
-        }
-        const p1 = fmtPriceDec(t.tp1, 3, 6).replace('.', ',');
-        const p2 = fmtPriceDec(t.tp2, 3, 6).replace('.', ',');
-        return `<span style="${marginStyle}">Potencia ${t.n}: TP1 ${p1} · TP2 ${p2} €/kW·día</span>`;
-      });
-      potHtml = potLinesRepsol.join('<br>');
-    } else {
-      const potLinesStd = activeTarifasLuz.map((t, idx) => {
-        const v1 = (t.tp1 !== undefined ? t.tp1 : r.tp1);
-        const v2 = (t.tp2 !== undefined ? t.tp2 : r.tp2);
-        const p1 = fmtPriceDec(v1, 4, 6);
-        const p2 = fmtPriceDec(v2, 4, 6);
-        let origUnit = '';
-        if (t.tp1_anual !== undefined && t.tp2_anual !== undefined) {
-          origUnit = ` <span style="color:var(--t3);">(${t.tp1_anual.toFixed(2)} / ${t.tp2_anual.toFixed(2)} €/kW·año ÷ 365)</span>`;
-        } else if (t.tp1_mes !== undefined && t.tp2_mes !== undefined) {
-          origUnit = ` <span style="color:var(--t3);">(${fmtPriceDec(t.tp1_mes, 3, 6)} / ${fmtPriceDec(t.tp2_mes, 3, 6)} €/kW·mes × 12/365)</span>`;
-        }
-        const dtoTpTag = t.dto_aplica_tp ? ` <span style="color:var(--green);font-weight:700;">[Dto. 15%/20% s/TP]</span>` : '';
-        const marginStyle = idx > 0 ? 'margin-top:2px;display:inline-block;' : '';
-        return `<span style="${marginStyle}">• <strong>${t.n}:</strong> TP1 ${p1} · TP2 ${p2} €/kW·día${origUnit}${dtoTpTag}</span>`;
-      });
-      potHtml = potLinesStd.join('<br>');
-    }
 
+    // Pie de compañía: sin bloque de potencia duplicado; solo cuotas mensuales netas independientes y excedentes
     let svaHtml = '';
     if (id === 'gana') {
-      svaHtml = `<span>Mantenimiento: <strong>4.13 €/mes</strong></span>`;
+      svaHtml = `<span>Mantenimiento: <strong style="color:var(--text);">4,13 €/mes</strong></span>`;
     } else if (id === 'repsol') {
       svaHtml = activeModality === 'cif'
-        ? `<span>Mantenimiento Luz: <strong>9,99 €/mes</strong> (Asistente 24h Pyme)</span>`
-        : `<span>Mantenimiento Luz: <strong>5,78 €/mes</strong> (Tu Asistente 24h Plus) · Solar: <strong>6,99 €/mes</strong></span>`;
+        ? `<span>Mantenimiento: <strong style="color:var(--text);">9,99 €/mes</strong></span>`
+        : `<span>Mantenimiento: <strong style="color:var(--text);">5,78 €/mes</strong></span><span>Mantenimiento Solar: <strong style="color:var(--text);">6,99 €/mes</strong></span>`;
     } else if (r.sva_luz > 0) {
-      svaHtml = `<span>Mantenimiento: <strong>${r.sva_luz.toFixed(2)} €/mes</strong></span>`;
-    } else {
-      svaHtml = `<span>Mantenimiento: <strong>No disponible</strong></span>`;
+      svaHtml = `<span>Mantenimiento: <strong style="color:var(--text);">${fmtNet(r.sva_luz, 2, 2)} €/mes</strong></span>`;
     }
 
     const hasRepsolIndexada = id === 'repsol' && activeTarifasLuz.some(t => t.n === 'Tarifa Indexada');
     const hasRepsolPyme = id === 'repsol' && activeTarifasLuz.some(t => /(?:cif|pymes?)/i.test(t.n));
 
-    htmlLuz += `</tbody></table></div>
-    <div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;font-size:12.5px;color:var(--t2);">
-      <div style="line-height:1.5;">${potHtml}</div>
-      <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
-        <span>Excedentes: <strong style="color:var(--text);">${r.precio_excedente.toFixed(3)} €/kWh</strong></span>
-        <span>${svaHtml}</span>
+    htmlLuz += `</div>
+    <div class="cond-cia-footer">
+      <div class="cond-cia-fees">
+        ${svaHtml}
+        <span>Excedentes: <strong style="color:var(--text);">${fmtNet(r.precio_excedente, 2, 3)} €/kWh</strong></span>
+      </div>
+      <div class="cond-cia-actions">
         ${id === 'repsol' ? `${hasRepsolIndexada ? `<button onclick="openServiceDocumentModal('img-companias/repsol-indexada-ficha.jpg', 'Tarifa Luz Indexada — Repsol')" style="display:inline-flex;align-items:center;gap:5px;color:#c2410c;background:rgba(234,88,12,0.08);border-radius:6px;border:1px solid rgba(234,88,12,0.25);cursor:pointer;font-weight:700;font-size:12px;padding:5px 11px;transition:all 0.15s;" onmouseover="this.style.background='rgba(234,88,12,0.15)'" onmouseout="this.style.background='rgba(234,88,12,0.08)'">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
-          Ficha Indexada (P1 0,209 · P2 0,221 · P3 0,299)
+          Ficha Indexada
         </button>` : ''}
         ${hasRepsolPyme ? `<button onclick="openServiceDocumentModal('img-companias/repsol-cif-ficha.png', 'Tarifa Luz Sin Horarios PYME (CIF) — Repsol')" style="display:inline-flex;align-items:center;gap:5px;color:#c2410c;background:rgba(234,88,12,0.08);border-radius:6px;border:1px solid rgba(234,88,12,0.25);cursor:pointer;font-weight:700;font-size:12px;padding:5px 11px;transition:all 0.15s;" onmouseover="this.style.background='rgba(234,88,12,0.15)'" onmouseout="this.style.background='rgba(234,88,12,0.08)'">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
-          Ficha Sin Horarios PYME (0,1499 €/kWh)
+          Ficha Sin Horarios PYME
         </button>` : ''}
         <button onclick="openServiceDocumentModal('img-companias/repsol-waylet-descuentos.png', 'Descuentos en Carburante Waylet — Repsol')" style="display:inline-flex;align-items:center;gap:5px;color:#c2410c;background:rgba(234,88,12,0.08);border-radius:6px;border:1px solid rgba(234,88,12,0.25);cursor:pointer;font-weight:700;font-size:12px;padding:5px 11px;transition:all 0.15s;" onmouseover="this.style.background='rgba(234,88,12,0.15)'" onmouseout="this.style.background='rgba(234,88,12,0.08)'">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
-          Descuentos Waylet (10-40 cts./l)
+          Descuentos Waylet
         </button>` : ''}
         ${serviceFilesLuz[id] ? `<button onclick="openServiceDocumentModal('${serviceFilesLuz[id]}', 'Servicio de Luz — ${r.name}')" style="display:inline-flex;align-items:center;gap:5px;color:var(--blue);background:rgba(13,92,158,0.08);border-radius:6px;border:1px solid rgba(13,92,158,0.2);cursor:pointer;font-weight:700;font-size:12px;padding:5px 11px;transition:all 0.15s;" onmouseover="this.style.background='rgba(13,92,158,0.15)'" onmouseout="this.style.background='rgba(13,92,158,0.08)'">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
@@ -12527,78 +12805,78 @@ function renderCondiciones(){
         ${id === 'repsol' ? '<div style="font-size:11px;color:#059669;font-weight:700;background:rgba(5,150,105,0.08);padding:3px 8px;border-radius:6px;border:1px solid rgba(5,150,105,0.2);white-space:nowrap;">Gas: Con y sin servicio</div>' : ''}
       </div>`;
 
-    // GAS
-    htmlGas += `<div class="cond-sub-title" style="margin-top:14px;margin-bottom:8px;">Gas — Término Variable (€/kWh) y Fijo (€/día)</div>
-    <div class="table-responsive">
-    <table class="tariff-table" style="width:100%;margin-bottom:0;"><thead><tr>
-      <th style="width:42%;">Tarifa</th><th style="width:20%;">TV (€/kWh)</th><th style="width:19%;">TF (€/dia)</th><th style="width:19%;">Equiv. mes</th>
-    </tr></thead><tbody>`;
+    // GAS — Energía (TV €/kWh) y Término Fijo (en su unidad real, sin equivalencias) en la misma fila
+    htmlGas += `<div class="cond-sub-title" style="margin-top:8px;margin-bottom:8px;">Gas — Energía (€/kWh) y Término Fijo</div>
+    <div class="tariff-list">`;
+
     activeTarifasGas.forEach(t=>{
+      let tvHtml = '';
+      let tfHtml = '';
+
       if (t.tv_sin !== undefined && t.tv_con !== undefined) {
-        const tvBaseDisp = fmtPriceDec(t.tv_base || t.tv, 4, 6);
-        const tvSinDisp = fmtPriceDec(t.tv_sin, 4, 6);
-        const tvConDisp = fmtPriceDec(t.tv_con, 4, 6);
-        const dSinPct = Math.round((t.desc_sin || 0) * 100);
-        const dConPct = Math.round((t.desc_con || 0) * 100);
-        const hasTfDto = t.dto_aplica_tf === true && t.tf_sin !== undefined && t.tf_con !== undefined;
-        let tfDayCell = '';
-        let tfMesCell = '';
+        const tvBaseTxt = fmtNet(t.tv_base || t.tv, 4, 6);
+        const tvSinTxt = fmtNet(t.tv_sin, 4, 6);
+        const tvConTxt = fmtNet(t.tv_con, 4, 6);
+        tvHtml = `<div class="tariff-energy-variants">
+          <span class="tariff-energy-chip base">Base: ${tvBaseTxt} €/kWh</span>
+          <span class="tariff-energy-chip"><span class="price-sin">Sin mant.: ${tvSinTxt} €/kWh</span></span>
+          ${t.tv_con !== t.tv_sin ? `<span class="tariff-energy-chip"><span class="price-con">Con mant.: ${tvConTxt} €/kWh</span></span>` : ''}
+        </div>`;
+
+        const hasTfDto = t.dto_aplica_tf === true && t.tf_mes !== undefined;
         if (hasTfDto) {
-          const tfBaseMes = t.tf_mes !== undefined ? t.tf_mes : (t.tf_base || t.tf) * AVG_DAYS_PER_MONTH;
-          const mesSin = t.tf_mes_sin !== undefined ? t.tf_mes_sin : t.tf_sin * AVG_DAYS_PER_MONTH;
-          const mesCon = t.tf_mes_con !== undefined ? t.tf_mes_con : t.tf_con * AVG_DAYS_PER_MONTH;
-          tfDayCell = `<div style="font-size:12.5px;">${fmtPriceDec(t.tf_sin, 4, 6)} <span style="font-size:10.5px;color:var(--t3);">(sin)</span></div>
-            <div style="font-size:12.5px;margin-top:2px;">${fmtPriceDec(t.tf_con, 4, 6)} <span style="font-size:10.5px;color:var(--green);font-weight:700;">(con)</span></div>`;
-          tfMesCell = `<div style="font-size:12.5px;">${mesSin.toFixed(2)} € <span style="font-size:10.5px;color:var(--t3);">(sin)</span></div>
-            <div style="font-size:12.5px;margin-top:2px;font-weight:700;color:var(--green);">${mesCon.toFixed(2)} € <span style="font-size:10.5px;">(con)</span></div>
-            <div style="font-size:10.5px;color:var(--t3);">Base: ${tfBaseMes.toFixed(2)} €/mes</div>`;
+          const mesSin = t.tf_mes_sin !== undefined ? t.tf_mes_sin : t.tf_mes * (1 - (t.desc_sin || 0));
+          const mesCon = t.tf_mes_con !== undefined ? t.tf_mes_con : t.tf_mes * (1 - (t.desc_con || 0));
+          tfHtml = `<div class="tariff-energy-variants">
+            <span class="tariff-energy-chip"><span class="price-sin">Sin mant.: ${fmtNet(mesSin, 2, 2)} €/mes</span></span>
+            <span class="tariff-energy-chip"><span class="price-con">Con mant.: ${fmtNet(mesCon, 2, 2)} €/mes</span></span>
+          </div>`;
+        } else if (t.tf_mes !== undefined) {
+          tfHtml = `<span class="tariff-metric-val">${fmtNet(t.tf_mes, 2, 2)} €/mes</span>`;
         } else {
-          const tfMesVal = t.tf_mes !== undefined ? t.tf_mes : t.tf * AVG_DAYS_PER_MONTH;
-          tfDayCell = `${fmtPriceDec(t.tf, 4, 6)}`;
-          tfMesCell = `${tfMesVal.toFixed(2)} €${t.tf_mes !== undefined ? '<br><span style="font-size:10.5px;color:var(--t3);">(original €/mes)</span>' : ''}`;
+          tfHtml = `<span class="tariff-metric-val">${fmtNet(t.tf, 4, 6)} €/día</span>`;
         }
-        const dtoScopeLabel = hasTfDto
-          ? `Base TV: ${tvBaseDisp} €/kWh · Dto. TF y TV: ${dSinPct}% sin mant. / ${dConPct}% con mant.`
-          : `Base TV: ${tvBaseDisp} €/kWh · Dto. TV: ${dSinPct}% sin mant. / ${dConPct}% con mant.`;
-        htmlGas += `<tr>
-          <td>
-            <strong>${t.n}</strong>${t.codigo?` <span style="font-size:11px;color:var(--t3);font-weight:600;">(${t.codigo})</span>`:''}<br>
-            <span style="font-size:11.5px;color:var(--t3);">${dtoScopeLabel}</span>
-            ${t.nota ? `<br><span style="font-size:11px;color:var(--t3);font-style:italic;">${t.nota}</span>` : ''}
-          </td>
-          <td>
-            <div style="font-size:13px;"><span class="price-sin">${tvSinDisp}</span> <span style="font-size:10.5px;color:var(--t3);">(sin)</span></div>
-            <div style="font-size:13px;margin-top:2px;"><span class="price-con">${tvConDisp}</span> <span style="font-size:10.5px;color:var(--green);font-weight:700;">(con)</span></div>
-          </td>
-          <td>${tfDayCell}</td>
-          <td>${tfMesCell}</td>
-        </tr>`;
       } else {
-        const tvFmt = fmtPriceDec(t.tv, 4, 6);
-        const tfFmt = fmtPriceDec(t.tf, 4, 6);
-        const tfMesVal = t.tf_mes !== undefined ? t.tf_mes : (t.tf * AVG_DAYS_PER_MONTH);
-        const mesSuffix = t.tf_mes !== undefined ? '<br><span style="font-size:10.5px;color:var(--t3);">(original €/mes)</span>' : '<br><span style="font-size:10.5px;color:var(--t3);">(med. 365/12)</span>';
-        htmlGas += `<tr><td><strong>${t.n}</strong>${t.codigo?` <span style="font-size:11px;color:var(--t3);font-weight:600;">(${t.codigo})</span>`:''}${t.nota?`<br><span style="font-size:11.5px;color:var(--t3);">${t.nota}</span>`:''}</td><td><span class="price-sin">${tvFmt}</span></td><td>${tfFmt}</td><td>${tfMesVal.toFixed(2)} €${mesSuffix}</td></tr>`;
+        tvHtml = `<span class="tariff-metric-val">${fmtNet(t.tv, 4, 6)} €/kWh</span>`;
+        tfHtml = t.tf_mes !== undefined
+          ? `<span class="tariff-metric-val">${fmtNet(t.tf_mes, 2, 2)} €/mes</span>`
+          : `<span class="tariff-metric-val">${fmtNet(t.tf, 4, 6)} €/día</span>`;
       }
+
+      htmlGas += `<div class="tariff-row">
+        <div class="tariff-row-head">
+          <div class="tariff-row-title">
+            <span>${t.n}</span>
+            ${t.codigo ? `<span style="font-size:11px;color:var(--t3);font-weight:600;">(${t.codigo})</span>` : ''}
+          </div>
+        </div>
+        ${t.nota ? `<div class="tariff-row-meta">${t.nota}</div>` : ''}
+        <div class="tariff-price-row">
+          <div class="tariff-metric metric-energy">
+            <span class="tariff-metric-lbl">Energía:</span>
+            ${tvHtml}
+          </div>
+          <div class="tariff-metric metric-tf">
+            <span class="tariff-metric-lbl">Término Fijo:</span>
+            ${tfHtml}
+          </div>
+        </div>
+      </div>`;
     });
-    let svaGasHtml = '';
-    if (id === 'repsol') {
-      svaGasHtml = `<span>Mantenimiento Gas (Opcional): <strong>${r.sva_gas.toFixed(2)} €/mes</strong> (Con y sin servicio)</span>`;
-    } else if (r.sva_gas > 0) {
-      svaGasHtml = `<span>Mantenimiento Gas: <strong>${r.sva_gas.toFixed(2)} €/mes</strong></span>`;
-    } else {
-      svaGasHtml = `<span>Mantenimiento Gas: <strong>No disponible</strong></span>`;
-    }
-    htmlGas += `</tbody></table></div>
-    <div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;font-size:12.5px;color:var(--t2);">
-      <div style="font-size:12px;color:var(--t3);line-height:1.5;">
-        • Facturación por término variable según consumo real medido en kWh · Término fijo por día y mensual
+
+    const svaGasHtml = r.sva_gas > 0
+      ? `<span>Mantenimiento Gas: <strong style="color:var(--text);">${fmtNet(r.sva_gas, 2, 2)} €/mes</strong></span>`
+      : '';
+
+    htmlGas += `</div>
+    <div class="cond-cia-footer">
+      <div class="cond-cia-fees">
+        ${svaGasHtml}
       </div>
-      <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
-        <span>${svaGasHtml}</span>
+      <div class="cond-cia-actions">
         ${id === 'repsol' ? `<button onclick="openServiceDocumentModal('img-companias/repsol-waylet-descuentos.png', 'Descuentos en Carburante Waylet — Repsol')" style="display:inline-flex;align-items:center;gap:5px;color:#c2410c;background:rgba(234,88,12,0.08);border-radius:6px;border:1px solid rgba(234,88,12,0.25);cursor:pointer;font-weight:700;font-size:12px;padding:5px 11px;transition:all 0.15s;" onmouseover="this.style.background='rgba(234,88,12,0.15)'" onmouseout="this.style.background='rgba(234,88,12,0.08)'">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
-          Descuentos Waylet (10-40 cts./l)
+          Descuentos Waylet
         </button>` : ''}
         ${serviceFilesGas[id] ? `<button onclick="openServiceDocumentModal('${serviceFilesGas[id]}', 'Servicio de Gas — ${r.name}')" style="display:inline-flex;align-items:center;gap:5px;color:var(--blue);background:rgba(13,92,158,0.08);border-radius:6px;border:1px solid rgba(13,92,158,0.2);cursor:pointer;font-weight:700;font-size:12px;padding:5px 11px;transition:all 0.15s;" onmouseover="this.style.background='rgba(13,92,158,0.15)'" onmouseout="this.style.background='rgba(13,92,158,0.08)'">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>

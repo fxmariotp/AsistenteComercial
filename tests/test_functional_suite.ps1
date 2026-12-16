@@ -398,9 +398,10 @@ $repsolIndexadaSvaConfigured = ($indexContent.IndexOf("Tu Asistente 24h Plus (5,
 Report-Test -Category "Comparator Integrity" -TestName "Repsol Indexada permite incluir servicio de mantenimiento (SVA 40€ / 60€ Waylet)" -Profile "Reglas de Negocio Repsol" -Expected "Posibilidad de tramitar con o sin SVA asignando Asistente 24h Plus / Pyme y bonificacion Waylet" -Obtained "Tarifa Indexada con servicio opcional completamente integrada" -Condition $repsolIndexadaSvaConfigured
 
 $repsolCondicionesIgualConfigured = ($indexContent.IndexOf("id === 'repsol'") -ge 0 -and
-                                     $indexContent.IndexOf("Precios iguales sin y con mantenimiento") -ge 0 -and
-                                     $indexContent.IndexOf("conMantHtml = '<span style=""color:var(--t3)"">igual</span>'") -ge 0)
-Report-Test -Category "Comparator Integrity" -TestName "Condiciones Repsol muestra igual en Sin y Con mantenimiento" -Profile "UI / UX Condiciones" -Expected "Columnas Sin Mantenimiento y Con Mantenimiento muestran 'igual' en todo Repsol" -Obtained "Visualizacion unificada de precios sin diferencias por mantenimiento en Repsol" -Condition $repsolCondicionesIgualConfigured
+                                     $indexContent.IndexOf("Luz: Precios iguales con/sin servicio") -ge 0 -and
+                                     $indexContent.IndexOf("const hasDistinctSin = (id !== 'repsol'") -ge 0 -and
+                                     $indexContent.IndexOf("const hasDistinctCon = (id !== 'repsol'") -ge 0)
+Report-Test -Category "Comparator Integrity" -TestName "Condiciones Repsol muestra precio unico neto igual con y sin mantenimiento" -Profile "UI / UX Condiciones" -Expected "Repsol muestra un unico precio neto de energia sin variaciones por mantenimiento junto a P1 y P2" -Obtained "Visualizacion unificada de precios netos sin diferencias por mantenimiento en Repsol" -Condition $repsolCondicionesIgualConfigured
 
 $repsolSinHorariosPymeConfigured = ($indexContent.IndexOf("n:'Tarifa Sin Horarios PYME (CIF)'") -ge 0 -and
                                     $indexContent.IndexOf("Tarifa Sin Horarios PYME (CIF)") -ge 0 -and
@@ -821,6 +822,30 @@ $seguimientoCardValid = ($urlCount -eq 1 -and
                          $searchBlockText.IndexOf("franmorentepro") -lt 0)
 
 Report-Test -Category "Hub de Gerencia" -TestName "Tarjeta Seguimiento Telemarketing (solo rol gerente, target=_blank, sin duplicados ni buscador global)" -Profile "Control de Acceso por Rol" -Expected "Enlace exacto en #panel-gerenteHub visible solo para rol gerente autenticado, ausente en SEARCH_INDEX" -Obtained "Tarjeta única con visibilidad controlada por getAuthenticatedUserRole() y ausente en buscador global" -Condition $seguimientoCardValid
+
+# ----------------------------------------------------------------------------
+# 24. REMODELACIÓN DE PRESENTACIÓN DE PRECIOS EN CONDICIONES (LUZ Y GAS)
+# ----------------------------------------------------------------------------
+Write-Host "`n=== 24. REMODELACIÓN DE PRESENTACIÓN DE PRECIOS EN CONDICIONES ===" -ForegroundColor White
+
+$condStartIdx = $indexContent.IndexOf("function renderCondiciones(){")
+$condEndIdx = $indexContent.IndexOf("function updatePlanAhoraCountdown()")
+$condBlockText = if ($condStartIdx -ge 0 -and $condEndIdx -gt $condStartIdx) { $indexContent.Substring($condStartIdx, $condEndIdx - $condStartIdx) } else { "" }
+
+$condRemodelValid = ($condBlockText.Length -gt 0 -and
+                     $condBlockText.IndexOf('class="tariff-price-row"') -ge 0 -and
+                     $condBlockText.IndexOf('<span class="tariff-metric-lbl">Energía:</span>') -ge 0 -and
+                     $condBlockText.IndexOf('<span class="tariff-metric-lbl">P1:</span>') -ge 0 -and
+                     $condBlockText.IndexOf('<span class="tariff-metric-lbl">P2:</span>') -ge 0 -and
+                     $condBlockText.IndexOf('€/kW/día') -ge 0 -and
+                     $condBlockText.IndexOf('let potHtml') -lt 0 -and
+                     $condBlockText.IndexOf('÷ 365') -lt 0 -and
+                     $condBlockText.IndexOf('× 12/365') -lt 0 -and
+                     $condBlockText.IndexOf('Equiv. mes') -lt 0 -and
+                     $condBlockText.IndexOf('med. 365/12') -lt 0 -and
+                     $indexContent.IndexOf('.tariff-price-row {') -ge 0)
+
+Report-Test -Category "UI / UX Condiciones" -TestName "Tarifas compactas: Energia + P1/P2 en misma fila, sin bloque potencia duplicado ni equivalencias" -Profile "Escritorio y Movil" -Expected "Precio neto de energia y potencia P1/P2 en la misma fila, sin bloque inferior duplicado ni conversiones, cuotas independientes en su unidad real" -Obtained "Presentacion compacta y responsive implementada en renderCondiciones para todas las tarifas" -Condition $condRemodelValid
 
 # ----------------------------------------------------------------------------
 # Resumen Final
