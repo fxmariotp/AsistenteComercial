@@ -987,17 +987,27 @@ $ganaScriptAllIdx = $indexContent.IndexOf('id="sv-gana"')
 $ganaScriptAllEnd = $indexContent.IndexOf('<!-- REPSOL -->', $ganaScriptAllIdx)
 $ganaScriptsText = if ($ganaScriptAllIdx -ge 0 -and $ganaScriptAllEnd -gt $ganaScriptAllIdx) { $indexContent.Substring($ganaScriptAllIdx, $ganaScriptAllEnd - $ganaScriptAllIdx) } else { "" }
 
+$ganaFnStart = $indexContent.IndexOf("function updateGanaScript(prefix){")
+$ganaFnEnd = $indexContent.IndexOf("updateGanaScript('gana-cif');", $ganaFnStart)
+$ganaFnText = if ($ganaFnStart -ge 0 -and $ganaFnEnd -gt $ganaFnStart) { $indexContent.Substring($ganaFnStart, $ganaFnEnd - $ganaFnStart) } else { "" }
+
 $ganaDynamicTariffValid = ($ganaScriptsText.Length -gt 0 -and
                            $ganaScriptsText.IndexOf('id="gana-tarifa"') -ge 0 -and
                            $ganaScriptsText.IndexOf('id="gana-cif-tarifa"') -ge 0 -and
+                           $ganaScriptsText.IndexOf('id="gana-asistente"') -ge 0 -and
+                           $ganaScriptsText.IndexOf('id="gana-cif-asistente"') -ge 0 -and
                            $ganaScriptsText.IndexOf('id="gana-oferta-block"') -ge 0 -and
                            $ganaScriptsText.IndexOf('id="gana-cif-oferta-block"') -ge 0 -and
                            $ganaScriptsText.IndexOf('id="gana-verif-tarifa"') -ge 0 -and
                            $ganaScriptsText.IndexOf('id="gana-cif-verif-tarifa"') -ge 0 -and
                            $ganaScriptsText.IndexOf('0,119') -lt 0 -and
                            $ganaScriptsText.IndexOf('0.119') -lt 0 -and
+                           $ganaScriptsText.IndexOf('€/kW/día') -lt 0 -and
                            $ganaScriptsText.IndexOf('0,149 €/kWh') -ge 0 -and
-                           $indexContent.IndexOf("function updateGanaScript(prefix){") -ge 0 -and
+                           $ganaFnText.Length -gt 0 -and
+                           $ganaFnText.IndexOf('€/kW/día') -lt 0 -and
+                           $ganaFnText.IndexOf('potencia') -lt 0 -and
+                           $ganaFnText.IndexOf('disfrutará del servicio <strong>Tu Asistente 24 Horas</strong>') -ge 0 -and
                            $indexContent.IndexOf("updateGanaScript('gana');") -ge 0 -and
                            $indexContent.IndexOf("updateGanaScript('gana-cif');") -ge 0)
 
