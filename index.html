@@ -6829,19 +6829,38 @@ textarea:focus {
       <!-- GANA ENERGIA -->
       <div class="sv" id="sv-gana">
         <div class="script-big-card">
+          <div class="script-section" style="background:rgba(227,6,19,0.04);border-bottom:1.5px solid rgba(227,6,19,0.16)">
+            <div class="script-sec-title"><span style="background:#E30613"></span>Selección de Tarifa (Gana Energía)</div>
+            <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end">
+              <div style="flex:1;min-width:220px">
+                <label for="gana-tarifa" style="font-size:13px;font-weight:700;color:var(--t2);display:block;margin-bottom:6px">Elige la tarifa a contratar</label>
+                <select id="gana-tarifa" onchange="updateGanaScript('gana')" style="width:100%;padding:10px 12px;border:1.5px solid var(--border);border-radius:var(--rs);font-size:15px;font-weight:600;background:var(--surface);color:var(--text);outline:none">
+                  <optgroup label="Luz (≤ 15 kW)">
+                    <option value="luz_24h" selected>Plan 24 Horas (Precio fijo 24h)</option>
+                    <option value="luz_mercado">Precio de Mercado (Variable 3 periodos)</option>
+                  </optgroup>
+                  <optgroup label="Gas">
+                    <option value="gas_rl1">Gana Gas RL1 (≤ 5.000 kWh/año)</option>
+                    <option value="gas_rl2">Gana Gas RL2 (5.000 – 15.000 kWh/año)</option>
+                    <option value="gas_rl3">Gana Gas RL3 (&gt; 15.000 kWh/año)</option>
+                  </optgroup>
+                </select>
+              </div>
+              <div style="flex:1.2;min-width:240px">
+                <label style="font-size:13px;font-weight:700;color:var(--t2);display:block;margin-bottom:6px">Precio actualizado a leer</label>
+                <div id="gana-tarifa-resumen" style="padding:10px 14px;border:1.5px solid rgba(227,6,19,0.28);border-radius:var(--rs);font-size:15px;font-weight:700;color:#E30613;background:#fff;min-height:44px;display:flex;align-items:center">0,149 €/kWh · Potencia P1/P2: 0,099 €/kW/día</div>
+              </div>
+            </div>
+          </div>
           <div class="script-section">
             <div class="script-sec-title"><span style="background:#E30613"></span>Apertura</div>
             <p class="stxt">Buenas tardes, mi nombre es <span class="agent-name-placeholder"></span> y le llamo de <strong>RENOSUR, empresa colaboradora de GANA ENERGIA</strong>. ¿Me puede indicar su nombre? <span class="blank blg">(nombre)</span> Encantado de saludarle Don/Doña <span class="blank blg">(nombre del cliente)</span>. Le indico que, por motivos de calidad, esta llamada esta siendo grabada hoy <span id="gana-fecha" style="display:inline-block;border-bottom:2px solid var(--green2);padding:0 6px;font-weight:700;color:var(--green);min-width:90px;text-align:center">25/05/2026</span> a las <span id="gana-hora" style="display:inline-block;border-bottom:2px solid var(--green2);padding:0 6px;font-weight:700;color:var(--green);min-width:55px;text-align:center">15:23</span> horas queremos explicarle una nueva oferta para la energia de su hogar que creemos que puede ser de su interes. ¿Me permite unos minutos? <strong>(CLIENTE DEBE RESPONDER SI)</strong></p>
           </div>
           <div class="script-section">
-            <div class="script-sec-title"><span style="background:#0d5c9e"></span>Oferta de Productos</div>
-            <div class="prod-block">
-              <strong>LUZ · Tarifa Plan Online 24 Horas</strong>
-              Hemos analizado el consumo de su suministro y hemos comprobado que nuestra tarifa <strong>PLAN ONLINE 24 HORAS</strong> es la que mejor se adapta a su perfil de cliente. Con esta oferta disfrutara de un precio de kilovatio de <strong>0,119 €</strong> Y CONTRATANDO TU ASISTENTE 24 HORAS y sin permanencia.
-            </div>
-            <div class="prod-block">
-              <strong>GAS · Tarifa Gana Gas</strong>
-              Hemos analizado el consumo de su suministro y hemos comprobado que nuestra tarifa <strong>GANA GAS</strong> es la que mejor se adapta a su perfil de cliente. Con esta oferta unicamente sumaremos al precio del mercado el servicio gana que es de <strong>(0,01 €/kWh para RL1 // 0,005 €/kWh para RL2 // 0,004 €/kWh para RL3)</strong> y sin permanencia.
+            <div class="script-sec-title"><span style="background:#0d5c9e"></span>Oferta de Producto Seleccionado</div>
+            <div class="prod-block" id="gana-oferta-block">
+              <strong>LUZ · Tarifa Plan 24 Horas</strong>
+              Hemos analizado el consumo de su suministro y hemos comprobado que nuestra tarifa <strong>PLAN 24 HORAS</strong> es la que mejor se adapta a su perfil de cliente. Con esta oferta disfrutará de un precio fijo de energía de <strong>0,149 €/kWh</strong> las 24 horas durante 12 meses y una potencia de <strong>0,099 €/kW/día</strong> en P1 y <strong>0,099 €/kW/día</strong> en P2, sin permanencia.
             </div>
           </div>
           <div class="script-section">
@@ -6851,7 +6870,7 @@ textarea:focus {
               <div class="step-row"><span class="stn">1</span><div>Actualmente, ¿Es usted el titular del suministro? <strong>(SI/NO)</strong> Perfecto, digame su nombre completo: <span class="blank blg">(nombre y apellidos)</span> y su DNI: <span class="blank bsm">(DNI)</span>.</div></div>
               <div class="step-row"><span class="stn">2</span><div>Para enviarle por escrito el contrato con las condiciones que hemos hablado, un correo electronico: <span class="blank blg">(correo electronico)</span> y un numero de telefono: <span class="blank bsm">(telefono)</span></div></div>
               <div class="step-row"><span class="stn">3</span><div>Ahora necesitare el numero CUPS: <span class="blank blg">(CUPS)</span></div></div>
-              <div class="step-row"><span class="stn">4</span><div>Tal y como hemos comentado, la tarifa que le vamos a aplicar es <span class="blank">(tarifa)</span> que consiste en un precio de <strong>0.119</strong>.</div></div>
+              <div class="step-row"><span class="stn">4</span><div>Tal y como hemos comentado, la tarifa que le vamos a aplicar es <strong id="gana-verif-tarifa" style="color:#E30613">Plan 24 Horas</strong> que consiste en <span id="gana-verif-precio">un precio de <strong>0,149 €/kWh</strong> (potencia <strong>0,099 €/kW/día</strong> en P1 y P2)</span>.</div></div>
               <div class="step-row"><span class="stn">5</span><div>¿En que compañia esta actualmente? <span class="blank">(compañia actual)</span></div></div>
               <div class="step-row"><span class="stn">6</span><div>Perfecto, ya estamos casi finalizando, solo necesitare la Direccion completa del suministro: <span class="blank blg">(direccion completa)</span></div></div>
               <div class="step-row"><span class="stn">7</span><div>Y su Numero de cuenta: <span class="blank blg">(numero de cuenta)</span></div></div>
@@ -6867,19 +6886,31 @@ textarea:focus {
       <!-- GANA ENERGIA (CIF) -->
       <div class="sv" id="sv-gana-cif">
         <div class="script-big-card">
+          <div class="script-section" style="background:rgba(227,6,19,0.04);border-bottom:1.5px solid rgba(227,6,19,0.16)">
+            <div class="script-sec-title"><span style="background:#E30613"></span>Selección de Tarifa — Gana Energía (CIF / Empresas / CCPP)</div>
+            <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end">
+              <div style="flex:1;min-width:220px">
+                <label for="gana-cif-tarifa" style="font-size:13px;font-weight:700;color:var(--t2);display:block;margin-bottom:6px">Elige la tarifa a contratar (Luz CIF)</label>
+                <select id="gana-cif-tarifa" onchange="updateGanaScript('gana-cif')" style="width:100%;padding:10px 12px;border:1.5px solid var(--border);border-radius:var(--rs);font-size:15px;font-weight:600;background:var(--surface);color:var(--text);outline:none">
+                  <option value="luz_24h" selected>Plan 24 Horas (Precio fijo 24h · ≤ 15 kW)</option>
+                  <option value="luz_mercado">Precio de Mercado (Variable 3 periodos · ≤ 15 kW)</option>
+                </select>
+              </div>
+              <div style="flex:1.2;min-width:240px">
+                <label style="font-size:13px;font-weight:700;color:var(--t2);display:block;margin-bottom:6px">Precio actualizado a leer</label>
+                <div id="gana-cif-tarifa-resumen" style="padding:10px 14px;border:1.5px solid rgba(227,6,19,0.28);border-radius:var(--rs);font-size:15px;font-weight:700;color:#E30613;background:#fff;min-height:44px;display:flex;align-items:center">0,149 €/kWh · Potencia P1/P2: 0,099 €/kW/día</div>
+              </div>
+            </div>
+          </div>
           <div class="script-section">
             <div class="script-sec-title"><span style="background:#E30613"></span>Apertura — Gana Energía (CIF / Empresas / CCPP)</div>
             <p class="stxt">Buenas tardes, mi nombre es <span class="agent-name-placeholder"></span> y le llamo de <strong>RENOSUR, empresa colaboradora de GANA ENERGIA</strong>. ¿Me puede indicar su nombre? <span class="blank blg">(nombre)</span> Encantado de saludarle Don/Doña <span class="blank blg">(nombre del cliente)</span>. Le indico que, por motivos de calidad, esta llamada esta siendo grabada hoy <span id="gana-cif-fecha" style="display:inline-block;border-bottom:2px solid var(--green2);padding:0 6px;font-weight:700;color:var(--green);min-width:90px;text-align:center">25/05/2026</span> a las <span id="gana-cif-hora" style="display:inline-block;border-bottom:2px solid var(--green2);padding:0 6px;font-weight:700;color:var(--green);min-width:55px;text-align:center">15:23</span> horas queremos explicarle una nueva oferta para la energia de su hogar que creemos que puede ser de su interes. ¿Me permite unos minutos? <strong>(CLIENTE DEBE RESPONDER SI)</strong></p>
           </div>
           <div class="script-section">
-            <div class="script-sec-title"><span style="background:#0d5c9e"></span>Oferta de Productos</div>
-            <div class="prod-block">
-              <strong>LUZ · Tarifa Plan Online 24 Horas</strong>
-              Hemos analizado el consumo de su suministro y hemos comprobado que nuestra tarifa <strong>PLAN ONLINE 24 HORAS</strong> es la que mejor se adapta a su perfil de cliente. Con esta oferta disfrutara de un precio de kilovatio de <strong>0,119 €</strong> Y CONTRATANDO TU ASISTENTE 24 HORAS y sin permanencia.
-            </div>
-            <div class="prod-block">
-              <strong>GAS · Tarifa Gana Gas</strong>
-              Hemos analizado el consumo de su suministro y hemos comprobado que nuestra tarifa <strong>GANA GAS</strong> es la que mejor se adapta a su perfil de cliente. Con esta oferta unicamente sumaremos al precio del mercado el servicio gana que es de <strong>(0,01 €/kWh para RL1 // 0,005 €/kWh para RL2 // 0,004 €/kWh para RL3)</strong> y sin permanencia.
+            <div class="script-sec-title"><span style="background:#0d5c9e"></span>Oferta de Producto Seleccionado</div>
+            <div class="prod-block" id="gana-cif-oferta-block">
+              <strong>LUZ · Tarifa Plan 24 Horas</strong>
+              Hemos analizado el consumo de su suministro y hemos comprobado que nuestra tarifa <strong>PLAN 24 HORAS</strong> es la que mejor se adapta a su perfil de cliente. Con esta oferta disfrutará de un precio fijo de energía de <strong>0,149 €/kWh</strong> las 24 horas durante 12 meses y una potencia de <strong>0,099 €/kW/día</strong> en P1 y <strong>0,099 €/kW/día</strong> en P2, sin permanencia.
             </div>
           </div>
           <div class="script-section">
@@ -6890,7 +6921,7 @@ textarea:focus {
               <div class="step-row"><span class="stn">2</span><div>Y como representante, ¿me puede indicar su nombre completo y apellidos y su DNI? <span class="blank blg">(nombre y apellidos)</span> · <span class="blank bsm">(DNI)</span></div></div>
               <div class="step-row"><span class="stn">3</span><div>Para enviarle por escrito el contrato con las condiciones que hemos hablado, un correo electronico: <span class="blank blg">(correo electronico)</span> y un numero de telefono: <span class="blank bsm">(telefono)</span></div></div>
               <div class="step-row"><span class="stn">4</span><div>Ahora necesitare el numero CUPS: <span class="blank blg">(CUPS)</span></div></div>
-              <div class="step-row"><span class="stn">5</span><div>Tal y como hemos comentado, la tarifa que le vamos a aplicar es <span class="blank">(tarifa)</span> que consiste en un precio de <strong>0.119</strong>.</div></div>
+              <div class="step-row"><span class="stn">5</span><div>Tal y como hemos comentado, la tarifa que le vamos a aplicar es <strong id="gana-cif-verif-tarifa" style="color:#E30613">Plan 24 Horas</strong> que consiste en <span id="gana-cif-verif-precio">un precio de <strong>0,149 €/kWh</strong> (potencia <strong>0,099 €/kW/día</strong> en P1 y P2)</span>.</div></div>
               <div class="step-row"><span class="stn">6</span><div>¿En que compañia esta actualmente? <span class="blank">(compañia actual)</span></div></div>
               <div class="step-row"><span class="stn">7</span><div>Perfecto, ya estamos casi finalizando, solo necesitare la Direccion completa del suministro: <span class="blank blg">(direccion completa)</span></div></div>
               <div class="step-row"><span class="stn">8</span><div>Y su Numero de cuenta: <span class="blank blg">(numero de cuenta)</span></div></div>
@@ -16862,6 +16893,77 @@ function updateEndesa(){
   document.getElementById('endesa-loc-inline').textContent = centro ? centro : '[selecciona zona arriba]';
   document.getElementById('endesa-loc-ppnn').textContent = centro ? '— ' + centro : '';
 }
+
+// ── GANA ENERGÍA: SELECTOR DINÁMICO DE TARIFA EN TEXTO LEGAL (RESIDENCIAL Y CIF) ──
+function updateGanaScript(prefix){
+  const sel = document.getElementById(prefix + '-tarifa');
+  const resumenEl = document.getElementById(prefix + '-tarifa-resumen');
+  const ofertaEl = document.getElementById(prefix + '-oferta-block');
+  const verifTarifaEl = document.getElementById(prefix + '-verif-tarifa');
+  const verifPrecioEl = document.getElementById(prefix + '-verif-precio');
+  if (!sel || !ofertaEl || !BASE || !BASE.gana) return;
+
+  const val = sel.value || 'luz_24h';
+  const gana = BASE.gana;
+  const fmtEs = (num, minDec = 3, maxDec = 6) => Number(num).toLocaleString('es-ES', {
+    minimumFractionDigits: minDec,
+    maximumFractionDigits: maxDec
+  });
+
+  const t24h = (gana.tarifas_luz || []).find(t => t.n === 'Plan 24 Horas') || { te: 0.149, tp1: 0.099, tp2: 0.099 };
+  const tMkt = (gana.tarifas_luz || []).find(t => t.n === 'Precio de Mercado') || {
+    periodos: [{ te: 0.301 }, { te: 0.220 }, { te: 0.206 }],
+    tp1: 0.076, tp2: 0.002, coste_gestion_dia: 0.20
+  };
+  const gasList = gana.tarifas_gas || [];
+  const tRl1 = gasList.find(t => t.n === 'Gana Gas RL1') || { n: 'Gana Gas RL1', tv: 0.0903, tf: 0.127667 };
+  const tRl2 = gasList.find(t => t.n === 'Gana Gas RL2') || { n: 'Gana Gas RL2', tv: 0.0882, tf: 0.272333 };
+  const tRl3 = gasList.find(t => t.n === 'Gana Gas RL3') || { n: 'Gana Gas RL3', tv: 0.0848, tf: 0.6440 };
+
+  let resumenText = '';
+  let ofertaHtml = '';
+  let verifTarifa = '';
+  let verifPrecioHtml = '';
+
+  if (val === 'luz_24h') {
+    const te = fmtEs(t24h.te, 3, 4);
+    const tp1 = fmtEs(t24h.tp1, 3, 4);
+    const tp2 = fmtEs(t24h.tp2, 3, 4);
+    resumenText = `${te} €/kWh · Potencia P1/P2: ${tp1} €/kW/día`;
+    ofertaHtml = `<strong>LUZ · Tarifa Plan 24 Horas</strong>
+      Hemos analizado el consumo de su suministro y hemos comprobado que nuestra tarifa <strong>PLAN 24 HORAS</strong> es la que mejor se adapta a su perfil de cliente. Con esta oferta disfrutará de un precio fijo de energía de <strong>${te} €/kWh</strong> las 24 horas durante 12 meses y una potencia de <strong>${tp1} €/kW/día</strong> en P1 y <strong>${tp2} €/kW/día</strong> en P2, sin permanencia.`;
+    verifTarifa = 'Plan 24 Horas';
+    verifPrecioHtml = `un precio de <strong>${te} €/kWh</strong> (potencia <strong>${tp1} €/kW/día</strong> en P1 y <strong>${tp2} €/kW/día</strong> en P2)`;
+  } else if (val === 'luz_mercado') {
+    const p1 = fmtEs(tMkt.periodos[0].te, 3, 4);
+    const p2 = fmtEs(tMkt.periodos[1].te, 3, 4);
+    const p3 = fmtEs(tMkt.periodos[2].te, 3, 4);
+    const tp1 = fmtEs(tMkt.tp1, 3, 4);
+    const tp2 = fmtEs(tMkt.tp2, 3, 4);
+    const gest = fmtEs(tMkt.coste_gestion_dia ?? 0.20, 2, 2);
+    resumenText = `P1 ${p1} · P2 ${p2} · P3 ${p3} €/kWh · Gestión ${gest} €/día`;
+    ofertaHtml = `<strong>LUZ · Tarifa Precio de Mercado</strong>
+      Hemos analizado el consumo de su suministro y hemos comprobado que nuestra tarifa <strong>PRECIO DE MERCADO</strong> es la que mejor se adapta a su perfil de cliente. Es una tarifa variable a precio de mercado (media últimos 6 meses: <strong>P1 Punta ${p1} €/kWh</strong>, <strong>P2 Llano ${p2} €/kWh</strong> y <strong>P3 Valle ${p3} €/kWh</strong>), con potencia según BOE (<strong>P1 ${tp1} €/kW/día</strong> y <strong>P2 ${tp2} €/kW/día</strong>), una cuota de gestión de <strong>${gest} €/día</strong> y sin permanencia.`;
+    verifTarifa = 'Precio de Mercado';
+    verifPrecioHtml = `un precio variable a precio de mercado (media 6m: <strong>P1 ${p1} / P2 ${p2} / P3 ${p3} €/kWh</strong>, potencia <strong>P1 ${tp1} / P2 ${tp2} €/kW/día</strong>) más cuota de gestión de <strong>${gest} €/día</strong>`;
+  } else {
+    const gasObj = val === 'gas_rl2' ? tRl2 : (val === 'gas_rl3' ? tRl3 : tRl1);
+    const tv = fmtEs(gasObj.tv, 4, 4);
+    const tf = fmtEs(gasObj.tf, 4, 6);
+    resumenText = `Término variable: ${tv} €/kWh · Término fijo: ${tf} €/día`;
+    ofertaHtml = `<strong>GAS · Tarifa ${gasObj.n}</strong>
+      Hemos analizado el consumo de su suministro y hemos comprobado que nuestra tarifa <strong>${gasObj.n.toUpperCase()}</strong> es la que mejor se adapta a su perfil de cliente. Con esta oferta disfrutará de un término variable de <strong>${tv} €/kWh</strong> y un término fijo de <strong>${tf} €/día</strong>, sin permanencia.`;
+    verifTarifa = gasObj.n;
+    verifPrecioHtml = `un término variable de <strong>${tv} €/kWh</strong> y un término fijo de <strong>${tf} €/día</strong>`;
+  }
+
+  if (resumenEl) resumenEl.textContent = resumenText;
+  ofertaEl.innerHTML = ofertaHtml;
+  if (verifTarifaEl) verifTarifaEl.textContent = verifTarifa;
+  if (verifPrecioEl) verifPrecioEl.innerHTML = verifPrecioHtml;
+}
+updateGanaScript('gana');
+updateGanaScript('gana-cif');
 
 // ── CONSULTA SIPS LOGIC ──
 

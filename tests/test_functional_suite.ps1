@@ -983,6 +983,26 @@ $ganaCifValid = ($indexContent.IndexOf('id="ctab-gana-cif"') -ge 0 -and
 
 Report-Test -Category "Textos Legales" -TestName "Nuevo Texto Legal Gana Energia (CIF) con razon social/CIF en punto 1 y representante/DNI en punto 2" -Profile "Panel Scripts y Buscador" -Expected "Pestana #ctab-gana-cif, guion #sv-gana-cif con puntos 1 y 2 exactos, reloj en vivo y entrada en SEARCH_INDEX" -Obtained "Texto Legal Gana Energia (CIF) operativo y sincronizado con switchCia, updateClock y buscador global" -Condition $ganaCifValid
 
+$ganaScriptAllIdx = $indexContent.IndexOf('id="sv-gana"')
+$ganaScriptAllEnd = $indexContent.IndexOf('<!-- REPSOL -->', $ganaScriptAllIdx)
+$ganaScriptsText = if ($ganaScriptAllIdx -ge 0 -and $ganaScriptAllEnd -gt $ganaScriptAllIdx) { $indexContent.Substring($ganaScriptAllIdx, $ganaScriptAllEnd - $ganaScriptAllIdx) } else { "" }
+
+$ganaDynamicTariffValid = ($ganaScriptsText.Length -gt 0 -and
+                           $ganaScriptsText.IndexOf('id="gana-tarifa"') -ge 0 -and
+                           $ganaScriptsText.IndexOf('id="gana-cif-tarifa"') -ge 0 -and
+                           $ganaScriptsText.IndexOf('id="gana-oferta-block"') -ge 0 -and
+                           $ganaScriptsText.IndexOf('id="gana-cif-oferta-block"') -ge 0 -and
+                           $ganaScriptsText.IndexOf('id="gana-verif-tarifa"') -ge 0 -and
+                           $ganaScriptsText.IndexOf('id="gana-cif-verif-tarifa"') -ge 0 -and
+                           $ganaScriptsText.IndexOf('0,119') -lt 0 -and
+                           $ganaScriptsText.IndexOf('0.119') -lt 0 -and
+                           $ganaScriptsText.IndexOf('0,149 €/kWh') -ge 0 -and
+                           $indexContent.IndexOf("function updateGanaScript(prefix){") -ge 0 -and
+                           $indexContent.IndexOf("updateGanaScript('gana');") -ge 0 -and
+                           $indexContent.IndexOf("updateGanaScript('gana-cif');") -ge 0)
+
+Report-Test -Category "Textos Legales" -TestName "Desplegable dinamico de tarifas Gana Energia (Residencial y CIF) sincronizado con precios actualizados de BASE.gana" -Profile "Guiones Gana Energia" -Expected "Selector de tarifa en #sv-gana (Luz + Gas) y #sv-gana-cif (Luz), mostrando solo la tarifa elegida y eliminando el precio antiguo 0,119" -Obtained "Selectores #gana-tarifa y #gana-cif-tarifa sincronizados en tiempo real con BASE.gana" -Condition $ganaDynamicTariffValid
+
 # ----------------------------------------------------------------------------
 # Resumen Final
 # ----------------------------------------------------------------------------
