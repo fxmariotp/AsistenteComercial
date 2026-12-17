@@ -83,6 +83,17 @@ Este documento registra:
 | **Precio de Mercado** (≤ 15 kW) | TE (media últimos 6 meses) | P1 `0,184` / P2 `0,196` / P3 `0,274` (orden invertido) | **P1 (Punta) `0,301`** / **P2 (Llano) `0,220`** / **P3 (Valle) `0,206 €/kWh`** | Corregida correspondencia Punta/Llano/Valle y actualizados precios medios 6m |
 | **Precio de Mercado** | Potencia (según BOE) y Cuota gestión | TP `0,076 / 0,002 €/día` · Gestión `5,00 €/mes` | TP **`0,076 / 0,002 €/kW·día`** · Cuota gestión **`0,20 €/día`** | Sin permanencia · Exc. `0,06 €/kWh` · Devolución `5 €/mes` en carburante · Ahora en **Residencial y CIFs/Pymes** |
 
+### 2.5 Repsol Comercializadora (Actualización 17 de Diciembre 2026)
+- **Archivo origen:** `PRECIOS/Fichas_Repsol_Luz_BateriaVirtual_Gas.pdf` (6 páginas)
+- **Ámbito:** Península · **Impuestos:** Sin impuestos
+- **Modalidad:** Todas las tarifas del PDF son **Residencial** (`2.0TD` y `RL.1`). Se conservan intactas las tarifas de Repsol no incluidas en este PDF (`Tarifa Indexada`, `Tarifa Sin Horarios PYME (CIF)`, `Gas Ahorro RL2` y `Gas Ahorro RL3`). *(Nota operativa: el bloqueo temporal de cupo de ventas de Repsol hasta `29/12/2026 00:00` se mantiene activo).*
+
+| Tarifa / Código | Concepto | Valor anterior | Valor nuevo exacto (PDF) | Notas / Condiciones |
+|---|---|---|---|---|
+| **Tarifa Tranquilísima** (`S-0007497767`, `2.0TD < 10 kW`, págs. 1–2) | TE / TP1–TP2 / SVA | TE `0,1399` · TP `0,091507` · SVA `5,78 €/mes` | **Sin cambios de importe:** TE **`0,1399 €/kWh`** · TP **`33,40 €/kW·año`** (`0,091507 €/kW·día`) · SVA **`5,78 €/mes`** (2 primeros meses 100% dto.) | Añadido código `S-0007497767`, conversión exacta `annualToDaily(33.40)` y referencia documental (fecha ficha `14/11/2026`) |
+| **Tarifa Solar (Batería Virtual)** (`S-0007500595`, `2.0TD < 15 kW`, págs. 3–4) | **Tu Asistente 24h Plus (SVA)** | **`6,99 €/mes`** | **`5,78 €/mes`** (2 primeros meses sin coste) | **Precio SVA rebajado** de `6,99` a `5,78 €/mes` (actualizado en `BASE`, comparador, PDF y pie de Condiciones). Resto sin cambios: TE `0,1699 €/kWh`, TP `36,40 €/kW·año` (`0,099726 €/kW·día`), Cuota BV `1,99 €/mes`, Excedentes `0,06 €/kWh` (fecha ficha `16/11/2026`) |
+| **Gas Ahorro RL1** (`S-0007497768`, `RL.1 ≤ 5.000 kWh/año`, págs. 5–6) | TF / TV / SVA Gas | TF `6,90 €/mes` (`0,230000 €/día`, ÷30) · TV `0,0899` · SVA `9,08 €/mes` | TF **`6,90 €/mes`** → **`0,226849 €/día`** (`monthlyToDaily(6.90)`) · TV **`0,0899 €/kWh`** · SVA **`9,08 €/mes`** | Ajustada equivalencia diaria de 30 días a calendario oficial `365/12`; sin descuento ni cashback en esta acción; revisión bienal RITE incluida (fecha ficha `14/11/2026`) |
+
 ---
 
 ## 3. Ofertas pendientes de integración y decisiones necesarias

@@ -942,6 +942,47 @@ $modernUiValid = ($indexContent.IndexOf('--bg: #f4f6f9;') -ge 0 -and
 Report-Test -Category "Modernizacion UI" -TestName "Panel moderno Renosur (paleta limpia, tabular-nums, barra lateral agrupada, barra movil, opciones avanzadas plegables y desglose ampliable)" -Profile "Escritorio y Movil" -Expected "Tokens limpios sin cristal, navegacion agrupada por tareas, barra inferior movil, opciones avanzadas plegables y desglose ampliable en tarjetas" -Obtained "Modernizacion visual, navegacion y desglose ampliable verificados sin romper logica compartida" -Condition $modernUiValid
 
 # ----------------------------------------------------------------------------
+# 28. ACTUALIZACIÓN REPSOL (PDF FICHAS) Y TEXTO LEGAL GANA ENERGÍA (CIF)
+# ----------------------------------------------------------------------------
+Write-Host "`n=== 28. ACTUALIZACIÓN REPSOL Y TEXTO LEGAL GANA ENERGÍA (CIF) ===" -ForegroundColor White
+
+$repsolBlockIdx = $indexContent.IndexOf("  repsol:{")
+$repsolBlockEndIdx = $indexContent.IndexOf("function getCatalogTariff(", $repsolBlockIdx)
+$repsolBlockText = if ($repsolBlockIdx -ge 0 -and $repsolBlockEndIdx -gt $repsolBlockIdx) { $indexContent.Substring($repsolBlockIdx, $repsolBlockEndIdx - $repsolBlockIdx) } else { "" }
+
+$repsolPdfUpdateValid = ($repsolBlockText.Length -gt 0 -and
+                         $repsolBlockText.IndexOf("codigo:'S-0007497767'") -ge 0 -and
+                         $repsolBlockText.IndexOf("codigo:'S-0007500595'") -ge 0 -and
+                         $repsolBlockText.IndexOf("codigo:'S-0007497768'") -ge 0 -and
+                         $repsolBlockText.IndexOf("tp1:annualToDaily(33.40)") -ge 0 -and
+                         $repsolBlockText.IndexOf("tp1:annualToDaily(36.40)") -ge 0 -and
+                         $repsolBlockText.IndexOf("cuota_bateria_virtual:1.99, sva_luz:5.78") -ge 0 -and
+                         $repsolBlockText.IndexOf("6.99") -lt 0 -and
+                         $repsolBlockText.IndexOf("6,99") -lt 0 -and
+                         $repsolBlockText.IndexOf("tf:monthlyToDaily(6.90)") -ge 0 -and
+                         $indexContent.IndexOf("Mantenimiento Solar: <strong style=`"color:var(--text);`">6,99 €/mes</strong>") -lt 0)
+
+Report-Test -Category "Tarifas Repsol" -TestName "Actualizacion Repsol PDF (Solar SVA 5,78 EUR/mes, codigos S-0007497767/S-0007500595/S-0007497768, Gas RL1 monthlyToDaily)" -Profile "Catalogo BASE y Condiciones" -Expected "Tarifa Solar con sva_luz 5.78 sin referencias obsoletas a 6,99; potencias anuales y Gas RL1 con equivalencia 365/12" -Obtained "Catalogo BASE y pie de Condiciones actualizados con las fichas oficiales de Repsol" -Condition $repsolPdfUpdateValid
+
+$ganaCifIdx = $indexContent.IndexOf('id="sv-gana-cif"')
+$ganaCifEndIdx = $indexContent.IndexOf('<!-- REPSOL -->', $ganaCifIdx)
+$ganaCifText = if ($ganaCifIdx -ge 0 -and $ganaCifEndIdx -gt $ganaCifIdx) { $indexContent.Substring($ganaCifIdx, $ganaCifEndIdx - $ganaCifIdx) } else { "" }
+
+$ganaCifValid = ($indexContent.IndexOf('id="ctab-gana-cif"') -ge 0 -and
+                 $indexContent.IndexOf("onclick=`"switchCia('gana-cif')`"") -ge 0 -and
+                 $ganaCifText.Length -gt 0 -and
+                 $ganaCifText.IndexOf('id="gana-cif-fecha"') -ge 0 -and
+                 $ganaCifText.IndexOf('id="gana-cif-hora"') -ge 0 -and
+                 $ganaCifText.IndexOf('Por favor, ¿me puede indicar la razón social (nombre de la empresa o CCPP) y el CIF, por favor?') -ge 0 -and
+                 $ganaCifText.IndexOf('Y como representante, ¿me puede indicar su nombre completo y apellidos y su DNI?') -ge 0 -and
+                 $ganaCifText.IndexOf('Por favor, ¿me puede indicar la razón social') -lt $ganaCifText.IndexOf('Y como representante, ¿me puede indicar su nombre completo') -and
+                 $indexContent.IndexOf("'gana-cif':'#E30613'") -ge 0 -and
+                 $indexContent.IndexOf("gaCifFecha: document.getElementById('gana-cif-fecha')") -ge 0 -and
+                 $indexContent.IndexOf("Texto Legal: Gana Energía (CIF / Empresas / CCPP)") -ge 0)
+
+Report-Test -Category "Textos Legales" -TestName "Nuevo Texto Legal Gana Energia (CIF) con razon social/CIF en punto 1 y representante/DNI en punto 2" -Profile "Panel Scripts y Buscador" -Expected "Pestana #ctab-gana-cif, guion #sv-gana-cif con puntos 1 y 2 exactos, reloj en vivo y entrada en SEARCH_INDEX" -Obtained "Texto Legal Gana Energia (CIF) operativo y sincronizado con switchCia, updateClock y buscador global" -Condition $ganaCifValid
+
+# ----------------------------------------------------------------------------
 # Resumen Final
 # ----------------------------------------------------------------------------
 Write-Host "`n==================================================================" -ForegroundColor Cyan

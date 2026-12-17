@@ -6435,6 +6435,10 @@ textarea:focus {
         <button class="ctab" id="ctab-gana" onclick="switchCia('gana')" style="display:inline-flex;align-items:center;gap:6px;height:44px;padding:4px 16px;border:1.5px solid transparent;background:transparent;color:var(--t2);border-radius:10px;cursor:pointer;">
           <img loading="lazy" decoding="async" src="img-companias/gana.png" onerror="handleLogoError(this, 'gana')" alt="Gana Energia" style="height:28px;max-width:110px;object-fit:contain;display:block;">
         </button>
+        <button class="ctab" id="ctab-gana-cif" onclick="switchCia('gana-cif')" style="display:inline-flex;align-items:center;gap:6px;height:44px;padding:4px 16px;border:1.5px solid transparent;background:transparent;color:var(--t2);border-radius:10px;cursor:pointer;">
+          <img loading="lazy" decoding="async" src="img-companias/gana.png" onerror="handleLogoError(this, 'gana')" alt="Gana Energia CIF" style="height:28px;max-width:110px;object-fit:contain;display:block;">
+          <span style="font-weight: 800; font-size: 13px; color: var(--text);">(CIF)</span>
+        </button>
       </div>
 
       <!-- IBERDROLA -->
@@ -6851,6 +6855,45 @@ textarea:focus {
               <div class="step-row"><span class="stn">5</span><div>¿En que compañia esta actualmente? <span class="blank">(compañia actual)</span></div></div>
               <div class="step-row"><span class="stn">6</span><div>Perfecto, ya estamos casi finalizando, solo necesitare la Direccion completa del suministro: <span class="blank blg">(direccion completa)</span></div></div>
               <div class="step-row"><span class="stn">7</span><div>Y su Numero de cuenta: <span class="blank blg">(numero de cuenta)</span></div></div>
+            </div>
+          </div>
+          <div class="script-section">
+            <div class="script-sec-title"><span style="background:#008B3C"></span>Cierre y Despedida</div>
+            <p class="stxt">Con esto he terminado la gestion por mi parte, para completar el tramite solo falta que firme el contrato que le ha llegado a su telefono y a su mail. El proceso de firma de este es muy sencillo, pero si tiene alguna duda, tiene acceso a un video explicativo en la parte de abajo del link que le llega indicarle igualmente, que dispone de <strong>14 dias para poder desistir</strong> su contrato por ultimo, informarle que dispone de un telefono gratuito <strong>900 535 689</strong> de Gana Energia. Para finalizar agradecerle la confianza depositada y darle la bienvenida a Gana Energia. Gracias y que pase un buen dia.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- GANA ENERGIA (CIF) -->
+      <div class="sv" id="sv-gana-cif">
+        <div class="script-big-card">
+          <div class="script-section">
+            <div class="script-sec-title"><span style="background:#E30613"></span>Apertura — Gana Energía (CIF / Empresas / CCPP)</div>
+            <p class="stxt">Buenas tardes, mi nombre es <span class="agent-name-placeholder"></span> y le llamo de <strong>RENOSUR, empresa colaboradora de GANA ENERGIA</strong>. ¿Me puede indicar su nombre? <span class="blank blg">(nombre)</span> Encantado de saludarle Don/Doña <span class="blank blg">(nombre del cliente)</span>. Le indico que, por motivos de calidad, esta llamada esta siendo grabada hoy <span id="gana-cif-fecha" style="display:inline-block;border-bottom:2px solid var(--green2);padding:0 6px;font-weight:700;color:var(--green);min-width:90px;text-align:center">25/05/2026</span> a las <span id="gana-cif-hora" style="display:inline-block;border-bottom:2px solid var(--green2);padding:0 6px;font-weight:700;color:var(--green);min-width:55px;text-align:center">15:23</span> horas queremos explicarle una nueva oferta para la energia de su hogar que creemos que puede ser de su interes. ¿Me permite unos minutos? <strong>(CLIENTE DEBE RESPONDER SI)</strong></p>
+          </div>
+          <div class="script-section">
+            <div class="script-sec-title"><span style="background:#0d5c9e"></span>Oferta de Productos</div>
+            <div class="prod-block">
+              <strong>LUZ · Tarifa Plan Online 24 Horas</strong>
+              Hemos analizado el consumo de su suministro y hemos comprobado que nuestra tarifa <strong>PLAN ONLINE 24 HORAS</strong> es la que mejor se adapta a su perfil de cliente. Con esta oferta disfrutara de un precio de kilovatio de <strong>0,119 €</strong> Y CONTRATANDO TU ASISTENTE 24 HORAS y sin permanencia.
+            </div>
+            <div class="prod-block">
+              <strong>GAS · Tarifa Gana Gas</strong>
+              Hemos analizado el consumo de su suministro y hemos comprobado que nuestra tarifa <strong>GANA GAS</strong> es la que mejor se adapta a su perfil de cliente. Con esta oferta unicamente sumaremos al precio del mercado el servicio gana que es de <strong>(0,01 €/kWh para RL1 // 0,005 €/kWh para RL2 // 0,004 €/kWh para RL3)</strong> y sin permanencia.
+            </div>
+          </div>
+          <div class="script-section">
+            <div class="script-sec-title"><span style="background:#e07b00"></span>Datos de verificacion (CIF)</div>
+            <p class="nota">Para disfrutar de las condiciones que le acabo de explicar, solo hay que gestionar el cambio de su actual compañia de luz y/o gas a Gana Energia. El proceso es muy facil. Para empezar, solo necesitamos hacerle unas sencillas preguntas:</p>
+            <div class="step-list">
+              <div class="step-row"><span class="stn">1</span><div>Por favor, ¿me puede indicar la razón social (nombre de la empresa o CCPP) y el CIF, por favor? <span class="blank blg">(razón social / CCPP)</span> · <span class="blank bsm">(CIF)</span></div></div>
+              <div class="step-row"><span class="stn">2</span><div>Y como representante, ¿me puede indicar su nombre completo y apellidos y su DNI? <span class="blank blg">(nombre y apellidos)</span> · <span class="blank bsm">(DNI)</span></div></div>
+              <div class="step-row"><span class="stn">3</span><div>Para enviarle por escrito el contrato con las condiciones que hemos hablado, un correo electronico: <span class="blank blg">(correo electronico)</span> y un numero de telefono: <span class="blank bsm">(telefono)</span></div></div>
+              <div class="step-row"><span class="stn">4</span><div>Ahora necesitare el numero CUPS: <span class="blank blg">(CUPS)</span></div></div>
+              <div class="step-row"><span class="stn">5</span><div>Tal y como hemos comentado, la tarifa que le vamos a aplicar es <span class="blank">(tarifa)</span> que consiste en un precio de <strong>0.119</strong>.</div></div>
+              <div class="step-row"><span class="stn">6</span><div>¿En que compañia esta actualmente? <span class="blank">(compañia actual)</span></div></div>
+              <div class="step-row"><span class="stn">7</span><div>Perfecto, ya estamos casi finalizando, solo necesitare la Direccion completa del suministro: <span class="blank blg">(direccion completa)</span></div></div>
+              <div class="step-row"><span class="stn">8</span><div>Y su Numero de cuenta: <span class="blank blg">(numero de cuenta)</span></div></div>
             </div>
           </div>
           <div class="script-section">
@@ -10266,22 +10309,41 @@ const BASE = {
   },
   repsol:{
     name:'Repsol', color:'#FF5000',
-    tp1:0.091507, tp2:0.091507,
+    tp1:annualToDaily(33.40), tp2:annualToDaily(33.40),
     te_sin:0.1399, te_con:0.1399,
     precio_excedente:0.06,
     sva_luz:5.78, sva_gas:9.08,
-    gas_rl1:{tf:0.230000, tv:0.089900},
-    gas_rl2:{tf:0.463333, tv:0.089900},
-    gas_rl3:{tf:0.763333, tv:0.089900},
+    gas_rl1:{tf:monthlyToDaily(6.90), tf_mes:6.90, tv:0.089900},
+    gas_rl2:{tf:0.463333, tf_mes:13.90, tv:0.089900},
+    gas_rl3:{tf:0.763333, tf_mes:22.90, tv:0.089900},
     imp_electrico:0.0511,
     tarifas_luz:[
-      {n:'Tarifa Tranquilísima', te:0.1399, tp1:0.091507, tp2:0.091507, solo_mantenimiento:false, nota:'Precio único 24h sin permanencia · 5 años precio fijo · Disponible con o sin servicio (Tu Asistente 24h) · Saldo Waylet'},
-      {n:'Tarifa Solar (Batería Virtual)', te:0.1699, tp1:0.099726, tp2:0.099726, cuota_bateria_virtual:1.99, sva_luz:6.99, solo_mantenimiento:true, nota:'Tarifa para autoconsumo con placas (+1,99€/mes Batería Virtual) · Excedente 0,06 €/kWh · Solo con servicio · 60€ Waylet · Asistente 24h Plus 2 meses gratis (6,99€/mes)'},
+      {
+        n:'Tarifa Tranquilísima', codigo:'S-0007497767',
+        te:0.1399, tp1_anual:33.40, tp2_anual:33.40,
+        tp1:annualToDaily(33.40), tp2:annualToDaily(33.40),
+        sva_luz:5.78, solo_mantenimiento:false,
+        vigencia:'14/11/2026', fuente:'Fichas_Repsol_Luz_BateriaVirtual_Gas.pdf (págs. 1-2)',
+        nota:'Precio único 24h sin permanencia · 2.0TD < 10 kW · 5 años precio fijo · Tu Asistente 24h Plus 5,78 €/mes (2 meses gratis) · Saldo Waylet'
+      },
+      {
+        n:'Tarifa Solar (Batería Virtual)', codigo:'S-0007500595',
+        te:0.1699, tp1_anual:36.40, tp2_anual:36.40,
+        tp1:annualToDaily(36.40), tp2:annualToDaily(36.40),
+        cuota_bateria_virtual:1.99, sva_luz:5.78, solo_mantenimiento:true,
+        vigencia:'16/11/2026', fuente:'Fichas_Repsol_Luz_BateriaVirtual_Gas.pdf (págs. 3-4)',
+        nota:'Autoconsumo 2.0TD < 15 kW (+1,99 €/mes Batería Virtual) · Excedente 0,06 €/kWh · Solo con servicio · Tu Asistente 24h Plus 5,78 €/mes (2 meses gratis) · Waylet'
+      },
       {n:'Tarifa Indexada', dh:true, indexada:true, periodos:[{p:'P1 (Punta)', te:0.209000}, {p:'P2 (Llano)', te:0.221000}, {p:'P3 (Valle)', te:0.299000}], tp1:0.075903, tp2:0.001987, sva_luz:5.78, solo_mantenimiento:false, nota:'Tarifa variable indexada · CREP 0,025 €/kWh · Disponible con o sin servicio (Tu Asistente 24h) · 40€ / 60€ Regalo Saldo Waylet'},
       {n:'Tarifa Sin Horarios PYME (CIF)', te:0.1499, tp1:0.099726, tp2:0.099726, sva_luz:9.99, solo_mantenimiento:true, nota:'Tarifa 24h Autónomos y Pymes (CIF) · Solo con servicio (Asistente 24h Pyme 9,99€/mes) · 60€ Saldo Waylet'}
     ],
     tarifas_gas:[
-      {n:'Gas Ahorro RL1', tv:0.0899, tf:0.230000, tf_mes:6.90, nota:'Peaje RL.1 hasta 5.000 kWh/año · Fijo 6,90 €/mes · Con y sin servicio (Tu Asistente Gas 9,08 €/mes)'},
+      {
+        n:'Gas Ahorro RL1', codigo:'S-0007497768',
+        tv:0.0899, tf:monthlyToDaily(6.90), tf_mes:6.90,
+        vigencia:'14/11/2026', fuente:'Fichas_Repsol_Luz_BateriaVirtual_Gas.pdf (págs. 5-6)',
+        nota:'Peaje RL.1 hasta 5.000 kWh/año · Fijo 6,90 €/mes · Sin descuento/cashback en ficha · Tu Asistente Gas 9,08 €/mes (revisión bienal RITE)'
+      },
       {n:'Gas Ahorro RL2', tv:0.0899, tf:0.463333, tf_mes:13.90, nota:'Peaje RL.2 de 5.000 a 15.000 kWh/año · Fijo 13,90 €/mes · Con y sin servicio'},
       {n:'Gas Ahorro RL3', tv:0.0899, tf:0.763333, tf_mes:22.90, nota:'Peaje RL.3 más de 15.000 kWh/año · Fijo 22,90 €/mes · Con y sin servicio'}
     ]
@@ -13300,7 +13362,8 @@ function switchCia(id){
     naturgy:'#E85D3A',
     'naturgy-cif':'#E85D3A',
     endesa:'#00A8E0',
-    gana:'#E30613'
+    gana:'#E30613',
+    'gana-cif':'#E30613'
   };
   const bgTints={
     iberdrola:'rgba(0, 139, 60, 0.08)',
@@ -13310,7 +13373,8 @@ function switchCia(id){
     naturgy:'rgba(232, 93, 58, 0.08)',
     'naturgy-cif':'rgba(232, 93, 58, 0.08)',
     endesa:'rgba(0, 168, 224, 0.08)',
-    gana:'rgba(227, 6, 19, 0.08)'
+    gana:'rgba(227, 6, 19, 0.08)',
+    'gana-cif':'rgba(227, 6, 19, 0.08)'
   };
   document.querySelectorAll('#panel-scripts .ctab').forEach(t=>{
     t.classList.remove('active');
@@ -13738,7 +13802,7 @@ function renderCondiciones(force = false){
     } else if (id === 'repsol') {
       svaHtml = activeModality === 'cif'
         ? `<span>Mantenimiento: <strong style="color:var(--text);">9,99 €/mes</strong></span>`
-        : `<span>Mantenimiento: <strong style="color:var(--text);">5,78 €/mes</strong></span><span>Mantenimiento Solar: <strong style="color:var(--text);">6,99 €/mes</strong></span>`;
+        : `<span>Mantenimiento (Tu Asistente 24h Plus): <strong style="color:var(--text);">5,78 €/mes</strong></span>`;
     } else if (r.sva_luz > 0) {
       svaHtml = `<span>Mantenimiento: <strong style="color:var(--text);">${fmtNet(r.sva_luz, 2, 2)} €/mes</strong></span>`;
     }
@@ -19501,6 +19565,8 @@ function updateClock(force = false){
       natCifFecha: document.getElementById('naturgy-cif-fecha'),
       gaFecha: document.getElementById('gana-fecha'),
       gaHora: document.getElementById('gana-hora'),
+      gaCifFecha: document.getElementById('gana-cif-fecha'),
+      gaCifHora: document.getElementById('gana-cif-hora'),
       repFecha: document.getElementById('rep-fecha'),
       repHora: document.getElementById('rep-hora')
     };
@@ -19517,6 +19583,7 @@ function updateClock(force = false){
     if (_clockRefs.ibHora) _clockRefs.ibHora.textContent = hora;
     if (_clockRefs.ibCifHora) _clockRefs.ibCifHora.textContent = hora;
     if (_clockRefs.gaHora) _clockRefs.gaHora.textContent = hora;
+    if (_clockRefs.gaCifHora) _clockRefs.gaCifHora.textContent = hora;
     if (_clockRefs.repHora) _clockRefs.repHora.textContent = hora;
     updateGreeting();
   }
@@ -19529,6 +19596,7 @@ function updateClock(force = false){
     if (_clockRefs.ibCifFecha) _clockRefs.ibCifFecha.textContent = fecha;
     if (_clockRefs.natCifFecha) _clockRefs.natCifFecha.textContent = fecha;
     if (_clockRefs.gaFecha) _clockRefs.gaFecha.textContent = fecha;
+    if (_clockRefs.gaCifFecha) _clockRefs.gaCifFecha.textContent = fecha;
     if (_clockRefs.repFecha) _clockRefs.repFecha.textContent = fecha;
     if (_clockRefs.dbDate) _clockRefs.dbDate.textContent = now.toLocaleDateString('es-ES', {weekday:'long', day:'numeric', month:'long', year:'numeric'});
   }
@@ -20842,7 +20910,8 @@ const SEARCH_INDEX = [
   { title: "Texto Legal: Iberdrola (Residencial, Pymes, Requisitos)", keywords: ["iberdrola", "pymes", "texto legal", "grabacion", "requisitos", "justo titulo", "sms"], action: () => { showPanel('scripts', document.getElementById('btn-nav-scripts')); switchCia('iberdrola'); } },
   { title: "Texto Legal: Naturgy (Residencial, Pymes, Requisitos)", keywords: ["naturgy", "pymes", "texto legal", "grabacion", "requisitos", "justo titulo", "sms", "whatsapp", "consentimiento", "consentimiento previo"], action: () => { showPanel('scripts', document.getElementById('btn-nav-scripts')); switchCia('naturgy'); } },
   { title: "Texto Legal: Endesa (Cosmos Mobile, Zonas, Requisitos)", keywords: ["endesa", "cosmos", "hostezadis", "aljarafe", "sevilla", "cadiz", "madrid", "almeria", "jaen", "granada", "barcelona", "valencia", "ciudad real", "toledo", "huelva", "badajoz", "malaga", "cordoba", "justo titulo", "requisitos"], action: () => { showPanel('scripts', document.getElementById('btn-nav-scripts')); switchCia('endesa'); } },
-  { title: "Texto Legal: Gana Energía (Residencial, Pymes, Requisitos)", keywords: ["gana", "gana energia", "pymes", "requisitos", "sms", "pin", "firma"], action: () => { showPanel('scripts', document.getElementById('btn-nav-scripts')); switchCia('gana'); } },
+  { title: "Texto Legal: Gana Energía (Residencial)", keywords: ["gana", "gana energia", "texto legal", "grabacion", "requisitos", "sms", "pin", "firma"], action: () => { showPanel('scripts', document.getElementById('btn-nav-scripts')); switchCia('gana'); } },
+  { title: "Texto Legal: Gana Energía (CIF / Empresas / CCPP)", keywords: ["gana cif", "gana energia cif", "gana pymes", "gana ccpp", "razon social", "representante", "cif", "texto legal"], action: () => { showPanel('scripts', document.getElementById('btn-nav-scripts')); switchCia('gana-cif'); } },
   { title: "Texto Legal y Procedimiento: Repsol (Residencial, CIF, LeadsRepsol)", keywords: ["repsol", "repsol cif", "pymes", "leadsrepsol", "lead repsol", "texto legal", "sms", "firma", "requisitos", "waylet"], action: () => { showPanel('scripts', document.getElementById('btn-nav-scripts')); switchCia('repsol'); } },
   
   // Procedimientos y Requisitos por Compañía
