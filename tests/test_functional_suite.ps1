@@ -511,15 +511,16 @@ $naturgyProvValid = ($indexContent.IndexOf('<option value="A coruña">A Coruña<
                      $indexContent.IndexOf('<option value="Toledo">Salamanca</option>') -ge 0 -and
                      $indexContent.IndexOf('<option value="Toledo">Toledo</option>') -ge 0 -and
                      $indexContent.IndexOf('<option value="Lleida">Lleida</option>') -ge 0 -and
-                     $indexContent.IndexOf('<option value="Cádiz">Cádiz</option>') -ge 0 -and
+                     $indexContent.IndexOf('<option value="Málaga">Cádiz</option>') -ge 0 -and
+                     $indexContent.IndexOf('<option value="Málaga">Granada</option>') -ge 0 -and
                      $indexContent.IndexOf('<option value="Málaga">Málaga</option>') -ge 0 -and
                      $indexContent.IndexOf('<option value="Málaga">Almería</option>') -ge 0 -and
                      $indexContent.IndexOf('<option value="Málaga">Huelva</option>') -ge 0 -and
                      $indexContent.IndexOf('<option value="Málaga">Jaén</option>') -ge 0 -and
                      $indexContent.IndexOf('<option value="Málaga">Santa Cruz de Tenerife</option>') -ge 0 -and
+                     $indexContent.IndexOf('<option value="Málaga">Sevilla</option>') -ge 0 -and
                      $indexContent.IndexOf('<option value="Málaga">Teruel</option>') -ge 0 -and
                      $indexContent.IndexOf('<option value="Sevilla">Girona</option>') -ge 0 -and
-                     $indexContent.IndexOf('<option value="Cuenca">Sevilla</option>') -ge 0 -and
                      $indexContent.IndexOf('<option value="Sevilla">Zaragoza</option>') -ge 0 -and
                      $indexContent.IndexOf('<option value="Ciudad Real">Ciudad Real</option>') -ge 0)
 
