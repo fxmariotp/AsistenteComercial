@@ -2,9 +2,6 @@
 // API: CONSULTA AUTORIZADA DE RANKING (GOOGLE APPS SCRIPT SERVIDOR A SERVIDOR)
 // Archivo: api/ranking.js
 // ============================================================================
-// REGLA DE NEGOCIO CONFIRMADA POR DIRECCIÓN:
-// El cupo anual de vacaciones de Comerciales Renosur es de 25 días laborables.
-// ============================================================================
 
 const https = require('https');
 const { URL } = require('url');

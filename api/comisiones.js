@@ -2,10 +2,6 @@
 // API: CONSULTA AUTORIZADA DE COMISIONES (GOOGLE SHEETS API v4 + SERVICE ACCOUNT)
 // Archivo: api/comisiones.js
 // ============================================================================
-// REGLA DE NEGOCIO CONFIRMADA POR DIRECCIÓN:
-// El cupo anual de vacaciones de Comerciales Renosur es de 25 días laborables.
-// (Esta regla se documenta a nivel de políticas sin alterar cálculos actuales).
-// ============================================================================
 
 const https = require('https');
 const crypto = require('crypto');

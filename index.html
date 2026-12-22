@@ -1602,48 +1602,6 @@ hr {
   box-shadow: 0 8px 16px rgba(79, 70, 229, 0.25);
 }
 
-.cal-day.cal-vacation {
-  background: #f1f5f9 !important;
-  color: #475569 !important;
-  border-color: #cbd5e1 !important;
-}
-
-.cal-day.cal-vacation.cal-motive-baja {
-  background: rgba(239, 68, 68, 0.1) !important;
-  color: #dc2626 !important;
-  border-color: rgba(239, 68, 68, 0.3) !important;
-}
-
-.cal-day.cal-vacation.cal-motive-asuntos {
-  background: rgba(14, 165, 233, 0.1) !important;
-  color: #0284c7 !important;
-  border-color: rgba(14, 165, 233, 0.3) !important;
-}
-
-.cal-day.cal-vacation.cal-motive-hospital {
-  background: rgba(236, 72, 153, 0.1) !important;
-  color: #db2777 !important;
-  border-color: rgba(236, 72, 153, 0.3) !important;
-}
-
-.cal-day.cal-vacation.cal-motive-reposo {
-  background: rgba(16, 185, 129, 0.1) !important;
-  color: #059669 !important;
-  border-color: rgba(16, 185, 129, 0.3) !important;
-}
-
-.cal-day.cal-vacation.cal-motive-otros {
-  background: rgba(107, 114, 128, 0.1) !important;
-  color: #4b5563 !important;
-  border-color: rgba(107, 114, 128, 0.3) !important;
-}
-
-.cal-day.cal-vacation.cal-today {
-  border-color: var(--blue) !important;
-  border-width: 2px !important;
-  box-shadow: 0 8px 16px rgba(79, 70, 229, 0.25) !important;
-}
-
 .counter-extra {
   font-size: 13px;
   color: var(--t2);
@@ -3511,11 +3469,6 @@ hr {
     flex-direction: column !important;
     align-items: flex-end !important;
     justify-content: flex-start !important;
-  }
-  .cal-gerente-vac-btn {
-    width: 100% !important;
-    justify-content: center !important;
-    margin-top: 4px !important;
   }
   .cal-card {
     padding: 12px !important;
@@ -7439,7 +7392,6 @@ textarea:focus {
         <div class="legend-item"><div class="legend-dot" style="background:#7c3aed"></div>Cierre de mes</div>
         <div class="legend-item"><div class="legend-dot" style="background:#fca5a5"></div>Fin de semana</div>
         <div class="legend-item"><div class="legend-dot" style="background:#f0fdf4;border:1px solid #bbf7d0"></div>Laborable</div>
-        <div class="legend-item"><div class="legend-dot" style="background:#f1f5f9;border:1px solid #cbd5e1"></div>Vacaciones</div>
         <div class="legend-item"><div class="legend-dot" style="background:#1d4ed8"></div>Hoy</div>
       </div>
 
@@ -7463,7 +7415,6 @@ textarea:focus {
             <div class="counter-stat"><div class="counter-stat-val" id="cal-ano-rest" style="color:var(--blue)">—</div><div class="counter-stat-lbl">Restantes</div></div>
           </div>
           <div class="progress-track"><div class="progress-fill" id="cal-ano-bar" style="background:var(--blue2);width:0%"></div></div>
-          <div class="counter-extra" id="cal-ano-vacaciones" style="margin-top:14px">Te quedan <strong>25</strong> dias de vacaciones restantes de un total de 25</div>
         </div>
       </div>
 
@@ -7473,13 +7424,6 @@ textarea:focus {
           <div class="cal-nav">
             <button class="cal-nav-btn" id="cal-prev" onclick="changeCalMonth(-1)" title="Mes anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg></button>
             <button class="btn" onclick="goToToday()" style="font-size:13px;padding:8px 14px">Hoy</button>
-            <button class="btn btn-secondary" onclick="openVacationModal()" style="font-size:13px;padding:8px 14px;display:inline-flex;align-items:center;gap:6px;">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="8" width="18" height="13" rx="2"></rect>
-                <path d="M16 8V5a3 3 0 0 0-6 0v3"></path>
-              </svg>
-              Vacaciones
-            </button>
             <button class="cal-nav-btn" id="cal-next" onclick="changeCalMonth(1)" title="Mes siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
           </div>
         </div>
@@ -7803,65 +7747,6 @@ textarea:focus {
           <div style="display: flex; gap: 12px; margin-top: 10px; justify-content: flex-end;">
             <button type="button" class="btn btn-secondary" onclick="closeAgendaModal()">Cancelar</button>
             <button type="submit" class="btn">Guardar</button>
-          </div>
-        </form>
-      </div>
-    </div>
-
-    <!-- Modal Popup for Managing Vacation Days -->
-    <div id="vacation-modal" class="modal-overlay" style="display: none;">
-      <div class="modal-content" style="max-width: 440px; width: 92%; padding: 24px;">
-        <div class="modal-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
-          <h4 style="margin: 0; font-size: 16.5px; font-weight: 800; color: var(--text);">Gestionar Vacaciones</h4>
-          <button class="close-btn" onclick="closeVacationModal()" style="background: transparent; border: none; cursor: pointer; color: var(--t3); display: inline-flex;">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-          </button>
-        </div>
-
-        <div style="display: flex; gap: 10px; background: var(--bg); border: 1.5px solid var(--border); border-radius: var(--rs); padding: 12px; margin-bottom: 14px; justify-content: space-around; text-align: center;">
-          <div>
-            <div style="font-size: 11px; font-weight: 700; color: var(--t2); text-transform: uppercase; margin-bottom: 4px;">Totales</div>
-            <div style="font-size: 18px; font-weight: 800; color: var(--text);">25</div>
-          </div>
-          <div style="border-left: 1px solid var(--border);"></div>
-          <div>
-            <div style="font-size: 11px; font-weight: 700; color: var(--t2); text-transform: uppercase; margin-bottom: 4px;">Consumidos</div>
-            <div style="font-size: 18px; font-weight: 800; color: var(--orange);" id="vac-consumed">0</div>
-          </div>
-          <div style="border-left: 1px solid var(--border);"></div>
-          <div>
-            <div style="font-size: 11px; font-weight: 700; color: var(--t2); text-transform: uppercase; margin-bottom: 4px;">Disponibles</div>
-            <div style="font-size: 18px; font-weight: 800; color: var(--blue);" id="vac-left">25</div>
-          </div>
-        </div>
-
-        <form id="vacation-form" onsubmit="saveVacationDays(event)" style="display: flex; flex-direction: column; gap: 14px;">
-          <div style="display: flex; gap: 12px;">
-            <div class="fgrp" style="flex: 1;">
-              <label>Fecha de Inicio</label>
-              <input type="date" id="vac-start" required>
-            </div>
-            <div class="fgrp" style="flex: 1;">
-              <label>Fecha de Fin <span style="font-weight:400;color:var(--t3)">(opcional)</span></label>
-              <input type="date" id="vac-end">
-            </div>
-          </div>
-
-
-          <div style="display: flex; gap: 12px; margin-top: 6px; justify-content: flex-end;">
-            <button type="submit" class="btn" style="width: 100%;">Añadir Dias</button>
-          </div>
-
-          <!-- List of current vacation days -->
-          <div style="margin-top: 14px; border-top: 1px solid var(--border); padding-top: 14px;">
-            <label style="font-weight: 700; margin-bottom: 8px; display: block; color: var(--text); font-size: 14px;">Dias de vacaciones registrados</label>
-            <div id="vacation-list" style="max-height: 160px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding-right: 4px;">
-              <!-- Filled dynamically by JavaScript -->
-            </div>
-          </div>
-
-          <div style="display: flex; gap: 12px; margin-top: 10px; justify-content: flex-end;">
-            <button type="button" class="btn btn-secondary" onclick="closeVacationModal()">Cerrar</button>
           </div>
         </form>
       </div>
@@ -8311,30 +8196,13 @@ textarea:focus {
             Centro de Gerencia
           </h3>
           <p style="font-size: 13.5px; color: var(--t3); margin: 0; line-height: 1.45;">
-            Selecciona una de las herramientas de administración para gestionar el calendario de vacaciones, administrar el personal comercial o auditar los registros de acceso.
+            Selecciona una de las herramientas de administración para gestionar el personal comercial, consultar comisiones o auditar los registros de acceso.
           </p>
         </div>
 
         <div class="gerente-hub-grid">
           
-          <!-- Card 1: Control de Vacaciones -->
-          <div class="gerente-hub-card" onclick="showPanel('controlVacaciones', document.getElementById('btn-topbar-gerenteHub'))">
-            <div style="display: flex; align-items: center; gap: 16px; flex: 1; min-width: 0;">
-              <div style="width: 42px; height: 42px; border-radius: 10px; background: rgba(37, 99, 235, 0.05); color: var(--blue); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
-              </div>
-              <div style="display: flex; flex-direction: column; gap: 2px; min-width: 0;">
-                <h4 style="font-size: 15px; font-weight: 800; color: var(--text); margin: 0; letter-spacing: -0.01em;">Control de Vacaciones</h4>
-                <p style="font-size: 12.5px; color: var(--t2); line-height: 1.4; margin: 0; letter-spacing: -0.01em;">Supervisa y gestiona el calendario de vacaciones completo de todo el equipo de comerciales.</p>
-              </div>
-            </div>
-            <div class="card-action-btn" style="font-size: 12px; font-weight: 700; color: var(--blue); display: flex; align-items: center; gap: 6px; text-transform: uppercase; letter-spacing: 0.05em; flex-shrink: 0;">
-              <span>Acceder al Control</span>
-              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3"><polyline points="9 18 15 12 9 6"></polyline></svg>
-            </div>
-          </div>
-
-          <!-- Card 2: Gestión de Usuarios -->
+          <!-- Card 1: Gestión de Usuarios -->
           <div class="gerente-hub-card" onclick="showPanel('gruposAgentes', document.getElementById('btn-topbar-gerenteHub'))">
             <div style="display: flex; align-items: center; gap: 16px; flex: 1; min-width: 0;">
               <div style="width: 42px; height: 42px; border-radius: 10px; background: rgba(37, 99, 235, 0.05); color: var(--blue); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
@@ -8404,89 +8272,6 @@ textarea:focus {
 
         </div>
 
-      </div>
-    </div>
-
-    <!-- ══════ CONTROL VACACIONES (GERENTE) ══════ -->
-    <div class="panel" id="panel-controlVacaciones">
-      <style>
-        .timeline-day-square:hover {
-          transform: scale(1.18);
-          box-shadow: 0 2px 6px rgba(0,0,0,0.15);
-          border-color: var(--blue) !important;
-        }
-        .timeline-day-square.active:hover {
-          background: #2563eb !important; /* Slightly darker blue hover */
-          border-color: #2563eb !important;
-        }
-        .timeline-day-square.weekend {
-          border-style: dashed;
-        }
-        .timeline-day-square.weekend:hover {
-          background: #fca5a5 !important;
-          border-color: #ef4444 !important;
-        }
-      </style>
-      <div style="background: var(--surface); border: 1.5px solid var(--border); border-radius: var(--r); padding: 24px; box-shadow: var(--shadow);">
-        
-        <!-- Header & Month Navigation -->
-        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; margin-bottom: 20px; gap: 16px;">
-          <div>
-            <button onclick="showPanel('gerenteHub', document.getElementById('btn-topbar-gerenteHub'))" style="background: none; border: none; color: var(--blue); font-size: 13px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; padding: 0; margin-bottom: 8px; outline: none; transition: transform 0.2s;" onmouseover="this.style.transform='translateX(-2px)'" onmouseout="this.style.transform='translateX(0)'">
-              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
-              Volver a Gerencia
-            </button>
-            <h4 style="margin: 0 0 4px 0; font-size: 18px; font-weight: 800; color: var(--text); display: flex; align-items: center; gap: 8px;">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
-              Control de Vacaciones de Comerciales
-            </h4>
-            <p style="margin: 0; font-size: 13.0px; color: var(--t3);">Consulta y gestiona las vacaciones haciendo clic en los cuadraditos de cada dia.</p>
-          </div>
-          
-          <!-- Controls (Month selector + Save button) -->
-          <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
-            <!-- Month Selector -->
-            <div style="display: flex; align-items: center; gap: 10px; background: var(--bg); border: 1.5px solid var(--border); border-radius: var(--rs); padding: 4px 8px;">
-              <button type="button" class="btn-clear" onclick="navigateControlTimelineMonth(-1)" style="padding: 6px 10px; border-radius: 4px; font-size: 13px; font-weight: 700; border: none; cursor: pointer; background: transparent; color: var(--text); display: inline-flex; align-items: center; justify-content: center;" onmouseover="this.style.background='var(--surface)'" onmouseout="this.style.background='transparent'">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
-              </button>
-              <span id="ctrl-timeline-month-title" style="font-size: 14px; font-weight: 700; color: var(--text); min-width: 250px; text-align: center; user-select: none;">Junio 2026</span>
-              <button type="button" class="btn-clear" onclick="navigateControlTimelineMonth(1)" style="padding: 6px 10px; border-radius: 4px; font-size: 13px; font-weight: 700; border: none; cursor: pointer; background: transparent; color: var(--text); display: inline-flex; align-items: center; justify-content: center;" onmouseover="this.style.background='var(--surface)'" onmouseout="this.style.background='transparent'">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
-              </button>
-            </div>
-            
-            <!-- Save Button -->
-            <button type="button" class="btn" onclick="saveControlTimelineChanges(this)" style="display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; font-size: 13.5px; background: #10b981; border-color: #10b981; color: white;">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>
-              Guardar Cambios
-            </button>
-          </div>
-        </div>
-
-        <!-- Legend -->
-        <div style="display: flex; flex-wrap: wrap; gap: 16px; font-size: 12px; font-weight: 700; color: var(--t2); margin-bottom: 20px; padding-bottom: 12px; border-bottom: 1.5px solid var(--border);">
-          <div style="display: flex; align-items: center; gap: 6px;">
-            <div style="width: 14px; height: 14px; border-radius: 3px; border: 1px solid var(--border); background: var(--bg);"></div>
-            <span>Dia laborable</span>
-          </div>
-          <div style="display: flex; align-items: center; gap: 6px;">
-            <div style="width: 14px; height: 14px; border-radius: 3px; border: 1px dashed #fca5a5; background: #fef2f2;"></div>
-            <span>Fin de semana</span>
-          </div>
-          <div style="display: flex; align-items: center; gap: 6px;">
-            <div style="width: 14px; height: 14px; border-radius: 3px; background: var(--blue); border: 1px solid var(--blue);"></div>
-            <span>Vacaciones (Clic para poner/quitar)</span>
-          </div>
-        </div>
-
-        <!-- Table Timeline Wrapper -->
-        <div style="width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1.5px solid var(--border); border-radius: var(--rs);">
-          <table id="ctrl-timeline-table" style="width: 100%; border-collapse: collapse; min-width: 900px; background: var(--surface);">
-            <!-- Rendered dynamically -->
-          </table>
-        </div>
-        
       </div>
     </div>
 
@@ -9795,12 +9580,6 @@ function escapeHtml(str) {
     .replace(/'/g, '&#039;');
 }
 
-// ══════════════════════════════════════════════════════════════════════════════
-// REGLA DE NEGOCIO (CONFIRMADA POR DIRECCIÓN - NOVIEMBRE 2026):
-// El cupo anual de vacaciones de Comerciales Renosur es de 25 días laborables.
-// En esta fase de seguridad no se alteran cálculos ni saldos vigentes.
-// ══════════════════════════════════════════════════════════════════════════════
-
 // ══════════════════════════════════
 // DATOS BASE (PVP 2026, de los PDFs)
 // ══════════════════════════════════
@@ -10449,7 +10228,6 @@ const PANELS = {
   telefonos:   {title:'Telefonos',               sub:'Atencion al cliente y averias de comercializadoras y distribuidoras', color:'#a855f7', icon:'<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>'},
   normas:      {title:'Normas de sala',          sub:'Garantizar un entorno de trabajo profesional, respetuoso, saludable y orientado al rendimiento.', color:'#64748b', icon:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>'},
   telemarketing: {title:'Condiciones de Telemarketing Definitivas', sub:'Objetivos mínimos por jornada, comisiones con y sin rappel e importes fijos', color:'#d97706', icon:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline>'},
-  controlVacaciones: {title:'Control Vacaciones', sub:'Gestion y control de vacaciones de todos los comerciales', color:'#e08034', icon:'<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path>'},
   gruposAgentes: {title:'Gestión de Usuarios', sub:'Administración de usuarios, contraseñas, roles y estado de actividad', color:'#e08034', icon:'<path d=\"M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2\\"></path><circle cx=\"9\" cy=\"7\" r=\"4\\"></circle><path d=\"M23 21v-2a4 4 0 0 0-3-3.87\\"></path><circle cx=\"17\" cy=\"7\" r=\"3\\"></circle>'},
   registroConexiones: {title:'Registro Conexiones', sub:'Historial de accesos de comerciales e IPs de conexión', color:'#ef4444', icon:'<path d=\"M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z\"></path>'},
   promociones: {title:'Promociones', sub:'Promociones vigentes de supermercados y grandes superficies', color:'#0d5c9e', icon:'<path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path>'},
@@ -10504,21 +10282,7 @@ function isoToDate(iso){ const [y,m,d]=iso.split('-').map(Number); return new Da
 function calIsWeekend(date){ const w=date.getDay(); return w===0||w===6; }
 function calIsToday(date){ const t=new Date(); return date.getFullYear()===t.getFullYear() && date.getMonth()===t.getMonth() && date.getDate()===t.getDate(); }
 
-function getAgentColor(dni) {
-  const dnis = Object.keys(COMERCIALES);
-  const idx = dnis.indexOf(dni);
-  if (idx === -1) return { bg: '#eff6ff', text: '#1e40af', border: '#bfdbfe' };
-  
-  // Distribute hue between 190 (cyan-blue) and 240 (indigo-blue)
-  const hue = 190 + (idx * (50 / Math.max(1, dnis.length - 1)));
-  return {
-    bg: `hsl(${hue}, 100%, 97%)`,
-    text: `hsl(${hue}, 90%, 35%)`,
-    border: `hsl(${hue}, 80%, 85%)`
-  };
-}
-
-function getDayClass(date, agentDni) {
+function getDayClass(date) {
   const iso = toIso(date);
   let classes = ['cal-day'];
   
@@ -10533,35 +10297,6 @@ function getDayClass(date, agentDni) {
   if (COMIENZOS.includes(iso)) classes.push('cal-comienzo');
   if (CIERRES.includes(iso)) classes.push('cal-cierre');
   
-  let isVac = false;
-  if (agentDni) {
-    if (agentDni === currentAgentDni) {
-      isVac = agentVacations.includes(iso);
-    } else {
-      const stored = localStorage.getItem('vacaciones_' + agentDni);
-      if (stored) {
-        isVac = JSON.parse(stored).includes(iso);
-      }
-    }
-  }
-  
-  if (isVac) {
-    classes.push('cal-vacation');
-    const motive = (agentDni === currentAgentDni ? agentVacationMotives[iso] : null) || 'Vacaciones';
-    const low = motive.toLowerCase();
-    if (low.includes('baja')) {
-      classes.push('cal-motive-baja');
-    } else if (low.includes('asuntos')) {
-      classes.push('cal-motive-asuntos');
-    } else if (low.includes('hospital')) {
-      classes.push('cal-motive-hospital');
-    } else if (low.includes('reposo')) {
-      classes.push('cal-motive-reposo');
-    } else if (low !== 'vacaciones') {
-      classes.push('cal-motive-otros');
-    }
-  }
-  
   if (calIsToday(date)) {
     classes.push('cal-today');
   }
@@ -10569,78 +10304,6 @@ function getDayClass(date, agentDni) {
   return classes.join(' ');
 }
 
-function getDayStyles(date, agentDni) {
-  const iso = toIso(date);
-  let isVac = false;
-  if (agentDni) {
-    if (agentDni === currentAgentDni) {
-      isVac = agentVacations.includes(iso);
-    } else {
-      const stored = localStorage.getItem('vacaciones_' + agentDni);
-      if (stored) {
-        isVac = JSON.parse(stored).includes(iso);
-      }
-    }
-  }
-  
-  if (isVac) {
-    const motive = (agentDni === currentAgentDni ? agentVacationMotives[iso] : null) || 'Vacaciones';
-    if (motive.toLowerCase() === 'vacaciones') {
-      const colors = getAgentColor(agentDni);
-      return `background: ${colors.bg} !important; color: ${colors.text} !important; border-color: ${colors.border} !important;`;
-    }
-  }
-  return '';
-}
-
-function addVacation(dni, dateStr) {
-  let vacs = [];
-  if (dni === currentAgentDni) {
-    vacs = agentVacations;
-  } else {
-    vacs = JSON.parse(localStorage.getItem('vacaciones_' + dni) || '[]');
-  }
-  
-  if (!vacs.includes(dateStr)) {
-    if (vacs.length >= 25) {
-      alert("No se pueden superar los 25 dias de vacaciones.");
-      return false;
-    }
-    vacs.push(dateStr);
-    localStorage.setItem('vacaciones_' + dni, JSON.stringify(vacs));
-    if (dni === currentAgentDni) {
-      agentVacations = vacs;
-    }
-    if (typeof addVacationDayToCloud === 'function') {
-      addVacationDayToCloud(dni, dateStr);
-    }
-    return true;
-  }
-  return false;
-}
-
-function removeVacation(dni, dateStr) {
-  let vacs = [];
-  if (dni === currentAgentDni) {
-    vacs = agentVacations;
-  } else {
-    vacs = JSON.parse(localStorage.getItem('vacaciones_' + dni) || '[]');
-  }
-  
-  const idx = vacs.indexOf(dateStr);
-  if (idx !== -1) {
-    vacs.splice(idx, 1);
-    localStorage.setItem('vacaciones_' + dni, JSON.stringify(vacs));
-    if (dni === currentAgentDni) {
-      agentVacations = vacs;
-    }
-    if (typeof deleteVacationDayFromCloud === 'function') {
-      deleteVacationDayFromCloud(dni, dateStr);
-    }
-    return true;
-  }
-  return false;
-}
 // Festivos/VOB25 y fines de semana no cuentan como laborables; comienzo/cierre de mes si.
 function calIsLabor(date){ const iso=toIso(date); return !FESTIVOS.includes(iso) && !VOB25.includes(iso) && !calIsWeekend(date); }
 
@@ -10693,92 +10356,25 @@ function getPeriodElapsedDays(periodIndex, now) {
   return count;
 }
 
-function getPeriodLaborableCount(periodIndex) {
-  const period = PERIODS[periodIndex];
-  const start = isoToDate(period.start);
-  const end = isoToDate(period.end);
-  let count = 0;
-  let iter = new Date(start);
-  while (iter <= end) {
-    if (calIsLabor(iter)) {
-      const iso = toIso(iter);
-      if (!agentVacations.includes(iso)) {
-        count++;
-      }
-    }
-    iter.setDate(iter.getDate() + 1);
-  }
-  return count;
-}
-
-function getPeriodElapsedDaysExcludingVacations(periodIndex, now) {
-  const period = PERIODS[periodIndex];
-  const start = isoToDate(period.start);
-  const end = isoToDate(period.end);
-  
-  start.setHours(0,0,0,0);
-  end.setHours(0,0,0,0);
-  
-  const current = new Date(now);
-  current.setHours(0,0,0,0);
-  
-  if (current < start) return 0;
-  if (current > end) return LABORABLES[periodIndex] - getPeriodVacationCount(periodIndex);
-  
-  let count = 0;
-  let iter = new Date(start);
-  while (iter < current) {
-    if (calIsLabor(iter)) {
-      const iso = toIso(iter);
-      if (!agentVacations.includes(iso)) {
-        count++;
-      }
-    }
-    iter.setDate(iter.getDate() + 1);
-  }
-  return count;
-}
-
-function getPeriodVacationCount(periodIndex) {
-  const period = PERIODS[periodIndex];
-  const start = isoToDate(period.start);
-  const end = isoToDate(period.end);
-  let count = 0;
-  let iter = new Date(start);
-  while (iter <= end) {
-    if (calIsLabor(iter)) {
-      const iso = toIso(iter);
-      if (agentVacations.includes(iso)) {
-        count++;
-      }
-    }
-    iter.setDate(iter.getDate() + 1);
-  }
-  return count;
-}
-
-function getPeriodRemainingDaysExcludingVacations(periodIndex, now) {
+function getPeriodRemainingDays(periodIndex, now) {
   const period = PERIODS[periodIndex];
   if (!period) return 0;
   const start = isoToDate(period.start);
   const end = isoToDate(period.end);
-  
+
   start.setHours(0,0,0,0);
   end.setHours(0,0,0,0);
-  
+
   const current = new Date(now);
   current.setHours(0,0,0,0);
-  
+
   if (current > end) return 0;
-  
+
   let iter = current < start ? new Date(start) : new Date(current);
   let count = 0;
   while (iter <= end) {
     if (calIsLabor(iter)) {
-      const iso = toIso(iter);
-      if (!agentVacations.includes(iso)) {
-        count++;
-      }
+      count++;
     }
     iter.setDate(iter.getDate() + 1);
   }
@@ -10807,19 +10403,6 @@ function proximoFestivo(){
   return f.date.toLocaleDateString('es-ES',{day:'2-digit',month:'long'})+' · '+f.n;
 }
 
-function getMotiveAbbreviation(motive) {
-  if (!motive) return 'VAC';
-  const m = motive.toLowerCase();
-  if (m.includes('baja')) return 'BAJ';
-  if (m.includes('asuntos')) return 'AP';
-  if (m.includes('hospital')) return 'HOS';
-  if (m.includes('reposo')) return 'REP';
-  if (m.includes('juicio')) return 'JUI';
-  if (m.includes('cita')) return 'CIT';
-  if (m.includes('urgencia')) return 'URG';
-  return 'VAC';
-}
-
 function renderCalendar(){
   const year=2026;
   document.getElementById('cal-month-title').textContent=MES_NOMBRES[calMonth]+' '+year;
@@ -10829,13 +10412,13 @@ function renderCalendar(){
   const period = PERIODS[calMonth];
   const start = isoToDate(period.start);
   const end = isoToDate(period.end);
-  
+
   // Calcular dias totales en este periodo de facturacion
   const totalDays = Math.round((end - start) / (1000 * 60 * 60 * 24)) + 1;
   const firstDow = (start.getDay() + 6) % 7; // 0=lunes, 5=sabado, 6=domingo
 
   let html=DOW_NOMBRES.map(d=>`<div class="cal-dow">${d}</div>`).join('');
-  
+
   // Render leading days
   if(firstDow > 0){
     for(let i = firstDow - 1; i >= 0; i--){
@@ -10845,20 +10428,19 @@ function renderCalendar(){
       html+=`<div class="cal-day cal-outside" title="Fuera de periodo">${dayNum}</div>`;
     }
   }
-  
+
   // Render current period days
   for(let i=0; i<totalDays; i++){
     const date = new Date(start);
     date.setDate(start.getDate() + i);
     const iso=toIso(date);
     const dayNum=date.getDate();
-    
-    const cls = getDayClass(date, currentAgentDni);
-    const customStyle = getDayStyles(date, currentAgentDni);
-    
+
+    const cls = getDayClass(date);
+
     let label = '';
     let extraHtml = '';
-    
+
     if (FESTIVOS.includes(iso) || VOB25.includes(iso)) {
       label = 'Festivo';
       extraHtml = 'FESTIVO';
@@ -10873,42 +10455,11 @@ function renderCalendar(){
     } else {
       label = 'Laborable';
     }
-    
-    if (agentVacations.includes(iso)) {
-      const motive = agentVacationMotives[iso] || 'Vacaciones';
-      label += ' (' + motive + ')';
-      extraHtml = motive.toUpperCase();
-    }
-    
+
     if (calIsToday(date)) {
       label += ' · Hoy';
     }
-    
-    const isGerente = (AGENT_ROLES[currentAgentDni] || 'comercial') === 'gerente';
-    let gerenteBtnHtml = '';
-    if (isGerente) {
-      const agentsOnVacation = [];
-      Object.keys(COMERCIALES).forEach(k => {
-        try {
-          const role = AGENT_ROLES[k] || 'comercial';
-          if (role === 'evaria') return;
-          const list = JSON.parse(localStorage.getItem('vacaciones_' + k) || '[]');
-          if (list.includes(iso)) {
-            agentsOnVacation.push(COMERCIALES[k]);
-          }
-        } catch(e){}
-      });
-      if (agentsOnVacation.length > 0) {
-        const count = agentsOnVacation.length;
-        const namesListStr = agentsOnVacation.map(n => getShortName(n)).join(', ');
-        
-        gerenteBtnHtml = `<button class="cal-gerente-vac-btn" onclick="showAgentsOnVacation('${iso}', event)" title="Comerciales de vacaciones: ${namesListStr}" style="margin-top: auto; padding: 2px 5px; font-size: 8.5px; font-weight: 800; border-radius: 4px; border: 1px solid rgba(224, 123, 0, 0.25); background: rgba(224, 123, 0, 0.08); color: #e07b00; display: inline-flex; align-items: center; gap: 3px; cursor: pointer; transition: all 0.2s; width: max-content; align-self: flex-start; text-transform: uppercase; line-height: 1;">
-          <svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" style="color: #e07b00;"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg>
-          <span>Vacas: ${count}</span>
-        </button>`;
-      }
-    }
-    
+
     let cellContent = `<span>${dayNum}</span>`;
     if (extraHtml) {
       let badgeBg = 'rgba(73, 84, 96, 0.1)';
@@ -10922,39 +10473,11 @@ function renderCalendar(){
       } else if (extraHtml === 'CIERRE') {
         badgeBg = 'rgba(124, 58, 237, 0.15)';
         badgeColor = '#6d28d9';
-      } else if (extraHtml !== 'VACACIONES') {
-        const low = extraHtml.toLowerCase();
-        if (low.includes('baja')) {
-          badgeBg = 'rgba(239, 68, 68, 0.15)';
-          badgeColor = '#dc2626';
-        } else if (low.includes('asuntos')) {
-          badgeBg = 'rgba(14, 165, 233, 0.15)';
-          badgeColor = '#0284c7';
-        } else if (low.includes('hospital')) {
-          badgeBg = 'rgba(236, 72, 153, 0.15)';
-          badgeColor = '#db2777';
-        } else if (low.includes('reposo')) {
-          badgeBg = 'rgba(16, 185, 129, 0.15)';
-          badgeColor = '#059669';
-        } else {
-          badgeBg = 'rgba(107, 114, 128, 0.15)';
-          badgeColor = '#4b5563';
-        }
       }
-      if (extraHtml !== 'VACACIONES') {
-        cellContent += `<span style="font-size: 8.5px; font-weight: 800; letter-spacing: 0.2px; margin-top: auto; align-self: flex-start; color: ${badgeColor}; background: ${badgeBg}; padding: 2px 4px; border-radius: 4px; text-transform: uppercase;">${extraHtml}</span>`;
-      }
+      cellContent += `<span style="font-size: 8.5px; font-weight: 800; letter-spacing: 0.2px; margin-top: auto; align-self: flex-start; color: ${badgeColor}; background: ${badgeBg}; padding: 2px 4px; border-radius: 4px; text-transform: uppercase;">${extraHtml}</span>`;
     }
-    
-    if (gerenteBtnHtml) {
-      const hasExtra = (extraHtml && extraHtml !== 'VACACIONES');
-      const btnStyle = hasExtra ? 'margin-top: 4px;' : 'margin-top: auto;';
-      const finalGerenteBtnHtml = gerenteBtnHtml.replace('margin-top: auto;', btnStyle);
-      cellContent += finalGerenteBtnHtml;
-    }
-    
-    const styleAttr = customStyle ? ` style="${customStyle}"` : '';
-    html+=`<div class="${cls}"${styleAttr} title="${label}">${cellContent}</div>`;
+
+    html+=`<div class="${cls}" title="${label}">${cellContent}</div>`;
   }
 
   // Render trailing days
@@ -10965,105 +10488,24 @@ function renderCalendar(){
     const dayNum = date.getDate();
     html+=`<div class="cal-day cal-outside" title="Fuera de periodo">${dayNum}</div>`;
   }
-  
+
   document.getElementById('cal-grid').innerHTML=html;
 
   renderCalCounters(year);
 }
 
-function showAgentsOnVacation(iso, event) {
-  if (event) event.stopPropagation();
-  
-  const dateStr = iso.split('-').reverse().join('/');
-  const agentsOnVacation = [];
-  
-  Object.keys(COMERCIALES).forEach(k => {
-    try {
-      const role = AGENT_ROLES[k] || 'comercial';
-      if (role === 'evaria') return;
-      const list = JSON.parse(localStorage.getItem('vacaciones_' + k) || '[]');
-      if (list.includes(iso)) {
-        const motiveKey = 'vacaciones_motivos_' + k;
-        const motives = JSON.parse(localStorage.getItem(motiveKey) || '{}');
-        const motive = motives[iso] || 'Vacaciones';
-        agentsOnVacation.push({
-          name: COMERCIALES[k],
-          motive: motive
-        });
-      }
-    } catch(e){}
-  });
-  
-  if (agentsOnVacation.length === 0) return;
-  
-  const overlay = document.createElement('div');
-  overlay.className = 'modal-overlay';
-  overlay.style.display = 'flex';
-  overlay.style.zIndex = '9999';
-  
-  overlay.innerHTML = `
-    <div class="modal-content" style="max-width: 420px; width: 92%; padding: 24px; box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04); display: flex; flex-direction: column; gap: 16px;">
-      <div class="modal-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0;">
-        <h4 style="margin: 0; font-size: 16.5px; font-weight: 800; color: var(--text); display: flex; align-items: center; gap: 8px;">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" style="color: #e07b00;"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
-          Vacaciones el ${dateStr}
-        </h4>
-        <button onclick="this.closest('.modal-overlay').remove()" style="background: transparent; border: none; cursor: pointer; color: var(--t3); display: inline-flex; padding: 4px; transition: color 0.2s;">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-        </button>
-      </div>
-      
-      <div style="display: flex; flex-direction: column; gap: 10px; max-height: 250px; overflow-y: auto; padding-right: 4px;">
-        ${agentsOnVacation.map(agent => {
-          let badgeBg = 'rgba(73, 84, 96, 0.1)';
-          let badgeColor = '#475569';
-          const low = agent.motive.toLowerCase();
-          if (low.includes('baja')) {
-            badgeBg = 'rgba(239, 68, 68, 0.15)';
-            badgeColor = '#dc2626';
-          } else if (low.includes('asuntos')) {
-            badgeBg = 'rgba(14, 165, 233, 0.15)';
-            badgeColor = '#0284c7';
-          } else if (low.includes('hospital')) {
-            badgeBg = 'rgba(236, 72, 153, 0.15)';
-            badgeColor = '#db2777';
-          } else if (low.includes('reposo')) {
-            badgeBg = 'rgba(16, 185, 129, 0.15)';
-            badgeColor = '#059669';
-          } else if (low.includes('vacaciones')) {
-            badgeBg = 'rgba(53, 127, 191, 0.15)';
-            badgeColor = '#357fbf';
-          }
-          
-          return `
-            <div style="display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; background: var(--surface); border: 1.5px solid var(--border); border-radius: var(--rs);">
-              <div style="font-weight: 700; color: var(--text); font-size: 13.5px;">${agent.name}</div>
-              <div style="font-size: 10px; font-weight: 800; color: ${badgeColor}; background: ${badgeBg}; padding: 3px 8px; border-radius: 4px; text-transform: uppercase; letter-spacing: 0.3px;">${agent.motive}</div>
-            </div>
-          `;
-        }).join('')}
-      </div>
-      
-      <button onclick="this.closest('.modal-overlay').remove()" class="btn btn-secondary" style="width: 100%; padding: 10px; font-weight: 700; background: var(--border); color: var(--text); border: 1.5px solid var(--border); border-radius: var(--rs); cursor: pointer; transition: all 0.2s;">Cerrar</button>
-    </div>
-  `;
-  
-  document.body.appendChild(overlay);
-}
-
 function renderCalCounters(year){
   const now=new Date();
   const monthTotal=LABORABLES[calMonth];
-  const monthElapsed=getPeriodElapsedDaysExcludingVacations(calMonth, now);
-  const monthVacations=getPeriodVacationCount(calMonth);
-  const monthRemaining=getPeriodRemainingDaysExcludingVacations(calMonth, now);
+  const monthElapsed=getPeriodElapsedDays(calMonth, now);
+  const monthRemaining=getPeriodRemainingDays(calMonth, now);
 
   document.getElementById('cal-mes-total').textContent=monthTotal;
   document.getElementById('cal-mes-transc').textContent=monthElapsed;
   document.getElementById('cal-mes-rest').textContent=monthRemaining;
   document.getElementById('cal-mes-bar').style.width=(monthTotal?monthElapsed/monthTotal*100:0)+'%';
   if (typeof updateDashboardLaborablesWidget === 'function') updateDashboardLaborablesWidget();
-  
+
   const cierreDate = isoToDate(CIERRES[calMonth]);
   const cierreDiaSemana = cierreDate.toLocaleDateString('es-ES', {weekday: 'short'});
   const cierreDiaNum = cierreDate.getDate();
@@ -11075,385 +10517,15 @@ function renderCalCounters(year){
   let yearElapsed = 0;
   let yearRemaining = 0;
   for (let m = 0; m < 12; m++) {
-    yearElapsed += getPeriodElapsedDaysExcludingVacations(m, now);
-    yearRemaining += getPeriodRemainingDaysExcludingVacations(m, now);
+    yearElapsed += getPeriodElapsedDays(m, now);
+    yearRemaining += getPeriodRemainingDays(m, now);
   }
-  const yearVacations = agentVacations.length;
 
   document.getElementById('cal-ano-total').textContent=yearTotal;
   document.getElementById('cal-ano-transc').textContent=yearElapsed;
   document.getElementById('cal-ano-rest').textContent=yearRemaining;
   document.getElementById('cal-ano-bar').style.width=(yearTotal?yearElapsed/yearTotal*100:0)+'%';
-  
-  const elAnoVac = document.getElementById('cal-ano-vacaciones');
-  if (elAnoVac) {
-    const remainingVacations = 25 - yearVacations;
-    elAnoVac.innerHTML = `Te quedan <strong>${remainingVacations}</strong> dias de vacaciones restantes de un total de 25`;
-  }
 }
-
-function toggleVacation(iso) {
-  if (!currentAgentDni) return;
-  const date = isoToDate(iso);
-  if (!calIsLabor(date)) return;
-  const idx = agentVacations.indexOf(iso);
-  if (idx === -1) {
-    addVacation(currentAgentDni, iso);
-  } else {
-    removeVacation(currentAgentDni, iso);
-  }
-  renderCalendar();
-  
-  const modal = document.getElementById('vacation-modal');
-  if (modal && modal.style.display !== 'none') {
-    renderVacationList();
-  }
-}
-
-function openVacationModal() {
-  if (!currentAgentDni) return;
-  document.getElementById('vacation-modal').style.display = 'flex';
-  renderVacationList();
-  document.getElementById('vac-start').value = '';
-  document.getElementById('vac-end').value = '';
-}
-
-function closeVacationModal() {
-  const modal = document.getElementById('vacation-modal');
-  if (modal) modal.style.display = 'none';
-}
-
-function renderVacationList() {
-  const consumed = agentVacations ? agentVacations.length : 0;
-  const left = 25 - consumed;
-  
-  const elConsumed = document.getElementById('vac-consumed');
-  const elLeft = document.getElementById('vac-left');
-  if (elConsumed) elConsumed.textContent = consumed;
-  if (elLeft) elLeft.textContent = left;
-
-  const container = document.getElementById('vacation-list');
-  if (!container) return;
-  if (!agentVacations || agentVacations.length === 0) {
-    container.innerHTML = `<div style="text-align: center; color: var(--t3); font-size: 13px; padding: 10px 0;">No hay dias de vacaciones registrados.</div>`;
-    return;
-  }
-  
-  // Ordenar fechas cronologicamente
-  const sorted = [...agentVacations].sort((a, b) => new Date(a) - new Date(b));
-  
-  container.innerHTML = sorted.map(iso => {
-    const d = isoToDate(iso);
-    const formatted = d.toLocaleDateString('es-ES', { day: '2-digit', month: 'long', year: 'numeric' });
-    const motive = agentVacationMotives[iso] || 'Vacaciones';
-    return `
-      <div style="display: flex; justify-content: space-between; align-items: center; background: var(--bg); padding: 8px 12px; border: 1px solid var(--border); border-radius: var(--rs);">
-        <div style="display: flex; flex-direction: column; gap: 2px;">
-          <span style="font-size: 13.5px; color: var(--text); font-weight: 600;">${formatted}</span>
-          <span style="font-size: 11px; color: var(--t3); font-weight: 500;">${motive}</span>
-        </div>
-        <button type="button" onclick="deleteVacationDay('${iso}')" style="background: transparent; border: none; color: #ef4444; cursor: pointer; padding: 4px; display: inline-flex; transition: opacity 0.2s;" onmouseover="this.style.opacity=0.8" onmouseout="this.style.opacity=1" title="Eliminar">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
-        </button>
-      </div>
-    `;
-  }).join('');
-}
-
-function saveVacationDays(event) {
-  if (event) event.preventDefault();
-  const startInput = document.getElementById('vac-start').value;
-  const endInput = document.getElementById('vac-end').value;
-  const motive = 'Vacaciones';
-  if (!startInput) return;
-  
-  let start = new Date(startInput);
-  let end = endInput ? new Date(endInput) : new Date(startInput);
-  
-  if (end < start) {
-    const temp = end;
-    end = start;
-    start = temp;
-  }
-  
-  let iter = new Date(start);
-  let newDays = [];
-  while (iter <= end) {
-    const iso = toIso(iter);
-    if (calIsLabor(iter)) {
-      if (!agentVacations.includes(iso)) {
-        newDays.push(iso);
-        agentVacationMotives[iso] = motive;
-      }
-    }
-    iter.setDate(iter.getDate() + 1);
-  }
-  
-  if (newDays.length === 0) return;
-  
-  if (agentVacations.length + newDays.length > 25) {
-    alert(`No puedes superar los 25 dias de vacaciones totales. Te quedan ${25 - agentVacations.length} dias disponibles.`);
-    return;
-  }
-  
-  let addedDays = [];
-  newDays.forEach(dateStr => {
-    if (addVacation(currentAgentDni, dateStr)) {
-      addedDays.push(dateStr);
-      agentVacationMotives[dateStr] = motive;
-    }
-  });
-  
-  if (addedDays.length > 0) {
-    localStorage.setItem('vacaciones_motivos_' + currentAgentDni, JSON.stringify(agentVacationMotives));
-  }
-  renderCalendar();
-  renderVacationList();
-  document.getElementById('vac-start').value = '';
-  document.getElementById('vac-end').value = '';
-}
-
-function deleteVacationDay(iso) {
-  if (removeVacation(currentAgentDni, iso)) {
-    delete agentVacationMotives[iso];
-    localStorage.setItem('vacaciones_motivos_' + currentAgentDni, JSON.stringify(agentVacationMotives));
-    renderCalendar();
-    renderVacationList();
-  }
-}
-
-// ── GESTION DE VACACIONES (MANAGER - TIMELINE) ──
-let controlCalMonth = new Date().getMonth();
-
-function initControlVacaciones() {
-  controlCalMonth = new Date().getMonth();
-  renderControlVacationsTimeline();
-  if (typeof fetchAllVacationsFromCloud === 'function') {
-    fetchAllVacationsFromCloud();
-  }
-}
-
-function renderControlVacationsTimeline() {
-  const table = document.getElementById('ctrl-timeline-table');
-  if (!table) return;
-  
-  const year = 2026;
-  const period = PERIODS[controlCalMonth];
-  const start = isoToDate(period.start);
-  const end = isoToDate(period.end);
-  
-  const startDay = start.getDate();
-  const startMonth = String(start.getMonth() + 1).padStart(2, '0');
-  const endDay = end.getDate();
-  const endMonth = String(end.getMonth() + 1).padStart(2, '0');
-  const periodStr = `(${String(startDay).padStart(2, '0')}/${startMonth} al ${String(endDay).padStart(2, '0')}/${endMonth})`;
-  
-  document.getElementById('ctrl-timeline-month-title').textContent = `${MES_NOMBRES[controlCalMonth]} ${year} ${periodStr}`;
-  
-  const periodDates = [];
-  let curr = new Date(start);
-  while (curr <= end) {
-    periodDates.push(new Date(curr));
-    curr.setDate(curr.getDate() + 1);
-  }
-  
-  // ── HEADER ROW ──
-  let headerHtml = '<thead><tr style="background: var(--surface); border-bottom: 2px solid var(--border);">';
-  headerHtml += `
-    <th style="padding: 12px; text-align: left; font-weight: 800; color: var(--text); border-right: 1.5px solid var(--border); position: sticky; left: 0; background: var(--surface); z-index: 3; box-shadow: 4px 0 8px rgba(0,0,0,0.02); min-width: 200px;">
-      Comercial
-    </th>
-  `;
-  
-  periodDates.forEach(dateObj => {
-    const day = dateObj.getDate();
-    const month = dateObj.getMonth();
-    const dayOfWeek = (dateObj.getDay() + 6) % 7; // 0=Lu, 6=Do
-    const isWeekend = (dayOfWeek === 5 || dayOfWeek === 6);
-    const dowAbbr = DOW_NOMBRES[dayOfWeek].substring(0, 2);
-    const fullDateText = `${day} de ${MES_NOMBRES[month]}`;
-    
-    headerHtml += `
-      <th style="padding: 8px 4px; text-align: center; font-size: 12px; color: ${isWeekend ? 'var(--orange)' : 'var(--text)'}; border-bottom: 1.5px solid var(--border); min-width: 32px; background: ${isWeekend ? 'rgba(0,0,0,0.02)' : 'transparent'};" title="${fullDateText}">
-        <div style="font-weight: 800;">${day}</div>
-        <div style="font-size: 9px; opacity: 0.6; font-weight: 700; margin-top: 2px;">${dowAbbr}</div>
-      </th>
-    `;
-  });
-  headerHtml += '</tr></thead>';
-  
-  // ── BODY ROWS ──
-  let bodyHtml = '<tbody>';
-  
-  const mappedTimeline = Object.keys(COMERCIALES).map(dni => {
-    let role = AGENT_ROLES[dni];
-    if (!role) {
-      if (dni.startsWith('0000000') || (COMERCIALES[dni] && COMERCIALES[dni].includes('TEST'))) {
-        role = 'test';
-      } else {
-        role = 'comercial';
-      }
-    }
-    return {
-      dni,
-      name: COMERCIALES[dni],
-      rol: role
-    };
-  });
-  
-  mappedTimeline.sort((a, b) => {
-    const rolePriority = { 'gerente': 1, 'comercial': 2, 'evaria': 3, 'test': 4 };
-    const prioA = rolePriority[a.rol] || 99;
-    const prioB = rolePriority[b.rol] || 99;
-    
-    if (prioA !== prioB) {
-      return prioA - prioB;
-    }
-    return a.name.localeCompare(b.name);
-  });
-  
-  mappedTimeline.forEach(agent => {
-    const dni = agent.dni;
-    const name = agent.name;
-    const vacations = getAgentVacations(dni);
-    const consumed = vacations.length;
-    
-    bodyHtml += `<tr style="border-bottom: 1px solid var(--border);" onmouseover="this.style.background='rgba(0,0,0,0.01)'" onmouseout="this.style.background='transparent'">`;
-    
-    bodyHtml += `
-      <td style="padding: 12px; border-bottom: 1px solid var(--border); font-weight: 700; color: var(--text); position: sticky; left: 0; background: var(--surface); z-index: 2; border-right: 1.5px solid var(--border); box-shadow: 4px 0 8px rgba(0,0,0,0.02); min-width: 200px; text-align: left;">
-        <div style="font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 180px;">${name}</div>
-        <div style="font-size: 10.5px; color: var(--t3); display: flex; justify-content: space-between; margin-top: 4px; font-weight: 600;">
-          <span style="font-family: monospace;">${dni}</span>
-          <span style="color: ${consumed >= 25 ? '#ef4444' : 'var(--blue)'};">${consumed}/25 dias</span>
-        </div>
-      </td>
-    `;
-    
-    periodDates.forEach(dateObj => {
-      const day = dateObj.getDate();
-      const isWeekend = (dateObj.getDay() === 0 || dateObj.getDay() === 6);
-      const dateStr = toIso(dateObj);
-      const isActive = vacations.includes(dateStr);
-      
-      const colors = getAgentColor(dni);
-      const borderCol = isActive ? colors.text : (isWeekend ? '#fca5a5' : 'var(--border)');
-      const bgCol = isActive ? colors.text : (isWeekend ? '#fef2f2' : 'var(--bg)');
-      
-      bodyHtml += `
-        <td style="padding: 8px 4px; border-bottom: 1px solid var(--border); text-align: center; min-width: 32px; background: ${isWeekend ? 'rgba(239, 68, 68, 0.02)' : 'transparent'};">
-          <div class="timeline-day-square ${isActive ? 'active' : ''} ${isWeekend ? 'weekend' : ''}" 
-               onclick="toggleAgentVacationDay('${dni}', '${dateStr}')" 
-               title="${name} - ${day} de ${MES_NOMBRES[dateObj.getMonth()]} (DNI: ${dni})" 
-               style="width: 22px; height: 22px; margin: 0 auto; border-radius: 4px; border: 1px solid ${borderCol}; background: ${bgCol}; cursor: pointer; transition: all 0.2s; display: flex; align-items: center; justify-content: center;">
-          </div>
-        </td>
-      `;
-    });
-    
-    bodyHtml += '</tr>';
-  });
-  bodyHtml += '</tbody>';
-  
-  table.innerHTML = headerHtml + bodyHtml;
-}
-
-function getAgentVacations(dni) {
-  const initializedKey = 'vacaciones_inicializadas_' + dni;
-  if (localStorage.getItem(initializedKey) === null) {
-    if (localStorage.getItem('vacaciones_' + dni) !== null) {
-      localStorage.setItem(initializedKey, 'true');
-      return JSON.parse(localStorage.getItem('vacaciones_' + dni) || '[]');
-    } else {
-      const defVac = DEFAULT_VACATIONS[dni] || [];
-      localStorage.setItem('vacaciones_' + dni, JSON.stringify(defVac));
-      localStorage.setItem(initializedKey, 'true');
-      return defVac;
-    }
-  }
-  return JSON.parse(localStorage.getItem('vacaciones_' + dni) || '[]');
-}
-
-function toggleAgentVacationDay(dni, dateStr) {
-  const currentVacations = getAgentVacations(dni);
-  const idx = currentVacations.indexOf(dateStr);
-  
-  if (idx !== -1) {
-    currentVacations.splice(idx, 1);
-    if (typeof deleteVacationDayFromCloud === 'function') {
-      deleteVacationDayFromCloud(dni, dateStr);
-    }
-  } else {
-    if (currentVacations.length >= 25) {
-      alert(`El comercial ${COMERCIALES[dni]} ya ha consumido el limite de 25 dias de vacaciones.`);
-      return;
-    }
-    currentVacations.push(dateStr);
-    if (typeof addVacationDayToCloud === 'function') {
-      addVacationDayToCloud(dni, dateStr);
-    }
-  }
-  
-  localStorage.setItem('vacaciones_' + dni, JSON.stringify(currentVacations));
-  
-  if (dni === currentAgentDni) {
-    agentVacations = currentVacations;
-    if (typeof renderCalendar === 'function') renderCalendar();
-    if (typeof renderVacationList === 'function') renderVacationList();
-  }
-  
-  renderControlVacationsTimeline();
-}
-
-function navigateControlTimelineMonth(direction) {
-  controlCalMonth += direction;
-  if (controlCalMonth < 0) controlCalMonth = 0;
-  if (controlCalMonth > 11) controlCalMonth = 11;
-  renderControlVacationsTimeline();
-}
-
-function playSuccessSound() {
-  // Silenciado
-}
-
-function saveControlTimelineChanges(btn) {
-  playSuccessSound();
-  
-  const banner = document.getElementById('agenda-alert-banner');
-  if (banner) {
-    banner.innerHTML = `
-      <div style="display: flex; align-items: center; gap: 10px; position: relative; padding-right: 24px; color: #fff;">
-        <span style="font-size: 18px; color: #10b981; font-weight: bold;">✓</span>
-        <div style="font-size: 14px; font-weight: 700;">¡Cambios guardados con exito en la base de datos local!</div>
-        <button onclick="document.getElementById('agenda-alert-banner').style.display='none'" style="position: absolute; top: 50%; transform: translateY(-50%); right: 0; background: transparent; border: none; cursor: pointer; color: rgba(255,255,255,0.8); font-size: 16px; padding: 2px; line-height: 1;">×</button>
-      </div>
-    `;
-    banner.style.display = 'flex';
-    banner.style.background = '#0d1117';
-    banner.style.border = '1.5px solid #10b981';
-    banner.style.boxShadow = '0 8px 30px rgba(16, 185, 129, 0.2)';
-    setTimeout(() => {
-      banner.style.display = 'none';
-    }, 4000);
-  }
-  
-  const originalHtml = btn.innerHTML;
-  btn.style.background = '#059669';
-  btn.style.borderColor = '#059669';
-  btn.innerHTML = `
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" style="margin-right: 2px;"><polyline points="20 6 9 17 4 12"></polyline></svg>
-    ¡Guardado!
-  `;
-  btn.disabled = true;
-  
-  setTimeout(() => {
-    btn.style.background = '#10b981';
-    btn.style.borderColor = '#10b981';
-    btn.innerHTML = originalHtml;
-    btn.disabled = false;
-  }, 2000);
-}
-
 
 // ── PROMOCIONES DYNAMIC LOGIC ──
 const DEFAULT_PROMOCIONES = [
@@ -12336,13 +11408,10 @@ function renderNativeRanking(data) {
   const successCount = rawRankingData.filter(r => (parseFloat(r[1]) || 0) >= (parseFloat(r[2]) || 0)).length;
   const successRate = totalHeadcount > 0 ? Math.round((successCount / totalHeadcount) * 100) : 0;
   
-  // Calculate remaining labor days in current month for the logged-in commercial
+  // Calculate remaining labor days in current month
   const now = new Date();
   const currentMonthIndex = getPeriodIndexForDate(now);
-  const monthTotal = LABORABLES[currentMonthIndex] || 0;
-  const monthElapsed = getPeriodElapsedDaysExcludingVacations(currentMonthIndex, now);
-  const monthVacations = getPeriodVacationCount(currentMonthIndex);
-  const diasRestantes = currentMonthIndex !== -1 ? getPeriodRemainingDaysExcludingVacations(currentMonthIndex, now) : 0;
+  const diasRestantes = currentMonthIndex !== -1 ? getPeriodRemainingDays(currentMonthIndex, now) : 0;
   
   const elTotal = document.getElementById('stat-total-headcount');
   const elRate = document.getElementById('stat-success-rate');
@@ -12691,7 +11760,7 @@ async function copyShiftReport() {
     updateTimeStr = `Actualizado a las ${hh}:${mm} h`;
   }
 
-  // Calcular días laborales restantes generales del periodo actual (sin contar vacaciones individuales, solo festivos y fines de semana)
+  // Calcular días laborales restantes generales del periodo actual (excluyendo festivos y fines de semana)
   let diasLaborablesRestantes = 0;
   if (typeof getPeriodIndexForDate === 'function' && typeof PERIODS !== 'undefined') {
     const currentPeriodIdx = getPeriodIndexForDate(now);
@@ -13291,7 +12360,7 @@ function showPanel(id, btn){
   }
 
   // Permisos de rol para paneles exclusivos de Gerencia
-  const gerentePanels = ['gerenteHub', 'gruposAgentes', 'controlVacaciones', 'registroConexiones'];
+  const gerentePanels = ['gerenteHub', 'gruposAgentes', 'registroConexiones'];
   if (gerentePanels.includes(id) && userRole !== 'gerente') {
     alert('Acceso denegado: Solo los usuarios con rol de Gerencia pueden acceder a este panel.');
     return;
@@ -13345,16 +12414,6 @@ function showPanel(id, btn){
   if(id==='archivos') renderAdmin();
   if(id==='calendario') {
     renderCalendar();
-    if (typeof renderVacationList === 'function') renderVacationList();
-    const isGerente = (AGENT_ROLES[currentAgentDni] || 'comercial') === 'gerente';
-    if (isGerente && typeof fetchAllVacationsFromCloud === 'function') {
-      fetchAllVacationsFromCloud().then(() => {
-        if (document.getElementById('panel-calendario')?.classList.contains('active')) {
-          renderCalendar();
-          if (typeof renderVacationList === 'function') renderVacationList();
-        }
-      });
-    }
   }
   if(id==='ranking') {
     hydrateRankingFallbackIframeIfVisible();
@@ -13365,7 +12424,6 @@ function showPanel(id, btn){
     renderAgenda();
     if (typeof fetchAgendaFromCloud === 'function') fetchAgendaFromCloud();
   }
-  if(id==='controlVacaciones') initControlVacaciones();
   if(id==='promociones') renderPromociones();
   if(id==='procedimientos') renderProcedimientos();
   if(id==='gruposAgentes') initGruposAgentes();
@@ -17024,32 +16082,6 @@ const COMERCIALES = {
   "78105180D": "FRANCISCO JAVIER AGUILAR CHAVES"
 };
 
-const DEFAULT_VACATIONS = {
-  "78105180D": [],
-  "47539234M": ["2026-03-02", "2026-04-01", "2026-06-05", "2026-08-12", "2026-08-13", "2026-08-14", "2026-08-17", "2026-08-18", "2026-08-19", "2026-10-06", "2026-10-07", "2026-10-08", "2026-10-09"],
-  "28727453Q": ["2026-03-20", "2026-03-30", "2026-03-31", "2026-05-05", "2026-06-05"],
-  "47269867Z": ["2026-02-05", "2026-02-06", "2026-02-25", "2026-02-26", "2026-03-02", "2026-03-30", "2026-03-31", "2026-04-01", "2026-04-20", "2026-04-21", "2026-04-23", "2026-04-24", "2026-05-05", "2026-05-06", "2026-06-05"],
-  "77976681B": [],
-  "28818524F": ["2026-03-04", "2026-03-05", "2026-03-06", "2026-03-31", "2026-04-01", "2026-05-11", "2026-05-12", "2026-05-13", "2026-05-14", "2026-05-15", "2026-06-05", "2026-07-13", "2026-07-14", "2026-07-15", "2026-07-16", "2026-07-17"],
-  "77860623B": ["2026-02-11", "2026-02-12", "2026-02-13", "2026-03-05", "2026-03-06", "2026-03-30", "2026-03-31", "2026-04-01", "2026-04-20", "2026-04-21", "2026-04-23", "2026-04-24", "2026-05-22", "2026-06-05"],
-  "47269866J": ["2026-03-30", "2026-03-31", "2026-04-01", "2026-04-20", "2026-04-21", "2026-04-23", "2026-04-24", "2026-06-05", "2026-07-27", "2026-07-28", "2026-07-29", "2026-07-30", "2026-07-31"],
-  "51997096F": ["2026-03-02", "2026-03-27", "2026-04-23", "2026-04-24", "2026-06-05", "2026-07-22", "2026-07-23", "2026-07-24"],
-  "29537747C": ["2026-02-19", "2026-02-20", "2026-02-25", "2026-02-26", "2026-02-27", "2026-04-21", "2026-04-23", "2026-04-24", "2026-06-05", "2026-06-29", "2026-07-10"],
-  "77822813J": ["2026-04-20", "2026-04-21", "2026-04-23", "2026-04-24", "2026-06-05", "2026-06-22", "2026-06-23", "2026-07-10", "2026-08-05", "2026-08-06", "2026-08-07"],
-  "30369873Y": ["2026-02-05", "2026-02-06", "2026-04-21", "2026-04-23", "2026-04-24", "2026-06-05", "2026-07-10", "2026-07-14", "2026-07-15", "2026-07-22", "2026-07-23", "2026-07-24"],
-  "53283415M": ["2026-02-13", "2026-03-27", "2026-04-01", "2026-05-05", "2026-05-11", "2026-05-12", "2026-05-13", "2026-05-14", "2026-05-15", "2026-06-05", "2026-06-08", "2026-07-24", "2026-07-27"],
-  "MIGUELR": [],
-  "MARIAC": [],
-  "28750523V": [],
-  "29502580C": [],
-  "53343101Y": [],
-  "PACOPYMES": [],
-  "53770728V": []
-};
-
-const DEFAULT_VACATION_MOTIVES = {};
-
-
 const APP_CONFIG = window.APP_CONFIG;
 if (!APP_CONFIG || !APP_CONFIG.SUPABASE_URL || !(APP_CONFIG.SUPABASE_ANON_KEY || APP_CONFIG.SUPABASE_KEY)) {
   console.error("Falta APP_CONFIG: La aplicación requiere config.js con SUPABASE_URL y SUPABASE_ANON_KEY válidos.");
@@ -17080,8 +16112,6 @@ if (typeof fetchAgentRolesFromCloud === 'function') {
 
 let currentAgentDni = null;
 let currentAgentName = "";
-let agentVacations = [];
-let agentVacationMotives = {};
 
 function toTitleCase(str) {
   return str.toLowerCase().split(' ').map(word => {
@@ -17148,48 +16178,6 @@ function handleLogoError(img, cia) {
   
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="130" height="38" viewBox="0 0 130 38"><rect width="130" height="38" rx="6" fill="${color}"/><text x="65" y="23" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="800" text-anchor="middle">${name}</text></svg>`;
   img.src = 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
-}
-
-// ── LOCAL STORAGE MIGRATION FOR ONLY VACATIONS ──
-function migrateLocalStorageVacations() {
-  if (localStorage.getItem('vacaciones_migradas_solo_vacaciones') === 'true') {
-    return;
-  }
-  
-  const nonVacationDates = {
-    "30369873Y": ["2026-01-22", "2026-05-05"],
-    "53283415M": ["2026-03-11", "2026-03-12", "2026-03-13", "2026-03-31", "2026-06-09", "2026-06-10", "2026-06-11", "2026-06-12", "2026-06-15", "2026-06-16"]
-  };
-
-  Object.keys(COMERCIALES).forEach(dni => {
-    const vacsKey = 'vacaciones_' + dni;
-    const motivesKey = 'vacaciones_motivos_' + dni;
-    
-    let vacs = localStorage.getItem(vacsKey) ? JSON.parse(localStorage.getItem(vacsKey)) : null;
-    let motives = localStorage.getItem(motivesKey) ? JSON.parse(localStorage.getItem(motivesKey)) : null;
-    
-    const badDates = nonVacationDates[dni] || [];
-    
-    if (vacs && Array.isArray(vacs)) {
-      vacs = vacs.filter(date => {
-        if (badDates.includes(date)) return false;
-        if (motives && motives[date] && motives[date] !== 'Vacaciones') return false;
-        return true;
-      });
-      localStorage.setItem(vacsKey, JSON.stringify(vacs));
-    }
-    
-    if (motives && typeof motives === 'object') {
-      Object.keys(motives).forEach(date => {
-        if (motives[date] !== 'Vacaciones' || badDates.includes(date)) {
-          delete motives[date];
-        }
-      });
-      localStorage.setItem(motivesKey, JSON.stringify(motives));
-    }
-  });
-  
-  localStorage.setItem('vacaciones_migradas_solo_vacaciones', 'true');
 }
 
 // ── AUTENTICACION Y SESIONES ──
@@ -17394,34 +16382,6 @@ async function loadSession() {
     const isReconnection = isLongInactivity && !isNewTabSession && !isNewDay;
     writeConnectionLog(currentAgentDni, currentAgentName, isReconnection);
   }
-  
-  // Seed default vacations only once
-  const initializedKey = 'vacaciones_inicializadas_' + currentAgentDni;
-  if (localStorage.getItem(initializedKey) === null) {
-    if (localStorage.getItem('vacaciones_' + currentAgentDni) !== null) {
-      localStorage.setItem(initializedKey, 'true');
-      agentVacations = JSON.parse(localStorage.getItem('vacaciones_' + currentAgentDni) || '[]');
-    } else {
-      agentVacations = DEFAULT_VACATIONS[currentAgentDni] || [];
-      localStorage.setItem('vacaciones_' + currentAgentDni, JSON.stringify(agentVacations));
-      localStorage.setItem(initializedKey, 'true');
-    }
-  } else {
-    agentVacations = JSON.parse(localStorage.getItem('vacaciones_' + currentAgentDni) || '[]');
-  }
-  
-  // Load motives
-  const motivesKey = 'vacaciones_motivos_' + currentAgentDni;
-  if (localStorage.getItem(motivesKey) === null) {
-    agentVacationMotives = DEFAULT_VACATION_MOTIVES[currentAgentDni] || {};
-    localStorage.setItem(motivesKey, JSON.stringify(agentVacationMotives));
-  } else {
-    agentVacationMotives = JSON.parse(localStorage.getItem(motivesKey) || '{}');
-  }
-  
-  if (typeof fetchVacationsFromCloud === 'function') {
-    fetchVacationsFromCloud(currentAgentDni);
-  }
   onLoginSuccess();
 }
 
@@ -17451,8 +16411,6 @@ async function logout() {
   currentAgentDni = null;
   currentAgentName = "";
   currentAuthenticatedRole = null;
-  agentVacations = [];
-  agentVacationMotives = {};
   window.location.href = 'login.html';
 }
 
@@ -18789,9 +17747,8 @@ function updateDashboardLaborablesWidget() {
   if (currentPeriodIdx === -1) return;
   
   const monthTotal = LABORABLES[currentPeriodIdx];
-  const monthElapsed = getPeriodElapsedDaysExcludingVacations(currentPeriodIdx, now);
-  const monthVacations = getPeriodVacationCount(currentPeriodIdx);
-  const monthRemaining = getPeriodRemainingDaysExcludingVacations(currentPeriodIdx, now);
+  const monthElapsed = getPeriodElapsedDays(currentPeriodIdx, now);
+  const monthRemaining = getPeriodRemainingDays(currentPeriodIdx, now);
   
   const totalEl = document.getElementById('db-labor-total');
   const transcEl = document.getElementById('db-labor-transc');
@@ -19720,182 +18677,6 @@ setInterval(() => updateClock(false), 1000);
 let currentModalTab = 'call';
 let agendaNotifyInterval = null;
 
-const _vacationsInFlight = new Map();
-const _vacationsLastFetchAt = new Map();
-let _allVacationsInFlight = null;
-let _allVacationsLastFetchAt = 0;
-
-async function fetchVacationsFromCloud(dni, force = false) {
-  if (!supabaseClient || !dni) return;
-  if (!force && _vacationsInFlight.has(dni)) return _vacationsInFlight.get(dni);
-  if (!force && (Date.now() - (_vacationsLastFetchAt.get(dni) || 0)) < 30000) return;
-
-  const p = (async () => {
-  try {
-    const { data, error } = await supabaseClient
-      .from('vacaciones')
-      .select('fecha')
-      .eq('dni', dni);
-    if (!error && data) {
-      _vacationsLastFetchAt.set(dni, Date.now());
-      const isCalActive = !!document.getElementById('panel-calendario')?.classList.contains('active');
-      const isCtrlActive = !!document.getElementById('panel-controlVacaciones')?.classList.contains('active');
-      const migrationKey = 'vacaciones_migradas_a_supabase_' + dni;
-      const alreadyMigrated = localStorage.getItem(migrationKey) === 'true';
-      
-      if (data.length > 0) {
-        const dates = data.map(r => r.fecha);
-        localStorage.setItem('vacaciones_' + dni, JSON.stringify(dates));
-        localStorage.setItem(migrationKey, 'true');
-        if (dni === currentAgentDni) {
-          agentVacations = dates;
-          if (isCalActive && typeof renderCalendar === 'function') renderCalendar();
-          if (isCalActive && typeof renderVacationList === 'function') renderVacationList();
-        }
-      } else {
-        if (!alreadyMigrated) {
-          let localVacs = [];
-          const stored = localStorage.getItem('vacaciones_' + dni);
-          if (stored !== null) {
-            localVacs = JSON.parse(stored);
-          } else {
-            localVacs = DEFAULT_VACATIONS[dni] || [];
-          }
-          let insertSuccess = true;
-          if (localVacs.length > 0) {
-            let migratedViaApi = false;
-            try {
-              const { data: { session } } = await supabaseClient.auth.getSession();
-              if (session && session.access_token) {
-                const res = await fetch('/api/vacaciones', {
-                  method: 'POST',
-                  headers: {
-                    'Content-Type': 'application/json',
-                    'Authorization': `Bearer ${session.access_token}`
-                  },
-                  body: JSON.stringify({ action: 'bulk_add', dni, fechas: localVacs })
-                });
-                const json = await res.json();
-                if (res.ok && json.success) migratedViaApi = true;
-              }
-            } catch (_) {}
-
-            if (!migratedViaApi) {
-              const rows = localVacs.map(dateStr => ({ dni, fecha: dateStr }));
-              const { error: insertError } = await supabaseClient.from('vacaciones').insert(rows);
-              if (insertError) {
-                console.error("Error migrating vacations to Supabase:", insertError);
-                insertSuccess = false;
-              }
-            }
-          }
-          if (insertSuccess) {
-            localStorage.setItem('vacaciones_' + dni, JSON.stringify(localVacs));
-            localStorage.setItem(migrationKey, 'true');
-            if (dni === currentAgentDni) {
-              agentVacations = localVacs;
-              if (isCalActive && typeof renderCalendar === 'function') renderCalendar();
-              if (isCalActive && typeof renderVacationList === 'function') renderVacationList();
-            }
-          }
-        } else {
-          localStorage.setItem('vacaciones_' + dni, '[]');
-          if (dni === currentAgentDni) {
-            agentVacations = [];
-            if (isCalActive && typeof renderCalendar === 'function') renderCalendar();
-            if (isCalActive && typeof renderVacationList === 'function') renderVacationList();
-          }
-        }
-      }
-      if (isCtrlActive && document.getElementById('ctrl-timeline-table') && typeof renderControlVacationsTimeline === 'function') {
-        renderControlVacationsTimeline();
-      }
-    }
-  } catch (e) {
-    console.error("Error fetching vacations from cloud", e);
-  } finally {
-    if (_vacationsInFlight.get(dni) === p) _vacationsInFlight.delete(dni);
-  }
-  })();
-
-  _vacationsInFlight.set(dni, p);
-  return p;
-}
-
-async function fetchAllVacationsFromCloud(force = false) {
-  if (!supabaseClient) return;
-  if (!force && _allVacationsInFlight) return _allVacationsInFlight;
-  if (!force && (Date.now() - _allVacationsLastFetchAt) < 30000) return;
-
-  const p = (async () => {
-  try {
-    const { data, error } = await supabaseClient
-      .from('vacaciones')
-      .select('*');
-    if (!error && data) {
-      _allVacationsLastFetchAt = Date.now();
-      const grouped = {};
-      Object.keys(COMERCIALES).forEach(dni => {
-        grouped[dni] = [];
-      });
-      data.forEach(row => {
-        if (grouped[row.dni]) {
-          grouped[row.dni].push(row.fecha);
-        }
-      });
-      
-      for (const dni of Object.keys(grouped)) {
-        const migrationKey = 'vacaciones_migradas_a_supabase_' + dni;
-        const alreadyMigrated = localStorage.getItem(migrationKey) === 'true';
-        
-        if (grouped[dni].length > 0) {
-          localStorage.setItem('vacaciones_' + dni, JSON.stringify(grouped[dni]));
-          localStorage.setItem(migrationKey, 'true');
-        } else {
-          if (!alreadyMigrated) {
-            let localVacs = [];
-            const stored = localStorage.getItem('vacaciones_' + dni);
-            if (stored !== null) {
-              localVacs = JSON.parse(stored);
-            } else {
-              localVacs = DEFAULT_VACATIONS[dni] || [];
-            }
-            let insertSuccess = true;
-            if (localVacs.length > 0) {
-              const rows = localVacs.map(dateStr => ({ dni, fecha: dateStr }));
-              const { error: insertError } = await supabaseClient.from('vacaciones').insert(rows);
-              if (insertError) {
-                console.error("Error migrating vacations to Supabase in bulk:", insertError);
-                insertSuccess = false;
-              } else {
-                grouped[dni] = localVacs;
-              }
-            }
-            if (insertSuccess) {
-              localStorage.setItem('vacaciones_' + dni, JSON.stringify(localVacs));
-              localStorage.setItem(migrationKey, 'true');
-            }
-          } else {
-            localStorage.setItem('vacaciones_' + dni, '[]');
-          }
-        }
-      }
-      
-      if (document.getElementById('panel-controlVacaciones')?.classList.contains('active') && typeof renderControlVacationsTimeline === 'function') {
-        renderControlVacationsTimeline();
-      }
-    }
-  } catch (e) {
-    console.error("Error fetching all vacations from cloud", e);
-  } finally {
-    if (_allVacationsInFlight === p) _allVacationsInFlight = null;
-  }
-  })();
-
-  _allVacationsInFlight = p;
-  return p;
-}
-
 function showCloudSyncWarning(msg) {
   let warnEl = document.getElementById('cloud-sync-warning-banner');
   if (!warnEl) {
@@ -19908,76 +18689,6 @@ function showCloudSyncWarning(msg) {
   setTimeout(() => {
     if (warnEl && warnEl.parentNode) warnEl.parentNode.removeChild(warnEl);
   }, 9000);
-}
-
-async function addVacationDayToCloud(dni, dateStr) {
-  if (!supabaseClient) return;
-  try {
-    const { data: { session }, error: sessionErr } = await supabaseClient.auth.getSession();
-    if (session && session.access_token) {
-      try {
-        const res = await fetch('/api/vacaciones', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Authorization': `Bearer ${session.access_token}`
-          },
-          body: JSON.stringify({ action: 'add', dni, fecha: dateStr })
-        });
-        const json = await res.json();
-        if (res.ok && json.success) {
-          return;
-        }
-        if (json && json.error && json.error.includes('26')) {
-          showCloudSyncWarning(json.error);
-          return;
-        }
-      } catch (apiErr) {
-        console.warn("Fallo al contactar /api/vacaciones, reintentando directo en Supabase:", apiErr);
-      }
-    }
-    const { error } = await supabaseClient.from('vacaciones').insert({ dni, fecha: dateStr });
-    if (error) {
-      console.error("Error adding vacation day to cloud:", error);
-      showCloudSyncWarning();
-    }
-  } catch (e) {
-    console.error("Error adding vacation day to cloud", e);
-    showCloudSyncWarning();
-  }
-}
-
-async function deleteVacationDayFromCloud(dni, dateStr) {
-  if (!supabaseClient) return;
-  try {
-    const { data: { session }, error: sessionErr } = await supabaseClient.auth.getSession();
-    if (session && session.access_token) {
-      try {
-        const res = await fetch('/api/vacaciones', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Authorization': `Bearer ${session.access_token}`
-          },
-          body: JSON.stringify({ action: 'delete', dni, fecha: dateStr })
-        });
-        const json = await res.json();
-        if (res.ok && json.success) {
-          return;
-        }
-      } catch (apiErr) {
-        console.warn("Fallo al contactar /api/vacaciones, reintentando directo en Supabase:", apiErr);
-      }
-    }
-    const { error } = await supabaseClient.from('vacaciones').delete().eq('dni', dni).eq('fecha', dateStr);
-    if (error) {
-      console.error("Error deleting vacation day from cloud:", error);
-      showCloudSyncWarning();
-    }
-  } catch (e) {
-    console.error("Error deleting vacation day from cloud", e);
-    showCloudSyncWarning();
-  }
 }
 
 let _agendaInFlightPromise = null;
@@ -21065,7 +19776,6 @@ const SEARCH_INDEX = [
   { title: "Buscar Comunidades Solares (Iberdrola)", keywords: ["comunidades solares", "comunidad solar", "iberdrola solar", "solar", "cobertura solar", "autoconsumo", "buscar comunidades", "buscar comunidad solar"], action: () => { window.open('https://www.iberdrola.es/smart-solar/productos/comunidades-solares#header_titulo', '_blank'); } },
 
   // Gerencia (solo si es gerente)
-  { title: "Gerencia: Control de Vacaciones", keywords: ["gerencia", "vacaciones", "calendario", "comerciales"], action: () => showPanel('controlVacaciones', document.getElementById('btn-topbar-gerenteHub')), requireGerente: true },
   { title: "Gerencia: Gestión de Usuarios", keywords: ["gerencia", "usuarios", "contraseñas", "roles", "personal"], action: () => showPanel('gruposAgentes', document.getElementById('btn-topbar-gerenteHub')), requireGerente: true },
   { title: "Gerencia: Registro de Conexiones (IPs)", keywords: ["gerencia", "conexiones", "ips", "auditoria", "accesos"], action: () => showPanel('registroConexiones', document.getElementById('btn-topbar-gerenteHub')), requireGerente: true }
 ];
@@ -21153,7 +19863,6 @@ function escapeHtml(str) {
 document.addEventListener('DOMContentLoaded',()=>{
   const todayEl = document.getElementById('today-date');
   if (todayEl) todayEl.textContent = new Date().toLocaleDateString('es-ES',{weekday:'short',day:'numeric',month:'long',year:'numeric'});
-  migrateLocalStorageVacations();
   loadSession();
   initUserActivityTracking();
 });
