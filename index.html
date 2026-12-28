@@ -8,14 +8,17 @@
 <meta http-equiv="Expires" content="0">
 <title>Asistente Comercial</title>
 <link rel="icon" type="image/png" href="favicon.png?v=2">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"></noscript>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
 <script src="js/tramos-alert.js" defer></script>
 <script src="js/retrocomision.js" defer></script>
-<link rel="stylesheet" href="css/seasonal-christmas.css">
+<link rel="stylesheet" href="css/seasonal-christmas.css" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="css/seasonal-christmas.css"></noscript>
 <script src="js/seasonalTheme.js" defer></script>
 <script>
   (function() {
@@ -133,8 +136,6 @@ body {
   position: fixed;
   top: 0; left: 0; right: 0; bottom: 0;
   background: rgba(15, 23, 42, 0.4);
-  backdrop-filter: blur(3px);
-  -webkit-backdrop-filter: blur(3px);
   z-index: 999;
 }
 #sidebar-overlay.active {
@@ -308,8 +309,6 @@ body {
 
 .topbar {
   background: rgba(255, 255, 255, 0.85);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border);
   padding: 0 32px;
   display: flex;
@@ -2431,8 +2430,6 @@ hr {
 .db-header {
   background: rgba(255, 255, 255, 0.75) !important;
   background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.6) 100%) !important;
-  backdrop-filter: blur(20px) saturate(180%) !important;
-  -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
   border: 1.5px solid rgba(255, 255, 255, 0.9) !important;
   border-radius: 14px !important;
   padding: 8px 18px !important;
@@ -2464,8 +2461,6 @@ hr {
   align-items: center !important;
   gap: 12px !important;
   background: rgba(255, 255, 255, 0.65) !important;
-  backdrop-filter: blur(12px) !important;
-  -webkit-backdrop-filter: blur(12px) !important;
   border: 1px solid rgba(255, 255, 255, 0.9) !important;
   border-radius: 9px !important;
   padding: 3px 12px !important;
@@ -2499,8 +2494,6 @@ hr {
 .db-clock {
   text-align: right !important;
   background: rgba(255, 255, 255, 0.65) !important;
-  backdrop-filter: blur(12px) !important;
-  -webkit-backdrop-filter: blur(12px) !important;
   border-radius: 10px !important;
   padding: 5px 14px !important;
   border: 1px solid rgba(255, 255, 255, 0.9) !important;
@@ -2528,8 +2521,6 @@ hr {
   align-items: center;
   background: rgba(255, 255, 255, 0.75);
   background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.65) 100%);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
   border: 1px solid rgba(255, 255, 255, 0.95);
   border-radius: 12px;
   padding: 6px 14px;
@@ -2631,8 +2622,6 @@ hr {
 }
 .db-filter-pill {
   background: rgba(255, 255, 255, 0.65);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
   border: 1px solid rgba(255, 255, 255, 0.85);
   border-radius: 14px;
   padding: 2.5px 9px;
@@ -2797,16 +2786,14 @@ hr {
   animation: pulseLive 1.8s infinite;
 }
 @keyframes pulseLive {
-  0% { transform: scale(0.9); opacity: 0.8; }
-  50% { transform: scale(1.3); opacity: 1; box-shadow: 0 0 12px #10b981; }
-  100% { transform: scale(0.9); opacity: 0.8; }
+  0% { transform: scale(0.92); opacity: 0.78; }
+  50% { transform: scale(1.22); opacity: 1; }
+  100% { transform: scale(0.92); opacity: 0.78; }
 }
 
 .ranking-view-toggle {
   display: inline-flex;
   background: rgba(0, 0, 0, 0.05);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
   border: 1px solid rgba(0, 0, 0, 0.08);
   padding: 4px;
   border-radius: 14px;
@@ -2847,8 +2834,6 @@ hr {
 }
 .ranking-stat-card {
   background: linear-gradient(135deg, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0.45) 100%) !important;
-  backdrop-filter: blur(24px) saturate(160%) !important;
-  -webkit-backdrop-filter: blur(24px) saturate(160%) !important;
   border: 1px solid rgba(0, 0, 0, 0.08) !important;
   border-radius: 20px !important;
   padding: 20px 22px !important;
@@ -2899,8 +2884,6 @@ hr {
 /* Motivation Card Liquid Glass */
 .ranking-motivation-card {
   background: linear-gradient(135deg, rgba(255, 255, 255, 0.80) 0%, rgba(255, 255, 255, 0.48) 100%);
-  backdrop-filter: blur(24px) saturate(160%);
-  -webkit-backdrop-filter: blur(24px) saturate(160%);
   border: 1px solid rgba(53, 127, 191, 0.25);
   border-radius: 20px;
   padding: 18px 22px;
@@ -2927,8 +2910,6 @@ hr {
 }
 .podium-card {
   background: linear-gradient(135deg, rgba(255, 255, 255, 0.75) 0%, rgba(255, 255, 255, 0.45) 100%) !important;
-  backdrop-filter: blur(24px) saturate(160%) !important;
-  -webkit-backdrop-filter: blur(24px) saturate(160%) !important;
   border: 1px solid rgba(0, 0, 0, 0.08) !important;
   border-radius: 22px !important;
   padding: 28px 22px 22px 22px !important;
@@ -2999,8 +2980,7 @@ hr {
   height: 58px;
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.85);
-  backdrop-filter: blur(10px);
-  display: inline-flex;
+display: inline-flex;
   align-items: center;
   justify-content: center;
   font-weight: 800;
@@ -3065,8 +3045,6 @@ hr {
 
 .ranking-list-row {
   background: linear-gradient(135deg, rgba(255, 255, 255, 0.75) 0%, rgba(255, 255, 255, 0.45) 100%) !important;
-  backdrop-filter: blur(22px) saturate(160%) !important;
-  -webkit-backdrop-filter: blur(22px) saturate(160%) !important;
   border: 1px solid rgba(0, 0, 0, 0.08) !important;
   border-radius: 18px !important;
   padding: 16px 22px !important;
@@ -3215,8 +3193,6 @@ hr {
   border-top: 1px solid rgba(0, 0, 0, 0.08);
   border-bottom: 1px solid rgba(0, 0, 0, 0.08);
   color: #1c1c1e;
-  backdrop-filter: blur(24px) saturate(160%);
-  -webkit-backdrop-filter: blur(24px) saturate(160%);
 }
 .tv-glass-table th:nth-child(1), .tv-glass-table td:nth-child(1) { width: 12%; }
 .tv-glass-table th:nth-child(2), .tv-glass-table td:nth-child(2) { width: 63%; text-align: left; }
@@ -3249,8 +3225,6 @@ hr {
   border-color: rgba(0, 0, 0, 0.03);
   box-shadow: none;
   color: transparent;
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
 }
 
 /* Google Apps Script Integration Guide Card */
@@ -3822,8 +3796,7 @@ hr {
   width: 100%;
   height: 100%;
   background: rgba(15, 23, 42, 0.4);
-  backdrop-filter: blur(4px);
-  display: flex;
+display: flex;
   align-items: center;
   justify-content: center;
   z-index: 999;
@@ -3886,8 +3859,6 @@ hr {
   position: relative;
   background: rgba(255, 255, 255, 0.75);
   background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.58) 100%);
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
   border: 1.5px solid rgba(255, 255, 255, 0.9);
   border-radius: 14px;
   padding: 11px 15px;
@@ -4125,8 +4096,6 @@ hr {
 .db-liquid-glass-card {
   position: relative;
   background: rgba(255, 255, 255, 0.85);
-  backdrop-filter: blur(20px) saturate(160%);
-  -webkit-backdrop-filter: blur(20px) saturate(160%);
   border: 1px solid rgba(226, 232, 240, 0.85);
   border-radius: 14px;
   padding: 10px 16px;
@@ -4219,8 +4188,6 @@ hr {
   position: relative;
   background: rgba(255, 255, 255, 0.85);
   background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.70) 100%);
-  backdrop-filter: blur(16px) saturate(160%);
-  -webkit-backdrop-filter: blur(16px) saturate(160%);
   border: 1.1px solid rgba(255, 255, 255, 0.95);
   border-radius: 9px;
   padding: 5px 11px;
@@ -4490,8 +4457,6 @@ select.db-tool-input-sm option {
 .db-tool-card {
   position: relative;
   background: rgba(255, 255, 255, 0.85);
-  backdrop-filter: blur(16px) saturate(160%);
-  -webkit-backdrop-filter: blur(16px) saturate(160%);
   border: 1px solid rgba(226, 232, 240, 0.85);
   border-radius: 13px;
   padding: 10px 14px;
@@ -4669,8 +4634,6 @@ body {
 
 .topbar {
   background: rgba(255, 255, 255, 0.8) !important;
-  backdrop-filter: blur(12px) !important;
-  -webkit-backdrop-filter: blur(12px) !important;
   border-bottom: 1px solid var(--border) !important;
   height: 70px !important;
   padding: 0 40px !important;
@@ -5238,8 +5201,6 @@ input:not(.db-tool-input-sm):focus, select:not(.db-tool-input-sm):focus, textare
   }
   /* Rendimiento móvil: evitar blur GPU en scroll y aislar repintados */
   .topbar, .card, .cond-cia-block, .inv-card, .db-tool-card, .sum-card, .modal-box, #sidebar {
-    backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
   }
   .topbar {
     background: rgba(255, 255, 255, 0.97) !important;
@@ -5301,8 +5262,6 @@ html, body {
 .db-tool-card, .cond-cia-block, .inv-card, .sum-card, .comp-form,
 .modal-box, #sidebar, #gerente-ranking-actions, .ranking-stat-card,
 .client-type-card, .gerente-hub-card, .enlace-card, .script-big-card {
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
 }
 
 /* Cifras alineadas tabularmente en precios, importes, KPIs y tablas */
@@ -5818,6 +5777,40 @@ textarea:focus {
   #mobile-bottom-nav {
     display: none !important;
   }
+  .cond-cia-card,
+  .script-section,
+  .ranking-list-row,
+  .inv-card,
+  .promo-card,
+  .tel-card {
+    content-visibility: visible !important;
+    contain: none !important;
+  }
+}
+
+/* ── OPTIMIZACIÓN DE RENDERIZADO, CONTENCIÓN Y FLUIDEZ (ESCRITORIO Y MÓVIL) ── */
+.panel.active {
+  contain: layout style;
+}
+.db-widget,
+.db-widget-card,
+.tariff-card,
+.script-big-card,
+.comp-card {
+  contain: layout style;
+}
+.cond-cia-card,
+.inv-card,
+.script-section,
+.ranking-list-row,
+.promo-card,
+.tel-card {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 260px;
+  contain: layout style;
+}
+.ranking-list-row {
+  contain-intrinsic-size: auto 58px;
 }
 </style></head>
 <body>
@@ -5830,7 +5823,7 @@ textarea:focus {
 <!-- ══════════ SIDEBAR ══════════ -->
 <nav id="sidebar" aria-label="Navegación principal">
   <div class="logo-area" onclick="showPanel('dashboard')" title="Ir a Inicio">
-    <img src="logo-renosur.png" alt="Renosur Grupo" id="main-logo-img" />
+    <img src="logo-renosur.png" alt="Renosur Grupo" id="main-logo-img" decoding="async" fetchpriority="high" />
   </div>
   <div class="nav-area">
     <div class="nav-section-label">Principal</div>
@@ -5902,7 +5895,7 @@ textarea:focus {
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:20px;height:20px;display:block;"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
       </button>
       <div class="topbar-logo-wrap" onclick="showPanel('dashboard')" title="Ir a Inicio">
-        <img src="logo-renosur-black.png" alt="Renosur Grupo" id="topbar-logo-img" onerror="this.src='logo-renosur.png'" />
+        <img src="logo-renosur-black.png" alt="Renosur Grupo" id="topbar-logo-img" decoding="async" fetchpriority="high" onerror="this.src='logo-renosur.png'" />
       </div>
       <div class="topbar-divider"></div>
       <div>
@@ -7565,7 +7558,7 @@ textarea:focus {
 
     <!-- Modal: Verificación de Contraseña para Ver Comisión -->
     <div id="comision-auth-modal" class="modal-overlay" style="display: none; z-index: 10000;" onclick="if(event.target===this)closeComisionAuthModal()">
-      <div class="modal-content" style="max-width: 380px; width: 92%; padding: 24px; border-radius: 16px; background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(20px); box-shadow: 0 20px 40px rgba(32, 40, 84, 0.15);">
+      <div class="modal-content" style="max-width: 380px; width: 92%; padding: 24px; border-radius: 16px; background: rgba(255, 255, 255, 0.96); box-shadow: 0 20px 40px rgba(32, 40, 84, 0.15);">
         <div class="modal-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
           <div style="display: flex; align-items: center; gap: 10px;">
             <div style="width: 36px; height: 36px; border-radius: 10px; background: rgba(53, 127, 191, 0.1); color: var(--blue); display: flex; align-items: center; justify-content: center;">
@@ -7603,7 +7596,7 @@ textarea:focus {
 
     <!-- Modal: Comisiones de Comerciales (Gerencia) -->
     <div id="gerente-comisiones-modal" class="modal-overlay" style="display: none; z-index: 10000;" onclick="if(event.target===this)closeGerenteComisionesModal()">
-      <div class="modal-content" style="max-width: 540px; width: 92%; max-height: 94vh; display: flex; flex-direction: column; padding: 0; border-radius: 16px; background: rgba(255, 255, 255, 0.98); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); box-shadow: 0 24px 48px rgba(15, 23, 42, 0.18); border: 1px solid rgba(0, 0, 0, 0.08); overflow: hidden;">
+      <div class="modal-content" style="max-width: 540px; width: 92%; max-height: 94vh; display: flex; flex-direction: column; padding: 0; border-radius: 16px; background: rgba(255, 255, 255, 0.98); box-shadow: 0 24px 48px rgba(15, 23, 42, 0.18); border: 1px solid rgba(0, 0, 0, 0.08); overflow: hidden;">
         
         <!-- Modal Header -->
         <div style="padding: 12px 18px 10px; border-bottom: 1px solid #f1f5f9; display: flex; justify-content: space-between; align-items: center; background: linear-gradient(180deg, rgba(248,250,252,0.85) 0%, rgba(255,255,255,0.95) 100%);">
@@ -8976,7 +8969,7 @@ textarea:focus {
     </div>
 
     <!-- Lightbox Modal for Promociones -->
-    <div id="promo-lightbox" onclick="closePromoLightbox()" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.8); backdrop-filter: blur(8px); z-index: 9999; justify-content: center; align-items: center;">
+    <div id="promo-lightbox" onclick="closePromoLightbox()" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.8); z-index: 9999; justify-content: center; align-items: center;">
       <div class="promo-modal-content" onclick="event.stopPropagation()" style="background: var(--surface); border: 1.5px solid var(--border); border-radius: var(--r); max-width: 550px; width: 90%; overflow: hidden; box-shadow: 0 20px 40px rgba(0,0,0,0.3); display: flex; flex-direction: column; position: relative;">
         
         <!-- Header -->
@@ -8996,7 +8989,7 @@ textarea:focus {
         <div style="padding: 24px; display: flex; flex-direction: column; gap: 20px;">
           <!-- Image banner -->
           <div style="display: flex; justify-content: center; background: var(--bg); border: 1.5px solid var(--border); border-radius: var(--rs); padding: 16px; min-height: 120px; align-items: center;">
-            <img id="promo-modal-img" src="" alt="" style="max-height: 90px; object-fit: contain;">
+            <img id="promo-modal-img" src="" alt="" loading="lazy" decoding="async" style="max-height: 90px; object-fit: contain;">
           </div>
           
           <!-- Stores -->
@@ -9746,6 +9739,7 @@ function syncCompRepsolQuotaBanner() {
 }
 
 function updateRepsolQuotaCountdowns() {
+  if (typeof document !== 'undefined' && document.hidden) return;
   const fullNow = isRepsolQuotaFull();
   if (!fullNow) {
     if (repsolQuotaTimerId !== null) {
@@ -9765,6 +9759,9 @@ function updateRepsolQuotaCountdowns() {
     return;
   }
   repsolQuotaWasFull = true;
+  const condActive = !!document.getElementById('panel-condiciones')?.classList.contains('active');
+  const compActive = !!document.getElementById('panel-comparativa')?.classList.contains('active');
+  if (!condActive && !compActive) return;
   const p = getRepsolQuotaCountdownParts();
   const pad = (n) => String(n).padStart(2, '0');
   document.querySelectorAll('[data-repsol-cd="d"]').forEach(el => { el.textContent = pad(p.days); });
@@ -12376,9 +12373,14 @@ function showPanel(id, btn){
     }
   }
   
-  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
-  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
-  document.getElementById('panel-'+id).classList.add('active');
+  if (activePanel && activePanel.id !== 'panel-' + id) {
+    activePanel.classList.remove('active');
+  } else if (!activePanel) {
+    document.querySelectorAll('.panel.active').forEach(p=>p.classList.remove('active'));
+  }
+  document.querySelectorAll('.nav-btn.active').forEach(b=>b.classList.remove('active'));
+  const targetPanel = document.getElementById('panel-'+id);
+  if (targetPanel) targetPanel.classList.add('active');
   const activeNavBtn = btn || document.getElementById('btn-nav-' + id);
   if (activeNavBtn) activeNavBtn.classList.add('active');
 
@@ -12419,7 +12421,13 @@ function showPanel(id, btn){
     hydrateRankingFallbackIframeIfVisible();
     loadNativeRanking();
   }
-  if(id==='telefonos') renderTelefonos();
+  if(id==='telefonos') {
+    const telPanel = document.getElementById('panel-telefonos');
+    if (!telPanel || !telPanel.dataset.rendered) {
+      renderTelefonos();
+      if (telPanel) telPanel.dataset.rendered = '1';
+    }
+  }
   if(id==='agenda') {
     renderAgenda();
     if (typeof fetchAgendaFromCloud === 'function') fetchAgendaFromCloud();
@@ -13121,7 +13129,7 @@ function openServiceDocumentModal(url, title) {
 
   const overlay = document.createElement('div');
   overlay.id = 'service-doc-modal';
-  overlay.style.cssText = 'position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); backdrop-filter:blur(4px); z-index:99999; display:flex; align-items:center; justify-content:center;';
+  overlay.style.cssText = 'position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:99999; display:flex; align-items:center; justify-content:center;';
   
   overlay.onclick = function(e) {
     if (e.target === overlay) {
@@ -13441,7 +13449,7 @@ function renderProcedimientos() {
           <button class="ctab ${isActive ? 'active' : ''}" 
                   onclick="setProcCia('${ciaId}')"
                   style="display:inline-flex; align-items:center; gap:8px; height:44px; padding:4px 16px; border:${borderStyle}; background:${bgStyle}; color:${colorStyle}; border-radius:10px; cursor:pointer; font-weight:700; transition: all 0.2s ease;">
-            <img src="${getCompanyLogoUrl(ciaId)}" onerror="handleLogoError(this, '${ciaId}')" alt="${r.name}" style="height:28px; max-width:110px; object-fit:contain; display:block;">
+            <img loading="lazy" decoding="async" src="${getCompanyLogoUrl(ciaId)}" onerror="handleLogoError(this, '${ciaId}')" alt="${r.name}" style="height:28px; max-width:110px; object-fit:contain; display:block;">
           </button>
         `;
       }).join('')}
@@ -15135,7 +15143,7 @@ function renderInvCards(results, useSva){
       <!-- Header -->
       <div class="inv-hdr-minimal" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
         <div class="inv-hdr-left" style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
-          <img src="${getCompanyLogoUrl(cia)}" onerror="handleLogoError(this, '${cia}')" alt="${r.name}" style="height:44px;max-width:150px;object-fit:contain;display:block;">
+          <img loading="lazy" decoding="async" src="${getCompanyLogoUrl(cia)}" onerror="handleLogoError(this, '${cia}')" alt="${r.name}" style="height:44px;max-width:150px;object-fit:contain;display:block;">
           <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
             <span style="font-size:12.5px;font-weight:800;color:var(--text);background:rgba(0,0,0,0.05);padding:3px 9px;border-radius:6px;border:1px solid rgba(0,0,0,0.1);display:inline-flex;align-items:center;gap:4px;">
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
@@ -16105,10 +16113,7 @@ if (!APP_CONFIG || !APP_CONFIG.SUPABASE_URL || !(APP_CONFIG.SUPABASE_ANON_KEY ||
 const SUPABASE_URL = APP_CONFIG.SUPABASE_URL;
 const SUPABASE_KEY = APP_CONFIG.SUPABASE_ANON_KEY || APP_CONFIG.SUPABASE_KEY;
 const supabaseClient = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
-// Cargar roles desde la nube al cargar la pagina
-if (typeof fetchAgentRolesFromCloud === 'function') {
-  fetchAgentRolesFromCloud();
-}
+// Roles desde la nube se cargan de forma diferida tras pintar el panel inicial (ver onLoginSuccess)
 
 let currentAgentDni = null;
 let currentAgentName = "";
@@ -17797,23 +17802,25 @@ async function onLoginSuccess() {
   compClientType = null;
   condClientType = null;
 
-  // 5. Ir a dashboard (actualiza agenda, laborables, ranking widget, retros y permanencia en una sola pasada)
+  // 5. Ir a dashboard y aplicar permisos de forma inmediata para primer pintado fluido
   showPanel('dashboard', document.getElementById('btn-nav-dashboard'));
-  
-  // 6. Iniciar alertas de agenda (sin duplicar fetchAgendaFromCloud ya lanzado por showPanel('dashboard'))
-  initAgendaNotifications();
-  
-  // 7. Cargar datos de ranking para dashboard
-  fetchRankingForDashboard();
-  
-  // 8. Mostrar/ocultar seccion de Gerencia en topbar y permisos
   applyAgentPermissions();
-  
-  // 9. Iniciar verificacion de estado activo/inactivo en tiempo real
-  startAgentStatusCheck();
 
-  // 10. Cargar comisiones desde Google Sheets
-  loadComisionesData();
+  // 6. Diferir cargas de red secundarias tras el primer frame para no bloquear la interacción inicial
+  const runDeferredBoot = () => {
+    initAgendaNotifications();
+    fetchRankingForDashboard();
+    startAgentStatusCheck();
+    loadComisionesData();
+    if (typeof fetchAgentRolesFromCloud === 'function') {
+      fetchAgentRolesFromCloud();
+    }
+  };
+  if (typeof requestAnimationFrame === 'function') {
+    requestAnimationFrame(() => setTimeout(runDeferredBoot, 0));
+  } else {
+    setTimeout(runDeferredBoot, 0);
+  }
 }
 
 function updateGreeting() {
@@ -19245,6 +19252,7 @@ window.addEventListener('focus', () => {
   }
 });
 setInterval(() => {
+  if (typeof document !== 'undefined' && document.hidden) return;
   if (currentAgentDni && typeof fetchAgendaFromCloud === 'function') {
     fetchAgendaFromCloud();
   }
@@ -19665,7 +19673,7 @@ function updateDashboardAgendaWidget() {
     const waPhone = cleanPhoneDigits.length === 9 ? '34' + cleanPhoneDigits : cleanPhoneDigits;
 
     return `
-      <div style="display: flex; align-items: center; justify-content: space-between; padding: 5px 10px; background: rgba(255, 255, 255, 0.6); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border: 1px solid rgba(255, 255, 255, 0.85); border-radius: 9px; box-shadow: 0 1px 3px rgba(0,0,0,0.02); transition: all 0.2s; opacity: ${opacityVal};">
+      <div style="display: flex; align-items: center; justify-content: space-between; padding: 5px 10px; background: rgba(255, 255, 255, 0.6); border: 1px solid rgba(255, 255, 255, 0.85); border-radius: 9px; box-shadow: 0 1px 3px rgba(0,0,0,0.02); transition: all 0.2s; opacity: ${opacityVal};">
         <div style="display: flex; align-items: center; gap: 7px; flex: 1; min-width: 0;">
           <div class="agenda-status-dot ${statusColor}" style="width: 7px; height: 7px; flex-shrink: 0; border-radius: 50%;"></div>
           <span style="font-size: 12px; font-weight: 700; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-decoration: ${textDecoration};">${escapeHtml(item.title)}</span>

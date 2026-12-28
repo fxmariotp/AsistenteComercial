@@ -19,7 +19,7 @@ html.theme-christmas {
   --xmas-ivory: #fffdf7;
 }
 
-/* ── CAPA DE COPOS DE NIEVE DINÁMICOS (3 CAPAS DE PROFUNDIDAD) ── */
+/* ── CAPA DE COPOS DE NIEVE DINÁMICOS (GPU-COMPOSITED, 0 LAYOUTS POR FRAME) ── */
 .xmas-snow-layer {
   position: fixed;
   inset: 0;
@@ -28,6 +28,7 @@ html.theme-christmas {
   pointer-events: none !important;
   user-select: none;
   overflow: hidden;
+  contain: strict;
   z-index: 48;
 }
 
@@ -39,11 +40,8 @@ html.theme-christmas {
   height: var(--xmas-size, 16px);
   opacity: var(--xmas-opacity, 0.72);
   color: var(--xmas-color, #93c5fd);
-  filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.9)) drop-shadow(0 1px 2px rgba(32, 40, 84, 0.12));
   will-change: transform;
-  animation:
-    xmasSnowFall var(--xmas-dur, 13s) linear var(--xmas-delay, 0s) infinite,
-    xmasSnowSway var(--xmas-sway, 4.5s) ease-in-out var(--xmas-delay, 0s) infinite alternate;
+  animation: xmasSnowFall var(--xmas-dur, 13s) linear var(--xmas-delay, 0s) infinite;
 }
 
 .xmas-flake svg {
@@ -56,18 +54,26 @@ html.theme-christmas {
   0% {
     transform: translate3d(0, -40px, 0) rotate(0deg);
   }
+  25% {
+    transform: translate3d(var(--xmas-drift, 18px), 25vh, 0) rotate(80deg);
+  }
+  50% {
+    transform: translate3d(calc(var(--xmas-drift, 18px) * -0.8), 52vh, 0) rotate(160deg);
+  }
+  75% {
+    transform: translate3d(calc(var(--xmas-drift, 18px) * 0.7), 78vh, 0) rotate(240deg);
+  }
   100% {
     transform: translate3d(0, calc(100vh + 56px), 0) rotate(320deg);
   }
 }
 
-@keyframes xmasSnowSway {
-  0% {
-    margin-left: calc(var(--xmas-drift, 22px) * -1);
-  }
-  100% {
-    margin-left: var(--xmas-drift, 22px);
-  }
+html.xmas-page-hidden .xmas-flake,
+html.xmas-page-hidden .xmas-santa-sleigh,
+html.xmas-page-hidden .xmas-bulb,
+html.xmas-page-hidden .xmas-star-twinkle,
+html.xmas-page-hidden .xmas-bauble-swing {
+  animation-play-state: paused !important;
 }
 
 /* ── PAPÁ NOEL EN TRINEO VOLANDO POR EL CIELO SUPERIOR ── */
@@ -79,6 +85,7 @@ html.theme-christmas {
   height: 58px;
   pointer-events: none !important;
   overflow: hidden;
+  contain: strict;
   z-index: 46;
 }
 
@@ -138,52 +145,24 @@ html.xmas-page-login .xmas-santa-sleigh {
   }
 }
 
-/* ── LUCES, ESTRELLAS Y BOLAS COLGANTES ── */
-@keyframes xmasTwinkle {
-  0%, 100% {
-    opacity: 0.55;
-    filter: drop-shadow(0 0 2px rgba(246, 211, 101, 0.5));
-  }
-  50% {
-    opacity: 1;
-    filter: drop-shadow(0 0 7px rgba(246, 211, 101, 0.95));
-  }
-}
-
-@keyframes xmasStarPulse {
-  0%, 100% {
-    transform: scale(1) rotate(0deg);
-    opacity: 0.84;
-  }
-  50% {
-    transform: scale(1.16) rotate(10deg);
-    opacity: 1;
-  }
-}
-
-@keyframes xmasBaubleSwing {
-  0%, 100% {
-    transform: rotate(-4deg);
-  }
-  50% {
-    transform: rotate(4deg);
-  }
+/* ── LUCES, ESTRELLAS Y BOLAS COLGANTES (sin reflow SVG en hilo principal) ── */
+.xmas-topbar-garland,
+.xmas-banner-tree-wrap,
+.xmas-banner-magi-wrap,
+.xmas-sidebar-scene {
+  contain: layout style paint;
 }
 
 .xmas-bulb {
-  animation: xmasTwinkle var(--bulb-dur, 2.8s) ease-in-out var(--bulb-delay, 0s) infinite;
+  opacity: 0.94;
 }
 
 .xmas-star-twinkle {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: xmasStarPulse 3.6s ease-in-out infinite;
+  opacity: 0.96;
 }
 
 .xmas-bauble-swing {
-  transform-box: fill-box;
-  transform-origin: top center;
-  animation: xmasBaubleSwing 4.2s ease-in-out infinite;
+  opacity: 0.98;
 }
 
 /* ── GUIRNALDA SUPERIOR RICA (TOPBAR & LOGIN) ── */
@@ -323,9 +302,7 @@ html.theme-christmas #sidebar .nav-btn.active {
   top: 16px;
   right: 16px;
   z-index: 60;
-  box-shadow: 0 4px 16px rgba(32, 40, 84, 0.12);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 4px 14px rgba(32, 40, 84, 0.12);
 }
 
 /* ── BANNER ESCÉNICO NAVIDEÑO EN DASHBOARD (ÁRBOL + REGALOS + REYES MAGOS) ── */

@@ -505,8 +505,9 @@
     if (existing) existing.remove();
 
     const isMobile = global.innerWidth <= 768;
-    const count = isMobile ? 16 : 36;
+    const count = isMobile ? 12 : 24;
     const layer = createSeasonalEl('div', 'xmas-snow-layer', '', { 'aria-hidden': 'true' });
+    const frag = document.createDocumentFragment();
     const palette = ['#7ab6e8', '#e5b84b', '#94b8d7', '#f2c94c', '#b7d7f0', '#d4a33b'];
     const svgs = [buildSnowflakeSvg(0), buildSnowflakeSvg(1), buildSnowflakeSvg(2)];
 
@@ -518,19 +519,19 @@
       const sizePx = isMobile ? (11 + (i % 4) * 2.5) : (12 + (i % 5) * 3.5);
       const durSec = (9.5 + (i % 8) * 1.9).toFixed(1);
       const delaySec = (-((i * 1.35) % 15)).toFixed(1);
-      const swaySec = (3.2 + (i % 5) * 0.9).toFixed(1);
-      const driftPx = 14 + (i % 5) * 7;
+      const driftPx = 14 + (i % 5) * 6;
       const opacity = (0.48 + (i % 4) * 0.14).toFixed(2);
       const color = palette[i % palette.length];
 
       flake.style.cssText =
         `--xmas-x:${leftPct.toFixed(1)}%;--xmas-size:${sizePx}px;--xmas-dur:${durSec}s;` +
-        `--xmas-delay:${delaySec}s;--xmas-sway:${swaySec}s;--xmas-drift:${driftPx}px;` +
+        `--xmas-delay:${delaySec}s;--xmas-drift:${driftPx}px;` +
         `--xmas-opacity:${opacity};--xmas-color:${color};`;
       flake.innerHTML = svgs[i % 3];
-      layer.appendChild(flake);
+      frag.appendChild(flake);
     }
 
+    layer.appendChild(frag);
     document.body.appendChild(layer);
   }
 
@@ -769,6 +770,11 @@
   }
 
   function handleVisibilityOrFocus() {
+    if (document.hidden) {
+      document.documentElement.classList.add('xmas-page-hidden');
+      return;
+    }
+    document.documentElement.classList.remove('xmas-page-hidden');
     evaluateAndSync();
   }
 
