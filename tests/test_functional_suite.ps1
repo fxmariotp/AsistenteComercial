@@ -494,31 +494,40 @@ Report-Test -Category "Comisiones Fijas" -TestName "Gas sin servicio (cualquier 
 # ----------------------------------------------------------------------------
 Write-Host "`n=== 15. PROVINCIAS Y PDV EN TEXTO LEGAL DE NATURGY ===" -ForegroundColor White
 
-$naturgyProvValid = ($indexContent.IndexOf('<option value="A coruña">A Coruña</option>') -ge 0 -and
-                     $indexContent.IndexOf('<option value="A coruña">Álava</option>') -ge 0 -and
-                     $indexContent.IndexOf('<option value="A coruña">Albacete</option>') -ge 0 -and
-                     $indexContent.IndexOf('<option value="A coruña">Alicante</option>') -ge 0 -and
-                     $indexContent.IndexOf('<option value="Cuenca">Asturias</option>') -ge 0 -and
-                     $indexContent.IndexOf('<option value="Cuenca">Barcelona</option>') -ge 0 -and
-                     $indexContent.IndexOf('<option value="Cuenca">Ceuta</option>') -ge 0 -and
-                     $indexContent.IndexOf('<option value="Toledo">Madrid</option>') -ge 0 -and
-                     $indexContent.IndexOf('<option value="Toledo">Guadalajara</option>') -ge 0 -and
-                     $indexContent.IndexOf('<option value="Toledo">Navarra</option>') -ge 0 -and
-                     $indexContent.IndexOf('<option value="Toledo">Salamanca</option>') -ge 0 -and
-                     $indexContent.IndexOf('<option value="Toledo">Toledo</option>') -ge 0 -and
-                     $indexContent.IndexOf('<option value="Lleida">Lleida</option>') -ge 0 -and
-                     $indexContent.IndexOf('<option value="Málaga">Cádiz</option>') -ge 0 -and
-                     $indexContent.IndexOf('<option value="Málaga">Granada</option>') -ge 0 -and
-                     $indexContent.IndexOf('<option value="Málaga">Málaga</option>') -ge 0 -and
-                     $indexContent.IndexOf('<option value="Málaga">Almería</option>') -ge 0 -and
-                     $indexContent.IndexOf('<option value="Málaga">Huelva</option>') -ge 0 -and
-                     $indexContent.IndexOf('<option value="Málaga">Jaén</option>') -ge 0 -and
-                     $indexContent.IndexOf('<option value="Málaga">Santa Cruz de Tenerife</option>') -ge 0 -and
-                     $indexContent.IndexOf('<option value="Málaga">Sevilla</option>') -ge 0 -and
-                     $indexContent.IndexOf('<option value="Málaga">Teruel</option>') -ge 0 -and
-                     $indexContent.IndexOf('<option value="Sevilla">Girona</option>') -ge 0 -and
-                     $indexContent.IndexOf('<option value="Sevilla">Zaragoza</option>') -ge 0 -and
-                     $indexContent.IndexOf('<option value="Ciudad Real">Ciudad Real</option>') -ge 0)
+$naturgyProvValid = ($indexContent.IndexOf('<option value="A Coruña">A Coruña</option>') -ge 0 -and
+                     $indexContent.IndexOf('<option value="Sevilla">Álava</option>') -ge 0 -and
+                     $indexContent.IndexOf('<option value="Ciudad Real">Albacete</option>') -ge 0 -and
+                     $indexContent.IndexOf('<option value="Jaén">Alicante</option>') -ge 0 -and
+                     $indexContent.IndexOf('<option value="Almería">Almería</option>') -ge 0 -and
+                     $indexContent.IndexOf('<option value="Sevilla">Asturias</option>') -ge 0 -and
+                     $indexContent.IndexOf('<option value="Toledo">Ávila</option>') -ge 0 -and
+                     $indexContent.IndexOf('<option value="Córdoba">Badajoz</option>') -ge 0 -and
+                     $indexContent.IndexOf('<option value="Barcelona">Barcelona</option>') -ge 0 -and
+                     $indexContent.IndexOf('<option value="Huelva">Cáceres</option>') -ge 0 -and
+                     $indexContent.IndexOf('<option value="Cádiz">Cádiz</option>') -ge 0 -and
+                     $indexContent.IndexOf('<option value="Granada">Castellón</option>') -ge 0 -and
+                     $indexContent.IndexOf('<option value="Cádiz">Ceuta</option>') -ge 0 -and
+                     $indexContent.IndexOf('<option value="Barcelona">Girona</option>') -ge 0 -and
+                     $indexContent.IndexOf('<option value="Granada">Granada</option>') -ge 0 -and
+                     $indexContent.IndexOf('<option value="Madrid">Guadalajara</option>') -ge 0 -and
+                     $indexContent.IndexOf('<option value="Lleida">Huesca</option>') -ge 0 -and
+                     $indexContent.IndexOf('<option value="Málaga">Islas Baleares</option>') -ge 0 -and
+                     $indexContent.IndexOf('<option value="Jaén">Jaén</option>') -ge 0 -and
+                     $indexContent.IndexOf('<option value="Cádiz">Las Palmas</option>') -ge 0 -and
+                     $indexContent.IndexOf('<option value="A Coruña">Lugo</option>') -ge 0 -and
+                     $indexContent.IndexOf('<option value="Madrid">Madrid</option>') -ge 0 -and
+                     $indexContent.IndexOf('<option value="Almería">Melilla</option>') -ge 0 -and
+                     $indexContent.IndexOf('<option value="Jaén">Murcia</option>') -ge 0 -and
+                     $indexContent.IndexOf('<option value="Málaga">Navarra</option>') -ge 0 -and
+                     $indexContent.IndexOf('<option value="A Coruña">Pontevedra</option>') -ge 0 -and
+                     $indexContent.IndexOf('<option value="Huelva">Salamanca</option>') -ge 0 -and
+                     $indexContent.IndexOf('<option value="Cádiz">Santa Cruz de Tenerife</option>') -ge 0 -and
+                     $indexContent.IndexOf('<option value="Toledo">Segovia</option>') -ge 0 -and
+                     $indexContent.IndexOf('<option value="Sevilla">Sevilla</option>') -ge 0 -and
+                     $indexContent.IndexOf('<option value="Madrid">Soria</option>') -ge 0 -and
+                     $indexContent.IndexOf('<option value="Cuenca">Teruel</option>') -ge 0 -and
+                     $indexContent.IndexOf('<option value="Granada">Valencia</option>') -ge 0 -and
+                     $indexContent.IndexOf('<option value="Málaga">Zaragoza</option>') -ge 0)
 
 Report-Test -Category "Textos Legales" -TestName "Mapeo actualizado de Provincias Venta a Provincias PDV en Naturgy" -Profile "Guion Naturgy" -Expected "Provincias reasignadas según tabla oficial (A Coruña/Cuenca/Málaga/Toledo/Sevilla y propias)" -Obtained "Selector #naturgy-prov completamente actualizado con los 52 destinos PDV" -Condition $naturgyProvValid
 
