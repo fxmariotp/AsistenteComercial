@@ -757,42 +757,33 @@ $ccppAndDocsValid = ($baseBlockText.Length -gt 0 -and
 Report-Test -Category "PRECIOS Diciembre 2026" -TestName "Ofertas exclusivas CCPP excluidas de Residencial/CIFs y procedimiento de trazabilidad documentado" -Profile "Gobernanza PRECIOS" -Expected "Sin ofertas CCPP mezcladas en el catálogo y guía PRECIOS/PROCEDIMIENTO_ACTUALIZACION_PRECIOS.md creada" -Obtained "CCPP dejado pendiente documentado y procedimiento reutilizable guardado" -Condition $ccppAndDocsValid
 
 # ----------------------------------------------------------------------------
-# 21. TEMÁTICA NAVIDEÑA TEMPORAL CENTRALIZADA (04/12/2026 - 07/01/2027)
+# 21. ELIMINACIÓN DEL TEMA NAVIDEÑO Y SISTEMA DE MODO CLARO / OSCURO
 # ----------------------------------------------------------------------------
-Write-Host "`n=== 21. TEMÁTICA NAVIDEÑA TEMPORAL CENTRALIZADA (2026-2027) ===" -ForegroundColor White
+Write-Host "`n=== 21. ELIMINACIÓN DE TEMA NAVIDEÑO Y MODO CLARO / OSCURO ===" -ForegroundColor White
 
 $seasonalJsPath = "$PWD/js/seasonalTheme.js"
 $seasonalCssPath = "$PWD/css/seasonal-christmas.css"
 $loginHtmlContent = Get-Content -Path "$PWD/login.html" -Raw -Encoding UTF8
-$seasonalJsContent = if (Test-Path $seasonalJsPath) { Get-Content -Path $seasonalJsPath -Raw -Encoding UTF8 } else { "" }
-$seasonalCssContent = if (Test-Path $seasonalCssPath) { Get-Content -Path $seasonalCssPath -Raw -Encoding UTF8 } else { "" }
 
-$seasonalFilesAndLinksValid = ((Test-Path $seasonalJsPath) -and
-                               (Test-Path $seasonalCssPath) -and
-                               $indexContent.IndexOf('css/seasonal-christmas.css') -ge 0 -and
-                               $indexContent.IndexOf('js/seasonalTheme.js') -ge 0 -and
-                               $loginHtmlContent.IndexOf('css/seasonal-christmas.css') -ge 0 -and
-                               $loginHtmlContent.IndexOf('js/seasonalTheme.js') -ge 0)
+$seasonalRemovedValid = (-not (Test-Path $seasonalJsPath) -and
+                         -not (Test-Path $seasonalCssPath) -and
+                         $indexContent.IndexOf('css/seasonal-christmas.css') -lt 0 -and
+                         $indexContent.IndexOf('js/seasonalTheme.js') -lt 0 -and
+                         $loginHtmlContent.IndexOf('css/seasonal-christmas.css') -lt 0 -and
+                         $loginHtmlContent.IndexOf('js/seasonalTheme.js') -lt 0)
 
-Report-Test -Category "Tematica Estacional" -TestName "Sistema centralizado seasonalTheme.js y seasonal-christmas.css integrado en index.html y login.html" -Profile "Arquitectura Estacional" -Expected "Modulo centralizado unico sin logica de fechas dispersa" -Obtained "Archivos js/seasonalTheme.js y css/seasonal-christmas.css vinculados en app y login" -Condition $seasonalFilesAndLinksValid
+Report-Test -Category "Tema Visual" -TestName "Eliminacion completa del tema navideño (Felices Fiestas) en index.html, login.html y archivos estaticos" -Profile "Limpieza Estacional" -Expected "Sin seasonalTheme.js ni seasonal-christmas.css en disco ni vinculados en HTML" -Obtained "Decoracion navideña eliminada por completo en app y login" -Condition $seasonalRemovedValid
 
-$seasonalWindowValid = ($seasonalJsContent.IndexOf("startIso: '2026-12-04T00:00:00+01:00'") -ge 0 -and
-                        $seasonalJsContent.IndexOf("endExclusiveIso: '2027-01-07T00:00:00+01:00'") -ge 0 -and
-                        $seasonalJsContent.IndexOf("timezone: 'Europe/Madrid'") -ge 0 -and
-                        $seasonalJsContent.IndexOf("ms >= START_UTC_MS && ms < END_EXCLUSIVE_UTC_MS") -ge 0 -and
-                        $seasonalJsContent.IndexOf("visibilitychange") -ge 0 -and
-                        $seasonalJsContent.IndexOf("scheduleExactBoundaryCheck") -ge 0 -and
-                        $seasonalJsContent.IndexOf("unmount()") -ge 0)
+$lightDarkThemeValid = ($indexContent.IndexOf('html[data-theme="dark"]') -ge 0 -and
+                        $indexContent.IndexOf('id="btn-theme-toggle"') -ge 0 -and
+                        $indexContent.IndexOf('function toggleAppTheme()') -ge 0 -and
+                        $indexContent.IndexOf("localStorage.getItem('renosur_theme')") -ge 0 -and
+                        $indexContent.IndexOf('html, html[data-theme="dark"], body {') -ge 0 -and
+                        $loginHtmlContent.IndexOf('html[data-theme="dark"]') -ge 0 -and
+                        $loginHtmlContent.IndexOf('id="btn-theme-toggle"') -ge 0 -and
+                        $loginHtmlContent.IndexOf('function toggleAppTheme()') -ge 0)
 
-Report-Test -Category "Tematica Estacional" -TestName "Ventana exclusiva 04/12/2026 - 07/01/2027 00:00 Europe/Madrid con desactivacion automatica en vivo" -Profile "Control Temporal" -Expected "Fechas ISO con offset +01:00 no recurrentes, reevaluacion periodica, visibilitychange y desmontaje limpio" -Obtained "Rango UTC+1 exacto y desmontaje automatico sin recarga implementado" -Condition $seasonalWindowValid
-
-$seasonalUxPrintValid = ($seasonalCssContent.IndexOf("prefers-reduced-motion: reduce") -ge 0 -and
-                         $seasonalCssContent.IndexOf("pointer-events: none !important;") -ge 0 -and
-                         $seasonalCssContent.IndexOf("@media print") -ge 0 -and
-                         $seasonalJsContent.IndexOf("toggleAnimations") -ge 0 -and
-                         $seasonalJsContent.IndexOf("aria-hidden") -ge 0)
-
-Report-Test -Category "Tematica Estacional" -TestName "Accesibilidad, movimiento reducido, toggle de animaciones, pointer-events:none y limpieza en impresion PDF" -Profile "UX / Rendimiento" -Expected "Respeto a prefers-reduced-motion, toggle discreto, sin interferencias de clic ni elementos en PDF" -Obtained "Todas las salvaguardas UX, accesibilidad e impresion configuradas" -Condition $seasonalUxPrintValid
+Report-Test -Category "Tema Visual" -TestName "Sistema de Modo Claro y Modo Oscuro persistente en index.html y login.html con proteccion de impresion PDF" -Profile "Escritorio y Movil" -Expected "Selector #btn-theme-toggle, tokens [data-theme=dark], persistencia renosur_theme sin parpadeo y @media print claro" -Obtained "Modo claro/oscuro sincronizado entre app y login con impresion PDF protegida" -Condition $lightDarkThemeValid
 
 # ----------------------------------------------------------------------------
 # 22. CUPO DE VENTAS DE REPSOL LLENO (CUENTA ATRÁS HASTA 29/12/2026)
