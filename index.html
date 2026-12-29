@@ -8329,13 +8329,14 @@ html[data-theme="dark"] .topbar {
           Volver al Inicio
         </button>
       </div>
-      <div class="legend" style="margin-bottom:20px; display: flex; flex-wrap: wrap; gap: 12px 16px;">
+      <div class="legend" style="margin-bottom:20px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px;">
         <div class="legend-item"><div class="legend-dot" style="background:#f59e0b"></div>Festivo</div>
         <div class="legend-item"><div class="legend-dot" style="background:#fef08a;border:1px solid #eab308"></div>Comienzo de mes</div>
         <div class="legend-item"><div class="legend-dot" style="background:#7c3aed"></div>Cierre de mes</div>
         <div class="legend-item"><div class="legend-dot" style="background:#fca5a5"></div>Fin de semana</div>
         <div class="legend-item"><div class="legend-dot" style="background:#f0fdf4;border:1px solid #bbf7d0"></div>Laborable</div>
         <div class="legend-item"><div class="legend-dot" style="background:#1d4ed8"></div>Hoy</div>
+        <span style="margin-left:auto; font-size:11.5px; font-weight:700; color:#b45309; background:#fef3c7; border:1px solid rgba(245,158,11,0.35); padding:3px 10px; border-radius:999px;">Calendario provisional 2027</span>
       </div>
 
       <div class="cal-counters">
@@ -8351,7 +8352,7 @@ html[data-theme="dark"] .topbar {
           <div class="counter-extra" id="cal-prox-festivo" style="margin-top:6px"></div>
         </div>
         <div class="counter-card">
-          <div class="counter-title">Año 2026</div>
+          <div class="counter-title">Año 2027 (provisional)</div>
           <div class="counter-stats">
             <div class="counter-stat"><div class="counter-stat-val" id="cal-ano-total" style="color:var(--text)">249</div><div class="counter-stat-lbl">Laborables totales</div></div>
             <div class="counter-stat"><div class="counter-stat-val" id="cal-ano-transc" style="color:var(--green)">—</div><div class="counter-stat-lbl">Transcurridos</div></div>
@@ -8363,7 +8364,7 @@ html[data-theme="dark"] .topbar {
 
       <div class="cal-card">
         <div class="cal-header">
-          <div class="cal-month-title" id="cal-month-title">Enero 2026</div>
+          <div class="cal-month-title" id="cal-month-title">Enero 2027</div>
           <div class="cal-nav">
             <button class="cal-nav-btn" id="cal-prev" onclick="changeCalMonth(-1)" title="Mes anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg></button>
             <button class="btn" onclick="goToToday()" style="font-size:13px;padding:8px 14px">Hoy</button>
@@ -11171,7 +11172,7 @@ const PANELS = {
   scripts:     {title:'Textos Legales', sub:'Selecciona la compañia y sigue el guion paso a paso', color:'#1a7a3c', icon:'<path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="8" y1="22" x2="16" y2="22"/>'},
   comparativa: {title:'Comparativas',  sub:'Calcula y ajusta la oferta para el cliente', color:'#0d5c9e', icon:'<rect x="18" y="3" width="4" height="18"/><rect x="10" y="8" width="4" height="13"/><rect x="2" y="13" width="4" height="8"/>'},
   condiciones: {title:'Condiciones',   sub:'Precios de mas barato a mas caro · PVP 2026', color:'#e07b00', icon:'<path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>'},
-  calendario:  {title:'Calendario',      sub:'Dias laborables 2026 · Calendario RENOSUR-TM', color:'#10b981', icon:'<rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>'},
+  calendario:  {title:'Calendario',      sub:'Dias laborables 2027 (provisional) · Calendario RENOSUR-TM', color:'#10b981', icon:'<rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>'},
   telefonos:   {title:'Telefonos',               sub:'Atencion al cliente y averias de comercializadoras y distribuidoras', color:'#a855f7', icon:'<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>'},
   normas:      {title:'Normas de sala',          sub:'Garantizar un entorno de trabajo profesional, respetuoso, saludable y orientado al rendimiento.', color:'#64748b', icon:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>'},
   telemarketing: {title:'Condiciones de Telemarketing Definitivas', sub:'Objetivos mínimos por jornada, comisiones con y sin rappel e importes fijos', color:'#d97706', icon:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline>'},
@@ -11182,38 +11183,38 @@ const PANELS = {
 
   sips:        {title:'Enlaces Trabajo', sub:'Consulta de potencias, direcciones y enlaces de trabajo', color:'#1a7a3c', icon:'<ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"></path><circle cx="18" cy="18" r="4"></circle><line x1="22" y1="22" x2="20.8" y2="20.8"></line>'},};
 
-// ── CALENDARIO LABORAL 2026 (RENOSUR-TM) — datos exactos, sin calculo ──
+// ── CALENDARIO LABORAL 2027 PROVISIONAL (RENOSUR-TM) — datos exactos, sin calculo ──
+const CAL_YEAR = 2027;
 const FESTIVOS = [
-  '2026-01-01', '2026-01-06', '2026-04-02', '2026-04-03',
-  '2026-04-22', '2026-05-01', '2026-06-04', '2026-10-12',
-  '2026-11-02', '2026-12-07', '2026-12-08', '2026-12-25'
+  '2027-01-01', '2027-01-06', '2027-03-01', '2027-03-25', '2027-03-26',
+  '2027-04-14', '2027-05-01', '2027-05-27', '2027-08-16', '2027-10-12',
+  '2027-11-01', '2027-12-06', '2027-12-08', '2027-12-25'
 ];
-const VOB25 = ['2025-12-31'];
+const VOB25 = [];
 const COMIENZOS = [
-  '2025-12-27', '2026-01-28', '2026-02-26', '2026-03-26',
-  '2026-04-28', '2026-05-28', '2026-06-27', '2026-07-28',
-  '2026-08-27', '2026-09-29', '2026-10-29', '2026-11-28',
-  '2026-12-29'
+  '2026-12-29', '2027-01-28', '2027-02-25', '2027-03-30',
+  '2027-04-29', '2027-05-29', '2027-06-29', '2027-07-28',
+  '2027-08-27', '2027-09-25', '2027-10-27', '2027-11-26'
 ];
 const CIERRES = [
-  '2026-01-27', '2026-02-25', '2026-03-25', '2026-04-27',
-  '2026-05-27', '2026-06-26', '2026-07-27', '2026-08-26',
-  '2026-09-28', '2026-10-28', '2026-11-27', '2026-12-28'
+  '2027-01-27', '2027-02-24', '2027-03-29', '2027-04-28',
+  '2027-05-28', '2027-06-28', '2027-07-27', '2027-08-26',
+  '2027-09-24', '2027-10-26', '2027-11-25', '2027-12-28'
 ];
 
 const PERIODS = [
-  { name: 'Enero', start: '2025-12-27', end: '2026-01-27' },
-  { name: 'Febrero', start: '2026-01-28', end: '2026-02-25' },
-  { name: 'Marzo', start: '2026-02-26', end: '2026-03-25' },
-  { name: 'Abril', start: '2026-03-26', end: '2026-04-27' },
-  { name: 'Mayo', start: '2026-04-28', end: '2026-05-27' },
-  { name: 'Junio', start: '2026-05-28', end: '2026-06-26' },
-  { name: 'Julio', start: '2026-06-27', end: '2026-07-27' },
-  { name: 'Agosto', start: '2026-07-28', end: '2026-08-26' },
-  { name: 'Septiembre', start: '2026-08-27', end: '2026-09-28' },
-  { name: 'Octubre', start: '2026-09-29', end: '2026-10-28' },
-  { name: 'Noviembre', start: '2026-10-29', end: '2026-11-27' },
-  { name: 'Diciembre', start: '2026-11-28', end: '2026-12-28' }
+  { name: 'Enero',      start: '2026-12-29', end: '2027-01-27' },
+  { name: 'Febrero',    start: '2027-01-28', end: '2027-02-24' },
+  { name: 'Marzo',      start: '2027-02-25', end: '2027-03-29' },
+  { name: 'Abril',      start: '2027-03-30', end: '2027-04-28' },
+  { name: 'Mayo',       start: '2027-04-29', end: '2027-05-28' },
+  { name: 'Junio',      start: '2027-05-29', end: '2027-06-28' },
+  { name: 'Julio',      start: '2027-06-29', end: '2027-07-27' },
+  { name: 'Agosto',     start: '2027-07-28', end: '2027-08-26' },
+  { name: 'Septiembre', start: '2027-08-27', end: '2027-09-24' },
+  { name: 'Octubre',    start: '2027-09-25', end: '2027-10-26' },
+  { name: 'Noviembre',  start: '2027-10-27', end: '2027-11-25' },
+  { name: 'Diciembre',  start: '2027-11-26', end: '2027-12-28' }
 ];
 
 const MES_NOMBRES=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
@@ -11276,8 +11277,8 @@ function getPeriodIndexForDate(date) {
       return i;
     }
   }
-  if (date.getFullYear() < 2026) return 0;
-  return 11;
+  if (iso < PERIODS[0].start) return 0;
+  return PERIODS.length - 1;
 }
 
 function getPeriodElapsedDays(periodIndex, now) {
@@ -11345,13 +11346,13 @@ function proximoFestivo(){
     .map(f=>({n:f.n, date:isoToDate(f.iso)}))
     .filter(f=>f.date>=t)
     .sort((a,b)=>a.date-b.date);
-  if(!futuros.length) return 'Sin mas festivos en 2026';
+  if(!futuros.length) return 'Sin mas festivos en ' + CAL_YEAR;
   const f=futuros[0];
   return f.date.toLocaleDateString('es-ES',{day:'2-digit',month:'long'})+' · '+f.n;
 }
 
 function renderCalendar(){
-  const year=2026;
+  const year = CAL_YEAR;
   document.getElementById('cal-month-title').textContent=MES_NOMBRES[calMonth]+' '+year;
   document.getElementById('cal-prev').disabled = calMonth===0;
   document.getElementById('cal-next').disabled = calMonth===11;
