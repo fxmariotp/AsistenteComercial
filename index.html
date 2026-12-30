@@ -12143,6 +12143,15 @@ function normalizeRankingRow(row, index) {
   return item;
 }
 
+function compareRankingRows(a, b) {
+  const ptsA = parseFloat(String(a && a[1] !== undefined ? a[1] : 0).replace(',', '.')) || 0;
+  const ptsB = parseFloat(String(b && b[1] !== undefined ? b[1] : 0).replace(',', '.')) || 0;
+  if (Math.abs(ptsB - ptsA) > 1e-9) return ptsB - ptsA;
+  const pendA = parseFloat(String(a && a[3] !== undefined ? a[3] : 0).replace(',', '.')) || 0;
+  const pendB = parseFloat(String(b && b[3] !== undefined ? b[3] : 0).replace(',', '.')) || 0;
+  return pendB - pendA;
+}
+
 function getCachedRankingData() {
   try {
     const raw = localStorage.getItem('renosur_ranking_raw_cache');
@@ -12348,8 +12357,8 @@ function renderNativeRanking(data) {
     return;
   }
   
-  // Sort data descending by points
-  const sorted = [...data].sort((a, b) => (parseFloat(b[1]) || 0) - (parseFloat(a[1]) || 0));
+  // Sort data descending by points, breaking ties by pendientes descending
+  const sorted = [...data].sort(compareRankingRows);
   
   // Update overall monthly stats (always based on the full raw data)
   const totalHeadcount = rawRankingData.length;
@@ -12618,7 +12627,7 @@ function stopTvRotation() {
 
 function rotateTvRanking() {
   if (!rawRankingData || rawRankingData.length === 0) return;
-  const sorted = [...rawRankingData].sort((a, b) => (parseFloat(b[1]) || 0) - (parseFloat(a[1]) || 0));
+  const sorted = [...rawRankingData].sort(compareRankingRows);
   rankingTvIndex += TV_PAGE_SIZE;
   if (rankingTvIndex >= sorted.length) {
     rankingTvIndex = 0;
@@ -12633,7 +12642,7 @@ function renderTvRankingPage() {
     table.innerHTML = `<tr><td colspan="3" style="text-align:center; padding: 40px; color: var(--t3);">Cargando datos del ranking...</td></tr>`;
     return;
   }
-  const sorted = [...rawRankingData].sort((a, b) => (parseFloat(b[1]) || 0) - (parseFloat(a[1]) || 0));
+  const sorted = [...rawRankingData].sort(compareRankingRows);
   let html = '';
   for (let i = 0; i < TV_PAGE_SIZE; i++) {
     const realIndex = rankingTvIndex + i;
@@ -12683,8 +12692,8 @@ async function copyShiftReport() {
     return;
   }
   
-  // Ordenar comerciales por puntos descendentemente
-  const sorted = [...rawRankingData].sort((a, b) => (parseFloat(b[1]) || 0) - (parseFloat(a[1]) || 0));
+  // Ordenar comerciales por puntos descendentemente (desempate por pendientes desc)
+  const sorted = [...rawRankingData].sort(compareRankingRows);
   
   // Filtrar gerencia y cuentas del sistema
   const filtered = sorted.filter(row => {
@@ -20214,7 +20223,7 @@ function getAgentRankingInfo() {
   if (!currentAgentName || !rawRankingData || rawRankingData.length === 0) {
     return null;
   }
-  const sorted = [...rawRankingData].sort((a, b) => (parseFloat(b[1]) || 0) - (parseFloat(a[1]) || 0));
+  const sorted = [...rawRankingData].sort(compareRankingRows);
   const agentNameUpper = currentAgentName.toUpperCase().trim();
   const idx = sorted.findIndex(row => row[0].toUpperCase().trim() === agentNameUpper);
   if (idx !== -1) {
