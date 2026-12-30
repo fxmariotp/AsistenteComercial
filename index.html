@@ -7551,11 +7551,11 @@ html[data-theme="dark"] .topbar {
     <div class="panel" id="panel-scripts">
       <div id="scripts-iberdrola-paused-banner" style="display:none;margin-bottom:14px;"></div>
       <div class="cia-tabs" style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 20px; align-items: center;">
-        <button class="ctab active" id="ctab-iberdrola" onclick="switchCia('iberdrola')" style="display:inline-flex;align-items:center;gap:6px;height:44px;padding:4px 16px;border:1.5px solid #008B3C;background:rgba(0, 139, 60, 0.08);color:#008B3C;border-radius:10px;cursor:pointer;">
-          <img loading="lazy" decoding="async" src="img-companias/iberdrola.png" onerror="handleLogoError(this, 'iberdrola')" alt="Iberdrola" style="height:28px;max-width:110px;object-fit:contain;display:block;">
+        <button class="ctab active" id="ctab-naturgy" onclick="switchCia('naturgy')" style="display:inline-flex;align-items:center;gap:6px;height:44px;padding:4px 16px;border:1.5px solid #E85D3A;background:rgba(232, 93, 58, 0.08);color:#E85D3A;border-radius:10px;cursor:pointer;">
+          <img loading="lazy" decoding="async" src="img-companias/naturgy.png" onerror="handleLogoError(this, 'naturgy')" alt="Naturgy" style="height:28px;max-width:110px;object-fit:contain;display:block;">
         </button>
-        <button class="ctab" id="ctab-iberdrola-cif" onclick="switchCia('iberdrola-cif')" style="display:inline-flex;align-items:center;gap:6px;height:44px;padding:4px 16px;border:1.5px solid transparent;background:transparent;color:var(--t2);border-radius:10px;cursor:pointer;">
-          <img loading="lazy" decoding="async" src="img-companias/iberdrola.png" onerror="handleLogoError(this, 'iberdrola')" alt="Iberdrola" style="height:28px;max-width:110px;object-fit:contain;display:block;">
+        <button class="ctab" id="ctab-naturgy-cif" onclick="switchCia('naturgy-cif')" style="display:inline-flex;align-items:center;gap:6px;height:44px;padding:4px 16px;border:1.5px solid transparent;background:transparent;color:var(--t2);border-radius:10px;cursor:pointer;">
+          <img loading="lazy" decoding="async" src="img-companias/naturgy.png" onerror="handleLogoError(this, 'naturgy')" alt="Naturgy" style="height:28px;max-width:110px;object-fit:contain;display:block;">
           <span style="font-weight: 800; font-size: 13px; color: var(--text);">(CIF)</span>
         </button>
         <button class="ctab" id="ctab-repsol" onclick="switchCia('repsol')" style="display:inline-flex;align-items:center;gap:6px;height:44px;padding:4px 16px;border:1.5px solid transparent;background:transparent;color:var(--t2);border-radius:10px;cursor:pointer;">
@@ -7563,13 +7563,6 @@ html[data-theme="dark"] .topbar {
         </button>
         <button class="ctab" id="ctab-repsol-cif" onclick="switchCia('repsol-cif')" style="display:inline-flex;align-items:center;gap:6px;height:44px;padding:4px 16px;border:1.5px solid transparent;background:transparent;color:var(--t2);border-radius:10px;cursor:pointer;">
           <img loading="lazy" decoding="async" src="img-companias/repsol.svg" onerror="handleLogoError(this, 'repsol')" alt="Repsol" style="height:28px;max-width:110px;object-fit:contain;display:block;">
-          <span style="font-weight: 800; font-size: 13px; color: var(--text);">(CIF)</span>
-        </button>
-        <button class="ctab" id="ctab-naturgy" onclick="switchCia('naturgy')" style="display:inline-flex;align-items:center;gap:6px;height:44px;padding:4px 16px;border:1.5px solid transparent;background:transparent;color:var(--t2);border-radius:10px;cursor:pointer;">
-          <img loading="lazy" decoding="async" src="img-companias/naturgy.png" onerror="handleLogoError(this, 'naturgy')" alt="Naturgy" style="height:28px;max-width:110px;object-fit:contain;display:block;">
-        </button>
-        <button class="ctab" id="ctab-naturgy-cif" onclick="switchCia('naturgy-cif')" style="display:inline-flex;align-items:center;gap:6px;height:44px;padding:4px 16px;border:1.5px solid transparent;background:transparent;color:var(--t2);border-radius:10px;cursor:pointer;">
-          <img loading="lazy" decoding="async" src="img-companias/naturgy.png" onerror="handleLogoError(this, 'naturgy')" alt="Naturgy" style="height:28px;max-width:110px;object-fit:contain;display:block;">
           <span style="font-weight: 800; font-size: 13px; color: var(--text);">(CIF)</span>
         </button>
         <button class="ctab" id="ctab-endesa" onclick="switchCia('endesa')" style="display:inline-flex;align-items:center;gap:6px;height:44px;padding:4px 16px;border:1.5px solid transparent;background:transparent;color:var(--t2);border-radius:10px;cursor:pointer;">
@@ -7582,10 +7575,17 @@ html[data-theme="dark"] .topbar {
           <img loading="lazy" decoding="async" src="img-companias/gana.png" onerror="handleLogoError(this, 'gana')" alt="Gana Energia CIF" style="height:28px;max-width:110px;object-fit:contain;display:block;">
           <span style="font-weight: 800; font-size: 13px; color: var(--text);">(CIF)</span>
         </button>
+        <button class="ctab" id="ctab-iberdrola" onclick="switchCia('iberdrola')" style="display:inline-flex;align-items:center;gap:6px;height:44px;padding:4px 16px;border:1.5px solid transparent;background:transparent;color:var(--t2);border-radius:10px;cursor:pointer;">
+          <img loading="lazy" decoding="async" src="img-companias/iberdrola.png" onerror="handleLogoError(this, 'iberdrola')" alt="Iberdrola" style="height:28px;max-width:110px;object-fit:contain;display:block;">
+        </button>
+        <button class="ctab" id="ctab-iberdrola-cif" onclick="switchCia('iberdrola-cif')" style="display:inline-flex;align-items:center;gap:6px;height:44px;padding:4px 16px;border:1.5px solid transparent;background:transparent;color:var(--t2);border-radius:10px;cursor:pointer;">
+          <img loading="lazy" decoding="async" src="img-companias/iberdrola.png" onerror="handleLogoError(this, 'iberdrola')" alt="Iberdrola" style="height:28px;max-width:110px;object-fit:contain;display:block;">
+          <span style="font-weight: 800; font-size: 13px; color: var(--text);">(CIF)</span>
+        </button>
       </div>
 
       <!-- IBERDROLA -->
-      <div class="sv active" id="sv-iberdrola">
+      <div class="sv" id="sv-iberdrola">
         <div class="script-big-card">
           <div class="script-section">
             <div class="script-sec-title"><span style="background:#008B3C"></span>Apertura</div>
@@ -7652,7 +7652,7 @@ html[data-theme="dark"] .topbar {
       </div>
 
       <!-- NATURGY -->
-      <div class="sv" id="sv-naturgy">
+      <div class="sv active" id="sv-naturgy">
         <div class="script-big-card">
 
           <!-- Aviso Requisito Obligatorio Consentimiento Previo (Vigente desde 19/10/2026) -->
@@ -9833,26 +9833,26 @@ html[data-theme="dark"] .topbar {
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
           Todas las Compañías
         </button>
-        <button type="button" class="promo-filter-btn" id="btn-promo-filter-ib" onclick="switchPromoCategory('iberdrola', this)">
-          <span style="width:10px;height:10px;border-radius:50%;background:#008B3C;display:inline-block;flex-shrink:0;"></span>
-          1. Iberdrola (Supermercados)
-        </button>
         <button type="button" class="promo-filter-btn" id="btn-promo-filter-nat" onclick="switchPromoCategory('naturgy', this)">
           <span style="width:10px;height:10px;border-radius:50%;background:#00a3e0;display:inline-block;flex-shrink:0;"></span>
-          2. Naturgy (Moeve gow)
+          1. Naturgy (Moeve gow)
         </button>
         <button type="button" class="promo-filter-btn" id="btn-promo-filter-rep" onclick="switchPromoCategory('repsol', this)">
           <span style="width:10px;height:10px;border-radius:50%;background:#FF5000;display:inline-block;flex-shrink:0;"></span>
-          3. Repsol (Waylet)
+          2. Repsol (Waylet)
+        </button>
+        <button type="button" class="promo-filter-btn" id="btn-promo-filter-ib" onclick="switchPromoCategory('iberdrola', this)">
+          <span style="width:10px;height:10px;border-radius:50%;background:#008B3C;display:inline-block;flex-shrink:0;"></span>
+          3. Iberdrola (Supermercados)
         </button>
       </div>
 
-      <!-- ════════ 1. IBERDROLA: TARJETAS DE SUPERMERCADO ════════ -->
+      <!-- ════════ 3. IBERDROLA: TARJETAS DE SUPERMERCADO (OCULTA MIENTRAS ESTÁ PARALIZADA) ════════ -->
       <div id="promo-sec-supermercados" class="promo-company-section">
         <div class="promo-section-header">
           <div class="promo-section-title-wrap">
             <div class="promo-section-icon" style="background: rgba(0, 139, 60, 0.12); color: #008B3C; border: 1px solid rgba(0, 139, 60, 0.25);">
-              <span style="font-weight: 900; font-size: 15px;">1</span>
+              <span style="font-weight: 900; font-size: 15px;">3</span>
             </div>
             <div>
               <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
@@ -9898,12 +9898,12 @@ html[data-theme="dark"] .topbar {
       <!-- ════════ SECCIONES 2 Y 3: NATURGY & REPSOL ════════ -->
       <div id="promo-sec-companias">
 
-        <!-- ════════ 2. NATURGY: CARBURANTE MOEVE GOW ════════ -->
+        <!-- ════════ 1. NATURGY: CARBURANTE MOEVE GOW ════════ -->
         <div id="promo-sec-naturgy" class="promo-company-section">
           <div class="promo-section-header">
             <div class="promo-section-title-wrap">
               <div class="promo-section-icon" style="background: rgba(0, 163, 224, 0.12); color: #0284c7; border: 1px solid rgba(0, 163, 224, 0.25);">
-                <span style="font-weight: 900; font-size: 15px;">2</span>
+                <span style="font-weight: 900; font-size: 15px;">1</span>
               </div>
               <div>
                 <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
@@ -10067,7 +10067,7 @@ html[data-theme="dark"] .topbar {
           <div class="promo-section-header">
             <div class="promo-section-title-wrap">
               <div class="promo-section-icon" style="background: rgba(255, 80, 0, 0.12); color: #FF5000; border: 1px solid rgba(255, 80, 0, 0.25);">
-                <span style="font-weight: 900; font-size: 15px;">3</span>
+                <span style="font-weight: 900; font-size: 15px;">2</span>
               </div>
               <div>
                 <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
@@ -11033,7 +11033,7 @@ function syncScriptsIberdrolaPaused() {
   if (paused) {
     const activeSv = document.querySelector('#panel-scripts .sv.active');
     if (!activeSv || activeSv.id === 'sv-iberdrola' || activeSv.id === 'sv-iberdrola-cif') {
-      if (typeof switchCia === 'function') switchCia('repsol');
+      if (typeof switchCia === 'function') switchCia('naturgy');
     }
   }
 }
@@ -14156,7 +14156,7 @@ function showPanel(id, btn){
 
 function switchCia(id){
   if (isIberdrolaPaused() && (id === 'iberdrola' || id === 'iberdrola-cif')) {
-    id = 'repsol';
+    id = 'naturgy';
   }
   const colors={
     iberdrola:'#008B3C',
@@ -14353,7 +14353,7 @@ function renderCondiciones(force = false){
   if (tabLuzEl) tabLuzEl.style.display = activeTab === 'luz' ? 'block' : 'none';
   if (tabGasEl) tabGasEl.style.display = activeTab === 'gas' ? 'block' : 'none';
 
-  const cias=['iberdrola','repsol','naturgy','endesa','gana'];
+  const cias=['naturgy','repsol','endesa','gana','iberdrola'];
   const serviceFilesLuz = {
     'iberdrola': 'ServiciosCompanias/SERVICIOS MANTENIMIENTO IBERDROLA/PACK IBERDROLA HOGAR.pdf',
     'naturgy': 'ServiciosCompanias/SERVICIOS MANTENIMIENTO NATURGY/SERVIELECTRIC.pdf',
@@ -14906,7 +14906,7 @@ function openServiceDocumentModal(url, title) {
 }
 
 // ── PROCEDIMIENTOS DE CONTRATACIÓN ──
-let currentProcCia = 'iberdrola';
+let currentProcCia = 'naturgy';
 
 const PROCEDIMIENTOS = {
   iberdrola: {
@@ -15130,7 +15130,7 @@ const procColors = {
 };
 
 function setProcCia(ciaId) {
-  if (isIberdrolaPaused() && ciaId === 'iberdrola') ciaId = 'repsol';
+  if (isIberdrolaPaused() && ciaId === 'iberdrola') ciaId = 'naturgy';
   currentProcCia = ciaId;
   renderProcedimientos();
 }
@@ -15140,8 +15140,8 @@ function renderProcedimientos() {
   if (!container) return;
   
   const iberdrolaPaused = isIberdrolaPaused();
-  if (iberdrolaPaused && currentProcCia === 'iberdrola') currentProcCia = 'repsol';
-  const cias = ['iberdrola', 'repsol', 'naturgy', 'endesa', 'gana'].filter(c => !(c === 'iberdrola' && iberdrolaPaused));
+  if (iberdrolaPaused && currentProcCia === 'iberdrola') currentProcCia = 'naturgy';
+  const cias = ['naturgy', 'repsol', 'endesa', 'gana', 'iberdrola'].filter(c => !(c === 'iberdrola' && iberdrolaPaused));
   const procData = PROCEDIMIENTOS[currentProcCia];
   
   let html = `
