@@ -17,6 +17,7 @@
 <script src="config.js"></script>
 <script src="js/tramos-alert.js" defer></script>
 <script src="js/retrocomision.js" defer></script>
+<script src="js/vacaciones_excel_2027.js" defer></script>
 <script>
   (function() {
     try {
@@ -1596,6 +1597,18 @@ hr {
   background: #f5f3ff;
   color: #6d28d9;
   border-color: #ddd6fe;
+}
+
+.cal-day.cal-vacaciones {
+  background: #dbeafe;
+  color: #1d4ed8;
+  border-color: #60a5fa;
+}
+
+.cal-day.cal-vac-pendiente {
+  background: #eff6ff;
+  color: #2563eb;
+  border: 1.5px dashed #60a5fa;
 }
 
 .cal-day.cal-today {
@@ -6377,6 +6390,24 @@ html[data-theme="dark"] .cal-day.cal-cierre {
   border-color: rgba(167, 139, 250, 0.42) !important;
   color: #c4b5fd !important;
 }
+html[data-theme="dark"] .cal-day.cal-vacaciones {
+  background: rgba(56, 189, 248, 0.22) !important;
+  border-color: rgba(56, 189, 248, 0.52) !important;
+  color: #bae6fd !important;
+}
+html[data-theme="dark"] .cal-day.cal-vac-pendiente {
+  background: rgba(56, 189, 248, 0.10) !important;
+  border: 1.5px dashed rgba(96, 165, 250, 0.55) !important;
+  color: #93c5fd !important;
+}
+html[data-theme="dark"] .cal-badge-vac {
+  background: rgba(56, 189, 248, 0.24) !important;
+  color: #e0f2fe !important;
+}
+html[data-theme="dark"] .cal-badge-vac-pend {
+  background: rgba(56, 189, 248, 0.16) !important;
+  color: #bae6fd !important;
+}
 html[data-theme="dark"] .cal-day.cal-outside {
   background: transparent !important;
   color: var(--t3) !important;
@@ -8354,9 +8385,11 @@ html[data-theme="dark"] .topbar {
         <div class="legend-item"><div class="legend-dot" style="background:#fef08a;border:1px solid #eab308"></div>Comienzo de mes</div>
         <div class="legend-item"><div class="legend-dot" style="background:#7c3aed"></div>Cierre de mes</div>
         <div class="legend-item"><div class="legend-dot" style="background:#fca5a5"></div>Fin de semana</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#3b82f6"></div>Vacaciones</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#eff6ff;border:1.5px dashed #3b82f6"></div>Vac. pendiente</div>
         <div class="legend-item"><div class="legend-dot" style="background:#f0fdf4;border:1px solid #bbf7d0"></div>Laborable</div>
         <div class="legend-item"><div class="legend-dot" style="background:#1d4ed8"></div>Hoy</div>
-        <span style="margin-left:auto; font-size:11.5px; font-weight:700; color:#b45309; background:#fef3c7; border:1px solid rgba(245,158,11,0.35); padding:3px 10px; border-radius:999px;">Calendario provisional 2027</span>
+        <span style="margin-left:auto; font-size:11.5px; font-weight:700; color:#b45309; background:#fef3c7; border:1px solid rgba(245,158,11,0.35); padding:3px 10px; border-radius:999px;">Calendario provisional 2027 · Vacaciones según Excel RRHH</span>
       </div>
 
       <div class="cal-counters">
@@ -8370,6 +8403,7 @@ html[data-theme="dark"] .topbar {
           <div class="progress-track"><div class="progress-fill" id="cal-mes-bar" style="background:var(--green2);width:0%"></div></div>
           <div class="counter-extra" id="cal-mes-cierre" style="margin-top:14px"></div>
           <div class="counter-extra" id="cal-prox-festivo" style="margin-top:6px"></div>
+          <div class="counter-extra" id="cal-mes-vac-excel" style="margin-top:6px;display:none;"></div>
         </div>
         <div class="counter-card">
           <div class="counter-title">Año 2027 (provisional)</div>
@@ -8379,13 +8413,15 @@ html[data-theme="dark"] .topbar {
             <div class="counter-stat"><div class="counter-stat-val" id="cal-ano-rest" style="color:var(--blue)">—</div><div class="counter-stat-lbl">Restantes</div></div>
           </div>
           <div class="progress-track"><div class="progress-fill" id="cal-ano-bar" style="background:var(--blue2);width:0%"></div></div>
+          <div class="counter-extra" id="cal-ano-vac-excel" style="margin-top:14px;display:none;"></div>
         </div>
       </div>
 
       <div class="cal-card">
-        <div class="cal-header">
+        <div class="cal-header" style="flex-wrap:wrap;gap:10px;">
           <div class="cal-month-title" id="cal-month-title">Enero 2027</div>
-          <div class="cal-nav">
+          <div class="cal-nav" style="flex-wrap:wrap;">
+            <select id="cal-gerente-agent-select" onchange="onCalGerenteAgentChange(this.value)" title="Consultar calendario de un agente (solo lectura desde Excel)" style="display:none;font-size:12.5px;font-weight:600;padding:6px 10px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--text);max-width:250px;"></select>
             <button class="cal-nav-btn" id="cal-prev" onclick="changeCalMonth(-1)" title="Mes anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg></button>
             <button class="btn" onclick="goToToday()" style="font-size:13px;padding:8px 14px">Hoy</button>
             <button class="cal-nav-btn" id="cal-next" onclick="changeCalMonth(1)" title="Mes siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
@@ -11360,7 +11396,94 @@ function isoToDate(iso){ const [y,m,d]=iso.split('-').map(Number); return new Da
 function calIsWeekend(date){ const w=date.getDay(); return w===0||w===6; }
 function calIsToday(date){ const t=new Date(); return date.getFullYear()===t.getFullYear() && date.getMonth()===t.getMonth() && date.getDate()===t.getDate(); }
 
-function getDayClass(date) {
+// ── VACACIONES 2027 (SOLO LECTURA DESDE EXCEL LOCAL Vacaciones/ONTIME - RRHH.xlsx) ──
+let calViewingAgentDni = null;
+
+function normCalAgentKey(str) {
+  return String(str || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().replace(/\s+/g, ' ').trim();
+}
+
+function getAgentExcelVacations(dni, name) {
+  const empty = { aceptadasSet: new Set(), pendientesSet: new Set(), tipoByDate: {}, registros: [], nombre: name || '' };
+  const store = window.VACACIONES_EXCEL_2027;
+  if (!store || !store.byDni) return empty;
+  const dniKey = String(dni || '').trim().toUpperCase();
+  let rec = dniKey ? store.byDni[dniKey] : null;
+  if (!rec && name && store.byName) {
+    const nk = normCalAgentKey(name);
+    const mappedDni = store.byName[nk];
+    if (mappedDni && store.byDni[mappedDni]) {
+      rec = store.byDni[mappedDni];
+    } else if (nk) {
+      const foundKey = Object.keys(store.byName).find(k => k.split(' ').length >= 2 && (nk.startsWith(k + ' ') || k.startsWith(nk + ' ')));
+      if (foundKey) rec = store.byDni[store.byName[foundKey]];
+    }
+  }
+  if (!rec) return empty;
+  const tipoByDate = {};
+  (rec.registros || []).forEach(reg => {
+    (reg.dias || []).forEach(iso => {
+      if (!tipoByDate[iso] || reg.estado === 'ACEPTADO') {
+        tipoByDate[iso] = `${reg.tipo} (${reg.estado})`;
+      }
+    });
+  });
+  return {
+    aceptadasSet: new Set(rec.aceptadas || []),
+    pendientesSet: new Set(rec.pendientes || []),
+    tipoByDate,
+    registros: rec.registros || [],
+    nombre: rec.nombre || name || ''
+  };
+}
+
+function getActiveCalendarAgent() {
+  const isGerente = typeof getAuthenticatedUserRole === 'function' && getAuthenticatedUserRole() === 'gerente';
+  if (isGerente && calViewingAgentDni && calViewingAgentDni !== '__SELF__') {
+    const store = window.VACACIONES_EXCEL_2027;
+    const rec = store && store.byDni ? store.byDni[calViewingAgentDni] : null;
+    const knownName = (typeof KNOWN_AGENT_NAMES !== 'undefined' && KNOWN_AGENT_NAMES[calViewingAgentDni]) || (rec && rec.nombre) || calViewingAgentDni;
+    return { dni: calViewingAgentDni, name: knownName };
+  }
+  return {
+    dni: typeof currentAgentDni !== 'undefined' ? currentAgentDni : null,
+    name: typeof currentAgentName !== 'undefined' ? currentAgentName : ''
+  };
+}
+
+function syncCalGerenteAgentSelect() {
+  const sel = document.getElementById('cal-gerente-agent-select');
+  if (!sel) return;
+  const isGerente = typeof getAuthenticatedUserRole === 'function' && getAuthenticatedUserRole() === 'gerente';
+  if (!isGerente) {
+    sel.style.display = 'none';
+    calViewingAgentDni = null;
+    return;
+  }
+  const store = window.VACACIONES_EXCEL_2027;
+  const byDni = (store && store.byDni) ? store.byDni : {};
+  const currentVal = calViewingAgentDni || '__SELF__';
+  const ownLabel = `Mi calendario (${typeof currentAgentName !== 'undefined' && currentAgentName ? formatName(currentAgentName) : 'Gerente'})`;
+  let opts = `<option value="__SELF__">${ownLabel}</option>`;
+  Object.keys(byDni).forEach(dni => {
+    const rec = byDni[dni];
+    if (typeof currentAgentDni !== 'undefined' && dni === String(currentAgentDni || '').toUpperCase()) return;
+    const nAcc = (rec.aceptadas || []).length;
+    const nPend = (rec.pendientes || []).length;
+    const badge = nPend > 0 ? `${nAcc}d + ${nPend} pend.` : `${nAcc}d`;
+    opts += `<option value="${dni}">${formatName(rec.nombre)} (${badge})</option>`;
+  });
+  sel.innerHTML = opts;
+  sel.value = currentVal;
+  sel.style.display = 'inline-block';
+}
+
+function onCalGerenteAgentChange(val) {
+  calViewingAgentDni = (val && val !== '__SELF__') ? val : null;
+  renderCalendar();
+}
+
+function getDayClass(date, vacInfo) {
   const iso = toIso(date);
   let classes = ['cal-day'];
   
@@ -11368,6 +11491,10 @@ function getDayClass(date) {
     classes.push('cal-festivo');
   } else if (calIsWeekend(date)) {
     classes.push('cal-weekend');
+  } else if (vacInfo && vacInfo.aceptadasSet && vacInfo.aceptadasSet.has(iso)) {
+    classes.push('cal-vacaciones');
+  } else if (vacInfo && vacInfo.pendientesSet && vacInfo.pendientesSet.has(iso)) {
+    classes.push('cal-vac-pendiente');
   } else {
     classes.push('cal-labor');
   }
@@ -11382,10 +11509,15 @@ function getDayClass(date) {
   return classes.join(' ');
 }
 
-// Festivos/VOB25 y fines de semana no cuentan como laborables; comienzo/cierre de mes si.
-function calIsLabor(date){ const iso=toIso(date); return !FESTIVOS.includes(iso) && !VOB25.includes(iso) && !calIsWeekend(date); }
+// Festivos/VOB25, fines de semana y vacaciones aceptadas del agente no cuentan como laborables; comienzo/cierre si.
+function calIsLabor(date, vacSet){
+  const iso=toIso(date);
+  if (FESTIVOS.includes(iso) || VOB25.includes(iso) || calIsWeekend(date)) return false;
+  if (vacSet && vacSet.has(iso)) return false;
+  return true;
+}
 
-// Initialize LABORABLES dynamically
+// Initialize LABORABLES dynamically (calendario general de empresa)
 const LABORABLES = PERIODS.map(p => {
   const start = isoToDate(p.start);
   const end = isoToDate(p.end);
@@ -11400,6 +11532,32 @@ const LABORABLES = PERIODS.map(p => {
 
 const YEAR_LABOR_TOTAL = LABORABLES.reduce((a, b) => a + b, 0);
 
+function getPeriodTotalDaysForAgent(periodIndex, vacSet) {
+  if (!vacSet || vacSet.size === 0) return LABORABLES[periodIndex] || 0;
+  const period = PERIODS[periodIndex];
+  if (!period) return 0;
+  const start = isoToDate(period.start);
+  const end = isoToDate(period.end);
+  let count = 0;
+  let iter = new Date(start);
+  while (iter <= end) {
+    if (calIsLabor(iter, vacSet)) count++;
+    iter.setDate(iter.getDate() + 1);
+  }
+  return count;
+}
+
+function countVacDaysInPeriod(periodIndex, dateSet) {
+  if (!dateSet || dateSet.size === 0) return 0;
+  const period = PERIODS[periodIndex];
+  if (!period) return 0;
+  let count = 0;
+  dateSet.forEach(iso => {
+    if (iso >= period.start && iso <= period.end) count++;
+  });
+  return count;
+}
+
 function getPeriodIndexForDate(date) {
   const iso = toIso(date);
   for (let i = 0; i < PERIODS.length; i++) {
@@ -11411,7 +11569,7 @@ function getPeriodIndexForDate(date) {
   return PERIODS.length - 1;
 }
 
-function getPeriodElapsedDays(periodIndex, now) {
+function getPeriodElapsedDays(periodIndex, now, vacSet) {
   const period = PERIODS[periodIndex];
   const start = isoToDate(period.start);
   const end = isoToDate(period.end);
@@ -11423,18 +11581,18 @@ function getPeriodElapsedDays(periodIndex, now) {
   current.setHours(0,0,0,0);
   
   if (current < start) return 0;
-  if (current > end) return LABORABLES[periodIndex];
+  if (current > end) return getPeriodTotalDaysForAgent(periodIndex, vacSet);
   
   let count = 0;
   let iter = new Date(start);
   while (iter < current) {
-    if (calIsLabor(iter)) count++;
+    if (calIsLabor(iter, vacSet)) count++;
     iter.setDate(iter.getDate() + 1);
   }
   return count;
 }
 
-function getPeriodRemainingDays(periodIndex, now) {
+function getPeriodRemainingDays(periodIndex, now, vacSet) {
   const period = PERIODS[periodIndex];
   if (!period) return 0;
   const start = isoToDate(period.start);
@@ -11451,7 +11609,7 @@ function getPeriodRemainingDays(periodIndex, now) {
   let iter = current < start ? new Date(start) : new Date(current);
   let count = 0;
   while (iter <= end) {
-    if (calIsLabor(iter)) {
+    if (calIsLabor(iter, vacSet)) {
       count++;
     }
     iter.setDate(iter.getDate() + 1);
@@ -11483,6 +11641,10 @@ function proximoFestivo(){
 
 function renderCalendar(){
   const year = CAL_YEAR;
+  syncCalGerenteAgentSelect();
+  const activeAgent = getActiveCalendarAgent();
+  const vacInfo = getAgentExcelVacations(activeAgent.dni, activeAgent.name);
+
   document.getElementById('cal-month-title').textContent=MES_NOMBRES[calMonth]+' '+year;
   document.getElementById('cal-prev').disabled = calMonth===0;
   document.getElementById('cal-next').disabled = calMonth===11;
@@ -11514,14 +11676,25 @@ function renderCalendar(){
     const iso=toIso(date);
     const dayNum=date.getDate();
 
-    const cls = getDayClass(date);
+    const cls = getDayClass(date, vacInfo);
+    const isVacAceptada = !FESTIVOS.includes(iso) && !VOB25.includes(iso) && !calIsWeekend(date) && vacInfo.aceptadasSet.has(iso);
+    const isVacPendiente = !FESTIVOS.includes(iso) && !VOB25.includes(iso) && !calIsWeekend(date) && vacInfo.pendientesSet.has(iso);
 
     let label = '';
     let extraHtml = '';
+    let extraClass = '';
 
     if (FESTIVOS.includes(iso) || VOB25.includes(iso)) {
       label = 'Festivo';
       extraHtml = 'FESTIVO';
+    } else if (isVacAceptada) {
+      label = vacInfo.tipoByDate[iso] || 'Vacaciones (ACEPTADO)';
+      extraHtml = 'VACACIONES';
+      extraClass = 'cal-badge-vac';
+    } else if (isVacPendiente) {
+      label = vacInfo.tipoByDate[iso] || 'Vacaciones (PENDIENTE)';
+      extraHtml = 'VAC. PEND.';
+      extraClass = 'cal-badge-vac-pend';
     } else if (COMIENZOS.includes(iso)) {
       label = 'Comienzo de mes';
       extraHtml = 'INICIO';
@@ -11545,6 +11718,12 @@ function renderCalendar(){
       if (extraHtml === 'FESTIVO') {
         badgeBg = 'rgba(224, 128, 52, 0.15)';
         badgeColor = '#ea580c';
+      } else if (extraHtml === 'VACACIONES') {
+        badgeBg = 'rgba(37, 99, 235, 0.14)';
+        badgeColor = '#1d4ed8';
+      } else if (extraHtml === 'VAC. PEND.') {
+        badgeBg = 'rgba(59, 130, 246, 0.12)';
+        badgeColor = '#2563eb';
       } else if (extraHtml === 'INICIO') {
         badgeBg = 'rgba(234, 179, 8, 0.15)';
         badgeColor = '#a16207';
@@ -11552,7 +11731,7 @@ function renderCalendar(){
         badgeBg = 'rgba(124, 58, 237, 0.15)';
         badgeColor = '#6d28d9';
       }
-      cellContent += `<span style="font-size: 8.5px; font-weight: 800; letter-spacing: 0.2px; margin-top: auto; align-self: flex-start; color: ${badgeColor}; background: ${badgeBg}; padding: 2px 4px; border-radius: 4px; text-transform: uppercase;">${extraHtml}</span>`;
+      cellContent += `<span class="${extraClass}" style="font-size: 8.5px; font-weight: 800; letter-spacing: 0.2px; margin-top: auto; align-self: flex-start; color: ${badgeColor}; background: ${badgeBg}; padding: 2px 4px; border-radius: 4px; text-transform: uppercase;">${extraHtml}</span>`;
     }
 
     html+=`<div class="${cls}" title="${label}">${cellContent}</div>`;
@@ -11569,14 +11748,18 @@ function renderCalendar(){
 
   document.getElementById('cal-grid').innerHTML=html;
 
-  renderCalCounters(year);
+  renderCalCounters(year, vacInfo);
 }
 
-function renderCalCounters(year){
+function renderCalCounters(year, vacInfoArg){
   const now=new Date();
-  const monthTotal=LABORABLES[calMonth];
-  const monthElapsed=getPeriodElapsedDays(calMonth, now);
-  const monthRemaining=getPeriodRemainingDays(calMonth, now);
+  const activeAgent = getActiveCalendarAgent();
+  const vacInfo = vacInfoArg || getAgentExcelVacations(activeAgent.dni, activeAgent.name);
+  const vacSet = vacInfo.aceptadasSet;
+
+  const monthTotal=getPeriodTotalDaysForAgent(calMonth, vacSet);
+  const monthElapsed=getPeriodElapsedDays(calMonth, now, vacSet);
+  const monthRemaining=getPeriodRemainingDays(calMonth, now, vacSet);
 
   document.getElementById('cal-mes-total').textContent=monthTotal;
   document.getElementById('cal-mes-transc').textContent=monthElapsed;
@@ -11591,18 +11774,51 @@ function renderCalCounters(year){
   document.getElementById('cal-mes-cierre').textContent=`Cierre de mes: ${cierreDiaSemana} ${cierreDiaNum} de ${cierreMesNom}`;
   document.getElementById('cal-prox-festivo').textContent='Proximo festivo: '+proximoFestivo();
 
-  const yearTotal = YEAR_LABOR_TOTAL;
+  const mesVacAcc = countVacDaysInPeriod(calMonth, vacInfo.aceptadasSet);
+  const mesVacPend = countVacDaysInPeriod(calMonth, vacInfo.pendientesSet);
+  const mesVacEl = document.getElementById('cal-mes-vac-excel');
+  if (mesVacEl) {
+    if (mesVacAcc > 0 || mesVacPend > 0) {
+      const parts = [];
+      if (mesVacAcc > 0) parts.push(`${mesVacAcc} ${mesVacAcc === 1 ? 'día aprobado' : 'días aprobados'}`);
+      if (mesVacPend > 0) parts.push(`${mesVacPend} ${mesVacPend === 1 ? 'día pendiente' : 'días pendientes'}`);
+      mesVacEl.innerHTML = `<strong style="color:var(--blue);">Vacaciones este mes (Excel):</strong> ${parts.join(' · ')}`;
+      mesVacEl.style.display = 'block';
+    } else {
+      mesVacEl.style.display = 'none';
+      mesVacEl.textContent = '';
+    }
+  }
+
+  let yearTotal = 0;
   let yearElapsed = 0;
   let yearRemaining = 0;
   for (let m = 0; m < 12; m++) {
-    yearElapsed += getPeriodElapsedDays(m, now);
-    yearRemaining += getPeriodRemainingDays(m, now);
+    yearTotal += getPeriodTotalDaysForAgent(m, vacSet);
+    yearElapsed += getPeriodElapsedDays(m, now, vacSet);
+    yearRemaining += getPeriodRemainingDays(m, now, vacSet);
   }
 
   document.getElementById('cal-ano-total').textContent=yearTotal;
   document.getElementById('cal-ano-transc').textContent=yearElapsed;
   document.getElementById('cal-ano-rest').textContent=yearRemaining;
   document.getElementById('cal-ano-bar').style.width=(yearTotal?yearElapsed/yearTotal*100:0)+'%';
+
+  const anoVacAcc = vacInfo.aceptadasSet.size;
+  const anoVacPend = vacInfo.pendientesSet.size;
+  const anoVacEl = document.getElementById('cal-ano-vac-excel');
+  if (anoVacEl) {
+    if (anoVacAcc > 0 || anoVacPend > 0) {
+      const parts = [];
+      if (anoVacAcc > 0) parts.push(`${anoVacAcc} ${anoVacAcc === 1 ? 'día aprobado' : 'días aprobados'}`);
+      if (anoVacPend > 0) parts.push(`${anoVacPend} ${anoVacPend === 1 ? 'día pendiente' : 'días pendientes'}`);
+      anoVacEl.innerHTML = `<strong style="color:var(--blue);">Vacaciones 2027 (Excel):</strong> ${parts.join(' · ')}`;
+      anoVacEl.style.display = 'block';
+    } else {
+      anoVacEl.style.display = 'none';
+      anoVacEl.textContent = '';
+    }
+  }
 }
 
 // ── PROMOCIONES DYNAMIC LOGIC ──
@@ -12501,10 +12717,11 @@ function renderNativeRanking(data) {
   const successCount = rawRankingData.filter(r => (parseFloat(r[1]) || 0) >= (parseFloat(r[2]) || 0)).length;
   const successRate = totalHeadcount > 0 ? Math.round((successCount / totalHeadcount) * 100) : 0;
   
-  // Calculate remaining labor days in current month
+  // Calculate remaining labor days in current month (descontando vacaciones aceptadas del agente conectado)
   const now = new Date();
   const currentMonthIndex = getPeriodIndexForDate(now);
-  const diasRestantes = currentMonthIndex !== -1 ? getPeriodRemainingDays(currentMonthIndex, now) : 0;
+  const myVacInfo = typeof getAgentExcelVacations === 'function' ? getAgentExcelVacations(currentAgentDni, currentAgentName) : null;
+  const diasRestantes = currentMonthIndex !== -1 ? getPeriodRemainingDays(currentMonthIndex, now, myVacInfo ? myVacInfo.aceptadasSet : null) : 0;
   
   const elTotal = document.getElementById('stat-total-headcount');
   const elRate = document.getElementById('stat-success-rate');
@@ -18866,9 +19083,11 @@ function updateDashboardLaborablesWidget() {
   const currentPeriodIdx = getPeriodIndexForDate(now);
   if (currentPeriodIdx === -1) return;
   
-  const monthTotal = LABORABLES[currentPeriodIdx];
-  const monthElapsed = getPeriodElapsedDays(currentPeriodIdx, now);
-  const monthRemaining = getPeriodRemainingDays(currentPeriodIdx, now);
+  const myVacInfo = typeof getAgentExcelVacations === 'function' ? getAgentExcelVacations(currentAgentDni, currentAgentName) : null;
+  const myVacSet = myVacInfo ? myVacInfo.aceptadasSet : null;
+  const monthTotal = getPeriodTotalDaysForAgent(currentPeriodIdx, myVacSet);
+  const monthElapsed = getPeriodElapsedDays(currentPeriodIdx, now, myVacSet);
+  const monthRemaining = getPeriodRemainingDays(currentPeriodIdx, now, myVacSet);
   
   const totalEl = document.getElementById('db-labor-total');
   const transcEl = document.getElementById('db-labor-transc');
