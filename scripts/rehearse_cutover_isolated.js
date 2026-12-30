@@ -79,7 +79,6 @@ const PRODUCTION_STAFF = [
   { dni: "77822813J", nombre: "MARIO TIBURCIO PORRAS", rol: "comercial" },
   { dni: "30369873Y", nombre: "MERCEDES TERRON DIEZ", rol: "comercial" },
   { dni: "53283415M", nombre: "MÓNICA CEJUDO HIDALGO", rol: "comercial" },
-  { dni: "77927459D", nombre: "COMERCIAL 77927459D", rol: "comercial" },
   { dni: "77860623B", nombre: "FRANCISCO MORENTE", rol: "gerente" },
   { dni: "MIGUELR", nombre: "MIGUEL RODRIGUEZ FLORES", rol: "gerente" },
   { dni: "MARIAC", nombre: "MARIA CABRERA", rol: "gerente" },
