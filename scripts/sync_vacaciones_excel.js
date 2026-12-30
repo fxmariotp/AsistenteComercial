@@ -4,8 +4,9 @@
  *
  * Reglas aplicadas:
  * - Columna C (USUARIO): solo agentes con usuario creado en el asistente (normalizando tildes y espacios).
- * - Columna F (FECHA INICIO): estrictamente entre 01/01/2027 y 31/12/2027.
- * - Columna G (FECHA FIN): expansión día a día excluyendo fines de semana y festivos 2027.
+ * - Columnas F y G (FECHA INICIO / FECHA FIN): se capturan todos los días de vacaciones desde el
+ *   29/12/2026 (inicio de Enero 2027) hasta el 31/12/2027, incluyendo tramos que empezaron antes
+ *   (p. ej. 24/12 o 28/12) y continúan a partir del 29/12/2026, excluyendo fines de semana y festivos.
  * - Columna H (TIPO): únicamente filas que contengan "vacación/vacaciones" o "compensación/compensaciones"
  *   (insensible a mayúsculas, tildes, singular y plural).
  * - Columna I (ESTADO): ACEPTADO -> vacaciones confirmadas; PENDIENTE -> pendientes (informativo);
@@ -21,7 +22,7 @@ const VAC_DIR = path.join(ROOT, 'Vacaciones');
 const INDEX_PATH = path.join(ROOT, 'index.html');
 const OUT_PATH = path.join(ROOT, 'js', 'vacaciones_excel_2027.js');
 
-const DATE_MIN = '2027-01-01';
+const DATE_MIN = '2026-12-29';
 const DATE_MAX = '2027-12-31';
 
 // ── Utilidades de normalización ──
@@ -212,8 +213,11 @@ function normalizeEstado(estadoRaw) {
 }
 
 function expandWorkingRange(startIso, endIso, festivos) {
-  const [sy, sm, sd] = startIso.split('-').map(Number);
-  const [ey, em, ed] = (endIso || startIso).split('-').map(Number);
+  const effectiveStart = startIso < DATE_MIN ? DATE_MIN : startIso;
+  const rawEnd = endIso || startIso;
+  const effectiveEnd = rawEnd > DATE_MAX ? DATE_MAX : rawEnd;
+  const [sy, sm, sd] = effectiveStart.split('-').map(Number);
+  const [ey, em, ed] = effectiveEnd.split('-').map(Number);
   const cur = new Date(Date.UTC(sy, sm - 1, sd));
   const end = new Date(Date.UTC(ey, em - 1, ed));
   if (end < cur) return [];
@@ -268,7 +272,8 @@ function main() {
     const estadoRaw = row.cells.I || '';
 
     const startIso = parseExcelDateToIso(inicioRaw);
-    if (!startIso || startIso < DATE_MIN || startIso > DATE_MAX) continue;
+    const endIso = parseExcelDateToIso(finRaw) || startIso;
+    if (!startIso || endIso < DATE_MIN || startIso > DATE_MAX) continue;
     stats.in2027Window++;
 
     if (!isAllowedTipo(tipo)) {
@@ -288,7 +293,6 @@ function main() {
       continue;
     }
 
-    const endIso = parseExcelDateToIso(finRaw) || startIso;
     const days = expandWorkingRange(startIso, endIso, festivos);
     if (!days.length) continue;
 
