@@ -5875,6 +5875,24 @@ html[data-theme="dark"] .repsol-quota-banner > div:last-child > div > div {
   background: rgba(15, 23, 42, 0.88) !important;
   border-color: rgba(251, 146, 60, 0.35) !important;
 }
+html[data-theme="dark"] .iberdrola-paused-banner {
+  background: linear-gradient(135deg, rgba(127, 29, 29, 0.34) 0%, rgba(153, 27, 27, 0.22) 100%) !important;
+  border-color: rgba(248, 113, 113, 0.42) !important;
+  border-left-color: #f87171 !important;
+  color: #fee2e2 !important;
+}
+html[data-theme="dark"] .iberdrola-paused-banner div,
+html[data-theme="dark"] .iberdrola-paused-banner span {
+  color: #fee2e2 !important;
+}
+html[data-theme="dark"] .iberdrola-paused-banner strong {
+  color: #fca5a5 !important;
+}
+html[data-theme="dark"] .iberdrola-paused-banner [data-ib-pause-pill] {
+  background: rgba(239, 68, 68, 0.22) !important;
+  border-color: rgba(248, 113, 113, 0.45) !important;
+  color: #fecaca !important;
+}
 
 /* ── GARANTÍA DE CONTRASTE WCAG EN TODOS LOS PANELES EN MODO OSCURO ── */
 html[data-theme="dark"] .db-tool-action {
@@ -7303,6 +7321,7 @@ html[data-theme="dark"] .topbar {
     
     <!-- â•â•â•â•â•â• SCRIPTS â•â•â•â•â•â• -->
     <div class="panel" id="panel-scripts">
+      <div id="scripts-iberdrola-paused-banner" style="display:none;margin-bottom:14px;"></div>
       <div class="cia-tabs" style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 20px; align-items: center;">
         <button class="ctab active" id="ctab-iberdrola" onclick="switchCia('iberdrola')" style="display:inline-flex;align-items:center;gap:6px;height:44px;padding:4px 16px;border:1.5px solid #008B3C;background:rgba(0, 139, 60, 0.08);color:#008B3C;border-radius:10px;cursor:pointer;">
           <img loading="lazy" decoding="async" src="img-companias/iberdrola.png" onerror="handleLogoError(this, 'iberdrola')" alt="Iberdrola" style="height:28px;max-width:110px;object-fit:contain;display:block;">
@@ -8301,6 +8320,7 @@ html[data-theme="dark"] .topbar {
 
           </div>
           <div>
+            <div id="comp-iberdrola-paused-banner" style="display:none;margin-bottom:14px;"></div>
             <div id="comp-repsol-quota-banner" style="display:none;margin-bottom:14px;"></div>
             <div id="comp-invalid-tariff-banner" style="display:none;background:linear-gradient(135deg,#fffbeb,#fef2f2);border:1.5px solid #f59e0b;border-left:5px solid #d97706;border-radius:10px;padding:12px 16px;margin-bottom:14px;color:#92400e;font-size:13px;line-height:1.45;"></div>
             <div id="comp-renov-overview" style="display:none;"></div>
@@ -9555,6 +9575,9 @@ html[data-theme="dark"] .topbar {
         }
       </style>
       
+      <!-- Aviso paralización temporal Iberdrola -->
+      <div id="promo-iberdrola-paused-banner" style="display:none;margin-bottom:14px;"></div>
+
       <!-- Filtro de Categorías de Promociones por Compañía -->
       <div class="promo-filter-nav">
         <button type="button" class="promo-filter-btn active" id="btn-promo-filter-all" onclick="switchPromoCategory('all', this)">
@@ -10274,7 +10297,7 @@ html[data-theme="dark"] .topbar {
           </a>
 
           <!-- Card: Consultar Facturas (Iberdrola) -->
-          <a href="https://www.iberdrola.es/gestiones/facturas/ver-y-pagar/consultar-y-pagar" target="_blank" class="enlace-card" style="--theme-color: #10b981; --theme-color-bg: rgba(16, 185, 129, 0.06); --theme-color-glow: rgba(16, 185, 129, 0.12); --theme-color-ring: rgba(16, 185, 129, 0.08);">
+          <a href="https://www.iberdrola.es/gestiones/facturas/ver-y-pagar/consultar-y-pagar" target="_blank" class="enlace-card" data-iberdrola-paused-hide="true" style="--theme-color: #10b981; --theme-color-bg: rgba(16, 185, 129, 0.06); --theme-color-glow: rgba(16, 185, 129, 0.12); --theme-color-ring: rgba(16, 185, 129, 0.08);">
             <div class="enlace-card-header">
               <div class="enlace-card-icon-box">
                 <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
@@ -10291,7 +10314,7 @@ html[data-theme="dark"] .topbar {
           </a>
 
           <!-- Card: Comunidades Solares (Iberdrola) -->
-          <a href="https://www.iberdrola.es/smart-solar/productos/comunidades-solares#header_titulo" target="_blank" class="enlace-card" style="--theme-color: #008B3C; --theme-color-bg: rgba(0, 139, 60, 0.06); --theme-color-glow: rgba(0, 139, 60, 0.12); --theme-color-ring: rgba(0, 139, 60, 0.08);">
+          <a href="https://www.iberdrola.es/smart-solar/productos/comunidades-solares#header_titulo" target="_blank" class="enlace-card" data-iberdrola-paused-hide="true" style="--theme-color: #008B3C; --theme-color-bg: rgba(0, 139, 60, 0.06); --theme-color-glow: rgba(0, 139, 60, 0.12); --theme-color-ring: rgba(0, 139, 60, 0.08);">
             <div class="enlace-card-header">
               <div class="enlace-card-icon-box">
                 <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
@@ -10687,6 +10710,113 @@ function syncCompRepsolQuotaBanner() {
     el.style.display = 'none';
     el.innerHTML = '';
   }
+}
+
+// ── PARALIZACIÓN TEMPORAL DE IBERDROLA (HASTA NUEVO AVISO) ──
+const IBERDROLA_PAUSED_CONFIG = Object.freeze({
+  enabled: true,
+  statusLabel: 'Hasta nuevo aviso'
+});
+
+function isIberdrolaPaused() {
+  return !!IBERDROLA_PAUSED_CONFIG.enabled;
+}
+
+function buildIberdrolaPausedBannerHtml(compact = false, scopeText = 'Condiciones, Comparativas, Textos Legales, Procedimientos y Promociones') {
+  return `<div class="iberdrola-paused-banner" data-iberdrola-paused-banner="true" style="background:linear-gradient(135deg,#fef2f2 0%,#fff1f2 60%,#fff7ed 100%);border:1.5px solid #fca5a5;border-left:5px solid #dc2626;border-radius:14px;padding:${compact ? '12px 15px' : '15px 18px'};margin-bottom:${compact ? '12px' : '18px'};display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;box-shadow:0 4px 14px rgba(220,38,38,0.08);">
+    <div style="display:flex;align-items:center;gap:12px;flex:1 1 260px;min-width:0;">
+      <div style="width:40px;height:40px;border-radius:11px;background:linear-gradient(135deg,#dc2626,#b91c1c);color:#ffffff;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;font-size:19px;box-shadow:0 4px 10px rgba(220,38,38,0.24);">⏸</div>
+      <div style="min-width:0;">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <strong style="font-size:${compact ? '13.5px' : '15px'};color:#991b1b;font-weight:900;">Iberdrola paralizada temporalmente</strong>
+          <span data-ib-pause-pill="true" style="font-size:10.5px;font-weight:800;color:#b91c1c;background:rgba(220,38,38,0.10);border:1px solid rgba(220,38,38,0.28);padding:2px 8px;border-radius:999px;">${IBERDROLA_PAUSED_CONFIG.statusLabel}</span>
+        </div>
+        <div style="font-size:${compact ? '12px' : '13px'};color:#7f1d1d;margin-top:3px;line-height:1.4;">
+          Toda la operativa comercial de <strong>Iberdrola</strong> permanece paralizada hasta nuevo aviso. Sus apartados en <strong>${scopeText}</strong> no se muestran temporalmente.
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function syncCompIberdrolaPausedBanner() {
+  const el = document.getElementById('comp-iberdrola-paused-banner');
+  if (!el) return;
+  if (isIberdrolaPaused()) {
+    if (!el.querySelector('[data-iberdrola-paused-banner="true"]')) {
+      el.innerHTML = buildIberdrolaPausedBannerHtml(true, 'Condiciones y Comparativas');
+    }
+    el.style.display = 'block';
+  } else {
+    el.style.display = 'none';
+    el.innerHTML = '';
+  }
+}
+
+function syncScriptsIberdrolaPaused() {
+  const paused = isIberdrolaPaused();
+  const banner = document.getElementById('scripts-iberdrola-paused-banner');
+  const ibIds = ['iberdrola', 'iberdrola-cif'];
+  ibIds.forEach(id => {
+    const tab = document.getElementById('ctab-' + id);
+    const sv = document.getElementById('sv-' + id);
+    if (tab) tab.style.display = paused ? 'none' : 'inline-flex';
+    if (sv) {
+      if (paused) {
+        sv.classList.remove('active');
+        sv.style.display = 'none';
+      } else {
+        sv.style.display = '';
+      }
+    }
+  });
+  if (banner) {
+    if (paused) {
+      if (!banner.querySelector('[data-iberdrola-paused-banner="true"]')) {
+        banner.innerHTML = buildIberdrolaPausedBannerHtml(true, 'Textos Legales');
+      }
+      banner.style.display = 'block';
+    } else {
+      banner.style.display = 'none';
+      banner.innerHTML = '';
+    }
+  }
+  if (paused) {
+    const activeSv = document.querySelector('#panel-scripts .sv.active');
+    if (!activeSv || activeSv.id === 'sv-iberdrola' || activeSv.id === 'sv-iberdrola-cif') {
+      if (typeof switchCia === 'function') switchCia('repsol');
+    }
+  }
+}
+
+function syncPromosIberdrolaPaused() {
+  const paused = isIberdrolaPaused();
+  const banner = document.getElementById('promo-iberdrola-paused-banner');
+  const btnIb = document.getElementById('btn-promo-filter-ib');
+  const secIb = document.getElementById('promo-sec-supermercados');
+  if (btnIb) btnIb.style.display = paused ? 'none' : 'inline-flex';
+  if (secIb && paused) secIb.style.display = 'none';
+  if (banner) {
+    if (paused) {
+      if (!banner.querySelector('[data-iberdrola-paused-banner="true"]')) {
+        banner.innerHTML = buildIberdrolaPausedBannerHtml(true, 'Promociones y Tarjetas de Supermercado');
+      }
+      banner.style.display = 'block';
+    } else {
+      banner.style.display = 'none';
+      banner.innerHTML = '';
+    }
+  }
+}
+
+function syncIberdrolaPausedUI() {
+  const paused = isIberdrolaPaused();
+  document.querySelectorAll('[data-iberdrola-paused-hide="true"]').forEach(el => {
+    el.style.display = paused ? 'none' : '';
+  });
+  syncCompIberdrolaPausedBanner();
+  syncScriptsIberdrolaPaused();
+  syncPromosIberdrolaPaused();
 }
 
 function updateRepsolQuotaCountdowns() {
@@ -11606,6 +11736,11 @@ function savePromocionesConfig(config) {
 }
 
 function switchPromoCategory(cat, btn) {
+  const paused = isIberdrolaPaused();
+  if (paused && (cat === 'iberdrola' || cat === 'supermercados')) {
+    cat = 'all';
+    btn = document.getElementById('btn-promo-filter-all');
+  }
   document.querySelectorAll('.promo-filter-btn').forEach(b => b.classList.remove('active'));
   if (btn) btn.classList.add('active');
   const secIb = document.getElementById('promo-sec-supermercados');
@@ -11614,12 +11749,12 @@ function switchPromoCategory(cat, btn) {
   const secComp = document.getElementById('promo-sec-companias');
 
   if (cat === 'all') {
-    if (secIb) secIb.style.display = 'block';
+    if (secIb) secIb.style.display = paused ? 'none' : 'block';
     if (secNat) secNat.style.display = 'block';
     if (secRep) secRep.style.display = 'block';
     if (secComp) secComp.style.display = 'block';
   } else if (cat === 'iberdrola' || cat === 'supermercados') {
-    if (secIb) secIb.style.display = 'block';
+    if (secIb) secIb.style.display = paused ? 'none' : 'block';
     if (secNat) secNat.style.display = 'none';
     if (secRep) secRep.style.display = 'none';
     if (secComp) secComp.style.display = 'none';
@@ -11712,6 +11847,7 @@ async function savePromoToSupabase(promo) {
 }
 
 function renderPromociones() {
+  syncPromosIberdrolaPaused();
   const container = document.getElementById('promociones-container');
   if (!container) return;
   
@@ -13370,6 +13506,7 @@ function showPanel(id, btn){
   }
   if(id==='scripts') {
     if (typeof ensureScriptsAgentPlaceholders === 'function') ensureScriptsAgentPlaceholders();
+    if (typeof syncScriptsIberdrolaPaused === 'function') syncScriptsIberdrolaPaused();
   }
   if(id==='comparativa') showCompClientSelector(false);
   if(id==='condiciones') showCondClientSelector();
@@ -13419,6 +13556,9 @@ function showPanel(id, btn){
 }
 
 function switchCia(id){
+  if (isIberdrolaPaused() && (id === 'iberdrola' || id === 'iberdrola-cif')) {
+    id = 'repsol';
+  }
   const colors={
     iberdrola:'#008B3C',
     'iberdrola-cif':'#008B3C',
@@ -13459,7 +13599,7 @@ function switchCia(id){
 // ── CONDICIONES Y TARIFAS ──
 let currentTarifasTab = 'luz';
 let condClientType = null; // null (selector) | 'residencial' | 'cif'
-let condRenderState = { modality: null, repsolQuotaFull: null, rendered: { luz: false, gas: false } };
+let condRenderState = { modality: null, repsolQuotaFull: null, iberdrolaPaused: null, rendered: { luz: false, gas: false } };
 
 function getClientTypeLabel(type) {
   return type === 'cif' ? 'CIFs/Pymes' : 'Residencial';
@@ -13585,6 +13725,7 @@ function renderCondiciones(force = false){
   const activeModality = condClientType === 'cif' ? 'cif' : 'residencial';
   const modalityLabel = getClientTypeLabel(activeModality);
   const repsolQuotaFull = isRepsolQuotaFull();
+  const iberdrolaPaused = isIberdrolaPaused();
   const activeTab = (activeModality === 'cif') ? 'luz' : (currentTarifasTab === 'gas' ? 'gas' : 'luz');
   currentTarifasTab = activeTab;
 
@@ -13594,6 +13735,7 @@ function renderCondiciones(force = false){
   const needsShellReset = force
     || condRenderState.modality !== activeModality
     || condRenderState.repsolQuotaFull !== repsolQuotaFull
+    || condRenderState.iberdrolaPaused !== iberdrolaPaused
     || !document.getElementById('cond-tab-luz')
     || !document.getElementById('cond-tab-gas');
 
@@ -13602,6 +13744,7 @@ function renderCondiciones(force = false){
     condRenderState = {
       modality: activeModality,
       repsolQuotaFull,
+      iberdrolaPaused,
       rendered: { luz: false, gas: false }
     };
   }
@@ -13642,10 +13785,12 @@ function renderCondiciones(force = false){
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom:-2px"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
       Tarifas de Luz — ${modalityLabel}
     </h2>
+    ${iberdrolaPaused ? buildIberdrolaPausedBannerHtml(false, 'Condiciones y Comparativas') : ''}
     ${repsolQuotaFull ? buildRepsolQuotaFullBannerHtml(false) : ''}
     <div class="cond-grid">`;
   
   cias.forEach(id=>{
+    if (id === 'iberdrola' && iberdrolaPaused) return;
     if (id === 'repsol' && repsolQuotaFull) return;
     const r=RATES[id];
     const activeTarifasLuz = r.tarifas_luz.filter(t => {
@@ -13915,10 +14060,12 @@ function renderCondiciones(force = false){
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--orange)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom:-2px"><path d="M12 2c-4 4-5 7.5-5 10a5 5 0 0 0 10 0c0-2.5-1-6-5-10z"></path></svg>
       Tarifas de Gas — ${modalityLabel}
     </h2>
+    ${iberdrolaPaused ? buildIberdrolaPausedBannerHtml(false, 'Condiciones y Comparativas') : ''}
     ${repsolQuotaFull ? buildRepsolQuotaFullBannerHtml(false) : ''}
     <div class="cond-grid">`;
 
   cias.forEach(id=>{
+    if (id === 'iberdrola' && iberdrolaPaused) return;
     if (id === 'repsol' && repsolQuotaFull) return;
     const r=RATES[id];
     const activeTarifasGas = (r.tarifas_gas || []).filter(t => isTariffAllowedForModality(id, t.n, activeModality, 'gas'));
@@ -14384,6 +14531,7 @@ const procColors = {
 };
 
 function setProcCia(ciaId) {
+  if (isIberdrolaPaused() && ciaId === 'iberdrola') ciaId = 'repsol';
   currentProcCia = ciaId;
   renderProcedimientos();
 }
@@ -14392,10 +14540,13 @@ function renderProcedimientos() {
   const container = document.getElementById('proc-render');
   if (!container) return;
   
-  const cias = ['iberdrola', 'repsol', 'naturgy', 'endesa', 'gana'];
+  const iberdrolaPaused = isIberdrolaPaused();
+  if (iberdrolaPaused && currentProcCia === 'iberdrola') currentProcCia = 'repsol';
+  const cias = ['iberdrola', 'repsol', 'naturgy', 'endesa', 'gana'].filter(c => !(c === 'iberdrola' && iberdrolaPaused));
   const procData = PROCEDIMIENTOS[currentProcCia];
   
   let html = `
+    ${iberdrolaPaused ? buildIberdrolaPausedBannerHtml(true, 'Procedimientos de Contratación') : ''}
     <!-- Cabecera de pestañas de empresas -->
     <div class="ctabs-container" style="display:flex; gap:10px; margin-bottom:24px; flex-wrap:wrap; border-bottom:1.5px solid var(--border); padding-bottom:12px;">
       ${cias.map(ciaId => {
@@ -15069,6 +15220,7 @@ function calcComp(){
     _calcCompDebounceTimer = null;
   }
   if (!compClientType) return;
+  syncCompIberdrolaPausedBanner();
   syncCompRepsolQuotaBanner();
   ensureRepsolQuotaTimer();
   const isRenewal = isCompRenewalMode();
@@ -15196,9 +15348,12 @@ function calcComp(){
   }
 
   // Aplicar la clasificación compartida (Residencial vs CIFs/Pymes) — Gas solo en Residencial
+  // + Excluir Iberdrola mientras esté paralizada temporalmente hasta nuevo aviso
   // + Excluir Repsol temporalmente si su cupo de ventas está completo (hasta 29/12/2026)
+  const iberdrolaPaused = isIberdrolaPaused();
   const repsolQuotaFull = isRepsolQuotaFull();
   offers = offers
+    .filter(off => !(off.id === 'iberdrola' && iberdrolaPaused))
     .filter(off => !(off.id === 'repsol' && repsolQuotaFull))
     .map(off => ({
       ...off,
@@ -20698,7 +20853,7 @@ async function fetchRankingForDashboard() {
 // ── BUSCADOR GLOBAL DEL ASISTENTE ──
 const SEARCH_INDEX = [
   // Manual / Guiones (panel-scripts)
-  { title: "Texto Legal: Iberdrola (Residencial, Pymes, Requisitos)", keywords: ["iberdrola", "pymes", "texto legal", "grabacion", "requisitos", "justo titulo", "sms"], action: () => { showPanel('scripts', document.getElementById('btn-nav-scripts')); switchCia('iberdrola'); } },
+  { title: "Texto Legal: Iberdrola (Residencial, Pymes, Requisitos)", keywords: ["iberdrola", "pymes", "texto legal", "grabacion", "requisitos", "justo titulo", "sms"], action: () => { showPanel('scripts', document.getElementById('btn-nav-scripts')); switchCia('iberdrola'); }, hideWhenIberdrolaPaused: true },
   { title: "Texto Legal: Naturgy (Residencial, Pymes, Requisitos)", keywords: ["naturgy", "pymes", "texto legal", "grabacion", "requisitos", "justo titulo", "sms", "whatsapp", "consentimiento", "consentimiento previo"], action: () => { showPanel('scripts', document.getElementById('btn-nav-scripts')); switchCia('naturgy'); } },
   { title: "Texto Legal: Endesa (Cosmos Mobile, Zonas, Requisitos)", keywords: ["endesa", "cosmos", "hostezadis", "aljarafe", "sevilla", "cadiz", "madrid", "almeria", "jaen", "granada", "barcelona", "valencia", "ciudad real", "toledo", "huelva", "badajoz", "malaga", "cordoba", "justo titulo", "requisitos"], action: () => { showPanel('scripts', document.getElementById('btn-nav-scripts')); switchCia('endesa'); } },
   { title: "Texto Legal: Gana Energía (Residencial)", keywords: ["gana", "gana energia", "texto legal", "grabacion", "requisitos", "sms", "pin", "firma"], action: () => { showPanel('scripts', document.getElementById('btn-nav-scripts')); switchCia('gana'); } },
@@ -20711,9 +20866,9 @@ const SEARCH_INDEX = [
   { title: "Procedimiento y Requisitos: Endesa (Documentos Oficiales)", keywords: ["procedimiento endesa", "requisitos endesa", "documentos endesa", "consentimiento endesa", "carta de certificacion de poder", "carta poder endesa", "hostezadis"], action: () => { showPanel('procedimientos', document.getElementById('btn-nav-procedimientos')); setProcCia('endesa'); } },
 
   // Promociones
-  { title: "Promociones: Carrefour", keywords: ["carrefour", "promociones", "tarjeta", "regalo", "supermercado", "correo", "postal"], action: () => showPanel('promociones', document.getElementById('btn-nav-promociones')) },
-  { title: "Promociones: Leroy Merlin", keywords: ["leroy merlin", "promociones", "tarjeta", "regalo", "supermercado", "electronica", "tienda", "sevilla", "huelva", "malaga", "barcelona"], action: () => showPanel('promociones', document.getElementById('btn-nav-promociones')) },
-  { title: "Promociones Supermercados (Iberdrola)", keywords: ["promociones", "tarjetas", "regalo", "supermercado", "cif", "30€", "50€", "ccpp"], action: () => showPanel('promociones', document.getElementById('btn-nav-promociones')) },
+  { title: "Promociones: Carrefour", keywords: ["carrefour", "promociones", "tarjeta", "regalo", "supermercado", "correo", "postal"], action: () => showPanel('promociones', document.getElementById('btn-nav-promociones')), hideWhenIberdrolaPaused: true },
+  { title: "Promociones: Leroy Merlin", keywords: ["leroy merlin", "promociones", "tarjeta", "regalo", "supermercado", "electronica", "tienda", "sevilla", "huelva", "malaga", "barcelona"], action: () => showPanel('promociones', document.getElementById('btn-nav-promociones')), hideWhenIberdrolaPaused: true },
+  { title: "Promociones Supermercados (Iberdrola)", keywords: ["promociones", "tarjetas", "regalo", "supermercado", "cif", "30€", "50€", "ccpp"], action: () => showPanel('promociones', document.getElementById('btn-nav-promociones')), hideWhenIberdrolaPaused: true },
 
   // Comparador
   { title: "Comparador de Luz y Gas (Selector Residencial / CIFs/Pymes)", keywords: ["comparador", "comparativa", "luz", "gas", "potencia", "kwh", "excedentes", "bateria virtual", "ahorro", "propuesta", "pdf"], action: () => showPanel('comparativa', document.getElementById('btn-nav-comparativa')) },
@@ -20741,7 +20896,7 @@ const SEARCH_INDEX = [
   { title: "LeadsRepsol — Portal de Colaboradores Repsol Luz y Gas", keywords: ["leadsrepsol", "leads repsol", "lead repsol", "repsol lead", "portal repsol", "link repsol", "enlace repsol", "colaboradores repsol"], action: () => { window.open('https://colaboradores.repsolluzygas.com/solicitud?user=BMra8LVRBibEoCjGvUUC%2Bw1ZqhM%2BtWC9e258TkszIt0%3D&agency=DISHOGAR&channel=54&origen=220&referidor=1', '_blank'); } },
   { title: "Naturgy — Procedimiento de consentimiento previo (CRM Energiza)", keywords: ["consentimiento", "consentimiento previo", "naturgy", "enviar consentimiento", "lead", "qr lead", "generar lead", "sms consentimiento", "firma previa", "grabacion naturgy", "evaria solar"], action: () => { showPanel('procedimientos', document.getElementById('btn-nav-procedimientos')); setTimeout(() => { const el = document.getElementById('procedimiento-naturgy'); if (el) { el.scrollIntoView({ behavior: 'smooth' }); } }, 200); } },
   { title: "Enlaces de Trabajo (WhatsApp, CRM, Consultas)", keywords: ["enlaces", "utilidades", "whatsapp", "crm", "consultas", "ontime", "sips", "energiza", "calculadora", "owncloud"], action: () => showPanel('sips', document.getElementById('btn-nav-sips')) },
-  { title: "Buscar Comunidades Solares (Iberdrola)", keywords: ["comunidades solares", "comunidad solar", "iberdrola solar", "solar", "cobertura solar", "autoconsumo", "buscar comunidades", "buscar comunidad solar"], action: () => { window.open('https://www.iberdrola.es/smart-solar/productos/comunidades-solares#header_titulo', '_blank'); } },
+  { title: "Buscar Comunidades Solares (Iberdrola)", keywords: ["comunidades solares", "comunidad solar", "iberdrola solar", "solar", "cobertura solar", "autoconsumo", "buscar comunidades", "buscar comunidad solar"], action: () => { window.open('https://www.iberdrola.es/smart-solar/productos/comunidades-solares#header_titulo', '_blank'); }, hideWhenIberdrolaPaused: true },
 
   // Gerencia (solo si es gerente)
   { title: "Gerencia: Gestión de Usuarios", keywords: ["gerencia", "usuarios", "contraseñas", "roles", "personal"], action: () => showPanel('gruposAgentes', document.getElementById('btn-topbar-gerenteHub')), requireGerente: true },
@@ -20756,6 +20911,7 @@ function getNormalizedSearchIndex() {
     _searchIndexNormCache = SEARCH_INDEX.map((item, idx) => ({
       title: item.title,
       requireGerente: !!item.requireGerente,
+      hideWhenIberdrolaPaused: !!item.hideWhenIberdrolaPaused,
       originalIdx: idx,
       _haystack: `${item.title} ${(item.keywords || []).join(' ')}`.toLowerCase()
     }));
@@ -20788,6 +20944,7 @@ function handleGlobalSearch() {
 
   const results = getNormalizedSearchIndex().filter(item => {
     if (item.requireGerente && !isGerente) return false;
+    if (item.hideWhenIberdrolaPaused && isIberdrolaPaused()) return false;
     return item._haystack.includes(query);
   });
 
@@ -20867,6 +21024,7 @@ window.addEventListener('storage', (e) => {
 // ── INIT ──
 document.addEventListener('DOMContentLoaded',()=>{
   syncThemeToggleUi(document.documentElement.getAttribute('data-theme') || 'light');
+  if (typeof syncIberdrolaPausedUI === 'function') syncIberdrolaPausedUI();
   const todayEl = document.getElementById('today-date');
   if (todayEl) todayEl.textContent = new Date().toLocaleDateString('es-ES',{weekday:'short',day:'numeric',month:'long',year:'numeric'});
   loadSession();
