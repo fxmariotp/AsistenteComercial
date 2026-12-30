@@ -1699,6 +1699,58 @@ hr {
   color: #2563eb;
   border: 1px dashed #60a5fa;
 }
+.cal-attend-chip {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #dcfce7;
+  color: #166534;
+  border: 1px solid #86efac;
+}
+.cal-attend-chip.pend {
+  background: #fef3c7;
+  color: #92400e;
+  border: 1px dashed #f59e0b;
+}
+.cal-staff-vac-dropdown {
+  margin-bottom: 16px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: #ecfeff;
+  border: 1.5px solid #22d3ee;
+  box-shadow: 0 6px 18px rgba(6, 182, 212, 0.14);
+}
+.cal-staff-vac-dropdown-hdr {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.cal-staff-vac-dropdown-title {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #0e7490;
+  text-transform: capitalize;
+}
+.cal-staff-vac-dropdown-close {
+  border: 1px solid rgba(14, 116, 144, 0.25);
+  background: transparent;
+  color: #0e7490;
+  border-radius: 6px;
+  width: 26px;
+  height: 26px;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.cal-day.cal-vac-selected {
+  box-shadow: 0 0 0 2.5px #06b6d4 !important;
+}
 @media (max-width: 640px) {
   .cal-staff-vac-row {
     flex-direction: column;
@@ -6533,6 +6585,26 @@ html[data-theme="dark"] .cal-staff-chip.pend {
   color: #93c5fd !important;
   border-color: rgba(96, 165, 250, 0.48) !important;
 }
+html[data-theme="dark"] .cal-attend-chip {
+  background: rgba(16, 185, 129, 0.16) !important;
+  color: #6ee7b7 !important;
+  border-color: rgba(52, 211, 153, 0.40) !important;
+}
+html[data-theme="dark"] .cal-attend-chip.pend {
+  background: rgba(245, 158, 11, 0.16) !important;
+  color: #fde68a !important;
+  border-color: rgba(251, 191, 36, 0.45) !important;
+}
+html[data-theme="dark"] .cal-staff-vac-dropdown {
+  background: rgba(8, 51, 68, 0.55) !important;
+  border-color: rgba(34, 211, 238, 0.48) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35) !important;
+}
+html[data-theme="dark"] .cal-staff-vac-dropdown-title,
+html[data-theme="dark"] .cal-staff-vac-dropdown-close {
+  color: #a5f3fc !important;
+  border-color: rgba(165, 243, 252, 0.3) !important;
+}
 html[data-theme="dark"] .cal-day.cal-outside {
   background: transparent !important;
   color: var(--t3) !important;
@@ -8544,26 +8616,27 @@ html[data-theme="dark"] .topbar {
       </div>
 
       <div class="cal-card">
-        <div class="cal-header" style="flex-wrap:wrap;gap:10px;">
+        <div class="cal-header">
           <div class="cal-month-title" id="cal-month-title">Enero 2027</div>
-          <div class="cal-nav" style="flex-wrap:wrap;">
-            <select id="cal-gerente-agent-select" onchange="onCalGerenteAgentChange(this.value)" title="Consultar calendario de un agente (solo lectura desde Excel)" style="display:none;font-size:12.5px;font-weight:600;padding:6px 10px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--text);max-width:250px;"></select>
+          <div class="cal-nav">
             <button class="cal-nav-btn" id="cal-prev" onclick="changeCalMonth(-1)" title="Mes anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg></button>
             <button class="btn" onclick="goToToday()" style="font-size:13px;padding:8px 14px">Hoy</button>
             <button class="cal-nav-btn" id="cal-next" onclick="changeCalMonth(1)" title="Mes siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
           </div>
         </div>
+        <!-- Desplegable de vacaciones del personal al pinchar en un día (solo Gerente) -->
+        <div class="cal-staff-vac-dropdown" id="cal-staff-vac-dropdown" style="display:none;"></div>
         <div class="cal-grid" id="cal-grid"></div>
       </div>
 
-      <!-- Listado mensual de vacaciones del personal (solo visible para Gerente, solo lectura desde Excel) -->
+      <!-- Listado mensual de asistencia prevista (solo visible para Gerente, solo lectura desde Excel) -->
       <div class="cal-staff-vac-card" id="cal-staff-vac-card" style="display:none;">
         <div class="cal-staff-vac-hdr">
           <div class="cal-staff-vac-title">
-            <span style="display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:8px;background:rgba(6,182,212,0.14);color:#06b6d4;">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+            <span style="display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:8px;background:rgba(16,185,129,0.14);color:#10b981;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><polyline points="16 11 18 13 22 9"></polyline></svg>
             </span>
-            <span id="cal-staff-vac-title-text">Vacaciones personal — Enero 2027</span>
+            <span id="cal-staff-vac-title-text">Asistencia prevista — Enero 2027</span>
           </div>
           <span id="cal-staff-vac-summary" style="font-size:12px;font-weight:700;color:var(--t2);"></span>
         </div>
@@ -11537,10 +11610,61 @@ function calIsWeekend(date){ const w=date.getDay(); return w===0||w===6; }
 function calIsToday(date){ const t=new Date(); return date.getFullYear()===t.getFullYear() && date.getMonth()===t.getMonth() && date.getDate()===t.getDate(); }
 
 // ── VACACIONES 2027 (SOLO LECTURA DESDE EXCEL LOCAL Vacaciones/ONTIME - RRHH.xlsx) ──
-let calViewingAgentDni = null;
+let calSelectedStaffVacDay = null;
+let calActiveComercialesCache = null;
+let calActiveComercialesFetched = false;
+
+const CAL_NON_COMERCIAL_DNIS = new Set(['77860623B', 'MIGUELR', 'MARIAC', '28750523V', '29502580C', '53343101Y', 'PACOPYMES']);
 
 function normCalAgentKey(str) {
   return String(str || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().replace(/\s+/g, ' ').trim();
+}
+
+function getFallbackComercialRoster() {
+  const list = [];
+  if (typeof COMERCIALES !== 'undefined' && COMERCIALES) {
+    Object.keys(COMERCIALES).forEach(dniRaw => {
+      const dni = String(dniRaw || '').trim().toUpperCase();
+      if (!dni || dni.startsWith('0000000') || CAL_NON_COMERCIAL_DNIS.has(dni)) return;
+      const role = (typeof AGENT_ROLES !== 'undefined' && AGENT_ROLES[dni]) ? AGENT_ROLES[dni] : 'comercial';
+      if (role !== 'comercial') return;
+      list.push({ dni, nombre: COMERCIALES[dniRaw] });
+    });
+  }
+  return list.sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
+}
+
+function getActiveComercialesRoster() {
+  if (Array.isArray(calActiveComercialesCache) && calActiveComercialesCache.length > 0) {
+    return calActiveComercialesCache;
+  }
+  return getFallbackComercialRoster();
+}
+
+async function ensureActiveComercialesLoadedForCalendar() {
+  if (calActiveComercialesFetched || typeof supabaseClient === 'undefined' || !supabaseClient) return;
+  const isGerente = typeof getAuthenticatedUserRole === 'function' && getAuthenticatedUserRole() === 'gerente';
+  if (!isGerente) return;
+  calActiveComercialesFetched = true;
+  try {
+    const { data, error } = await supabaseClient
+      .from('agentes_perfiles')
+      .select('dni, nombre, rol, activo');
+    if (!error && Array.isArray(data) && data.length > 0) {
+      const activeCom = data
+        .filter(p => p && p.dni && !String(p.dni).startsWith('0000000') && p.activo !== false && String(p.rol || '').toLowerCase() === 'comercial')
+        .map(p => ({ dni: String(p.dni).trim().toUpperCase(), nombre: String(p.nombre || p.dni).trim() }))
+        .sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
+      if (activeCom.length > 0) {
+        calActiveComercialesCache = activeCom;
+        if (document.getElementById('panel-calendario')?.classList.contains('active')) {
+          renderCalendar();
+        }
+      }
+    }
+  } catch (e) {
+    console.warn('No se pudo cargar el listado de comerciales activos para asistencia:', e);
+  }
 }
 
 function getAgentExcelVacations(dni, name) {
@@ -11578,49 +11702,10 @@ function getAgentExcelVacations(dni, name) {
 }
 
 function getActiveCalendarAgent() {
-  const isGerente = typeof getAuthenticatedUserRole === 'function' && getAuthenticatedUserRole() === 'gerente';
-  if (isGerente && calViewingAgentDni && calViewingAgentDni !== '__SELF__') {
-    const store = window.VACACIONES_EXCEL_2027;
-    const rec = store && store.byDni ? store.byDni[calViewingAgentDni] : null;
-    const knownName = (typeof KNOWN_AGENT_NAMES !== 'undefined' && KNOWN_AGENT_NAMES[calViewingAgentDni]) || (rec && rec.nombre) || calViewingAgentDni;
-    return { dni: calViewingAgentDni, name: knownName };
-  }
   return {
     dni: typeof currentAgentDni !== 'undefined' ? currentAgentDni : null,
     name: typeof currentAgentName !== 'undefined' ? currentAgentName : ''
   };
-}
-
-function syncCalGerenteAgentSelect() {
-  const sel = document.getElementById('cal-gerente-agent-select');
-  if (!sel) return;
-  const isGerente = typeof getAuthenticatedUserRole === 'function' && getAuthenticatedUserRole() === 'gerente';
-  if (!isGerente) {
-    sel.style.display = 'none';
-    calViewingAgentDni = null;
-    return;
-  }
-  const store = window.VACACIONES_EXCEL_2027;
-  const byDni = (store && store.byDni) ? store.byDni : {};
-  const currentVal = calViewingAgentDni || '__SELF__';
-  const ownLabel = `Mi calendario (${typeof currentAgentName !== 'undefined' && currentAgentName ? formatName(currentAgentName) : 'Gerente'})`;
-  let opts = `<option value="__SELF__">${ownLabel}</option>`;
-  Object.keys(byDni).forEach(dni => {
-    const rec = byDni[dni];
-    if (typeof currentAgentDni !== 'undefined' && dni === String(currentAgentDni || '').toUpperCase()) return;
-    const nAcc = (rec.aceptadas || []).length;
-    const nPend = (rec.pendientes || []).length;
-    const badge = nPend > 0 ? `${nAcc}d + ${nPend} pend.` : `${nAcc}d`;
-    opts += `<option value="${dni}">${formatName(rec.nombre)} (${badge})</option>`;
-  });
-  sel.innerHTML = opts;
-  sel.value = currentVal;
-  sel.style.display = 'inline-block';
-}
-
-function onCalGerenteAgentChange(val) {
-  calViewingAgentDni = (val && val !== '__SELF__') ? val : null;
-  renderCalendar();
 }
 
 function getTeamVacationsByDateForPeriod(periodIndex) {
@@ -11647,13 +11732,53 @@ function getTeamVacationsByDateForPeriod(periodIndex) {
   return map;
 }
 
-function focusStaffVacDay(iso) {
-  const row = document.getElementById('cal-staff-vac-day-' + iso);
-  if (!row) return;
-  document.querySelectorAll('.cal-staff-vac-row.highlight').forEach(el => el.classList.remove('highlight'));
-  row.classList.add('highlight');
-  row.scrollIntoView({ behavior: 'smooth', block: 'center' });
-  setTimeout(() => row.classList.remove('highlight'), 2400);
+function closeStaffVacDropdown() {
+  calSelectedStaffVacDay = null;
+  const dd = document.getElementById('cal-staff-vac-dropdown');
+  if (dd) {
+    dd.style.display = 'none';
+    dd.innerHTML = '';
+  }
+  document.querySelectorAll('#cal-grid .cal-day.cal-vac-selected').forEach(el => el.classList.remove('cal-vac-selected'));
+}
+
+function toggleStaffVacDayDropdown(iso, scrollToDropdown = false) {
+  const isGerente = typeof getAuthenticatedUserRole === 'function' && getAuthenticatedUserRole() === 'gerente';
+  if (!isGerente) return;
+  const dd = document.getElementById('cal-staff-vac-dropdown');
+  if (!dd) return;
+  if (calSelectedStaffVacDay === iso && dd.style.display === 'block' && !scrollToDropdown) {
+    closeStaffVacDropdown();
+    return;
+  }
+  const teamVacMap = getTeamVacationsByDateForPeriod(calMonth);
+  const entry = teamVacMap.get(iso);
+  if (!entry || (entry.aceptadas.length === 0 && entry.pendientes.length === 0)) {
+    closeStaffVacDropdown();
+    return;
+  }
+  calSelectedStaffVacDay = iso;
+  const d = isoToDate(iso);
+  const dateStr = d.toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' });
+  const totalDay = entry.aceptadas.length + entry.pendientes.length;
+  const chipsAcc = entry.aceptadas.map(p => `<span class="cal-staff-chip">${formatName(p.nombre)}</span>`).join('');
+  const chipsPend = entry.pendientes.map(p => `<span class="cal-staff-chip pend" title="Pendiente de aprobación en Excel">${formatName(p.nombre)} · Pend.</span>`).join('');
+
+  dd.innerHTML = `
+    <div class="cal-staff-vac-dropdown-hdr">
+      <div class="cal-staff-vac-dropdown-title">Vacaciones personal — ${dateStr} (${totalDay} ${totalDay === 1 ? 'persona' : 'personas'})</div>
+      <button type="button" class="cal-staff-vac-dropdown-close" onclick="closeStaffVacDropdown()" title="Cerrar">×</button>
+    </div>
+    <div class="cal-staff-vac-chips">${chipsAcc}${chipsPend}</div>
+  `;
+  dd.style.display = 'block';
+
+  document.querySelectorAll('#cal-grid .cal-day.cal-vac-selected').forEach(el => el.classList.remove('cal-vac-selected'));
+  const dayCell = document.querySelector(`#cal-grid .cal-day[data-cal-iso="${iso}"]`);
+  if (dayCell) dayCell.classList.add('cal-vac-selected');
+  if (scrollToDropdown) {
+    dd.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
 }
 
 function renderStaffVacationsCard(periodIndex, teamVacMap, isGerente) {
@@ -11663,31 +11788,28 @@ function renderStaffVacationsCard(periodIndex, teamVacMap, isGerente) {
   if (!card) return;
   if (!isGerente) {
     card.style.display = 'none';
+    closeStaffVacDropdown();
     return;
   }
+  ensureActiveComercialesLoadedForCalendar();
   const titleEl = document.getElementById('cal-staff-vac-title-text');
   const summaryEl = document.getElementById('cal-staff-vac-summary');
   const listEl = document.getElementById('cal-staff-vac-list');
-  if (titleEl) titleEl.textContent = `Vacaciones personal — ${MES_NOMBRES[periodIndex]} ${CAL_YEAR}`;
+  if (titleEl) titleEl.textContent = `Asistencia prevista — ${MES_NOMBRES[periodIndex]} ${CAL_YEAR}`;
 
   const sortedDates = Array.from(teamVacMap.keys()).sort();
+  const roster = getActiveComercialesRoster();
   if (sortedDates.length === 0) {
-    if (summaryEl) summaryEl.textContent = 'Sin ausencias en este periodo';
+    if (summaryEl) summaryEl.textContent = `Plantilla completa (${roster.length} comerciales)`;
     if (listEl) {
-      listEl.innerHTML = `<div style="font-size:13px;color:var(--t3);padding:8px 2px;">No hay vacaciones de personal registradas en el Excel para ${MES_NOMBRES[periodIndex]} ${CAL_YEAR}.</div>`;
+      listEl.innerHTML = `<div style="font-size:13px;color:var(--t3);padding:8px 2px;">No hay ausencias por vacaciones registradas en el Excel para ${MES_NOMBRES[periodIndex]} ${CAL_YEAR}. Deben asistir todos los comerciales activos (${roster.length}).</div>`;
     }
     card.style.display = 'block';
     return;
   }
 
-  const uniquePeople = new Set();
-  sortedDates.forEach(iso => {
-    const e = teamVacMap.get(iso);
-    e.aceptadas.forEach(p => uniquePeople.add(p.dni));
-    e.pendientes.forEach(p => uniquePeople.add(p.dni));
-  });
   if (summaryEl) {
-    summaryEl.textContent = `${sortedDates.length} ${sortedDates.length === 1 ? 'día' : 'días'} · ${uniquePeople.size} ${uniquePeople.size === 1 ? 'persona' : 'personas'}`;
+    summaryEl.textContent = `${sortedDates.length} ${sortedDates.length === 1 ? 'día con vacaciones' : 'días con vacaciones'} · Plantilla activa: ${roster.length}`;
   }
 
   if (listEl) {
@@ -11695,15 +11817,25 @@ function renderStaffVacationsCard(periodIndex, teamVacMap, isGerente) {
       const e = teamVacMap.get(iso);
       const d = isoToDate(iso);
       const dateStr = d.toLocaleDateString('es-ES', { weekday: 'short', day: 'numeric', month: 'long' });
-      const totalDay = e.aceptadas.length + e.pendientes.length;
-      const chipsAcc = e.aceptadas.map(p => `<span class="cal-staff-chip">${formatName(p.nombre)}</span>`).join('');
-      const chipsPend = e.pendientes.map(p => `<span class="cal-staff-chip pend" title="Pendiente de aprobación en Excel">${formatName(p.nombre)} · Pend.</span>`).join('');
+      const accDnis = new Set(e.aceptadas.map(p => String(p.dni || '').toUpperCase()));
+      const pendDnis = new Set(e.pendientes.map(p => String(p.dni || '').toUpperCase()));
+      const attending = roster.filter(p => !accDnis.has(p.dni));
+      const vacTotal = e.aceptadas.length + e.pendientes.length;
+      const chipsAttend = attending.length > 0
+        ? attending.map(p => {
+            if (pendDnis.has(p.dni)) {
+              return `<span class="cal-attend-chip pend" title="Tiene solicitud de vacaciones pendiente en Excel">${formatName(p.nombre)} · vac. pend.</span>`;
+            }
+            return `<span class="cal-attend-chip">${formatName(p.nombre)}</span>`;
+          }).join('')
+        : `<span style="font-size:12px;color:var(--t3);font-style:italic;">Sin comerciales previstos este día</span>`;
       return `<div class="cal-staff-vac-row" id="cal-staff-vac-day-${iso}">
         <div class="cal-staff-vac-date">
           <span class="cal-staff-vac-date-main">${dateStr}</span>
-          <span class="cal-staff-vac-date-cnt">${totalDay} ${totalDay === 1 ? 'persona' : 'personas'}</span>
+          <span class="cal-staff-vac-date-cnt">${attending.length} ${attending.length === 1 ? 'asiste' : 'asisten'}</span>
+          <button type="button" onclick="toggleStaffVacDayDropdown('${iso}', true)" style="margin-top:2px;background:none;border:none;padding:0;text-align:left;font-size:11px;font-weight:700;color:var(--blue);cursor:pointer;text-decoration:underline;">Ver ${vacTotal} de vacaciones</button>
         </div>
-        <div class="cal-staff-vac-chips">${chipsAcc}${chipsPend}</div>
+        <div class="cal-staff-vac-chips">${chipsAttend}</div>
       </div>`;
     }).join('');
   }
@@ -11868,12 +12000,12 @@ function proximoFestivo(){
 
 function renderCalendar(){
   const year = CAL_YEAR;
-  syncCalGerenteAgentSelect();
+  closeStaffVacDropdown();
   const isGerente = typeof getAuthenticatedUserRole === 'function' && getAuthenticatedUserRole() === 'gerente';
   const activeAgent = getActiveCalendarAgent();
   const vacInfo = getAgentExcelVacations(activeAgent.dni, activeAgent.name);
   const teamVacMap = isGerente ? getTeamVacationsByDateForPeriod(calMonth) : new Map();
-  const showTeamBadgesInGrid = isGerente && !calViewingAgentDni;
+  const showTeamBadgesInGrid = isGerente;
 
   document.getElementById('cal-month-title').textContent=MES_NOMBRES[calMonth]+' '+year;
   document.getElementById('cal-prev').disabled = calMonth===0;
@@ -11982,8 +12114,8 @@ function renderCalendar(){
       cellContent += `<span class="${extraClass}" style="font-size: 8px; font-weight: 800; letter-spacing: 0.15px; margin-top: auto; align-self: flex-start; color: ${badgeColor}; background: ${badgeBg}; padding: 2px 4px; border-radius: 4px; text-transform: uppercase; line-height: 1.15;">${extraHtml}</span>`;
     }
 
-    const clickAttr = staffTotal > 0 ? ` onclick="focusStaffVacDay('${iso}')"` : '';
-    html+=`<div class="${cls}" title="${label.replace(/"/g, '&quot;')}"${clickAttr}>${cellContent}</div>`;
+    const clickAttr = staffTotal > 0 ? ` onclick="toggleStaffVacDayDropdown('${iso}')"` : '';
+    html+=`<div class="${cls}" data-cal-iso="${iso}" title="${label.replace(/"/g, '&quot;')}"${clickAttr}>${cellContent}</div>`;
   }
 
   // Render trailing days
