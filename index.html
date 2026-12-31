@@ -7503,7 +7503,7 @@ html[data-theme="dark"] .topbar {
               </div>
               <div class="db-tool-info">
                 <h4 class="db-tool-title">Enlaces Trabajo</h4>
-                <p class="db-tool-desc">Enlaces cosas trabajo: WhatsApp, LeadsRepsol, Evaria, Renosur, Hostezadis, Energiza, OnTime, calculadora y más.</p>
+                <p class="db-tool-desc">Enlaces cosas trabajo: WhatsApp, LeadsRepsol, <span data-evaria-paused-hide="true">Evaria, </span>Renosur, Hostezadis, Energiza, OnTime, calculadora y más.</p>
               </div>
             </div>
             <div class="db-tool-action">
@@ -10435,7 +10435,7 @@ html[data-theme="dark"] .topbar {
           </a>
 
           <!-- Card: Evaria -->
-          <a href="https://evaria.miga.es/backend/usuarios/login/index" target="_blank" class="enlace-card" style="--theme-color: #6366f1; --theme-color-bg: rgba(99, 102, 241, 0.06); --theme-color-glow: rgba(99, 102, 241, 0.12); --theme-color-ring: rgba(99, 102, 241, 0.08);">
+          <a href="https://evaria.miga.es/backend/usuarios/login/index" target="_blank" class="enlace-card" data-evaria-paused-hide="true" style="--theme-color: #6366f1; --theme-color-bg: rgba(99, 102, 241, 0.06); --theme-color-glow: rgba(99, 102, 241, 0.12); --theme-color-ring: rgba(99, 102, 241, 0.08);">
             <div class="enlace-card-header">
               <div class="enlace-card-icon-box">
                 <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
@@ -10967,8 +10967,16 @@ const IBERDROLA_PAUSED_CONFIG = Object.freeze({
   statusLabel: 'Hasta nuevo aviso'
 });
 
+const EVARIA_LINK_PAUSED_CONFIG = Object.freeze({
+  enabled: true
+});
+
 function isIberdrolaPaused() {
   return !!IBERDROLA_PAUSED_CONFIG.enabled;
+}
+
+function isEvariaLinkPaused() {
+  return !!EVARIA_LINK_PAUSED_CONFIG.enabled;
 }
 
 function buildIberdrolaPausedBannerHtml(compact = false, scopeText = 'Condiciones, Comparativas, Textos Legales, Procedimientos y Promociones') {
@@ -11062,6 +11070,10 @@ function syncIberdrolaPausedUI() {
   const paused = isIberdrolaPaused();
   document.querySelectorAll('[data-iberdrola-paused-hide="true"]').forEach(el => {
     el.style.display = paused ? 'none' : '';
+  });
+  const evariaPaused = isEvariaLinkPaused();
+  document.querySelectorAll('[data-evaria-paused-hide="true"]').forEach(el => {
+    el.style.display = evariaPaused ? 'none' : '';
   });
   syncCompIberdrolaPausedBanner();
   syncScriptsIberdrolaPaused();
