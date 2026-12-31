@@ -3683,6 +3683,41 @@ display: inline-flex;
 .hidden-scenario {
   display: none !important;
 }
+.pot-single {
+  grid-column: 1 / -1;
+}
+.pot2-collapsed {
+  display: none !important;
+}
+.fgrp-pot-diff {
+  grid-column: 1 / -1;
+  margin-top: -2px;
+  margin-bottom: 2px;
+}
+.pot-diff-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--t2);
+  cursor: pointer;
+  user-select: none;
+  line-height: 1.3;
+  transition: color 0.15s ease;
+}
+.pot-diff-label:hover {
+  color: var(--text);
+}
+.pot-diff-label input[type="checkbox"] {
+  width: 13px;
+  height: 13px;
+  margin: 0;
+  padding: 0;
+  cursor: pointer;
+  accent-color: var(--blue);
+  flex-shrink: 0;
+}
 .comp-scenario-tabs {
   display: flex;
   background: rgba(15, 23, 42, 0.05);
@@ -8460,8 +8495,14 @@ html[data-theme="dark"] .topbar {
               <div class="fgrp"><label>IVA</label><select id="f-iva" onchange="calcComp()"><option value="0.03">3%</option><option value="0.10">10%</option><option value="0.21" selected>21%</option></select></div>
               
               <div class="fsec luz-grp">Potencia contratada</div>
-              <div class="fgrp luz-grp"><label>P1 (kW)</label><input type="number" id="f-pot1" placeholder="4.6" autocomplete="off" value="" step="0.001" oninput="scheduleCalcComp()"></div>
-              <div class="fgrp luz-grp"><label>P2 (kW)</label><input type="number" id="f-pot2" placeholder="4.6" autocomplete="off" value="" step="0.001" oninput="scheduleCalcComp()"></div>
+              <div class="fgrp luz-grp pot-single" id="f-pot1-wrap"><label id="lbl-f-pot1" for="f-pot1">Potencia P1 y P2 (kW)</label><input type="number" id="f-pot1" placeholder="4.6" autocomplete="off" value="" step="0.001" oninput="scheduleCalcComp()"></div>
+              <div class="fgrp luz-grp pot2-collapsed" id="f-pot2-wrap"><label for="f-pot2">P2 (kW)</label><input type="number" id="f-pot2" placeholder="4.6" autocomplete="off" value="" step="0.001" oninput="scheduleCalcComp()"></div>
+              <div class="fgrp-pot-diff luz-grp">
+                <label class="pot-diff-label" for="f-pot-diff">
+                  <input type="checkbox" id="f-pot-diff" onchange="onTogglePotDiff(this.checked)">
+                  <span>Dos potencias diferentes (P1 y P2)</span>
+                </label>
+              </div>
               
               <div class="fsec luz-grp">Consumo energia</div>
               <div class="fgrp luz-grp" style="grid-column: span 2;"><label>Luz P1 / consumo principal (kWh)</label><input type="number" id="f-kwh1" placeholder="414" autocomplete="off" value="" oninput="scheduleCalcComp()"></div>
@@ -15825,6 +15866,30 @@ function scheduleSaveCompDraft(delayMs = 150) {
   }, delayMs);
 }
 
+function syncCompPotenciasUI(focusPot2 = false) {
+  const diffCb = document.getElementById('f-pot-diff');
+  const pot1Wrap = document.getElementById('f-pot1-wrap');
+  const pot2Wrap = document.getElementById('f-pot2-wrap');
+  const lblPot1 = document.getElementById('lbl-f-pot1');
+  const pot2Input = document.getElementById('f-pot2');
+  const isDiff = !!(diffCb && diffCb.checked);
+
+  if (pot1Wrap) pot1Wrap.classList.toggle('pot-single', !isDiff);
+  if (pot2Wrap) pot2Wrap.classList.toggle('pot2-collapsed', !isDiff);
+  if (lblPot1) lblPot1.textContent = isDiff ? 'P1 (kW)' : 'Potencia P1 y P2 (kW)';
+
+  if (!isDiff) {
+    if (pot2Input) pot2Input.value = '';
+  } else if (focusPot2 && pot2Input) {
+    pot2Input.focus();
+  }
+}
+
+function onTogglePotDiff(checked) {
+  syncCompPotenciasUI(!!checked);
+  calcComp();
+}
+
 function calcComp(){
   if (_calcCompDebounceTimer) {
     clearTimeout(_calcCompDebounceTimer);
@@ -15846,8 +15911,9 @@ function calcComp(){
   let pot1 = 0, pot2 = 0, kwh1 = 0, kwh2 = 0, kwh3 = 0, excedente = 0, bateriaVirtual = 0, gas = 0, alq = 0;
   
   if (compMode === 'luz') {
+    const hasDiffPot = !!(document.getElementById('f-pot-diff') && document.getElementById('f-pot-diff').checked);
     pot1 = gv('f-pot1') || 0;
-    pot2 = gv('f-pot2') || pot1;
+    pot2 = hasDiffPot ? (gv('f-pot2') || pot1) : pot1;
     kwh1 = gv('f-kwh1') || 0;
     kwh2 = gv('f-kwh2') || 0;
     kwh3 = gv('f-kwh3') || 0;
@@ -16218,7 +16284,8 @@ function saveComparisonInputs(targetType, selectedTariffMeta) {
     dias: document.getElementById('f-dias') ? document.getElementById('f-dias').value : '',
     iva: document.getElementById('f-iva') ? document.getElementById('f-iva').value : '0.21',
     pot1: document.getElementById('f-pot1') ? document.getElementById('f-pot1').value : '',
-    pot2: document.getElementById('f-pot2') ? document.getElementById('f-pot2').value : '',
+    potDiff: !!(document.getElementById('f-pot-diff') && document.getElementById('f-pot-diff').checked),
+    pot2: (document.getElementById('f-pot-diff') && document.getElementById('f-pot-diff').checked && document.getElementById('f-pot2')) ? document.getElementById('f-pot2').value : '',
     kwh1: document.getElementById('f-kwh1') ? document.getElementById('f-kwh1').value : '',
     kwh2: document.getElementById('f-kwh2') ? document.getElementById('f-kwh2').value : '',
     kwh3: document.getElementById('f-kwh3') ? document.getElementById('f-kwh3').value : '',
@@ -16276,7 +16343,12 @@ function loadComparisonInputs(targetType) {
     if (document.getElementById('f-dias')) document.getElementById('f-dias').value = inputs.dias || '';
     if (document.getElementById('f-iva')) document.getElementById('f-iva').value = inputs.iva || '0.21';
     if (document.getElementById('f-pot1')) document.getElementById('f-pot1').value = inputs.pot1 || '';
-    if (document.getElementById('f-pot2')) document.getElementById('f-pot2').value = inputs.pot2 || '';
+    const savedPotDiff = inputs.potDiff !== undefined
+      ? !!inputs.potDiff
+      : !!(inputs.pot2 && String(inputs.pot2).trim() !== '' && String(inputs.pot2).trim() !== String(inputs.pot1 || '').trim());
+    if (document.getElementById('f-pot-diff')) document.getElementById('f-pot-diff').checked = savedPotDiff;
+    if (document.getElementById('f-pot2')) document.getElementById('f-pot2').value = savedPotDiff ? (inputs.pot2 || '') : '';
+    syncCompPotenciasUI(false);
     if (document.getElementById('f-kwh1')) document.getElementById('f-kwh1').value = inputs.kwh1 || '';
     if (document.getElementById('f-kwh2')) document.getElementById('f-kwh2').value = inputs.kwh2 || '';
     if (document.getElementById('f-kwh3')) document.getElementById('f-kwh3').value = inputs.kwh3 || '';
@@ -16355,7 +16427,9 @@ function clearComparisonInputs(preserveScenarioMode = false) {
   if (document.getElementById('f-dias')) document.getElementById('f-dias').value = '';
   if (document.getElementById('f-iva')) document.getElementById('f-iva').value = '0.21';
   if (document.getElementById('f-pot1')) document.getElementById('f-pot1').value = '';
+  if (document.getElementById('f-pot-diff')) document.getElementById('f-pot-diff').checked = false;
   if (document.getElementById('f-pot2')) document.getElementById('f-pot2').value = '';
+  syncCompPotenciasUI(false);
   if (document.getElementById('f-kwh1')) document.getElementById('f-kwh1').value = '';
   if (document.getElementById('f-kwh2')) document.getElementById('f-kwh2').value = '';
   if (document.getElementById('f-kwh3')) document.getElementById('f-kwh3').value = '';
