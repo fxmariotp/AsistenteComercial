@@ -11479,7 +11479,7 @@ const BASE = {
         vigencia:'16/11/2026', fuente:'Fichas_Repsol_Luz_BateriaVirtual_Gas.pdf (págs. 3-4)',
         nota:'Autoconsumo 2.0TD < 15 kW (+1,99 €/mes Batería Virtual) · Excedente 0,06 €/kWh · Solo con servicio · Tu Asistente 24h Plus 5,78 €/mes (2 meses gratis) · Waylet'
       },
-      {n:'Tarifa Indexada', dh:true, indexada:true, periodos:[{p:'P1 (Punta)', te:0.209000}, {p:'P2 (Llano)', te:0.221000}, {p:'P3 (Valle)', te:0.299000}], tp1:0.075903, tp2:0.001987, sva_luz:5.78, solo_mantenimiento:false, nota:'Tarifa variable indexada · CREP 0,025 €/kWh · Disponible con o sin servicio (Tu Asistente 24h) · 40€ / 60€ Regalo Saldo Waylet'},
+      {n:'Tarifa Indexada', dh:true, indexada:true, periodos:[{p:'P1 (Punta)', te:0.336000}, {p:'P2 (Llano)', te:0.255000}, {p:'P3 (Valle)', te:0.232000}], tp1:0.075903, tp2:0.001987, sva_luz:5.78, solo_mantenimiento:false, vigencia:'31/12/2026', nota:'Tarifa variable indexada (Precio de Mercado + CREP 0,025 €/kWh) · Disponible con o sin servicio (Tu Asistente 24h) · 40€ / 60€ Regalo Saldo Waylet'},
       {n:'Tarifa Sin Horarios PYME (CIF)', te:0.1499, tp1:0.099726, tp2:0.099726, sva_luz:9.99, solo_mantenimiento:true, nota:'Tarifa 24h Autónomos y Pymes (CIF) · Solo con servicio (Asistente 24h Pyme 9,99€/mes) · 60€ Saldo Waylet'}
     ],
     tarifas_gas:[
@@ -15113,7 +15113,7 @@ const PROCEDIMIENTOS = {
       '14 días naturales de desistimiento legal desde la contratación.',
       'Tarifa Tranquilísima: Precio del kWh fijo garantizado durante 5 años.',
       'Tarifa Sin Horarios PYME (CIF): 0,1499 €/kWh, potencia 0,099726 €/kW·día, Asistente 24h Pyme 9,99 €/mes y 60 € de regalo en saldo Waylet.',
-      'Tarifa Indexada: Tarifa variable con discriminación horaria en 3 periodos (P1 0,209 · P2 0,221 · P3 0,299 €/kWh, CREP 0,025 €/kWh). No incluye asistente (no obligatorio). 40 € de regalo en saldo Waylet.',
+      'Tarifa Indexada: Tarifa variable con discriminación horaria en 3 periodos (P1 0,336 · P2 0,255 · P3 0,232 €/kWh, Precio de Mercado + CREP 0,025 €/kWh). No incluye asistente (no obligatorio). 40 € de regalo en saldo Waylet.',
       'Tu Asistente 24h Plus: 100% de descuento (gratis) los 2 primeros meses en suministro de luz.',
       'Suministros con placas solares / autoconsumo: Tarifa Solar con batería virtual (+1,99 €/mes) y compensación de excedentes a 0,06 €/kWh.',
       'Regalo de saldo Waylet para facturas y repostajes en estaciones de servicio según promoción (hasta 60€ en solar y 20€ con servicios adicionales).'
@@ -16032,7 +16032,7 @@ function calcComp(){
       r.name = isCif ? 'Repsol Tarifa Indexada (Precio CIF)' : 'Repsol Tarifa Indexada';
       appliedTp1 = catTariff ? catTariff.tp1 : 0.075903;
       appliedTp2 = catTariff ? catTariff.tp2 : 0.001987;
-      const pRates = catTariff && catTariff.periodos ? catTariff.periodos.map(p => p.te) : [0.209, 0.221, 0.299];
+      const pRates = catTariff && catTariff.periodos ? catTariff.periodos.map(p => p.te) : [0.336, 0.255, 0.232];
       appliedPeriodRates = pRates;
       luzPot = (pot1 * appliedTp1 + pot2 * appliedTp2) * dias;
       luzP1 = kwh1 * pRates[0];
@@ -17533,7 +17533,7 @@ async function printCompanyOffer(key) {
     html += `
       <div style="border: 1.5px solid #fb923c; background: #fff7ed; border-radius: 6px; padding: 5px 10px; margin-bottom: 6px; font-size: 10px; color: #9a3412; page-break-inside: avoid; display: flex; align-items: center; justify-content: space-between; gap: 10px; -webkit-print-color-adjust: exact; print-color-adjust: exact;">
         <div>
-          <strong>📊 Repsol Tarifa Indexada:</strong> Tarifa variable con discriminación horaria (P1 0,209 · P2 0,221 · P3 0,299 €/kWh, CREP 0,025 €/kWh) y potencia a <strong>0,075903 / 0,001987 €/kW·día</strong>.<br>
+          <strong>📊 Repsol Tarifa Indexada:</strong> Tarifa variable con discriminación horaria (P1 0,336 · P2 0,255 · P3 0,232 €/kWh, Precio de Mercado + CREP 0,025 €/kWh) y potencia a <strong>0,075903 / 0,001987 €/kW·día</strong>.<br>
           ${svaPrintText}
         </div>
         <div style="text-align: right; font-weight: 800; font-size: 11.5px; color: #ea580c; white-space: nowrap;">

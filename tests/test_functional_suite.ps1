@@ -377,14 +377,14 @@ $ganaMercadoPricesUpdated = ($indexContent.IndexOf("te:0.311") -ge 0 -and
 Report-Test -Category "Comparator Integrity" -TestName "Gana Energia Precio de Mercado actualizado (P1 0.311, P2 0.230, P3 0.207, Potencia 0.076/0.002, Gestion 0.20 €/dia)" -Profile "Tarifas Gana Energia" -Expected "Tarifas_luz, calcComp y desglose con nuevos precios de energia, potencia y cuota diaria" -Obtained "Actualizacion completa en motor de calculo y base de tarifas" -Condition $ganaMercadoPricesUpdated
 
 $repsolIndexadaConfigured = ($indexContent.IndexOf("n:'Tarifa Indexada'") -ge 0 -and
-                             $indexContent.IndexOf("te:0.209") -ge 0 -and
-                             $indexContent.IndexOf("te:0.221") -ge 0 -and
-                             $indexContent.IndexOf("te:0.299") -ge 0 -and
+                             $indexContent.IndexOf("te:0.336") -ge 0 -and
+                             $indexContent.IndexOf("te:0.255") -ge 0 -and
+                             $indexContent.IndexOf("te:0.232") -ge 0 -and
                              $indexContent.IndexOf("0.075903") -ge 0 -and
                              $indexContent.IndexOf("0.001987") -ge 0 -and
-                             $indexContent.IndexOf("[0.209, 0.221, 0.299]") -ge 0 -and
+                             $indexContent.IndexOf("[0.336, 0.255, 0.232]") -ge 0 -and
                              $indexContent.IndexOf("repsol_indexada") -ge 0)
-Report-Test -Category "Comparator Integrity" -TestName "Repsol Tarifa Indexada implementada (P1 0.209, P2 0.221, P3 0.299, Potencia 0.075903/0.001987)" -Profile "Tarifas Repsol" -Expected "Tarifas_luz, calcComp y desglose con precios de energia indexada y potencia sin bloqueo obligatorio SVA" -Obtained "Implementacion integra de Repsol Tarifa Indexada" -Condition $repsolIndexadaConfigured
+Report-Test -Category "Comparator Integrity" -TestName "Repsol Tarifa Indexada implementada (P1 0.336, P2 0.255, P3 0.232, Potencia 0.075903/0.001987)" -Profile "Tarifas Repsol" -Expected "Tarifas_luz, calcComp y desglose con precios de energia indexada y potencia sin bloqueo obligatorio SVA" -Obtained "Implementacion integra de Repsol Tarifa Indexada" -Condition $repsolIndexadaConfigured
 
 $repsolIndexadaSvaConfigured = ($indexContent.IndexOf("Tu Asistente 24h Plus (5,78€/mes)") -ge 0 -and
                                 $indexContent.IndexOf("Asistente 24h Pyme (9,99€/mes)") -ge 0 -and
