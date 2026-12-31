@@ -1,0 +1,68 @@
+{
+  "id": "/",
+  "name": "Asistente Comercial Renosur",
+  "short_name": "Renosur",
+  "description": "Plataforma comercial Renosur: comparativas de luz y gas, condiciones, textos legales, agenda, ranking y calendario.",
+  "lang": "es-ES",
+  "dir": "ltr",
+  "start_url": "/index.html?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#0b1120",
+  "theme_color": "#0d5c9e",
+  "categories": ["business", "productivity", "utilities"],
+  "icons": [
+    {
+      "src": "/icons/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Comparativas",
+      "short_name": "Comparar",
+      "description": "Abrir comparador de luz y gas",
+      "url": "/index.html?panel=comparativa&source=pwa"
+    },
+    {
+      "name": "Condiciones y Tarifas",
+      "short_name": "Tarifas",
+      "description": "Consultar precios vigentes",
+      "url": "/index.html?panel=condiciones&source=pwa"
+    },
+    {
+      "name": "Textos Legales",
+      "short_name": "Guiones",
+      "description": "Abrir guiones y textos legales",
+      "url": "/index.html?panel=scripts&source=pwa"
+    },
+    {
+      "name": "Ranking Ventas",
+      "short_name": "Ranking",
+      "description": "Ver clasificación en tiempo real",
+      "url": "/index.html?panel=ranking&source=pwa"
+    }
+  ]
+}

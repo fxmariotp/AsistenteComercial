@@ -2,11 +2,19 @@
 <!-- saved from url=(0030)https://teambreva.netlify.app/ -->
 <html lang="es"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#f4f6f9" id="meta-theme-color">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Renosur">
+<meta name="format-detection" content="telephone=no">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <title>Asistente Comercial</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" href="favicon.png?v=2">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -22,7 +30,13 @@
   (function() {
     try {
       var savedTheme = localStorage.getItem('renosur_theme');
-      document.documentElement.setAttribute('data-theme', (savedTheme === 'dark' || savedTheme === 'light') ? savedTheme : 'light');
+      var theme = (savedTheme === 'dark' || savedTheme === 'light') ? savedTheme : 'light';
+      document.documentElement.setAttribute('data-theme', theme);
+      var metaTc = document.getElementById('meta-theme-color');
+      if (metaTc) metaTc.setAttribute('content', theme === 'dark' ? '#0b1120' : '#f4f6f9');
+      var isStandalone = (window.navigator && window.navigator.standalone === true) ||
+        (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+      if (isStandalone) document.documentElement.classList.add('pwa-standalone');
     } catch (_) {}
   })();
 </script>
@@ -5337,8 +5351,6 @@ input:not(.db-tool-input-sm):focus, select:not(.db-tool-input-sm):focus, textare
   display: inline-block !important;
 }
 
-40% { transform: translateY(-4px); opacity: 1; }
-}
 @media (max-width: 768px) {
   .topbar-search-wrapper {
     display: none !important;
@@ -7039,6 +7051,506 @@ html[data-theme="dark"] .topbar {
 .ranking-list-row {
   contain-intrinsic-size: auto 58px;
 }
+
+/* ═══════════════════════════════════════════════════════════════════════
+   ADAPTACIÓN INTEGRAL: WEB ORDENADOR · TABLET · WEB MÓVIL · APP IPHONE (PWA)
+   ═══════════════════════════════════════════════════════════════════════ */
+html, body {
+  height: 100%;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+}
+.app {
+  height: 100vh;
+  height: 100dvh;
+}
+.content, .nav-area {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+}
+button, a, .nav-btn, .mob-nav-btn, .ctab, .comp-toggle-btn, .comp-scenario-btn,
+.client-type-card, .db-tool-card, .enlace-card, .promo-filter-btn {
+  touch-action: manipulation;
+}
+.topbar, #sidebar, #mobile-bottom-nav, .nav-btn, .mob-nav-btn {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* Web Ordenador (pantallas estándar y panorámicas): centrado limpio, scrollbars finos y comparador fijo */
+@media (min-width: 769px) {
+  .content, .nav-area, .comp-form {
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-hover) transparent;
+  }
+  .content::-webkit-scrollbar,
+  .nav-area::-webkit-scrollbar,
+  .comp-form::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+  }
+  .content::-webkit-scrollbar-thumb,
+  .nav-area::-webkit-scrollbar-thumb,
+  .comp-form::-webkit-scrollbar-thumb {
+    background: var(--border-hover);
+    border-radius: 999px;
+  }
+  .content::-webkit-scrollbar-track,
+  .nav-area::-webkit-scrollbar-track,
+  .comp-form::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .panel {
+    max-width: 1460px;
+    margin-left: auto;
+    margin-right: auto;
+    width: 100%;
+  }
+}
+
+@media (min-width: 1180px) {
+  .comp-layout {
+    display: grid !important;
+    grid-template-columns: 400px minmax(0, 1fr) !important;
+    gap: 22px !important;
+    align-items: start !important;
+  }
+  .comp-form {
+    position: sticky;
+    top: 0;
+    max-height: calc(100dvh - 86px);
+    overflow-y: auto;
+  }
+}
+
+/* Tablet y portátiles compactos (769px – 1179px): barra lateral más fina y comparador en columna limpia */
+@media (min-width: 769px) and (max-width: 1179px) {
+  #sidebar,
+  .app.dashboard-active #sidebar {
+    width: 212px !important;
+  }
+  .topbar {
+    padding: 0 14px !important;
+  }
+  .topbar-right {
+    gap: 6px !important;
+  }
+  .topbar-right .nav-btn {
+    padding: 6px 10px !important;
+    font-size: 12px !important;
+  }
+  .topbar-password-text {
+    display: none !important;
+  }
+  .content {
+    padding: 16px 18px !important;
+  }
+  .comp-layout {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 18px !important;
+  }
+}
+
+/* Web Móvil y App iPhone (<= 768px): safe-areas, sin auto-zoom iOS, barra inferior nativa y 0 desbordamiento */
+@media (max-width: 768px) {
+  .app {
+    height: 100vh !important;
+    height: 100dvh !important;
+  }
+  #sidebar {
+    height: 100vh !important;
+    height: 100dvh !important;
+    width: min(286px, 84vw) !important;
+    left: calc(-1 * min(286px, 84vw)) !important;
+    padding-top: env(safe-area-inset-top, 0px) !important;
+    padding-bottom: env(safe-area-inset-bottom, 0px) !important;
+    box-shadow: none !important;
+  }
+  #sidebar.mobile-open {
+    transform: translateX(min(286px, 84vw)) !important;
+    box-shadow: 12px 0 36px rgba(2, 6, 23, 0.32) !important;
+  }
+  #sidebar .nav-btn {
+    min-height: 44px;
+    padding: 10px 12px !important;
+    font-size: 14px !important;
+  }
+  .topbar {
+    height: auto !important;
+    min-height: calc(54px + env(safe-area-inset-top, 0px)) !important;
+    padding: env(safe-area-inset-top, 0px) max(10px, env(safe-area-inset-right, 10px)) 0 max(10px, env(safe-area-inset-left, 10px)) !important;
+    gap: 6px !important;
+  }
+  .topbar-t {
+    font-size: 15px !important;
+    line-height: 1.2 !important;
+  }
+  .topbar-s {
+    font-size: 11px !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .menu-toggle-btn {
+    min-width: 38px;
+    min-height: 38px;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+  }
+  .topbar-logo-wrap,
+  .topbar-password-btn,
+  .topbar-logout-btn,
+  .topbar-password-text,
+  .topbar-logout-text {
+    display: none !important;
+  }
+  .topbar-right .nav-btn,
+  .topbar-theme-btn {
+    min-width: 36px;
+    min-height: 36px;
+    padding: 7px 9px !important;
+    justify-content: center;
+  }
+  .db-welcome {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .db-kpis {
+    justify-content: center !important;
+  }
+  .db-clock,
+  .db-clock-time,
+  .db-clock-date {
+    text-align: center !important;
+  }
+  .db-quick-add > span {
+    display: none !important;
+  }
+  #db-agenda-quick-input {
+    padding-right: 12px !important;
+  }
+  .content {
+    padding: 12px max(12px, env(safe-area-inset-right, 12px)) calc(84px + env(safe-area-inset-bottom, 0px)) max(12px, env(safe-area-inset-left, 12px)) !important;
+  }
+  .app:has(#panel-condiciones.active) .content {
+    padding: 12px max(10px, env(safe-area-inset-right, 10px)) calc(84px + env(safe-area-inset-bottom, 0px)) max(10px, env(safe-area-inset-left, 10px)) !important;
+  }
+
+  /* Evita el auto-zoom forzado de Safari en iPhone al tocar cualquier campo */
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+  .fgrp input, .fgrp select {
+    padding: 8px 10px;
+  }
+
+  /* Pestañas de compañías deslizables con un pulgar */
+  .cia-tabs,
+  .promo-filter-bar {
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+    justify-content: flex-start !important;
+    scrollbar-width: none;
+    gap: 6px !important;
+    padding-bottom: 4px !important;
+  }
+  .cia-tabs::-webkit-scrollbar,
+  .promo-filter-bar::-webkit-scrollbar {
+    display: none;
+  }
+  .cia-tabs .ctab,
+  .promo-filter-bar .promo-filter-btn {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    min-height: 38px;
+  }
+
+  /* Tablas con scroll interno seguro (sin desbordar la pantalla) */
+  .sum-table-wrap,
+  .inv-breakdown-wrap,
+  .table-responsive {
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+    max-width: 100%;
+  }
+
+  /* Tarjetas de modalidad y formularios compactos */
+  .client-type-grid {
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+  }
+  .comp-form {
+    padding: 16px 14px !important;
+  }
+  .comp-form-title {
+    font-size: 16px !important;
+    margin-bottom: 12px !important;
+    padding-bottom: 10px !important;
+  }
+  .comp-scenario-btn {
+    font-size: 12px !important;
+    padding: 9px 6px !important;
+    min-height: 40px;
+  }
+  .comp-toggle-btn {
+    min-height: 38px;
+  }
+
+  /* Modales adaptados a pantalla iPhone con safe-area */
+  .modal-overlay,
+  .modal-backdrop {
+    padding: max(12px, env(safe-area-inset-top, 12px)) max(10px, env(safe-area-inset-right, 10px)) max(12px, env(safe-area-inset-bottom, 12px)) max(10px, env(safe-area-inset-left, 10px)) !important;
+  }
+  .modal-box,
+  .modal-content {
+    max-height: calc(100dvh - 28px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)) !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Barra de navegación inferior nativa para móvil e iPhone (corrige altura con Home Indicator) */
+  #mobile-bottom-nav {
+    height: auto !important;
+    min-height: calc(58px + env(safe-area-inset-bottom, 0px)) !important;
+    padding: 6px max(6px, env(safe-area-inset-right, 6px)) max(6px, env(safe-area-inset-bottom, 6px)) max(6px, env(safe-area-inset-left, 6px)) !important;
+    background: rgba(255, 255, 255, 0.92) !important;
+    backdrop-filter: saturate(180%) blur(16px);
+    -webkit-backdrop-filter: saturate(180%) blur(16px);
+    border-top: 1px solid var(--border) !important;
+    box-shadow: 0 -2px 14px rgba(15, 23, 42, 0.06) !important;
+    gap: 2px;
+  }
+  html[data-theme="dark"] #mobile-bottom-nav {
+    background: rgba(17, 24, 39, 0.92) !important;
+    border-top-color: var(--border) !important;
+    box-shadow: 0 -2px 18px rgba(0, 0, 0, 0.48) !important;
+  }
+  .mob-nav-btn {
+    min-height: 46px;
+    padding: 5px 2px !important;
+    border-radius: 10px !important;
+    gap: 3px !important;
+    font-size: 10.5px !important;
+    transition: transform 0.12s ease, color 0.15s ease, background-color 0.15s ease !important;
+  }
+  .mob-nav-btn:active {
+    transform: scale(0.94);
+  }
+  .mob-nav-btn svg {
+    width: 20px !important;
+    height: 20px !important;
+  }
+}
+
+@media (max-width: 400px) {
+  .topbar-gerente-text {
+    display: none !important;
+  }
+  .topbar-t {
+    font-size: 14px !important;
+  }
+}
+
+/* Modo App Independiente (iPhone / Android instalados en pantalla de inicio) */
+@media (display-mode: standalone) {
+  #pwa-install-banner,
+  #btn-sidebar-install-app {
+    display: none !important;
+  }
+}
+html.pwa-standalone #pwa-install-banner,
+html.pwa-standalone #btn-sidebar-install-app {
+  display: none !important;
+}
+
+/* Botón instalar app en menú lateral + Banner discreto + Modal guía iPhone */
+.sidebar-install-btn {
+  display: none;
+  background: var(--blue-bg) !important;
+  color: var(--blue) !important;
+  border: 1px solid rgba(13, 92, 158, 0.22) !important;
+  font-weight: 700 !important;
+  margin-bottom: 6px !important;
+}
+html[data-theme="dark"] .sidebar-install-btn {
+  border-color: rgba(56, 189, 248, 0.28) !important;
+}
+.sidebar-install-btn svg {
+  color: var(--blue) !important;
+  opacity: 1 !important;
+}
+#pwa-install-banner {
+  display: none;
+  position: fixed;
+  left: max(12px, env(safe-area-inset-left, 12px));
+  right: max(12px, env(safe-area-inset-right, 12px));
+  bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+  z-index: 960;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--blue);
+  border-radius: 14px;
+  padding: 12px 14px;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.18);
+  align-items: center;
+  gap: 11px;
+  max-width: 440px;
+  margin: 0 auto;
+}
+html[data-theme="dark"] #pwa-install-banner {
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+}
+@media (min-width: 769px) {
+  #pwa-install-banner {
+    left: auto;
+    right: 20px;
+    bottom: 20px;
+    max-width: 380px;
+    margin: 0;
+  }
+}
+.pwa-banner-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  flex-shrink: 0;
+  object-fit: cover;
+}
+.pwa-banner-text {
+  flex: 1;
+  min-width: 0;
+}
+.pwa-banner-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.25;
+}
+.pwa-banner-sub {
+  font-size: 11.5px;
+  color: var(--t2);
+  margin-top: 2px;
+  line-height: 1.3;
+}
+.pwa-banner-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.pwa-banner-btn {
+  border: none;
+  background: var(--blue-btn);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 8px 12px;
+  border-radius: 9px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.pwa-banner-close {
+  border: none;
+  background: transparent;
+  color: var(--t3);
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 18px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.pwa-banner-close:hover {
+  background: var(--surface-hover);
+  color: var(--text);
+}
+
+/* Modal guía paso a paso para iPhone (Safari -> Añadir a pantalla de inicio) */
+#ios-install-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 2500;
+  background: rgba(2, 6, 23, 0.62);
+  align-items: flex-end;
+  justify-content: center;
+  padding: max(16px, env(safe-area-inset-top, 16px)) 12px max(16px, env(safe-area-inset-bottom, 16px)) 12px;
+}
+@media (min-width: 641px) {
+  #ios-install-modal {
+    align-items: center;
+  }
+}
+#ios-install-modal.open {
+  display: flex;
+}
+.ios-install-sheet {
+  width: 100%;
+  max-width: 420px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 22px 20px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+  color: var(--text);
+}
+.ios-install-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.ios-install-head img {
+  width: 52px;
+  height: 52px;
+  border-radius: 13px;
+  border: 1px solid var(--border);
+  flex-shrink: 0;
+}
+.ios-install-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.ios-install-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--text);
+}
+.ios-step-num {
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: var(--blue-btn);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
 </style></head>
 <body>
 
@@ -7104,7 +7616,15 @@ html[data-theme="dark"] .topbar {
     </button>
   </div>
   <div class="sidebar-logout-wrap" style="padding: 0 10px 8px 10px;">
+    <button type="button" class="nav-btn sidebar-install-btn" id="btn-sidebar-install-app" onclick="triggerPwaInstall()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"></path><polyline points="7 10 12 15 17 10"></polyline><path d="M5 20h14"></path></svg>
+      Instalar App
+    </button>
     <div style="border-top: 1px solid var(--border); padding-top: 8px;">
+      <button class="nav-btn" onclick="openPasswordModal(); if(window.innerWidth<=768 && typeof toggleMobileSidebar==='function') toggleMobileSidebar();">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+        Cambiar contrase&ntilde;a
+      </button>
       <button class="nav-btn nav-btn-logout" onclick="logout()">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
         Cerrar sesión
@@ -7141,11 +7661,11 @@ html[data-theme="dark"] .topbar {
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 15px; height: 15px;"><rect x="3" y="3" width="7" height="9"></rect><rect x="14" y="3" width="7" height="5"></rect><rect x="14" y="12" width="7" height="9"></rect><rect x="3" y="16" width="7" height="5"></rect></svg>
         <span class="topbar-gerente-text">Gerencia</span>
       </button>
-      <button class="nav-btn" onclick="openPasswordModal()" style="width: auto; margin-bottom: 0; padding: 10px 16px; font-weight: 700; font-size: 13.5px; border: 1.5px solid var(--border); border-radius: var(--rs); display: inline-flex; align-items: center; gap: 8px; color: var(--text); background: var(--surface);">
+      <button class="nav-btn topbar-password-btn" onclick="openPasswordModal()" style="width: auto; margin-bottom: 0; padding: 10px 16px; font-weight: 700; font-size: 13.5px; border: 1.5px solid var(--border); border-radius: var(--rs); display: inline-flex; align-items: center; gap: 8px; color: var(--text); background: var(--surface);">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 15px; height: 15px;"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
         <span class="topbar-password-text">Cambiar contrase&ntilde;a</span>
       </button>
-      <button class="nav-btn nav-btn-logout" onclick="logout()" style="width: auto; margin-bottom: 0; padding: 10px 16px; font-weight: 700; font-size: 13.5px; border: 1.5px solid rgba(239, 68, 68, 0.15); border-radius: var(--rs); display: flex; align-items: center; gap: 8px;">
+      <button class="nav-btn nav-btn-logout topbar-logout-btn" onclick="logout()" style="width: auto; margin-bottom: 0; padding: 10px 16px; font-weight: 700; font-size: 13.5px; border: 1.5px solid rgba(239, 68, 68, 0.15); border-radius: var(--rs); display: flex; align-items: center; gap: 8px;">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 15px; height: 15px;"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
         <span class="topbar-logout-text">Cerrar sesion</span>
       </button>
@@ -14135,6 +14655,8 @@ function showPanel(id, btn){
   document.querySelectorAll('#mobile-bottom-nav .mob-nav-btn').forEach(mb => {
     mb.classList.toggle('active', mb.dataset.panel === id);
   });
+  const mainContentEl = document.querySelector('.content');
+  if (mainContentEl) mainContentEl.scrollTop = 0;
   
   // Fullscreen Dashboard sidebar hiding
   const appContainer = document.querySelector('.app');
@@ -21687,6 +22209,8 @@ function syncThemeToggleUi(theme) {
     btn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
     btn.title = isDark ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro';
   }
+  const metaTc = document.getElementById('meta-theme-color');
+  if (metaTc) metaTc.setAttribute('content', isDark ? '#0b1120' : '#f4f6f9');
 }
 
 function applyAppTheme(theme) {
@@ -21708,16 +22232,183 @@ window.addEventListener('storage', (e) => {
   }
 });
 
+// ── PWA / APP MÓVIL IPHONE ("AÑADIR A PANTALLA DE INICIO") + SERVICE WORKER ──
+let deferredPwaPrompt = null;
+
+function isPwaStandaloneMode() {
+  return Boolean(
+    (window.navigator && window.navigator.standalone === true) ||
+    (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches)
+  );
+}
+
+function isIosMobileDevice() {
+  const ua = navigator.userAgent || '';
+  return /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+}
+
+function openIosInstallModal() {
+  const modal = document.getElementById('ios-install-modal');
+  if (modal) modal.classList.add('open');
+  const sidebar = document.getElementById('sidebar');
+  if (sidebar && sidebar.classList.contains('mobile-open') && typeof toggleMobileSidebar === 'function') {
+    toggleMobileSidebar();
+  }
+}
+
+function closeIosInstallModal() {
+  const modal = document.getElementById('ios-install-modal');
+  if (modal) modal.classList.remove('open');
+}
+
+function dismissPwaInstallBanner() {
+  const banner = document.getElementById('pwa-install-banner');
+  if (banner) banner.style.display = 'none';
+  try {
+    localStorage.setItem('renosur_pwa_banner_dismissed', String(Date.now()));
+  } catch (_) {}
+}
+
+async function triggerPwaInstall() {
+  if (deferredPwaPrompt) {
+    try {
+      deferredPwaPrompt.prompt();
+      const choice = await deferredPwaPrompt.userChoice;
+      deferredPwaPrompt = null;
+      if (choice && choice.outcome === 'accepted') {
+        const banner = document.getElementById('pwa-install-banner');
+        const sbBtn = document.getElementById('btn-sidebar-install-app');
+        if (banner) banner.style.display = 'none';
+        if (sbBtn) sbBtn.style.display = 'none';
+      }
+      return;
+    } catch (_) {}
+  }
+  openIosInstallModal();
+}
+
+function initPwaExperience() {
+  const standalone = isPwaStandaloneMode();
+  if (standalone) {
+    document.documentElement.classList.add('pwa-standalone');
+  }
+
+  // Registrar Service Worker para arranque instantáneo y caché segura de estáticos
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('/sw.js').catch(() => {});
+    });
+  }
+
+  if (standalone) return;
+
+  const sbBtn = document.getElementById('btn-sidebar-install-app');
+  const banner = document.getElementById('pwa-install-banner');
+  const bannerSub = document.getElementById('pwa-banner-sub');
+  const bannerAction = document.getElementById('pwa-banner-action');
+
+  let dismissedRecently = false;
+  try {
+    const ts = parseInt(localStorage.getItem('renosur_pwa_banner_dismissed') || '0', 10);
+    if (ts && (Date.now() - ts) < 14 * 24 * 60 * 60 * 1000) dismissedRecently = true;
+  } catch (_) {}
+
+  if (isIosMobileDevice()) {
+    if (sbBtn) sbBtn.style.display = 'flex';
+    if (banner && !dismissedRecently) {
+      if (bannerSub) bannerSub.textContent = 'Añádela a la pantalla de inicio de tu iPhone como app nativa.';
+      if (bannerAction) bannerAction.textContent = 'Cómo instalar';
+      setTimeout(() => {
+        if (!isPwaStandaloneMode() && banner) banner.style.display = 'flex';
+      }, 2200);
+    }
+  }
+
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPwaPrompt = e;
+    if (sbBtn) sbBtn.style.display = 'flex';
+    if (banner && !dismissedRecently) {
+      if (bannerSub) bannerSub.textContent = 'Instálala en tu inicio para abrirla en pantalla completa.';
+      if (bannerAction) bannerAction.textContent = 'Instalar';
+      banner.style.display = 'flex';
+    }
+  });
+
+  window.addEventListener('appinstalled', () => {
+    deferredPwaPrompt = null;
+    if (banner) banner.style.display = 'none';
+    if (sbBtn) sbBtn.style.display = 'none';
+    document.documentElement.classList.add('pwa-standalone');
+  });
+}
+
 // ── INIT ──
 document.addEventListener('DOMContentLoaded',()=>{
   syncThemeToggleUi(document.documentElement.getAttribute('data-theme') || 'light');
   if (typeof syncIberdrolaPausedUI === 'function') syncIberdrolaPausedUI();
   const todayEl = document.getElementById('today-date');
   if (todayEl) todayEl.textContent = new Date().toLocaleDateString('es-ES',{weekday:'short',day:'numeric',month:'long',year:'numeric'});
+  initPwaExperience();
   loadSession();
   initUserActivityTracking();
+
+  // Soportar accesos directos desde la pantalla de inicio (?panel=comparativa, etc.)
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const initialPanel = params.get('panel');
+    if (initialPanel && typeof PANELS !== 'undefined' && PANELS[initialPanel]) {
+      setTimeout(() => {
+        if (typeof showPanel === 'function') showPanel(initialPanel);
+      }, 350);
+    }
+  } catch (_) {}
 });
 </script>
+
+<!-- Banner discreto de instalación como App -->
+<div id="pwa-install-banner" role="region" aria-label="Instalar aplicación Renosur">
+  <img src="icons/apple-touch-icon.png" alt="Renosur" class="pwa-banner-icon" width="42" height="42" loading="lazy">
+  <div class="pwa-banner-text">
+    <div class="pwa-banner-title">Renosur en tu inicio</div>
+    <div class="pwa-banner-sub" id="pwa-banner-sub">Añádela como app para entrar a pantalla completa.</div>
+  </div>
+  <div class="pwa-banner-actions">
+    <button type="button" class="pwa-banner-btn" id="pwa-banner-action" onclick="triggerPwaInstall()">Instalar</button>
+    <button type="button" class="pwa-banner-close" onclick="dismissPwaInstallBanner()" aria-label="Cerrar aviso">&times;</button>
+  </div>
+</div>
+
+<!-- Modal guía paso a paso para iPhone (Safari -> Añadir a pantalla de inicio) -->
+<div id="ios-install-modal" role="dialog" aria-modal="true" aria-labelledby="ios-install-title" onclick="if(event.target===this)closeIosInstallModal()">
+  <div class="ios-install-sheet">
+    <div class="ios-install-head">
+      <img src="icons/apple-touch-icon.png" alt="Icono Renosur" width="52" height="52">
+      <div style="flex:1;min-width:0;">
+        <div id="ios-install-title" style="font-size:16px;font-weight:800;line-height:1.25;">Añadir Renosur al inicio</div>
+        <div style="font-size:12.5px;color:var(--t2);margin-top:2px;">Úsala en tu iPhone como una app nativa a pantalla completa</div>
+      </div>
+      <button type="button" class="pwa-banner-close" onclick="closeIosInstallModal()" aria-label="Cerrar">&times;</button>
+    </div>
+    <div class="ios-install-steps">
+      <div class="ios-install-step">
+        <span class="ios-step-num">1</span>
+        <div>Abre esta web en <strong>Safari</strong> y pulsa el botón <strong>Compartir</strong>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;color:var(--blue);margin:0 2px;"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path><polyline points="16 6 12 2 8 6"></polyline><line x1="12" y1="2" x2="12" y2="15"></line></svg>
+          en la barra inferior.</div>
+      </div>
+      <div class="ios-install-step">
+        <span class="ios-step-num">2</span>
+        <div>Desliza hacia abajo y selecciona <strong>«Añadir a pantalla de inicio»</strong>.</div>
+      </div>
+      <div class="ios-install-step">
+        <span class="ios-step-num">3</span>
+        <div>Pulsa <strong>«Añadir»</strong> arriba a la derecha. Tendrás el icono de <strong>Renosur</strong> directo en tu iPhone.</div>
+      </div>
+    </div>
+    <button type="button" class="btn-primary" onclick="closeIosInstallModal()" style="width:100%;height:44px;border-radius:11px;font-size:14px;cursor:pointer;">Entendido</button>
+  </div>
+</div>
 
 <!-- Barra de navegación rápida móvil -->
 <nav id="mobile-bottom-nav" aria-label="Accesos rápidos móvil">
