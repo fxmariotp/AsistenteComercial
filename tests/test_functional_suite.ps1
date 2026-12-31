@@ -367,14 +367,14 @@ Report-Test -Category "Comparator Integrity" -TestName "Desbloqueo de Tarifa Tra
 $lockedTariffsSortedLast = ($indexContent -match "if\s*\(a\.isLocked\s*&&\s*!b\.isLocked\)\s*return\s*1;\s*[\r\n\s]*if\s*\(!a\.isLocked\s*&&\s*b\.isLocked\)\s*return\s*-1;")
 Report-Test -Category "Comparator Integrity" -TestName "Tarifas bloqueadas se ordenan automaticamente al final de la comparativa" -Profile "Motor de Comparacion" -Expected "Regla a.isLocked evaluada prioritariamente para situar bloqueadas las ultimas" -Obtained "Criterio de ordenacion prioritario para tarifas bloqueadas implementado" -Condition $lockedTariffsSortedLast
 
-$ganaMercadoPricesUpdated = ($indexContent.IndexOf("te:0.301") -ge 0 -and
-                             $indexContent.IndexOf("te:0.220") -ge 0 -and
-                             $indexContent.IndexOf("te:0.206") -ge 0 -and
+$ganaMercadoPricesUpdated = ($indexContent.IndexOf("te:0.311") -ge 0 -and
+                             $indexContent.IndexOf("te:0.230") -ge 0 -and
+                             $indexContent.IndexOf("te:0.207") -ge 0 -and
                              $indexContent.IndexOf("tp1:0.0760, tp2:0.0020") -ge 0 -and
                              $indexContent.IndexOf("coste_gestion_dia:0.20") -ge 0 -and
                              $indexContent.IndexOf("off.type === 'gana_mercado'") -ge 0 -and
-                             $indexContent.IndexOf("[0.301, 0.220, 0.206]") -ge 0)
-Report-Test -Category "Comparator Integrity" -TestName "Gana Energia Precio de Mercado actualizado (P1 0.301, P2 0.220, P3 0.206, Potencia 0.076/0.002, Gestion 0.20 €/dia)" -Profile "Tarifas Gana Energia" -Expected "Tarifas_luz, calcComp y desglose con nuevos precios de energia, potencia y cuota diaria" -Obtained "Actualizacion completa en motor de calculo y base de tarifas" -Condition $ganaMercadoPricesUpdated
+                             $indexContent.IndexOf("[0.311, 0.230, 0.207]") -ge 0)
+Report-Test -Category "Comparator Integrity" -TestName "Gana Energia Precio de Mercado actualizado (P1 0.311, P2 0.230, P3 0.207, Potencia 0.076/0.002, Gestion 0.20 €/dia)" -Profile "Tarifas Gana Energia" -Expected "Tarifas_luz, calcComp y desglose con nuevos precios de energia, potencia y cuota diaria" -Obtained "Actualizacion completa en motor de calculo y base de tarifas" -Condition $ganaMercadoPricesUpdated
 
 $repsolIndexadaConfigured = ($indexContent.IndexOf("n:'Tarifa Indexada'") -ge 0 -and
                              $indexContent.IndexOf("te:0.209") -ge 0 -and
@@ -735,14 +735,14 @@ $endesaGasValid = ($indexContent.IndexOf("tv_base:0.116500") -ge 0 -and
 Report-Test -Category "PRECIOS Diciembre 2026" -TestName "Endesa Gas RL.1-RL.3 actualizado con descuentos 10%/13% y excepcion Salvo RL.3" -Profile "Tarifas Endesa Gas" -Expected "RL1/RL2 con 10%/13% en TV (TF sin dto.) y RL3 sin +3% de servicio (10% en ambos)" -Obtained "Tarifas Gas Endesa 11122026 sincronizadas respetando excepcion RL.3" -Condition $endesaGasValid
 
 $ganaUpdateValid = ($indexContent.IndexOf("coste_gestion_dia:0.20") -ge 0 -and
-                    $indexContent.IndexOf("{p:'P1 (Punta)', te:0.301}") -ge 0 -and
-                    $indexContent.IndexOf("{p:'P2 (Llano)', te:0.220}") -ge 0 -and
-                    $indexContent.IndexOf("{p:'P3 (Valle)', te:0.206}") -ge 0 -and
+                    $indexContent.IndexOf("{p:'P1 (Punta)', te:0.311}") -ge 0 -and
+                    $indexContent.IndexOf("{p:'P2 (Llano)', te:0.230}") -ge 0 -and
+                    $indexContent.IndexOf("{p:'P3 (Valle)', te:0.207}") -ge 0 -and
                     $indexContent.IndexOf("if (ciaLower === 'iberdrola' || ciaLower === 'gana')") -ge 0 -and
                     $indexContent.IndexOf("monthlyToDaily(5.00)") -lt 0 -and
                     $indexContent.IndexOf("te:0.184") -lt 0)
 
-Report-Test -Category "PRECIOS Diciembre 2026" -TestName "Gana Energia Luz actualizado (Plan 24 Horas y Precio de Mercado 0,301/0,220/0,206 + 0,20 €/dia) en Residencial y CIFs/Pymes" -Profile "Tarifas Gana Energia" -Expected "Plan 24 Horas y Precio de Mercado actualizados desde PRECIOS/ y disponibles en ambas modalidades (Gas solo Residencial)" -Obtained "Tarifas Gana Energia sincronizadas en BASE, calcComp, Condiciones, PDF y bot" -Condition $ganaUpdateValid
+Report-Test -Category "PRECIOS Diciembre 2026" -TestName "Gana Energia Luz actualizado (Plan 24 Horas y Precio de Mercado 0,311/0,230/0,207 + 0,20 €/dia) en Residencial y CIFs/Pymes" -Profile "Tarifas Gana Energia" -Expected "Plan 24 Horas y Precio de Mercado actualizados desde PRECIOS/ y disponibles en ambas modalidades (Gas solo Residencial)" -Obtained "Tarifas Gana Energia sincronizadas en BASE, calcComp, Condiciones, PDF y bot" -Condition $ganaUpdateValid
 
 $baseStartIdx = $indexContent.IndexOf("const BASE = {")
 $baseEndIdx = $indexContent.IndexOf("const RATES = BASE;")

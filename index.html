@@ -10841,7 +10841,7 @@ function escapeHtml(str) {
 
   GANA ENERGÍA (Fuente: PRECIOS/Tarifa 24 horas Gana Energia (1).PNG y Tarifa precio de mercad  Gana Energia (2).PNG · Vigencia 16/12/2026 · Península · Residencial y CIFs/Pymes en Luz):
     - Plan 24 Horas (≤15 kW): TE=0,149 €/kWh (fijo 12m, sin permanencia) · TP1=TP2=0,099 €/kW·día · Excedentes=0,06 €/kWh
-    - Precio de Mercado (≤15 kW, variable media 6m): P1 (Punta)=0,301 / P2 (Llano)=0,220 / P3 (Valle)=0,206 €/kWh · TP1=0,076 / TP2=0,002 €/kW·día (según BOE) · Cuota gestión=0,20 €/día · Exc=0,06 €/kWh · 5 €/mes devolución carburante
+    - Precio de Mercado (≤15 kW, variable media 6m): P1 (Punta)=0,311 / P2 (Llano)=0,230 / P3 (Valle)=0,207 €/kWh · TP1=0,076 / TP2=0,002 €/kW·día (según BOE) · Cuota gestión=0,20 €/día · Exc=0,06 €/kWh · 5 €/mes devolución carburante
     - Gas (solo Residencial): conservado vigente sin cambios.
 
   REPSOL: conservada vigente sin cambios.
@@ -11437,12 +11437,12 @@ const BASE = {
         n:'Precio de Mercado', peaje:'≤ 15 kW',
         dh:true, indexada:true, coste_gestion_dia:0.20,
         periodos:[
-          {p:'P1 (Punta)', te:0.301},
-          {p:'P2 (Llano)', te:0.220},
-          {p:'P3 (Valle)', te:0.206}
+          {p:'P1 (Punta)', te:0.311},
+          {p:'P2 (Llano)', te:0.230},
+          {p:'P3 (Valle)', te:0.207}
         ],
         tp1:0.0760, tp2:0.0020,
-        vigencia:'16/12/2026', fuente:'Tarifa precio de mercad  Gana Energia (2).PNG',
+        vigencia:'31/12/2026', fuente:'Tarifa precio de mercad  Gana Energia (2).PNG',
         nota:'Precio variable (media últimos 6 meses) · Cuota gestión 0,20 €/día · Hasta 15 kW · Excedentes 0,06 €/kWh · 5 €/mes devolución carburante · Residencial y CIFs/Pymes'
       }
     ],
@@ -16020,7 +16020,7 @@ function calcComp(){
       r.name = 'Gana Energia Precio de Mercado';
       appliedTp1 = catTariff ? catTariff.tp1 : 0.076;
       appliedTp2 = catTariff ? catTariff.tp2 : 0.002;
-      const pRates = catTariff && catTariff.periodos ? catTariff.periodos.map(p => p.te) : [0.301, 0.220, 0.206];
+      const pRates = catTariff && catTariff.periodos ? catTariff.periodos.map(p => p.te) : [0.311, 0.230, 0.207];
       appliedPeriodRates = pRates;
       luzPot = (pot1 * appliedTp1 + pot2 * appliedTp2) * dias;
       luzP1 = kwh1 * pRates[0];
@@ -17702,7 +17702,7 @@ function updateGanaScript(prefix){
 
   const t24h = (gana.tarifas_luz || []).find(t => t.n === 'Plan 24 Horas') || { te: 0.149 };
   const tMkt = (gana.tarifas_luz || []).find(t => t.n === 'Precio de Mercado') || {
-    periodos: [{ te: 0.301 }, { te: 0.220 }, { te: 0.206 }],
+    periodos: [{ te: 0.311 }, { te: 0.230 }, { te: 0.207 }],
     coste_gestion_dia: 0.20
   };
   const gasList = gana.tarifas_gas || [];
