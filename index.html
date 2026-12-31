@@ -10865,9 +10865,9 @@ function isPlanAhoraActive() {
   return Date.now() <= new Date('2026-10-31T23:59:59+02:00').getTime();
 }
 
-// ── CUPO DE VENTAS REPSOL LLENO (BLOQUEO TEMPORAL HASTA 29/12/2026 00:00 Europe/Madrid) ──
+// ── CUPO DE VENTAS REPSOL (REACTIVADO — BLOQUEO DESACTIVADO) ──
 const REPSOL_QUOTA_FULL_CONFIG = Object.freeze({
-  enabled: true,
+  enabled: false,
   untilIso: '2026-12-29T00:00:00+01:00',
   untilLabel: '29/12/2026',
   timezone: 'Europe/Madrid'
